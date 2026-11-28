@@ -229,7 +229,7 @@
         <li><b>Speelkans</b> ${eerste ? pct(eerste.pSpeel) : "-"} in de eerste wedstrijd, ${eerste ? Math.round(eerste.min) : "-"} verwachte minuten. Bron: blessure-/schorsingsinfo${sp.kans !== null ? ` (kans ${sp.kans}%)` : ""} en hoe vaak hij speelde: ${Math.round(sp.pSpeel * sp.rondesGeteld)} van de laatste ${sp.rondesGeteld} rondes, gemiddeld ${Math.round(sp.minSpeel)} minuten als hij speelt.</li>
         <li><b>Verwachte goals</b> ${nl2(sp.xg90)} per 90 min (seizoen: ${sp.g} in ${sp.min} min) × ${P.goal[sp.pos]} punten per goal voor een ${POS_NAAM[sp.pos].toLowerCase()}.</li>
         <li><b>Verwachte assists</b> ${nl2(sp.xa90)} per 90 min (seizoen: ${sp.a}) × ${P.assist[sp.pos]} punten.</li>
-        ${P.clean_sheet[sp.pos] ? `<li><b>Clean sheet</b>: kans dat de tegenstander niet scoort terwijl hij speelt × ${P.clean_sheet[sp.pos]} punten.</li>` : ""}
+        ${P.clean_sheet[sp.pos] ? `<li><b>Clean sheet</b>: kans dat zijn ploeg de hele wedstrijd geen goal tegen krijgt (als hij speelt) × ${P.clean_sheet[sp.pos]} punten.</li>` : ""}
         ${sp.pos === "K" ? `<li><b>Reddingen</b> ${nl1(sp.red90)} per 90 min → 1 punt per 5 reddingen.</li>` : ""}
         <li><b>Kaarten</b>: ${nl2(sp.geel90)} geel en ${nl2(sp.rood90)} rood per 90 min (seizoen ${sp.geel}× geel, ${sp.rood}× rood) × −3 / −8.</li>
         <li>Goals en assists worden aangepast aan de tegenstander: tegen een zwakke verdediging verwacht het model meer.</li>
@@ -237,7 +237,9 @@
 
       <h3>Seizoen tot nu toe</h3>
       <div class="kaartjes">
-        <div><b>${sp.pts}</b><small>CVHJ-punten</small></div>
+        <div><b>${sp.pts}</b><small>CVHJ-punten (eigen telling)</small></div>
+        ${sp.ptsCvhj !== undefined ? `<div><b>${sp.ptsCvhj}</b><small>officieel CVHJ</small></div>` : ""}
+        ${sp.pctCoaches !== undefined ? `<div><b>${nl1(sp.pctCoaches)}%</b><small>van de coaches heeft hem</small></div>` : ""}
         <div><b>${sp.wedstr}</b><small>wedstrijden</small></div>
         <div><b>${sp.min}</b><small>minuten</small></div>
         <div><b>${sp.g}</b><small>goals</small></div>
@@ -1147,6 +1149,8 @@
           ${rij(`Verw. punten (${esc(korteHorizon(h))})`, x => x.v.totaal, nl1)}
           ${rij("Verw. punten per €M", perMiljoen, nl2)}
           ${rij("CVHJ-punten seizoen", x => x.s.pts, getal)}
+          ${D.cvhjLijst ? rij("Officiële CVHJ-punten", x => x.s.ptsCvhj || 0, getal) : ""}
+          ${D.cvhjLijst ? `<tr><th class="links">% coaches</th>${vs.map(({ s }) => `<td>${s.pctCoaches !== undefined ? nl1(s.pctCoaches) + "%" : "-"}</td>`).join("")}</tr>` : ""}
           ${rij("Seizoenspunten per €M", x => (x.s.prijs ? x.s.pts / x.s.prijs : 0), nl1)}
           ${rij("Minuten", x => x.s.min, getal)}
           ${rij("Goals", x => x.s.g, getal)}
@@ -1243,7 +1247,7 @@
       .filter(s => !pos || s.pos === pos)
       .filter(s => !club || s.club === club)
       .filter(s => !q || s.naam.toLowerCase().includes(q) || s.club.toLowerCase().includes(q))
-      .filter(s => !fit || !["u", "n"].includes(s.status))
+      .filter(s => !fit || !C.inactief(s))
       .map(s => ({ s, v: M.verwachting(s, h) }));
     const { veld, op } = staat.sorteer;
     const waarde = x => veld === "rating" ? x.v.rating : veld === "ep" ? x.v.totaal : veld === "pm" ? perMiljoen(x) : veld === "naam" ? x.s.naam : x.s[veld];
@@ -1320,7 +1324,7 @@
         <li><b>Minuten en speelkans</b>: zijn gemiddelde minuten van de laatste rondes, maal de kans om te spelen (blessures en schorsingen uit de bron, en hoe vaak hij de laatste rondes speelde).</li>
         <li><b>Winst/gelijk</b>: kans op winst × 3 + kans op gelijk × 1, uit de wedstrijdvoorspelling, als hij speelt.</li>
         <li><b>Goals en assists</b>: eigen verwachte goals (xG90) en assists (xA90) per 90 minuten × minuten × punten voor zijn positie × de <b>tegenstanderfactor</b>: hoeveel goals zijn team in deze wedstrijd naar verwachting maakt, gedeeld door wat het tegen een gemiddelde tegenstander maakt. Thuis tegen de zwakste verdediging is dat bijvoorbeeld 1,4: 40% meer goals en assists dan normaal.</li>
-        <li><b>Clean sheet</b> (keepers en verdedigers): kans dat de tegenstander niet scoort terwijl hij op het veld staat.</li>
+        <li><b>Clean sheet</b> (keepers en verdedigers): kans dat de ploeg de hele wedstrijd geen goal tegen krijgt, als hij speelt. CVHJ geeft de clean sheet voor de hele wedstrijd, ook aan een invaller; dat bleek uit een vergelijking met de officiële punten.</li>
         <li><b>Reddingen</b> (keepers): reddingen per 90 minuten, meer tegen een sterke aanval; 1 punt per 5.</li>
         <li><b>Kaarten</b>: eigen gele en rode kaarten per 90 minuten (naar het gemiddelde getrokken) × −3 en −8.</li>
       </ul>

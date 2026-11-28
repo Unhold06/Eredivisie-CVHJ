@@ -428,6 +428,19 @@ def maak():
             "toto": getal(r["toto_goed"]), "exact": getal(r["uitslag_goed"]),
         } for r in lees("model_toets.csv")],
     }
+    # Officiële CVHJ-spelerslijst (scripts/cvhj_import.py): officiële punten,
+    # % coaches, en wie er niet in staat (dan niet te kiezen in CVHJ).
+    cvhj = {r["opta_id"]: r for r in lees("cvhj_import.csv") if r.get("status") == "gekoppeld"}
+    if len(cvhj) >= 300:  # alleen bij een (vrijwel) volledige export
+        data["cvhjLijst"] = len(cvhj)
+        for sp in data["spelers"]:
+            r = cvhj.get(sp["id"])
+            sp["inCvhj"] = r is not None
+            if r:
+                if r.get("cvhj_punten") not in (None, ""):
+                    sp["ptsCvhj"] = int(getal(r["cvhj_punten"]))
+                if r.get("pct_coaches") not in (None, ""):
+                    sp["pctCoaches"] = getal(r["pct_coaches"])
     car_info, car = carriere({sp["id"] for sp in data["spelers"]})
     if car_info:
         data["carriere"] = car_info

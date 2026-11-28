@@ -52,8 +52,16 @@ def bereken(positie, w):
         assists = int(w.get("assists") or 0)
         if assists:
             o["assist"] = assists * P["assist"][positie]
+        tegen_ploeg = None
+        h, a = w.get("team_h_score"), w.get("team_a_score")
+        if h is not None and a is not None:
+            tegen_ploeg = int(a) if w.get("was_home") else int(h)
+        if R.CLEAN_SHEET_HELE_WEDSTRIJD and tegen_ploeg is not None:
+            tegen = tegen_ploeg
+        else:
+            tegen = int(w.get("goals_conceded") or 0)
         if (
-            int(w.get("goals_conceded") or 0) == 0
+            tegen == 0
             and minuten >= R.CLEAN_SHEET_MIN_MINUTEN
             and P["clean_sheet"][positie]
         ):

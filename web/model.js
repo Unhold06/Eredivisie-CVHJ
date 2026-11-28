@@ -125,7 +125,8 @@
     const aanvalFactor = gem > 0 ? m.voor / gem : 1;
     const xg = sp.xg90 * aanvalFactor * f;
     const xa = sp.xa90 * aanvalFactor * f;
-    const pCs = Math.exp(-m.tegenGoals * f);
+    // CVHJ: clean sheet geldt voor de hele wedstrijd van de ploeg (geijkt op de officiële punten).
+    const pCs = m.pCs;
     const onderdelen = {
       resultaat: P.winst[pos] * m.pWin + P.gelijk[pos] * m.pGelijk,
       goals: xg * P.goal[pos],
@@ -185,6 +186,7 @@
     else if (sp.status === "s") add("rood", `Geschorst${nieuws}`);
     else if (sp.status === "u" || sp.status === "n") add("rood", `Niet beschikbaar (vertrokken, verhuurd of buiten de selectie)${nieuws}`);
     else if (sp.status === "d") add("geel", `Twijfelachtig${nieuws}`);
+    if (sp.inCvhj === false && sp.status !== "u" && sp.status !== "n") add("rood", "Staat niet in de spelerslijst van Coach van het Jaar: niet te kiezen");
     if (kans !== null && kans !== undefined && kans < 100 && sp.status !== "u") {
       add(kans <= 25 ? "rood" : "geel", `Kans om te spelen volgende ronde: ${kans}%`);
     }
@@ -302,7 +304,7 @@
     // Kandidaten per club per positie
     const kand = {};
     clubs.forEach(c => (kand[c] = { K: [], V: [], M: [], A: [] }));
-    data.spelers.forEach(s => { if (kand[s.club] && kand[s.club][s.pos]) kand[s.club][s.pos].push(s); });
+    data.spelers.forEach(s => { if (kand[s.club] && kand[s.club][s.pos] && !inactief(s)) kand[s.club][s.pos].push(s); });
 
     const budget = opties.budget ? opties.budget - vastPrijs : null;
 
@@ -471,7 +473,7 @@
 
   // Inactief: vertrokken of niet meer actief in het spel (mag gratis gewisseld).
   function inactief(sp) {
-    return sp.status === "u" || sp.status === "n";
+    return sp.status === "u" || sp.status === "n" || sp.inCvhj === false;
   }
 
   // Score van een selectie in één ronde: per linie is de laagst verwachte

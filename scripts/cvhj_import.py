@@ -19,6 +19,7 @@ of in de map invoer/ (die negeert git).
 """
 
 import csv
+import difflib
 import html
 import re
 import sys
@@ -92,8 +93,9 @@ def lees_pagina(pad):
         if pos not in POSITIES or prijs is None:
             continue
         punten = int(c[2][0]) if c[2] and re.fullmatch(r"-?\d+", c[2][0]) else None
+        pct = next((float(x[0][:-1]) for x in c[3:] if x and re.fullmatch(r"[\d.]+%", x[0])), None)
         uit.append({"afk": afk, "club": r["alt"][0] if r["alt"] else "", "naam": naam,
-                    "pos": pos, "prijs": prijs, "punten": punten})
+                    "pos": pos, "prijs": prijs, "punten": punten, "pct": pct})
     return uit
 
 
@@ -160,6 +162,9 @@ def koppel(cvhj, spelers, afk_naar_club):
         ("volledige naam", lambda s: norm(s["naam"]) == n),
         ("achternaam", lambda s: norm(s["naam"]).endswith(" " + n)),
         ("deel van naam", lambda s: n and (n in norm(s["naam"]) or norm(s["korte_naam"]) in n)),
+        # Andere spelling of transliteratie (Tsyhankov / Tsygankov)
+        ("lijkt op naam", lambda s: difflib.SequenceMatcher(None, n, norm(s["korte_naam"])).ratio() >= 0.8
+         or difflib.SequenceMatcher(None, n, norm(s["naam"]).split(" ")[-1]).ratio() >= 0.8),
     ]
     for methode, f in stappen:
         gevonden = [s for s in kandidaten if f(s)]
@@ -210,7 +215,8 @@ def main(args):
     for r in gelezen.values():
         sp, methode = koppel(r, spelers, afk_naar_club)
         regel = {"cvhj_club": r["afk"], "cvhj_naam": r["naam"], "cvhj_positie": r["pos"],
-                 "cvhj_prijs": f"{r['prijs']:.2f}", "cvhj_punten": "" if r["punten"] is None else r["punten"]}
+                 "cvhj_prijs": f"{r['prijs']:.2f}", "cvhj_punten": "" if r["punten"] is None else r["punten"],
+                 "pct_coaches": "" if r.get("pct") is None else r["pct"]}
         if sp is None:
             regel.update({"status": "niet gekoppeld", "toelichting": methode})
             rapport.append(regel)
@@ -252,7 +258,7 @@ def main(args):
     oud = {(r["cvhj_club"], r["cvhj_naam"]): r for r in lees_csv(DATA / "cvhj_import.csv")}
     for r in rapport:
         oud[(r["cvhj_club"], r["cvhj_naam"])] = r
-    kol = ["status", "cvhj_club", "cvhj_naam", "cvhj_positie", "cvhj_prijs", "cvhj_punten", "opta_id", "naam",
+    kol = ["status", "cvhj_club", "cvhj_naam", "cvhj_positie", "cvhj_prijs", "cvhj_punten", "pct_coaches", "opta_id", "naam",
            "positie_aangepast", "eigen_punten", "verschil_punten", "toelichting"]
     schrijf_csv(DATA / "cvhj_import.csv", sorted(oud.values(), key=lambda r: (r["status"] != "niet gekoppeld", r["cvhj_club"], r["cvhj_naam"])), kol)
 
