@@ -1666,7 +1666,7 @@
         <li><b>Reddingen</b> (keepers): reddingen per 90 minuten, meer tegen een sterke aanval; 1 punt per 5.</li>
         <li><b>Kaarten</b>: eigen gele en rode kaarten per 90 minuten (naar het gemiddelde getrokken) × −3 en −8.</li>
       </ul>
-      <p>Penalty's (+4, −2, gestopt +4) zitten er niet apart in: de bron maakt geen onderscheid tussen een goal uit een penalty en een gewone goal.</p>
+      <p><b>Penalty's.</b> Een benutte penalty levert in CVHJ 4 punten op <i>in plaats van</i> de goalpunten (een aanvaller krijgt dus 4 in plaats van 6, een middenvelder 4 in plaats van 8). Onze bron telt een penalty als gewone goal. Wie de penalty's neemt, leidt de app daarom af uit het verschil tussen de officiële CVHJ-punten en onze eigen telling. Bij een penaltynemer telt het deel van zijn verwachte goals dat uit penalty's komt voor 4 punten. Gemiste penalty's (−2) en gestopte penalty's (+4) staan wel in de bron. Ze tellen mee in de punten tot nu toe, maar zijn niet apart voorspeld.</p>
 
       <h3>3. Verwachte goals (xG90 en xA90)</h3>
       <p>Echte xG gebruikt schotgegevens die niet gratis zijn. Deze app gebruikt een eigen, eenvoudigere versie: het geschatte onderliggende tempo van goals en assists per 90 minuten.</p>
@@ -1717,7 +1717,7 @@
 
       <h3>9. Officiële CVHJ-gegevens</h3>
       <p>Prijzen, posities, officiële punten en het percentage coaches komen uit de spelerslijst van Coach van het Jaar zelf (een export die regelmatig wordt ingelezen). Spelers die daar niet in staan, kun je niet kiezen; de app slaat ze over.</p>
-      <p><b>IJking.</b> Onze eigen puntentelling is vergeleken met de officiële punten. Daaruit bleek dat CVHJ de clean sheet geeft voor de hele wedstrijd van de ploeg, ook aan invallers. En dat CVHJ minder assists telt dan onze bron: ongeveer ${pct(D.assistFactor || 1)}. De verwachte assists worden daarom met die factor vermenigvuldigd. De factor wordt bij elke nieuwe export opnieuw bepaald.</p>
+      <p><b>IJking.</b> Onze eigen puntentelling is vergeleken met de officiële punten. Daaruit bleek dat CVHJ de clean sheet geeft voor de hele wedstrijd van de ploeg, ook aan invallers. En dat CVHJ minder assists telt dan onze bron: ongeveer ${pct(D.assistFactor || 1)}. De verwachte assists worden daarom met die factor vermenigvuldigd. Ook bleek dat een benutte penalty 4 punten oplevert in plaats van de goalpunten; daaruit leidt de app per speler af wie penalty's benutte (zie hoofdstuk 2). Factor en penaltynemers worden bij elke nieuwe export opnieuw bepaald.</p>
       <p><b>Verrassingen.</b> Met het vinkje <b>Verrassingen</b> in de spelerslijst zie je spelers die minder dan 10% van de coaches heeft, maar die bij de beste 15% van hun positie horen op rating. Scoort zo'n speler, dan win je punten op bijna iedereen; daarmee stijg je in de klassementen. De kolom <b>% coaches</b> kun je ook sorteren.</p>
 
       <h3>10. Waarde per miljoen en vergelijken</h3>

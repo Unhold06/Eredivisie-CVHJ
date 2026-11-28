@@ -1,0 +1,529 @@
+﻿opta_id;naam;club;positie;goals;penalty_goals;assists;assists_niet_geteld;verschil_punten;verklaard
+703872;Caleb Kramer;ADO Den Haag;K;0;0;0;0;0;ja
+491598;Cameron Peupion;ADO Den Haag;A;0;0;1;0;0;ja
+724917;Dani van Loenen;ADO Den Haag;A;0;0;0;0;0;ja
+103189;Daryl van Mieghem;ADO Den Haag;A;1;0;1;1;-2;ja
+437370;Donát Bárány;ADO Den Haag;A;1;0;0;0;0;ja
+510620;Evan Rottier;ADO Den Haag;A;2;0;5;1;-2;ja
+645067;Finn de Bruin;ADO Den Haag;M;0;0;1;0;0;ja
+675896;Illaijh de Ruijter;ADO Den Haag;V;0;0;0;0;0;ja
+444853;Jalen Hawkins;ADO Den Haag;A;0;0;1;0;0;ja
+420922;Jan Zamburek;ADO Den Haag;M;0;0;0;0;0;ja
+577017;Jesse Bal;ADO Den Haag;A;1;0;0;0;0;ja
+492656;Jonas Jensen-Abbew;ADO Den Haag;V;0;0;0;0;0;ja
+554438;Juho Kilo;ADO Den Haag;M;2;0;1;0;0;ja
+492165;Kilian Nikièma;ADO Den Haag;K;0;0;0;0;0;ja
+515429;Lasse Wilhelm;ADO Den Haag;V;0;0;0;0;0;ja
+492915;Luka Reischl;ADO Den Haag;A;0;0;0;0;0;ja
+568281;Matej Sín;ADO Den Haag;M;1;0;0;0;-8;nee
+513426;Matteo Waem;ADO Den Haag;V;0;0;0;0;0;ja
+574370;Milan Hokke;ADO Den Haag;V;0;0;1;0;0;ja
+498049;Mylian Jiménez;ADO Den Haag;M;0;0;0;0;0;ja
+452589;Niclas Thiede;ADO Den Haag;K;0;0;0;0;0;ja
+450074;Nigel Thomas;ADO Den Haag;A;4;0;1;0;0;ja
+621217;Othniël Raterink;ADO Den Haag;V;0;0;0;0;0;ja
+557881;Pascal Mulder;ADO Den Haag;V;0;0;0;0;0;ja
+707136;Sanyika Bergtop;ADO Den Haag;V;0;0;0;0;0;ja
+644573;Sem Eekhout;ADO Den Haag;K;0;0;0;0;0;ja
+448159;Sékou Sylla;ADO Den Haag;V;1;0;0;0;0;ja
+587537;Yannick Eduardo;ADO Den Haag;A;3;0;2;0;0;ja
+234548;Álex Pozo;ADO Den Haag;M;0;0;0;0;0;ja
+631118;Andrea Natali;AZ;V;0;0;0;0;0;ja
+637895;Ayoub Oufkir;AZ;A;3;0;1;1;-2;ja
+672422;Bendegúz Kovács;AZ;A;0;0;0;0;0;ja
+235628;Calvin Stengs;AZ;M;2;0;3;1;-3;ja
+550227;Dave Kwakman;AZ;M;2;0;1;0;0;ja
+498481;Denso Kasius;AZ;V;0;0;0;0;0;ja
+576739;Elijah Dijkstra;AZ;V;0;0;1;1;-4;ja
+682039;Hessel de Wit;AZ;M;0;0;0;0;0;ja
+86912;Hobie Verhulst;AZ;K;0;0;0;0;0;ja
+634626;Ismail Ka;AZ;K;0;0;0;0;0;ja
+420687;Jari De Busser;AZ;K;0;0;0;0;0;ja
+59108;Jeroen Zoet;AZ;K;0;0;0;0;0;ja
+441441;Jizz Hornkamp;AZ;A;2;0;0;0;0;ja
+85654;Jordy Clasie;AZ;M;1;0;0;0;0;ja
+568188;Kees Smit;AZ;M;0;0;2;0;0;ja
+560374;Lewis Schouten;AZ;M;1;0;0;0;0;ja
+646065;Mateo Chávez;AZ;V;3;0;5;0;0;ja
+563877;Mexx Meerdink;AZ;A;6;1;3;1;-4;ja
+219262;Peer Koopmeiners;AZ;M;1;0;1;0;0;ja
+622188;Rion Ichihara;AZ;V;0;0;0;0;0;ja
+550228;Ro-Zangelo Daal;AZ;A;6;0;3;0;0;ja
+563876;Rome-Jayden Owusu-Oduro;AZ;K;0;0;0;0;0;ja
+565905;Seiya Maikuma;AZ;V;1;0;0;0;0;ja
+520262;Stije Resink;AZ;M;0;0;0;0;0;ja
+568423;Valdemar Byskov;AZ;M;0;0;2;0;0;ja
+647853;Wassim Bouziane;AZ;A;0;0;1;0;0;ja
+167075;Wesley Hoedt;AZ;V;0;0;0;0;0;ja
+560551;Weslley Pinto Batista;AZ;A;1;0;0;0;0;ja
+550226;Wouter Goes;AZ;V;0;0;1;0;0;ja
+624879;Aaron Bouwman;Ajax;V;1;0;0;0;0;ja
+650628;Abdellah Ouazane;Ajax;M;2;0;1;0;0;ja
+565013;Anton Gaaei;Ajax;V;0;0;0;0;0;ja
+230971;Caio Henrique Oliveira Silva;Ajax;V;0;0;1;0;0;ja
+58877;Daley Blind;Ajax;V;0;0;0;0;0;ja
+109065;Davy Klaassen;Ajax;M;5;0;2;0;0;ja
+615379;Dies Janse;Ajax;V;0;0;0;0;0;ja
+596599;Joeri Heerkens;Ajax;K;0;0;0;0;0;ja
+669937;Jofre Torrents;Ajax;V;0;0;0;0;0;ja
+650530;Jorthy Mokio;Ajax;M;4;0;2;1;-3;ja
+177591;Julian Brandt;Ajax;M;6;0;2;0;0;ja
+209914;Kasper Dolberg;Ajax;A;2;0;3;0;0;ja
+477625;Lucas Rosa;Ajax;V;0;0;2;0;0;ja
+229595;Maarten Paes;Ajax;K;0;0;0;0;0;ja
+77318;Marc ter Stegen;Ajax;K;0;0;0;0;-1;nee
+478011;Marcos Leonardo Santos Almeida;Ajax;A;1;0;1;0;-5;nee
+650643;Mohamed Abdalla;Ajax;M;0;0;0;0;0;ja
+493014;Oliver Edvardsen;Ajax;A;0;0;0;0;0;ja
+549458;Oscar Gloukh;Ajax;M;1;0;7;0;0;ja
+222702;Owen Wijndal;Ajax;V;0;0;1;0;0;ja
+560116;Rayane Bounida;Ajax;M;1;0;0;0;0;ja
+535818;Simon Adingra;Ajax;A;0;0;0;0;0;ja
+172912;Sofyan Amrabat;Ajax;M;0;0;0;0;0;ja
+88935;Steven Berghuis;Ajax;M;1;0;2;0;0;ja
+201057;Thilo Kehrer;Ajax;V;1;0;1;0;0;ja
+488213;Tolu Arokodare;Ajax;A;7;0;2;1;-2;ja
+194282;Viktor Tsygankov;Ajax;A;1;0;1;0;0;ja
+498040;Youri Baas;Ajax;V;1;0;0;0;0;ja
+227127;Yves Bissouma;Ajax;M;0;0;0;0;0;ja
+165210;Alireza Jahanbakhsh;Excelsior;A;0;0;0;0;0;ja
+576736;Aymen Sliti;Excelsior;A;3;0;2;0;0;ja
+508546;Casper Widell;Excelsior;V;2;0;0;0;0;ja
+437615;Celton Biai;Excelsior;K;0;0;0;0;0;ja
+554179;Daniël van Vianen;Excelsior;M;0;0;0;0;-3;nee
+554203;David Garden;Excelsior;A;3;0;0;0;0;ja
+569014;Eric da Silva Moreira;Excelsior;V;0;0;0;0;0;ja
+664268;Guilliano Cairo;Excelsior;V;0;0;0;0;0;ja
+579076;Ilano Silva Timas;Excelsior;M;0;0;1;0;0;ja
+582592;Irakli Yegoian;Excelsior;M;4;2;5;0;-8;ja
+634249;Jan Plug;Excelsior;V;0;0;0;0;0;ja
+625950;Kasey Bos;Excelsior;V;0;0;0;0;0;ja
+543294;Lennard Hartjes;Excelsior;M;1;0;0;0;0;ja
+577318;Mario Domínguez;Excelsior;A;1;0;1;1;-2;ja
+702226;Marlon van de Wetering;Excelsior;V;0;0;0;0;0;ja
+584686;Nesto Groen;Excelsior;A;1;0;0;0;0;ja
+494959;Noah Naujoks;Excelsior;M;2;0;0;0;0;ja
+648444;Osman Turay;Excelsior;V;0;0;0;0;0;ja
+511268;Rick Meissen;Excelsior;V;1;0;0;0;0;ja
+463214;Simon Janssen;Excelsior;V;0;0;3;0;0;ja
+175948;Stijn van Gassel;Excelsior;K;0;0;1;0;0;ja
+678524;Tijmen Holla;Excelsior;K;0;0;0;0;0;ja
+513209;Valentin Sulzbacher;Excelsior;M;1;0;0;0;0;ja
+649943;Yacqub Finey;Excelsior;M;0;0;0;0;0;ja
+543467;Ágúst Thorsteinsson;Excelsior;A;0;0;3;1;-2;ja
+673549;Alvin Nordin;FC Groningen;M;0;0;0;0;0;ja
+434030;Brynjólfur Willumsson;FC Groningen;A;9;0;1;0;0;ja
+659908;David van der Werff;FC Groningen;M;2;0;3;0;0;ja
+649808;Elvis van der Laan;FC Groningen;V;0;0;0;0;0;ja
+216139;Etienne Vaessen;FC Groningen;K;0;0;1;0;2;nee
+170135;Hans Hateboer;FC Groningen;V;0;0;1;0;0;ja
+506214;Jacob Ondrejka;FC Groningen;A;2;0;1;0;0;ja
+742190;Jahelille Hall;FC Groningen;M;0;0;0;0;0;ja
+742188;Jesper Mosselaar;FC Groningen;V;0;0;0;0;0;ja
+703855;Jismerai Dillema;FC Groningen;M;0;0;0;0;0;ja
+601181;Jorg Schreuders;FC Groningen;M;1;0;4;3;-9;ja
+581593;Lovro Stubljar;FC Groningen;K;0;0;0;0;0;ja
+616925;Malcolm Jeng;FC Groningen;V;0;0;0;0;0;ja
+428920;Marco Rente;FC Groningen;V;2;0;1;0;0;ja
+485123;Márk Csinger;FC Groningen;V;0;0;0;0;0;ja
+658130;Nikolas Brandis;FC Groningen;V;0;0;0;0;0;ja
+644574;Nils Eggens;FC Groningen;A;1;0;0;0;0;ja
+192382;Oskar Zawada;FC Groningen;A;0;0;1;1;-2;ja
+232566;Pelle Boevink;FC Groningen;K;0;0;0;0;0;ja
+209604;Pelle Clement;FC Groningen;M;0;0;3;0;0;ja
+497264;Rijk Janse;FC Groningen;K;0;0;0;0;0;ja
+727095;Ryan Metu;FC Groningen;A;0;0;0;0;0;ja
+538777;Thijmen Blokzijl;FC Groningen;V;0;0;2;1;-4;ja
+597363;Thom van Bergen;FC Groningen;A;10;1;4;1;-4;ja
+538778;Tika de Jonge;FC Groningen;M;0;0;2;2;-6;ja
+592436;Travis Hernes;FC Groningen;M;0;0;0;0;0;ja
+576754;Tygo Land;FC Groningen;M;2;0;1;0;0;ja
+639577;Tyrique Mercera;FC Groningen;V;0;0;0;0;0;ja
+633744;Wouter Prins;FC Groningen;V;0;0;0;0;0;ja
+588756;Aske Adelgaard;FC Twente;V;0;0;1;0;0;ja
+463005;Bart van Rooij;FC Twente;V;0;0;1;0;0;ja
+721209;Bjorn Titulaer;FC Twente;V;0;0;0;0;0;ja
+511167;Daan Rots;FC Twente;A;3;0;2;1;-2;ja
+550822;Daouda Weidmann;FC Twente;M;3;1;4;0;-4;ja
+597008;Filip Thorvaldsen;FC Twente;A;0;0;0;0;0;ja
+613579;Gijs Besselink;FC Twente;M;0;0;0;0;0;ja
+655369;Jip Meilink;FC Twente;V;0;0;0;0;0;ja
+633740;Jordy Bawuah;FC Twente;M;1;0;1;1;-3;ja
+194122;Joël Drommel;FC Twente;K;0;0;2;0;0;ja
+576740;Juliën Mesbahi;FC Twente;V;0;0;0;0;0;ja
+511786;Kristian Hlynsson;FC Twente;M;0;0;1;0;0;ja
+616386;Krzysztof Kurowski;FC Twente;V;0;0;1;1;-4;ja
+84164;Lars Unnerstall;FC Twente;K;0;0;0;0;0;ja
+647148;Lucas Vennegoor of Hesselink;FC Twente;A;1;0;0;0;0;ja
+102228;Marko Pjaca;FC Twente;A;3;0;0;0;0;ja
+521064;Max Bruns;FC Twente;V;0;0;1;0;0;ja
+554192;Michal Rosiak;FC Twente;M;0;0;0;0;0;ja
+465996;Naci Ünüvar;FC Twente;A;0;0;0;0;0;ja
+655383;Nigel Groenewald;FC Twente;A;0;0;0;0;0;ja
+488355;Ramiz Zerrouki;FC Twente;M;2;1;2;1;-7;ja
+38989;Remko Pasveer;FC Twente;K;0;0;0;0;0;ja
+109236;Robin Pröpper;FC Twente;V;2;0;0;0;0;ja
+636868;Ruud Nijstad;FC Twente;V;1;0;0;0;0;ja
+584447;Sondre Ørjasæter;FC Twente;A;2;0;7;0;0;ja
+521880;Stav Lemkin;FC Twente;V;0;0;0;0;0;ja
+462095;Thomas van den Belt;FC Twente;M;1;0;1;0;0;ja
+120202;Wout Weghorst;FC Twente;A;9;3;2;0;-6;ja
+668057;Yannick Gerritsen;FC Twente;K;0;0;0;0;0;ja
+546604;Younes Taha;FC Twente;M;2;0;5;2;-6;ja
+533719;Adrian Blake;FC Utrecht;A;2;0;3;1;-2;ja
+543668;Alonzo Engwanda;FC Utrecht;M;0;0;0;0;0;ja
+593232;Artem Stepanov;FC Utrecht;A;6;1;0;0;-2;ja
+437726;Arthur Zagré;FC Utrecht;V;0;0;3;1;-4;ja
+204651;Dani de Wit;FC Utrecht;M;3;0;1;0;0;ja
+464744;Davy van den Berg;FC Utrecht;M;0;0;4;2;-6;ja
+627583;Emmanuel Chigozie Owen;FC Utrecht;A;0;0;0;0;0;ja
+593263;Ferdinand Pohl;FC Utrecht;V;0;0;0;0;0;ja
+510660;Guus Offerhaus;FC Utrecht;V;0;0;0;0;0;ja
+429905;Jakov Medic;FC Utrecht;V;0;0;0;0;0;ja
+589007;Jamie Schuldes;FC Utrecht;V;0;0;0;0;0;ja
+636869;Jaygo van Ommeren;FC Utrecht;M;0;0;0;0;0;ja
+167720;Joris van Overeem;FC Utrecht;M;0;0;2;0;0;ja
+530183;Kevin Gadellaa;FC Utrecht;K;0;0;0;0;0;ja
+468746;Kevin Paredes;FC Utrecht;V;0;0;0;0;0;ja
+544947;Marius Broholm;FC Utrecht;M;0;0;1;0;0;ja
+492979;Matisse Didden;FC Utrecht;V;2;0;0;0;0;ja
+613318;Mees Eppink;FC Utrecht;K;0;0;0;0;0;ja
+577636;Miliano Jonathans;FC Utrecht;A;0;0;0;0;0;ja
+599622;Neville Ogidi Nwankwo;FC Utrecht;V;0;0;0;0;0;ja
+226957;Niklas Vesterlund;FC Utrecht;V;0;0;2;0;0;ja
+456307;Nikolas Panagiotou;FC Utrecht;V;0;0;0;0;0;ja
+432717;Noah Ohio;FC Utrecht;A;0;0;0;0;0;ja
+44604;Nordin Amrabat;FC Utrecht;A;0;0;1;0;0;ja
+550451;Oualid Agougil;FC Utrecht;M;0;0;1;0;0;ja
+625589;Per Kloosterboer;FC Utrecht;V;0;0;0;0;0;ja
+548721;Sem van Duijn;FC Utrecht;A;2;0;0;0;0;ja
+57133;Sergio Padt;FC Utrecht;K;0;0;0;0;0;ja
+179515;Siebe Horemans;FC Utrecht;V;0;0;0;0;0;ja
+166227;Vasilios Barkas;FC Utrecht;K;0;0;0;0;0;ja
+425617;Victor Jensen;FC Utrecht;M;0;0;0;0;0;ja
+511356;Yoann Cathline;FC Utrecht;A;4;0;2;0;0;ja
+500032;Ángel Alarcón;FC Utrecht;A;4;0;1;0;0;ja
+581136;Anis Hadj Moussa;Feyenoord;A;7;0;2;0;0;ja
+202072;Bart Nieuwkoop;Feyenoord;V;0;0;0;0;0;ja
+453106;Charles Vanhoutte;Feyenoord;M;0;0;1;0;0;ja
+241270;Florian Kastenmeier;Feyenoord;K;0;0;0;0;0;ja
+648777;Gaoussou Diarra;Feyenoord;A;2;0;1;0;0;ja
+231652;Gijs Smal;Feyenoord;V;0;0;0;0;0;ja
+573121;Givairo Read;Feyenoord;V;1;0;8;3;-12;ja
+597036;Gjivai Zechiël;Feyenoord;M;5;0;4;0;0;ja
+465634;Gonçalo Borges;Feyenoord;A;0;0;1;1;-2;ja
+243505;Jakub Moder;Feyenoord;M;0;0;0;0;0;ja
+484406;Javi López;Feyenoord;V;1;0;0;0;0;ja
+687190;Jerayno Schaken;Feyenoord;A;1;0;1;0;0;ja
+202911;Jeremiah St. Juste;Feyenoord;V;0;0;0;0;0;ja
+650641;Jivayno Zinhagel;Feyenoord;A;1;0;0;0;0;ja
+465797;Jordan Bos;Feyenoord;V;0;0;0;0;0;ja
+212583;Liam Bossin;Feyenoord;K;0;0;0;0;0;ja
+538779;Luciano Valente;Feyenoord;M;5;1;2;1;-7;ja
+585931;Mannou Berger;Feyenoord;K;0;0;0;0;0;ja
+208748;Mats Deijl;Feyenoord;V;0;0;0;0;0;ja
+465677;Mika Mármol;Feyenoord;V;0;0;3;2;-8;ja
+547218;Nacho Ferri;Feyenoord;A;7;0;4;2;-4;ja
+482257;Oussama Targhalline;Feyenoord;M;0;0;1;0;0;ja
+200641;Reiss Nelson;Feyenoord;A;0;0;0;0;0;ja
+460855;Sem Steijn;Feyenoord;M;3;1;1;0;-4;ja
+615392;Shaqueel van Persie;Feyenoord;A;0;0;0;0;0;ja
+560653;Stephano Carrillo;Feyenoord;A;0;0;0;0;0;ja
+655494;Theodoros Delianidis;Feyenoord;A;0;0;0;0;0;ja
+582587;Thijs Kraaijeveld;Feyenoord;M;0;0;0;0;0;ja
+547590;Thomas Beelen;Feyenoord;V;0;0;0;0;0;ja
+669858;Tijme Wessels;Feyenoord;V;0;0;0;0;0;ja
+513429;Tjark Ernst;Feyenoord;K;0;0;0;0;0;ja
+648689;Tobias van den Elshout;Feyenoord;M;0;0;0;0;0;ja
+458185;Tsuyoshi Watanabe;Feyenoord;V;0;0;2;1;-4;ja
+499036;Anthony Descotte;Fortuna Sittard;A;6;0;0;0;0;ja
+167432;Daley Sinkgraven;Fortuna Sittard;V;0;0;0;0;0;ja
+750137;David Stockbrink;Fortuna Sittard;A;0;0;0;0;0;ja
+740019;Ganni Buyukhan;Fortuna Sittard;M;0;0;0;0;0;ja
+52980;Ivo Pinto;Fortuna Sittard;V;0;0;1;0;0;ja
+244287;Iván Márquez;Fortuna Sittard;V;0;0;0;0;0;ja
+475560;Jasper Dahlhaus;Fortuna Sittard;V;0;0;2;1;-4;ja
+504750;Justin Hubner;Fortuna Sittard;V;0;0;0;0;0;ja
+620072;Kaylen Reitmaier;Fortuna Sittard;K;0;0;0;0;0;ja
+748279;Kevin van Burgsteden;Fortuna Sittard;V;0;0;0;0;0;ja
+109014;Kristoffer Peterson;Fortuna Sittard;A;0;0;1;0;0;ja
+537472;Lequincio Zeefuik;Fortuna Sittard;A;3;0;2;1;-2;ja
+88276;Luuk Koopmans;Fortuna Sittard;K;0;0;0;0;1;nee
+93687;Mattijs Branderhorst;Fortuna Sittard;K;0;0;0;0;0;ja
+441301;Mohamed Ihattaren;Fortuna Sittard;M;4;1;4;0;-4;ja
+703215;Moussa Gbemou;Fortuna Sittard;M;0;0;0;0;0;ja
+546734;Nick de Groot;Fortuna Sittard;M;0;0;0;0;0;ja
+443609;Ole Romeny;Fortuna Sittard;A;1;0;0;0;0;ja
+546518;Philip Brittijn;Fortuna Sittard;M;2;0;0;0;0;ja
+656329;Ramazan Bayram;Fortuna Sittard;K;0;0;0;0;0;ja
+434384;Rodrigo Guth;Fortuna Sittard;V;1;0;1;0;0;ja
+574369;Shiloh 't Zand;Fortuna Sittard;M;2;0;1;0;0;ja
+554214;Siebe Wylin;Fortuna Sittard;V;0;0;0;0;0;ja
+571329;Sven Simons;Fortuna Sittard;M;0;0;1;0;0;ja
+441297;Syb van Ottele;Fortuna Sittard;V;0;0;0;0;0;ja
+476616;Yassin Oukili;Fortuna Sittard;M;0;0;0;0;0;ja
+493349;Édouard Michut;Fortuna Sittard;M;1;0;2;0;0;ja
+228653;Alfons Sampsted;Go Ahead Eagles;V;0;0;1;0;0;ja
+722367;Dani Tijman;Go Ahead Eagles;A;0;0;0;0;0;ja
+491278;Dean James;Go Ahead Eagles;V;0;0;2;0;0;ja
+554831;Erik Flataker;Go Ahead Eagles;A;1;0;0;0;0;ja
+615380;Eus Waayers;Go Ahead Eagles;V;0;0;0;0;0;ja
+449414;Evert Linthorst;Go Ahead Eagles;M;1;0;1;0;0;ja
+211559;Gerrit Nauber;Go Ahead Eagles;V;0;0;0;0;0;ja
+538072;Giovanni van Zwam;Go Ahead Eagles;V;0;0;0;0;0;ja
+72162;Jasper Cillessen;Go Ahead Eagles;K;0;0;0;0;0;ja
+208365;Joris Kramer;Go Ahead Eagles;V;0;0;0;0;0;ja
+492770;Julius Dirksen;Go Ahead Eagles;V;1;0;0;0;0;ja
+198242;Kjetil Haug;Go Ahead Eagles;K;0;0;0;0;0;ja
+422185;Mathis Suray;Go Ahead Eagles;A;3;0;4;0;0;ja
+246074;Melle Meulensteen;Go Ahead Eagles;M;1;0;3;1;-3;ja
+566401;Nando Verdoni;Go Ahead Eagles;K;0;0;0;0;0;ja
+86822;Nick Marsman;Go Ahead Eagles;K;0;0;0;0;0;ja
+689065;Ofosu Boakye;Go Ahead Eagles;A;0;0;0;0;0;ja
+505422;Oskar Sivertsen;Go Ahead Eagles;A;0;0;2;1;-2;ja
+588736;Pim Saathof;Go Ahead Eagles;V;0;0;0;0;0;ja
+475357;Richonell Margaret;Go Ahead Eagles;A;0;0;0;0;0;ja
+588737;Robbin Weijenberg;Go Ahead Eagles;M;0;0;0;0;0;ja
+491792;Stefán Sigurdarson;Go Ahead Eagles;A;4;0;1;0;0;ja
+486465;Søren Tengstedt;Go Ahead Eagles;A;9;0;2;0;0;ja
+248885;Thibo Baeten;Go Ahead Eagles;A;0;0;1;1;-2;ja
+730497;Thomas Hulleman;Go Ahead Eagles;K;0;0;0;0;0;ja
+643167;Tino Jukic;Go Ahead Eagles;V;0;0;0;0;0;ja
+533713;Tomas Galvez;Go Ahead Eagles;V;0;0;1;0;0;ja
+477408;Victor Edvardsen;Go Ahead Eagles;A;3;1;4;1;-4;ja
+699925;Yassir Salah Rahmouni;Go Ahead Eagles;M;0;0;0;0;0;ja
+664261;Adam Tahaui;N.E.C.;M;2;0;0;0;0;ja
+497857;Ahmetcan Kaplan;N.E.C.;V;0;0;0;0;0;ja
+569009;Almugera Kabar;N.E.C.;V;0;0;0;0;0;ja
+638556;Ayodele Thomas;N.E.C.;A;0;0;0;0;0;ja
+76623;Bram Nuytinck;N.E.C.;V;0;0;0;0;0;ja
+55543;Bryan Linssen;N.E.C.;A;2;0;0;0;0;ja
+635361;Clement Bischoff;N.E.C.;A;1;0;1;0;0;ja
+458683;Darko Nejasmic;N.E.C.;M;1;0;2;1;-3;ja
+218358;Dennis Geiger;N.E.C.;M;0;0;1;0;0;ja
+568125;Deveron Fonville;N.E.C.;V;0;0;1;0;0;ja
+62399;Dusan Tadić;N.E.C.;A;2;0;1;0;0;ja
+220046;Emre Mor;N.E.C.;A;0;0;1;0;0;ja
+593016;Freek Entius;N.E.C.;K;0;0;0;0;0;ja
+503593;Gabriel Brás;N.E.C.;V;0;0;0;0;0;ja
+490731;Gonzalo Crettaz;N.E.C.;K;0;0;0;0;0;ja
+489855;Isak Hansen-Aarøen;N.E.C.;M;0;0;0;0;0;ja
+217119;Jamiro Monteiro;N.E.C.;M;0;0;0;0;0;ja
+624891;Joep Geneste;N.E.C.;K;0;0;0;0;0;ja
+240860;Kaj Sierhuis;N.E.C.;A;2;0;1;1;-2;ja
+623206;Kevin Kers;N.E.C.;A;2;0;0;0;0;ja
+711438;Merijn van de Wiel;N.E.C.;M;0;0;0;0;0;ja
+247957;Mitchel Bakker;N.E.C.;V;0;0;1;0;0;ja
+488025;Nikolas Polster;N.E.C.;K;0;0;0;0;0;ja
+552034;Noé Lebreton;N.E.C.;M;2;0;1;1;-3;ja
+223203;Perr Schuurs;N.E.C.;V;2;0;2;0;0;ja
+230428;Philippe Sandler;N.E.C.;V;0;0;0;0;0;ja
+703749;Sam de Laat;N.E.C.;M;0;0;0;0;0;ja
+55882;Tjaronn Chery;N.E.C.;M;4;3;2;0;-12;ja
+565011;Tobias Storm;N.E.C.;V;0;0;0;0;0;ja
+422078;Willum Willumsson;N.E.C.;M;1;0;1;0;0;ja
+705927;Yassin Moslih;N.E.C.;V;0;0;0;0;0;ja
+565814;Damian van der Haar;PEC Zwolle;V;0;0;1;0;0;ja
+543310;Duke Verduin;PEC Zwolle;K;0;0;0;0;0;ja
+470845;Dylan Mbayo;PEC Zwolle;A;3;0;5;1;-2;ja
+646060;Dylan Ruward;PEC Zwolle;V;0;0;0;0;0;ja
+240795;Elias Sørensen;PEC Zwolle;A;2;0;0;0;0;ja
+455784;Filip Krastev;PEC Zwolle;M;0;0;0;0;0;ja
+660647;Gabriel Reiziger;PEC Zwolle;M;0;0;0;0;0;ja
+722747;Gilles van der Wal;PEC Zwolle;M;0;0;0;0;0;ja
+636862;Givaro Rahajaän;PEC Zwolle;M;0;0;0;0;0;ja
+544005;Ibrahim Cissoko;PEC Zwolle;A;2;0;1;0;0;ja
+681499;Jadiel Pereira da Gama;PEC Zwolle;M;0;0;0;0;0;ja
+589895;Jan Bürger;PEC Zwolle;V;0;0;0;0;0;ja
+219250;Jasper Schendelaar;PEC Zwolle;K;0;0;0;0;0;ja
+233378;Koen Kostons;PEC Zwolle;A;4;1;0;0;-2;ja
+625317;Nick Fichtinger;PEC Zwolle;M;0;0;0;0;0;ja
+59836;Nick Viergever;PEC Zwolle;V;1;0;0;0;0;ja
+204650;Odysseus Velanas;PEC Zwolle;M;0;0;0;0;0;ja
+512115;Olivier Aertssen;PEC Zwolle;V;0;0;0;0;0;ja
+173827;Ryan Thomas;PEC Zwolle;M;0;0;0;0;0;ja
+204641;Sherel Floranus;PEC Zwolle;V;0;0;0;0;0;ja
+446023;Simon Graves;PEC Zwolle;V;0;0;1;0;0;ja
+459655;Sydney van Hooijdonk;PEC Zwolle;A;2;0;1;0;0;ja
+247958;Thijs Oosting;PEC Zwolle;M;2;0;2;0;0;ja
+492630;Tijs Velthuis;PEC Zwolle;V;0;0;0;0;0;ja
+513594;Tobias Sommer;PEC Zwolle;M;0;0;1;0;0;ja
+551220;Tom De Graaff;PEC Zwolle;K;0;0;0;0;0;ja
+202127;Younes Namli;PEC Zwolle;A;0;0;2;0;0;ja
+534223;Adamo Nagalo;PSV;V;0;0;0;0;0;ja
+108168;Alassane Pléa;PSV;A;0;0;1;0;0;ja
+650593;Amir Bouhamdi;PSV;A;0;0;2;0;0;ja
+240244;Armando Obispo;PSV;V;0;0;2;1;-4;ja
+630312;Ayoni Santos;PSV;M;1;1;1;1;-7;ja
+235905;Dennis Man;PSV;A;0;0;0;0;0;ja
+549127;Esmir Bajraktarevic;PSV;A;1;0;6;1;-2;ja
+636864;Fabian Merién;PSV;V;0;0;0;0;0;ja
+104215;Filip Kostić;PSV;V;1;0;1;1;-4;ja
+231765;Guus Til;PSV;M;7;0;4;2;-6;ja
+45034;Ivan Perisic;PSV;A;3;0;1;1;-2;ja
+230152;Jerdy Schouten;PSV;M;0;0;0;0;0;ja
+664246;Khadim Ngom;PSV;K;0;0;0;0;0;ja
+501441;Kiliann Sildillia;PSV;V;0;0;0;0;0;ja
+568331;Kodai Sano;PSV;M;2;0;1;0;0;ja
+247955;Lutsharel Geertruida;PSV;V;1;0;2;0;-3;nee
+446189;Matej Kovar;PSV;K;0;0;0;0;0;ja
+429171;Mauro Júnior;PSV;V;2;0;2;0;0;ja
+685552;Mikkel Hansen;PSV;A;0;0;0;0;0;ja
+167073;Nick Olij;PSV;K;0;0;0;0;0;ja
+651260;Noah Fernandez;PSV;M;1;0;0;0;0;ja
+546410;Paul Wanner;PSV;M;0;0;4;2;-6;ja
+439742;Ricardo Pepi;PSV;A;4;0;1;1;-2;ja
+577717;Ruben van Bommel;PSV;A;5;0;7;3;-6;ja
+510162;Ryan Flamingo;PSV;V;1;0;0;0;0;ja
+215145;Sam Lammers;PSV;A;0;0;0;0;-3;nee
+588352;Sami Ouaissa;PSV;A;0;0;0;0;0;ja
+250676;Sergiño Dest;PSV;V;2;0;4;1;-4;ja
+650596;Shuryjano Cornecion;PSV;M;1;0;0;0;0;ja
+463414;Sven Mijnans;PSV;M;9;0;4;0;-1;nee
+583584;Tijn Smolenaars;PSV;K;0;0;0;0;0;ja
+554683;Yarek Gasiorowski;PSV;V;0;0;0;0;0;ja
+577122;Billy Van Duijl;SC Cambuur;V;1;0;2;0;0;ja
+694232;Daan Visser;SC Cambuur;M;0;0;0;0;0;ja
+748139;Damian Westerhof;SC Cambuur;M;0;0;0;0;0;ja
+724919;Danyello Look;SC Cambuur;A;0;0;0;0;0;ja
+437878;Devid Eugene Bouah;SC Cambuur;V;0;0;1;0;2;nee
+669397;Ethan Apkakou;SC Cambuur;M;0;0;0;0;0;ja
+692988;Fabian Kvam;SC Cambuur;A;1;0;0;0;0;ja
+545713;Ilyès Hamache;SC Cambuur;A;6;0;3;0;0;ja
+578361;Ismaël Baouf;SC Cambuur;V;2;0;0;0;-10;nee
+632961;Iwan Henstra;SC Cambuur;M;2;0;0;0;0;ja
+512129;Jamal Amofa;SC Cambuur;V;0;0;1;0;0;ja
+488357;Jason Çeka;SC Cambuur;A;2;0;2;0;0;ja
+554604;Jasper Meijster;SC Cambuur;K;0;0;0;0;0;ja
+512318;Jorn Berkhout;SC Cambuur;V;0;0;0;0;0;ja
+247708;Luca Plogmann;SC Cambuur;K;0;0;0;0;0;ja
+624929;Lucas Jetten;SC Cambuur;V;0;0;0;0;0;ja
+177890;Mathieu Maertens;SC Cambuur;M;0;0;0;0;0;ja
+700278;Matthijs Kalisvaart;SC Cambuur;K;0;0;0;0;0;ja
+675342;Morgan Costarelli;SC Cambuur;V;1;0;2;0;0;ja
+429439;Nicky Souren;SC Cambuur;M;1;0;1;0;0;ja
+513579;Nicolas Binder;SC Cambuur;A;6;0;2;0;0;ja
+573060;Rafik El Arguioui;SC Cambuur;M;6;0;4;0;0;ja
+491412;Rik Mulders;SC Cambuur;M;0;0;0;0;0;ja
+624906;Sami Bouhoudane;SC Cambuur;A;0;0;3;1;-2;ja
+576753;Skye Vink;SC Cambuur;A;0;0;0;0;0;ja
+494964;Thijs Jansen;SC Cambuur;K;0;0;0;0;0;ja
+738028;Wessel van der Goot;SC Cambuur;M;0;0;0;0;0;ja
+625192;Wiebe Kooistra;SC Cambuur;A;0;0;2;1;-2;ja
+703219;Wiebe van der Heide;SC Cambuur;M;0;0;0;0;0;ja
+549945;Wout Asselman;SC Cambuur;M;0;0;0;0;0;ja
+489856;Alwande Roaldsøy;Sparta Rotterdam;M;0;0;0;0;0;ja
+652959;Andrej Kostic;Sparta Rotterdam;A;1;0;1;1;-2;ja
+166377;Bas Kuipers;Sparta Rotterdam;V;1;0;3;0;0;ja
+222693;Boyd Reith;Sparta Rotterdam;V;0;0;0;0;0;ja
+85352;Bruno Martins Indi;Sparta Rotterdam;V;0;0;0;0;2;nee
+492260;Casper Terho;Sparta Rotterdam;A;1;0;0;0;0;ja
+646066;Cedric Hatenboer;Sparta Rotterdam;M;1;0;0;0;0;ja
+634247;Djomar Giersthove;Sparta Rotterdam;V;0;0;0;0;0;ja
+728234;Duncan Lindhout;Sparta Rotterdam;K;0;0;0;0;0;ja
+107645;Filip Bednarek;Sparta Rotterdam;K;0;0;0;0;0;ja
+643481;Giannino Vianello;Sparta Rotterdam;A;0;0;0;0;0;ja
+538157;Isaac Babadi;Sparta Rotterdam;M;2;0;3;0;0;ja
+79901;Jens Toornstra;Sparta Rotterdam;M;2;0;1;0;0;ja
+511784;Joel Ideho;Sparta Rotterdam;A;0;0;1;0;0;ja
+510170;Julian Baas;Sparta Rotterdam;M;0;0;1;0;0;ja
+672642;Lushendry Martes;Sparta Rotterdam;V;2;0;0;0;0;ja
+609883;Marvin Young;Sparta Rotterdam;V;2;0;2;1;-4;ja
+587115;Max de Ligt;Sparta Rotterdam;V;0;0;0;0;0;ja
+120043;Michael Brouwer;Sparta Rotterdam;K;0;0;0;0;-1;nee
+546601;Milan Zonneveld;Sparta Rotterdam;A;7;0;3;1;-2;ja
+220600;Mitchell van Bergen;Sparta Rotterdam;A;0;0;1;0;0;ja
+630606;Nick Verschuren;Sparta Rotterdam;V;1;0;0;0;0;ja
+515847;Pascal Kuiper;Sparta Rotterdam;K;0;0;0;0;0;ja
+666742;Rik Suur;Sparta Rotterdam;K;0;0;0;0;0;ja
+703696;Robin van Cruijsen;Sparta Rotterdam;M;1;0;0;0;0;ja
+468815;Shunsuke Mito;Sparta Rotterdam;M;0;0;3;0;0;ja
+498217;Teo Quintero;Sparta Rotterdam;V;0;0;0;0;0;ja
+607727;Abdelnour Soualhia;Telstar;V;3;0;2;1;-4;ja
+664274;Abdelrafie Benzzine;Telstar;V;0;0;0;0;0;ja
+492765;Ar'Jany Martha;Telstar;A;1;0;1;0;0;ja
+465180;Daan Reiziger;Telstar;K;0;0;0;0;0;ja
+547098;Emirhan Demircan;Telstar;A;0;0;0;0;0;ja
+550458;Fabiano Rust;Telstar;A;0;0;0;0;0;ja
+650550;Finn Mulder;Telstar;K;0;0;0;0;0;ja
+622034;Fofin Turay;Telstar;A;0;0;0;0;0;ja
+498047;Gabi Caschili;Telstar;M;0;0;1;1;-3;ja
+593017;Gerald Alders;Telstar;V;0;0;0;0;0;ja
+626619;Harrie Kuster;Telstar;M;0;0;0;0;0;ja
+664539;Isaiah Ahmed;Telstar;M;0;0;0;0;0;ja
+179350;Jeff Hardeveld;Telstar;V;0;0;0;0;0;ja
+680600;Jelani Seedorf;Telstar;A;0;0;0;0;0;ja
+611882;Mano Olfers;Telstar;V;0;0;0;0;0;ja
+134408;Marvin Peersman;Telstar;V;0;0;0;0;0;ja
+466381;Nigel Ogidi Nwankwo;Telstar;V;0;0;0;0;0;ja
+564251;Nils Rossen;Telstar;M;0;0;0;0;0;ja
+704343;Noach Shenkman;Telstar;M;1;0;2;0;0;ja
+482550;Nökkvi Thórisson;Telstar;A;2;1;3;2;-6;ja
+501776;Patrick Brouwer;Telstar;A;3;0;5;2;-4;ja
+550225;Prince Aning;Telstar;V;0;0;0;0;0;ja
+611885;Rojendro Oudsten;Telstar;M;0;0;0;0;0;ja
+132100;Ronald Koeman Jr.;Telstar;K;2;2;0;0;-16;ja
+546398;Rui Jorge Monteiro Mendes;Telstar;A;1;0;0;0;0;ja
+494962;Sem Valk;Telstar;V;1;0;1;0;0;ja
+510779;Tyrone Owusu;Telstar;M;5;0;2;1;-3;ja
+219064;Alessandro Ciranni;Willem II;V;1;0;0;0;0;ja
+492954;Amine Et-Taïbi;Willem II;V;0;0;0;0;0;ja
+599149;Amine Lachkar;Willem II;M;0;0;0;0;0;ja
+641712;Anass Zarrouk;Willem II;M;1;0;0;0;0;ja
+649758;Armin Culum;Willem II;A;0;0;0;0;0;ja
+514353;Calvin Twigt;Willem II;M;1;1;1;0;-4;ja
+596047;Chido Obi;Willem II;A;0;0;0;0;0;ja
+533633;Devin Haen;Willem II;A;4;0;1;0;0;ja
+748271;Divano Iglesias;Willem II;M;0;0;0;0;0;ja
+638558;Eser Gürbüz;Willem II;A;0;0;0;0;0;ja
+540409;Finn Stam;Willem II;V;0;0;0;0;0;ja
+184508;Hidde ter Avest;Willem II;V;1;0;2;0;0;ja
+748274;Ismael Mouhoul;Willem II;A;0;0;0;0;0;ja
+550456;Jaden Slory;Willem II;A;1;0;0;0;0;ja
+184511;Jari Schuurman;Willem II;M;0;0;0;0;0;ja
+664432;Jens Mathijsen;Willem II;V;0;0;0;0;0;ja
+736839;Julian van Esdonk;Willem II;M;0;0;0;0;0;ja
+223841;Justin Hoogma;Willem II;V;0;0;0;0;0;ja
+682041;Karst de Leeuw;Willem II;K;0;0;0;0;0;ja
+647866;Kasper Boogaard;Willem II;M;0;0;0;0;0;ja
+730412;Kayen Scheepens;Willem II;V;0;0;0;0;0;ja
+492980;Mats Lemmens;Willem II;V;0;0;0;0;0;ja
+538037;Maxim Dekker;Willem II;V;0;0;0;0;0;ja
+465548;Maxime Delanghe;Willem II;K;0;0;0;0;-1;nee
+489651;Nathan Tjoe-A-On;Willem II;V;0;0;2;0;2;nee
+664435;Per van Loon;Willem II;M;0;0;0;0;0;ja
+662216;Thijs Muller;Willem II;M;0;0;0;0;0;ja
+165457;Thomas Didillon-Hödl;Willem II;K;0;0;0;0;0;ja
+174454;Thomas Verheydt;Willem II;A;1;0;0;0;0;ja
+111285;Tonny Vilhena;Willem II;M;1;0;0;0;0;ja
+680672;Uriël van Aalst;Willem II;M;2;0;2;0;0;ja
+179412;Vito van Crooij;Willem II;M;0;0;3;1;-3;ja
+90092;Wouter van der Steen;Willem II;K;0;0;0;0;0;ja
+669179;Anass Bouziane;sc Heerenveen;M;0;0;0;0;3;nee
+165388;Andries Noppert;sc Heerenveen;K;0;0;0;0;0;ja
+578503;Bernt Klaverboer;sc Heerenveen;K;0;0;0;0;0;ja
+609641;Darling Bladi;sc Heerenveen;V;0;0;0;0;0;ja
+441300;Dirk Proper;sc Heerenveen;M;1;0;1;0;0;ja
+222699;Dylan Vente;sc Heerenveen;A;4;1;2;1;-4;ja
+535089;Hristiyan Petrov;sc Heerenveen;V;0;0;0;0;0;ja
+515937;Jacob Trenskow;sc Heerenveen;A;6;0;6;2;-4;ja
+591233;Jermaine Rijssel;sc Heerenveen;A;0;0;0;0;0;ja
+748353;Jimte Scholten;sc Heerenveen;V;0;0;0;0;0;ja
+722005;Kirayno Schaken;sc Heerenveen;A;0;0;0;0;0;ja
+696404;Lanroy Machine;sc Heerenveen;A;0;0;0;0;0;ja
+546816;Levi Smans;sc Heerenveen;M;1;0;5;1;-3;ja
+492976;Luca Oyen;sc Heerenveen;M;2;0;2;0;0;ja
+546517;Maas Willemsen;sc Heerenveen;V;1;0;0;0;0;ja
+644623;Marcus Linday;sc Heerenveen;M;0;0;1;0;0;ja
+549738;Marko Farji;sc Heerenveen;A;1;0;0;0;0;ja
+629311;Mats Egbring;sc Heerenveen;V;0;0;0;0;0;ja
+501599;Maxence Rivera;sc Heerenveen;A;2;0;3;0;0;ja
+511168;Mees Hilgers;sc Heerenveen;V;0;0;0;0;0;ja
+560108;Nolhan Courtens;sc Heerenveen;M;2;0;0;0;0;ja
+554837;Oliver Braude;sc Heerenveen;V;2;0;1;0;0;ja
+490245;Ringo Meerveld;sc Heerenveen;M;5;0;2;0;0;ja
+219177;Roberts Uldrikis;sc Heerenveen;A;0;0;1;1;-2;ja
+233375;Sam Kersten;sc Heerenveen;V;0;0;1;0;0;ja
+550223;Sten Kremers;sc Heerenveen;K;0;0;0;0;0;ja
+703186;Timo Schreuder;sc Heerenveen;K;0;0;0;0;0;ja
+487709;Vasilios Zagaritis;sc Heerenveen;V;0;0;0;0;0;ja
