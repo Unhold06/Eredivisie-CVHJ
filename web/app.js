@@ -35,6 +35,8 @@
   }
 
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Alleen gewone webadressen als link; nooit javascript: of data:
+  const veiligeLink = u => /^https:\/\/[^\s"'<>]+$/i.test(String(u || ""));
   const nl1 = x => (Math.round(x * 10) / 10).toLocaleString("nl-NL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const nl2 = x => x.toLocaleString("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const geld = x => "€" + nl2(x) + " mln";
@@ -145,7 +147,8 @@
       setTimeout(() => vraagTeamLaden(code), 0);
     }
     if (tab === "opstelling") tab = "team"; // oude link
-    const bestaat = $("#tab-" + tab) ? tab : "wedstrijden";
+    // getElementById i.p.v. querySelector: een vreemde link (#a[b) mag de app niet laten vastlopen
+    const bestaat = /^[a-z]+$/.test(tab) && document.getElementById("tab-" + tab) ? tab : "wedstrijden";
     $$(".tab").forEach(t => (t.hidden = t.id !== "tab-" + bestaat));
     $$("#tabs a").forEach(a => a.classList.toggle("actief", a.dataset.tab === bestaat));
     window.scrollTo(0, 0);
@@ -223,7 +226,7 @@
 
       <h3>Zo is de rating berekend</h3>
       <p class="uitleg-klein">Rating = verwachte CVHJ-punten per speelronde × 100, over <b>${esc(h.naam.toLowerCase())}</b>.
-      ${sp.naam.split(" ").slice(-1)[0]} verzamelt naar verwachting <b>${nl1(v.totaal)} punten</b> in ${h.rondes.length} ronde${h.rondes.length > 1 ? "s" : ""},
+      ${esc(sp.naam.split(" ").slice(-1)[0])} verzamelt naar verwachting <b>${nl1(v.totaal)} punten</b> in ${h.rondes.length} ronde${h.rondes.length > 1 ? "s" : ""},
       dus ${nl2(v.gemPerRonde)} per ronde → rating ${v.rating}.</p>
       <div class="tabel-wrap"><table class="opbouw">
         <thead><tr><th class="links">Wedstrijd</th><th>Speelt</th><th>Winst</th>${sleutels.map(k => `<th>${namen[k]}</th>`).join("")}<th>Totaal</th></tr></thead>
@@ -330,7 +333,7 @@
       `<p class="uitleg-klein">Bron: gratis Transfermarkt-dataset (tot en met 2025/26), dit seizoen uit de Eredivisie-data. "Telt mee" is het gewicht in de verwachte goals en assists:
       competitieseizoenen van de laatste ${ci.gewichten.length} jaar tellen mee (${ci.gewichten.map(pct).join(", ")}), maal de sterkte van de competitie. Bekers en Europees voetbal (grijs) tellen niet mee.
       De marktwaarde komt uit dezelfde dataset en kan achterlopen op de website van Transfermarkt: kijk naar de peildatum.
-      ${tm && tm.url ? `<a href="${esc(tm.url)}" target="_blank" rel="noopener">Actueel profiel op Transfermarkt</a>.` : ""}${tm && !tm.zeker ? " Let op: gekoppeld op naam, even controleren." : ""}</p>`;
+      ${tm && veiligeLink(tm.url) ? `<a href="${esc(tm.url)}" target="_blank" rel="noopener">Actueel profiel op Transfermarkt</a>.` : ""}${tm && !tm.zeker ? " Let op: gekoppeld op naam, even controleren." : ""}</p>`;
   }
 
   /* ---------------- Tab 1: wedstrijden ---------------- */
