@@ -7,7 +7,10 @@ uitslagenmodel (cvhj/uitslagen.py). Per speler en per nog te spelen wedstrijd:
   kans om te spelen uit de bron. Voor latere rondes gaan we uit van een fitte
   speler, behalve bij een status die niet "a" (beschikbaar) is: dan geldt die
   kans ook voor latere rondes (voorzichtige aanname).
-- Kans dat hij speelt: hoe vaak hij de laatste rondes minuten maakte.
+- Kans dat hij speelt: hoe vaak hij de laatste rondes minuten maakte,
+  gekalibreerd met een terugtoets (zie SPEELKANS_BASIS/SPEELKANS_SCHAAL):
+  wie de laatste rondes altijd speelde, speelt in de praktijk ~91% van de
+  wedstrijden (blessures, schorsingen, rotatie), wie nooit speelde nog ~7%.
 - Goals en assists: xG90 en xA90 maal minuten/90, maal de tegenstanderfactor.
   Die factor is: verwachte goals van zijn team in deze wedstrijd gedeeld door
   wat zijn team gemiddeld tegen een gemiddelde tegenstander maakt. Thuis tegen
@@ -33,6 +36,11 @@ from . import spelregels as R
 PRIOR_MINUTEN_KAARTEN = 900
 PRIOR_MINUTEN_REDDINGEN = 900
 SPEELKANS_RONDES = 5
+# Kalibratie van de speelkans: kans = BASIS + SCHAAL × (aandeel gespeelde rondes).
+# Terugtoets 28 nov 2026 (rondes 5-14, 5.476 speler-wedstrijden, alleen data van
+# vóór elke ronde): 1,0 speelde echt in 91%, 0 in 6-7%.
+SPEELKANS_BASIS = 0.07
+SPEELKANS_SCHAAL = 0.84
 
 
 def _getal(x):
@@ -79,7 +87,7 @@ def speler_tempo(speler_wedstrijden):
             "geel90": 90 * (geel + gem_geel * k / 90) / (m + k),
             "rood90": 90 * (rood + gem_rood * k / 90) / (m + k),
             "reddingen90": 90 * (red + gem_red * kr / 90) / (km + kr),
-            "speelkans": gespeeld / len(recent) if recent else 0.0,
+            "speelkans": SPEELKANS_BASIS + SPEELKANS_SCHAAL * gespeeld / len(recent) if recent else 0.0,
         }
     return uit
 

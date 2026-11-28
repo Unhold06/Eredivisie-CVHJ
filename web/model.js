@@ -280,12 +280,15 @@
   Model.prototype.optimaliseer = function (opties) {
     const self = this;
     const data = this.data;
-    const factorReserve = data.spelregels.reserveFactor;
+    const f0 = data.spelregels.reserveFactor;
+    // Gewicht van de reserve per linie (invalregel); eerst de helft, daarna
+    // bijgesteld op de speelkansen van de gekozen basisspelers.
+    const rf = { K: f0, V: f0, M: f0, A: f0 };
     const alle = plekken(opties.formatie, data.spelregels.formaties);
     const spelersById = {};
     data.spelers.forEach(s => (spelersById[s.id] = s));
     const score = s => self.verwachting(s, opties.horizon).totaal;
-    const waarde = (plek, s) => (plek.basis ? 1 : factorReserve) * score(s);
+    const waarde = (plek, s) => (plek.basis ? 1 : rf[plek.pos]) * score(s);
 
     // Vastgezette spelers
     const team = {};
@@ -327,7 +330,7 @@
       const kosten = vrij.map(plek => clubs.map(c => {
         const s = beste[c][plek.pos];
         if (!s) return 1e9;
-        const f = plek.basis ? 1 : factorReserve;
+        const f = plek.basis ? 1 : rf[plek.pos];
         return -(f * score(s) - lambda * (s.prijs || 0));
       }));
       const tw = hongaars(kosten);
@@ -339,39 +342,42 @@
     const prijsVan = sel => Object.values(sel).reduce((s, x) => s + (x ? x.prijs || 0 : 0), 0);
     const waardeVan = sel => vrij.reduce((s, p) => s + (sel[p.sleutel] ? waarde(p, sel[p.sleutel]) : 0), 0);
 
-    let onhaalbaar = false;
-    let gekozen = oplossen(0);
-    if (gekozen && budget !== null && prijsVan(gekozen) > budget + 1e-9) {
-      // Lagrange: verhoog de strafprijs tot de selectie binnen budget valt,
-      // en verbeter daarna met losse wissels.
-      let lo = 0, hi = 0.5;
-      let haalbaar = null;
-      for (let i = 0; i < 20 && !haalbaar; i++) {
-        const s = oplossen(hi);
-        if (s && prijsVan(s) <= budget + 1e-9) haalbaar = s; else { lo = hi; hi *= 2; }
-      }
-      if (!haalbaar) {
-        // Budget niet haalbaar: neem de goedkoopste geldige selectie.
-        gekozen = oplossen(1e6);
-        onhaalbaar = true;
-      } else {
-        const kandidaten = [];
-        for (let i = 0; i < 25; i++) {
-          const mid = (lo + hi) / 2;
-          const s = oplossen(mid);
-          if (s && prijsVan(s) <= budget + 1e-9) { hi = mid; kandidaten.push(s); } else lo = mid;
+    function zoek() {
+      let onhaalbaar = false;
+      let gekozen = oplossen(0);
+      if (gekozen && budget !== null && prijsVan(gekozen) > budget + 1e-9) {
+        // Lagrange: verhoog de strafprijs tot de selectie binnen budget valt,
+        // en verbeter daarna met losse wissels.
+        let lo = 0, hi = 0.5;
+        let haalbaar = null;
+        for (let i = 0; i < 20 && !haalbaar; i++) {
+          const s = oplossen(hi);
+          if (s && prijsVan(s) <= budget + 1e-9) haalbaar = s; else { lo = hi; hi *= 2; }
         }
-        kandidaten.push(haalbaar);
-        let beste = null, bw = -Infinity;
-        kandidaten.slice(-6).forEach(s => {
-          const verbeterd = verbeter(Object.assign({}, s));
-          const w = waardeVan(verbeterd);
-          if (w > bw) { bw = w; beste = verbeterd; }
-        });
-        gekozen = beste;
+        if (!haalbaar) {
+          // Budget niet haalbaar: neem de goedkoopste geldige selectie.
+          gekozen = oplossen(1e6);
+          onhaalbaar = true;
+        } else {
+          const kandidaten = [];
+          for (let i = 0; i < 25; i++) {
+            const mid = (lo + hi) / 2;
+            const s = oplossen(mid);
+            if (s && prijsVan(s) <= budget + 1e-9) { hi = mid; kandidaten.push(s); } else lo = mid;
+          }
+          kandidaten.push(haalbaar);
+          let beste = null, bw = -Infinity;
+          kandidaten.slice(-6).forEach(s => {
+            const verbeterd = verbeter(Object.assign({}, s));
+            const w = waardeVan(verbeterd);
+            if (w > bw) { bw = w; beste = verbeterd; }
+          });
+          gekozen = beste;
+        }
+      } else if (gekozen && budget !== null) {
+        gekozen = verbeter(gekozen);
       }
-    } else if (gekozen && budget !== null) {
-      gekozen = verbeter(gekozen);
+      return { gekozen, onhaalbaar };
     }
 
     // Lokale verbetering: vervang steeds één speler door de beste die past.
@@ -405,28 +411,54 @@
       return sel;
     }
 
-    Object.assign(team, gekozen || {});
-    const uit = this.teamSamenvatting(opties.formatie, opties.horizon, team, opties.vast || {});
-    uit.onhaalbaar = onhaalbaar || (opties.budget && uit.prijs > opties.budget + 1e-9);
+    // Een paar keer: zoeken, dan het reservegewicht per linie bijstellen op de
+    // speelkansen van de gekozen basisspelers. De beste uitkomst telt.
+    const rondes = opties.horizon.rondes;
+    let uit = null;
+    for (let poging = 0; poging < 3; poging++) {
+      const z = zoek();
+      const t = Object.assign({}, team, z.gekozen || {});
+      const sam = this.teamSamenvatting(opties.formatie, opties.horizon, t, opties.vast || {});
+      sam.onhaalbaar = z.onhaalbaar || (opties.budget && sam.prijs > opties.budget + 1e-9);
+      if (!uit || sam.punten > uit.punten + 1e-9) uit = sam;
+      let veranderd = false;
+      LINIES.forEach(pos => {
+        const basis = alle.filter(p => p.basis && p.pos === pos).map(p => t[p.sleutel]).filter(Boolean);
+        if (!rondes.length) return;
+        const w = rondes.reduce((som, r) => som + reserveGewicht(basis.map(x => self.kansRonde(x, r)), f0), 0) / rondes.length;
+        if (Math.abs(w - rf[pos]) > 0.01) veranderd = true;
+        rf[pos] = w;
+      });
+      if (!veranderd) break;
+    }
     return uit;
   };
 
+  // Verwachte punten van een vaste opstelling over de horizon, met de invalregel.
   Model.prototype.teamSamenvatting = function (formatie, horizon, team, vast) {
     const alle = plekken(formatie, this.data.spelregels.formaties);
     const f = this.data.spelregels.reserveFactor;
-    let punten = 0, prijs = 0, rating = 0;
+    let prijs = 0;
     const regels = alle.map(plek => {
       const s = team[plek.sleutel] || null;
-      if (s) {
-        const v = this.verwachting(s, horizon);
-        const factor = plek.basis ? 1 : f;
-        punten += factor * v.totaal;
-        rating += factor * v.rating;
-        prijs += s.prijs || 0;
-      }
+      if (s) prijs += s.prijs || 0;
       return Object.assign({}, plek, { speler: s, vast: !!(vast && vast[plek.sleutel]) });
     });
-    return { formatie, regels, punten, prijs, rating: Math.round(rating) };
+    const sp = regels.filter(x => x.speler);
+    const idxPerLinie = {};
+    LINIES.forEach(l => (idxPerLinie[l] = sp.map((x, i) => i).filter(i => sp[i].pos === l)));
+    let punten = 0;
+    horizon.rondes.forEach(r => {
+      const pt = sp.map(x => this.puntenRonde(x.speler, r));
+      const ks = sp.map(x => this.kansRonde(x.speler, r));
+      LINIES.forEach(l => {
+        const idx = idxPerLinie[l];
+        const res = idx.find(i => !sp[i].basis);
+        punten += linieScore(pt, ks, idx, res === undefined ? -1 : res, f);
+      });
+    });
+    const n = horizon.rondes.length;
+    return { formatie, regels, punten, prijs, rating: n ? Math.round(100 * punten / n) : 0 };
   };
 
   /* ---------- Verwachte punten per ronde (verder vooruit) ---------- */
@@ -449,6 +481,24 @@
     const prog = this.programma(sp.club, [ronde]);
     const k = Math.max(0, ronde - this.startRonde);
     return (sp._pr[ronde] = prog.reduce((s, m) => s + this.wedstrijdPunten(sp, m, k).totaal, 0));
+  };
+
+  // Kans dat een speler in een ronde minuten maakt (voor de invalregel).
+  // Uit het uitslagenmodel (vp: speelkans per wedstrijd); anders de eigen schatting.
+  Model.prototype.kansRonde = function (sp, ronde) {
+    if (!sp._kr) {
+      sp._kr = {};
+      (sp.vp || []).forEach(x => {
+        const geen = sp._kr[x[0]] === undefined ? 1 : 1 - sp._kr[x[0]];
+        sp._kr[x[0]] = 1 - geen * (1 - Math.min(1, Math.max(0, x[5])));
+      });
+    }
+    if (sp._kr[ronde] !== undefined) return sp._kr[ronde];
+    const bereik = this.data.vpBereik;
+    if (sp.vp && sp.vp.length && bereik && ronde >= bereik[0] && ronde <= bereik[1]) return (sp._kr[ronde] = 0);
+    if (this.programma(sp.club, [ronde]).length === 0) return (sp._kr[ronde] = 0);
+    const k = Math.max(0, ronde - this.startRonde);
+    return (sp._kr[ronde] = beschikbaar(sp, k) * speelkans(sp));
   };
 
   Model.prototype.laatsteRonde = function () {
@@ -476,10 +526,29 @@
     return sp.status === "u" || sp.status === "n" || sp.inCvhj === false;
   }
 
-  // Score van een selectie in één ronde: per linie is de laagst verwachte
-  // speler reserve (telt voor de helft), de rest speelt. Zo kies je elke ronde
-  // je sterkste elf, zoals de spelregels toestaan.
-  function selectieScore(punten, posities, factor) {
+  // Invalregel (spelregels CVHJ): speelt een basisspeler niet, dan valt de
+  // reserve van dezelfde linie in en telt hij voor 100%. Alleen als alle
+  // basisspelers van de linie spelen, telt de reserve voor de helft.
+  // Verwachte waarde van de reserve: E_r × (1 − (1 − factor) × P(alle basis spelen)).
+  function reserveGewicht(kansenBasis, factor) {
+    const allen = kansenBasis.reduce((m, p) => m * Math.min(1, Math.max(0, p)), 1);
+    return 1 - (1 - factor) * allen;
+  }
+
+  // Score van één linie met een gegeven reserve (index in idx, of -1 = geen).
+  function linieScore(punten, kansen, idx, reserve, factor) {
+    let t = 0;
+    const kb = [];
+    idx.forEach(i => { if (i !== reserve) { t += punten[i]; kb.push(kansen ? kansen[i] : 1); } });
+    if (reserve >= 0) t += reserveGewicht(kb, factor) * punten[reserve];
+    return t;
+  }
+
+  // Score van een selectie in één ronde. Per linie kiest de app de reserve
+  // die het team de meeste verwachte punten geeft (met de invalregel), zoals
+  // de spelregels toestaan: elke ronde mag je vrij schuiven tussen basis en bank.
+  // kansen: per speler de kans dat hij in de ronde speelt (zonder: 1).
+  function selectieScore(punten, posities, factor, kansen) {
     let totaal = 0;
     const perLinie = { K: [], V: [], M: [], A: [] };
     punten.forEach((p, i) => perLinie[posities[i]].push(i));
@@ -487,9 +556,15 @@
     LINIES.forEach(l => {
       const idx = perLinie[l];
       if (!idx.length) return;
-      let laagste = idx[0];
-      idx.forEach(i => { totaal += punten[i]; if (punten[i] < punten[laagste]) laagste = i; });
-      if (idx.length >= 2) { totaal -= (1 - factor) * punten[laagste]; reserves.push(laagste); }
+      if (idx.length < 2) { totaal += linieScore(punten, kansen, idx, -1, factor); return; }
+      // Bij gelijke score: de laagste verwachte punten op de bank.
+      let beste = -1, bw = -Infinity;
+      idx.forEach(r => {
+        const w = linieScore(punten, kansen, idx, r, factor);
+        if (w > bw + 1e-9 || (Math.abs(w - bw) <= 1e-9 && punten[r] < punten[beste])) { bw = w; beste = r; }
+      });
+      totaal += bw;
+      reserves.push(beste);
     });
     return { totaal, reserves };
   }
@@ -517,8 +592,24 @@
   /* Punten van een selectie in een ronde, met wie er speelt. */
   Model.prototype.selectieRonde = function (spelers, ronde) {
     const punten = spelers.map(s => this.puntenRonde(s, ronde));
-    const sc = selectieScore(punten, spelers.map(s => s.pos), this.data.spelregels.reserveFactor);
-    return { totaal: sc.totaal, punten, reserves: sc.reserves.map(i => spelers[i].id) };
+    const kansen = spelers.map(s => this.kansRonde(s, ronde));
+    const sc = selectieScore(punten, spelers.map(s => s.pos), this.data.spelregels.reserveFactor, kansen);
+    return { totaal: sc.totaal, punten, kansen, reserves: sc.reserves.map(i => spelers[i].id) };
+  };
+
+  /* Punten in een ronde met een vaste bank (bijv. zelf gekozen reserves). */
+  Model.prototype.indelingScore = function (spelers, bankIds, ronde) {
+    const f = this.data.spelregels.reserveFactor;
+    const bank = new Set(bankIds);
+    const punten = spelers.map(s => this.puntenRonde(s, ronde));
+    const kansen = spelers.map(s => this.kansRonde(s, ronde));
+    let t = 0;
+    LINIES.forEach(l => {
+      const idx = spelers.map((s, i) => i).filter(i => spelers[i].pos === l);
+      const r = idx.find(i => bank.has(spelers[i].id));
+      t += linieScore(punten, kansen, idx, r === undefined ? -1 : r, f);
+    });
+    return t;
   };
 
   Model.prototype.selectieTotaal = function (spelers, rondes) {
@@ -538,6 +629,8 @@
     const budget = opties.budget || regels.budget;
     let team = opties.spelers.slice();
     const vector = sp => rondes.map(r => self.puntenRonde(sp, r));
+    const kansVector = sp => rondes.map(r => self.kansRonde(sp, r));
+    const item = sp => ({ s: sp, v: vector(sp), k: kansVector(sp) });
     const som = v => v.reduce((a, b) => a + b, 0);
     const teamIds = () => new Set(team.map(s => s.id));
     const uitgesloten = new Set(opties.uitgesloten || []);
@@ -546,7 +639,7 @@
     const kand = { K: [], V: [], M: [], A: [] };
     this.data.spelers.forEach(s => {
       if (inactief(s) || uitgesloten.has(s.id) || !s.prijs) return;
-      kand[s.pos].push({ s, v: vector(s) });
+      kand[s.pos].push(item(s));
     });
     LINIES.forEach(l => {
       kand[l].sort((a, b) => som(b.v) - som(a.v));
@@ -555,10 +648,11 @@
 
     function score(lijst) {
       const vs = lijst.map(x => x.v);
+      const ks = lijst.map(x => x.k);
       const pos = lijst.map(x => x.s.pos);
       let t = 0;
       for (let k = 0; k < rondes.length; k++) {
-        t += selectieScore(vs.map(v => v[k]), pos, factor).totaal;
+        t += selectieScore(vs.map(v => v[k]), pos, factor, ks.map(v => v[k])).totaal;
       }
       return t;
     }
@@ -580,7 +674,7 @@
     }
 
     function stap(gratis, alle) {
-      const huidig = team.map(s => ({ s, v: vector(s) }));
+      const huidig = team.map(item);
       const basis = score(huidig);
       const prijs = team.reduce((a, s) => a + (s.prijs || 0), 0);
       const ids = teamIds();
@@ -626,10 +720,10 @@
         const nieuw = self.data.spelers.find(s => s.id === inId);
         if (i < 0 || !nieuw) { ongeldig.push({ uitId, inId, reden: i < 0 ? "speler zit niet meer in je team" : "speler niet gevonden" }); return; }
         const prijs = team.reduce((a, s) => a + (s.prijs || 0), 0);
-        const c = { s: nieuw, v: vector(nieuw) };
+        const c = item(nieuw);
         const reden = controle(i, c, prijs);
         if (reden) { ongeldig.push({ uitId, inId, uit: team[i], in: nieuw, reden }); return; }
-        const huidig = team.map(s => ({ s, v: vector(s) }));
+        const huidig = team.map(item);
         const basis = score(huidig);
         const lijst = huidig.slice(); lijst[i] = c;
         transfers.push({ uit: team[i], in: nieuw, winst: score(lijst) - basis, gratis: inactief(team[i]), rondes: rondes.slice(), eigen: true });
@@ -770,7 +864,7 @@
     return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#111" : "#fff";
   }
 
-  const api = { Model, PARAM, selectieScore, teamCode, leesTeamCode, inactief, hongaars, plekken, beschikbaar, verwachtePer5, shirtDefs, shirtTekst, SHIRTS, poissonPmf };
+  const api = { Model, PARAM, selectieScore, reserveGewicht, teamCode, leesTeamCode, inactief, hongaars, plekken, beschikbaar, verwachtePer5, shirtDefs, shirtTekst, SHIRTS, poissonPmf };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CVHJ = api;
 })(typeof window !== "undefined" ? window : globalThis);

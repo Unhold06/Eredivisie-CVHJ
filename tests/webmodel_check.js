@@ -24,6 +24,18 @@ assert.strictEqual(info.formatie, "4-3-3");
 assert.deepStrictEqual(info.problemen, []);
 const sc = C.selectieScore([4, 2, 6, 5, 1], ["K", "K", "V", "V", "V"], 0.5);
 assert.strictEqual(sc.totaal, 4 + 1 + 6 + 5 + 0.5);
+// Invalregel: speelt een basisspeler misschien niet, dan valt de reserve in (100%).
+// V: 6 (kans 0,5), 5 en 1 (zeker). Reserve 1: 6 + 5 + 1 × (1 − 0,5 × 0,5) = 11,75.
+const inval = C.selectieScore([6, 5, 1], ["V", "V", "V"], 0.5, [0.5, 1, 1]);
+assert.ok(Math.abs(inval.totaal - 11.75) < 1e-9, "invalregel: " + inval.totaal);
+assert.deepStrictEqual(inval.reserves, [2]);
+// Zonder kansen precies als vroeger: reserve telt de helft.
+assert.ok(Math.abs(C.reserveGewicht([1, 1, 1], 0.5) - 0.5) < 1e-9);
+assert.ok(Math.abs(C.reserveGewicht([0.9, 0.9], 0.5) - (1 - 0.5 * 0.81)) < 1e-9);
+// Teamsamenvatting en selectieRonde tellen hetzelfde bij dezelfde bank
+const r0 = M.startRonde;
+const sr = M.selectieRonde(team, r0);
+assert.ok(Math.abs(M.indelingScore(team, sr.reserves, r0) - sr.totaal) < 1e-6, "indelingScore = selectieRonde");
 
 // Transferplanner: regels per ronde en een geldig team na elke ronde
 const plan = M.planTransfers({ spelers: team, tot: M.laatsteRonde(), vooruit: 3, budget: D.spelregels.budget });

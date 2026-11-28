@@ -431,6 +431,14 @@ def carriere(speler_ids):
     return info, uit
 
 
+def lees_bron():
+    """Versheid van de bron (data/bron.json, geschreven door ophalen.py)."""
+    try:
+        return json.loads((ROOT / "data" / "bron.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def start_ronde(rondes):
     """Eerste ronde waarvoor je je CVHJ-team nog kunt aanpassen."""
     for r in rondes:
@@ -479,6 +487,7 @@ def maak():
 
     data = {
         "bijgewerkt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "bron": lees_bron(),
         "model": model,
         "puntenBron": "uitslagenmodel" if vp_rijen else "app",
         "spelregels": {
