@@ -280,6 +280,12 @@
     if (idx < 0 || idx >= ci.gewichten.length) return null;
     return ci.gewichten[idx];
   }
+  // Datum van de marktwaarde: van de speler zelf, anders de nieuwste in de dump.
+  const korteDatum = d => { const x = new Date(d); return isNaN(x) ? d : x.toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" }); };
+  function mwPeil(tm) {
+    const d = (tm && tm.mwDatum) || (D.carriere && D.carriere.peildatum);
+    return d ? korteDatum(d) : null;
+  }
   function carriereRijen(sp) {
     const ci = D.carriere;
     if (!ci) return [];
@@ -301,7 +307,7 @@
     const jr = tm && leeftijd(tm.geb);
     const kaartjes = `<div class="kaartjes">
       ${jr ? `<div><b>${jr}</b><small>jaar</small></div>` : ""}
-      ${tm && tm.mw ? `<div><b>${miljoen(tm.mw)}</b><small>marktwaarde${tm.mwMax && tm.mwMax > tm.mw ? ` (top ${miljoen(tm.mwMax)})` : ""}</small></div>` : ""}
+      ${tm && tm.mw ? `<div><b>${miljoen(tm.mw)}</b><small>marktwaarde${tm.mwMax && tm.mwMax > tm.mw ? ` (top ${miljoen(tm.mwMax)})` : ""}${mwPeil(tm) ? `<br>peildatum ${mwPeil(tm)}` : ""}</small></div>` : ""}
       <div><b>${tot.w}</b><small>competitieduels t/m ${kortSeizoen(rijen[0] ? rijen[0].seizoen : "-")}</small></div>
       <div><b>${tot.g} / ${tot.a}</b><small>goals / assists in competitie</small></div>
       <div><b>${tot.min ? nl2((tot.g + tot.a) / tot.min * 90) : "-"}</b><small>G+A per 90</small></div>
@@ -323,7 +329,8 @@
       ${rijen.length > 8 ? `<button type="button" class="knop licht klein" data-actie="carriere-meer">Toon hele carrière (${rijen.length} regels)</button>` : ""}` : "") +
       `<p class="uitleg-klein">Bron: gratis Transfermarkt-dataset (tot en met 2025/26), dit seizoen uit de Eredivisie-data. "Telt mee" is het gewicht in de verwachte goals en assists:
       competitieseizoenen van de laatste ${ci.gewichten.length} jaar tellen mee (${ci.gewichten.map(pct).join(", ")}), maal de sterkte van de competitie. Bekers en Europees voetbal (grijs) tellen niet mee.
-      ${tm && tm.url ? `<a href="${esc(tm.url)}" target="_blank" rel="noopener">Profiel op Transfermarkt</a>.` : ""}${tm && !tm.zeker ? " Let op: gekoppeld op naam, even controleren." : ""}</p>`;
+      De marktwaarde komt uit dezelfde dataset en kan achterlopen op de website van Transfermarkt: kijk naar de peildatum.
+      ${tm && tm.url ? `<a href="${esc(tm.url)}" target="_blank" rel="noopener">Actueel profiel op Transfermarkt</a>.` : ""}${tm && !tm.zeker ? " Let op: gekoppeld op naam, even controleren." : ""}</p>`;
   }
 
   /* ---------------- Tab 1: wedstrijden ---------------- */
@@ -1436,7 +1443,7 @@
           ${rij("xA per 90", x => x.s.xa90, nl2)}
           ${rij("Speelkans (laatste rondes)", x => x.s.pSpeel, pct)}
           ${D.carriere ? `<tr><th class="links">Leeftijd</th>${vs.map(({ s }) => `<td>${s.tm && leeftijd(s.tm.geb) ? leeftijd(s.tm.geb) : "-"}</td>`).join("")}</tr>
-          <tr><th class="links">Marktwaarde</th>${vs.map(({ s }) => `<td>${miljoen(s.tm && s.tm.mw)}</td>`).join("")}</tr>
+          <tr><th class="links">Marktwaarde</th>${vs.map(({ s }) => `<td>${miljoen(s.tm && s.tm.mw)}${s.tm && s.tm.mw && mwPeil(s.tm) ? `<small>${mwPeil(s.tm)}</small>` : ""}</td>`).join("")}</tr>
           ${rij("Competitiegoals vorig seizoen", x => vorigSeizoen(x.s).g, getal)}
           ${rij("Competitie-assists vorig seizoen", x => vorigSeizoen(x.s).a, getal)}
           ${rij("Competitieduels carrière", x => carriereRijen(x.s).filter(r => r.comp.type === "L").reduce((t, r) => t + r.w, 0), getal)}` : ""}
@@ -1645,6 +1652,7 @@
       </ul>
       <p>Hetzelfde idee (terugtrekken naar het positiegemiddelde) geldt voor kaarten en reddingen, met 900 minuten.</p>
       <p><b>Carrièredata bekijken</b>: tik op een speler. Onder "Carrière" staan leeftijd, marktwaarde en per seizoen club, competitie, wedstrijden, minuten, goals en assists, met in de kolom "Telt mee" hoe zwaar dat seizoen in zijn verwachte goals weegt. De bron is een gratis Transfermarkt-dataset die tot en met 2025/26 loopt en de Eerste Divisie mist; dit seizoen komt uit de Eredivisie-data. Bij spelers vergelijken staan leeftijd, marktwaarde en de cijfers van vorig seizoen erbij.</p>
+      <div class="melding"><b>Let op bij de marktwaarde.</b> De marktwaarde komt uit de gratis Transfermarkt-dataset, niet live van de website. Die dataset wordt niet elke dag bijgewerkt, zodat een nieuwe waardering op transfermarkt.co.uk${D.carriere && D.carriere.peildatum ? ` (de nieuwste in onze data is van ${korteDatum(D.carriere.peildatum)})` : ""} hier pas later of soms helemaal niet verschijnt. Bij elke speler staat daarom de <b>peildatum</b>: de datum van de waardering die de app gebruikt. Wijkt die af van de website, dan geldt de website. De marktwaarde telt niet mee in de verwachte punten of de ratings; hij is alleen ter informatie.</div>
 
       <h3>4. Rating (onze "ELO" voor spelers)</h3>
       <p>Echte ELO is gemaakt voor teams die tegen elkaar spelen, niet voor spelers. Daarom gebruikt de app een eigen <b>rating</b>: de verwachte CVHJ-punten per speelronde × 100 over de gekozen horizon. Rating 450 betekent dus 4,5 verwachte punten per ronde.</p>
