@@ -397,3 +397,14 @@ table.uitleg-w small.min { color: var(--rood); font-weight: 700; }
 .vb.W { background: var(--groenstatus); }
 .vb.G { background: #9aa3a0; }
 .vb.V { background: var(--rood); }
+
+/* Programma in het spelermenu */
+.prog-kop { margin: 12px 0 0; font-size: .95rem; }
+.oordeel { padding: 1px 8px; border-radius: 10px; color: #fff; font-size: .8rem; }
+.oordeel.makkelijk { background: var(--groenstatus); }
+.oordeel.gemiddeld { background: #d39b00; }
+.oordeel.zwaar { background: var(--rood); }
+.mini-prog { grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); }
+.mini-prog .tegen { display: flex; align-items: center; justify-content: center; gap: 3px; color: var(--tekst, #222); font-weight: 600; white-space: nowrap; }
+.mini-prog .tegen .bol.stil { width: 9px; height: 9px; flex: none; }
+.mini-prog .maat { font-size: .65rem; }
