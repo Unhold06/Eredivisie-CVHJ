@@ -21,30 +21,30 @@ gekoppeld;ADO;Bal;A;1.50;14;0.4;577017;Jesse Bal;;14;0;korte naam
 gekoppeld;ADO;Bergtop;V;1.00;0;1.5;707136;Sanyika Bergtop;;0;0;korte naam
 gekoppeld;ADO;Bárány;A;1.50;8;0.1;437370;Donát Bárány;;8;0;korte naam
 gekoppeld;ADO;De Bruin;M;1.25;0;0.4;645067;Finn de Bruin;;0;0;korte naam
-gekoppeld;ADO;De Ruijter;V;1.25;4;1.0;675896;Illaijh de Ruijter;;7;-3;korte naam
+gekoppeld;ADO;De Ruijter;V;1.25;4;1.0;675896;Illaijh de Ruijter;;4;0;korte naam
 gekoppeld;ADO;Eduardo;A;1.50;22;2.1;587537;Yannick Eduardo;;22;0;korte naam
 gekoppeld;ADO;Eekhout;K;1.00;0;0.1;644573;Sem Eekhout;;0;0;korte naam
-gekoppeld;ADO;Hawkins;A;1.25;8;0.3;444853;Jalen Hawkins;ja;9;-1;korte naam
+gekoppeld;ADO;Hawkins;A;1.25;8;0.3;444853;Jalen Hawkins;ja;8;0;korte naam
 gekoppeld;ADO;Hokke;V;1.50;2;0.7;574370;Milan Hokke;;2;0;korte naam
-gekoppeld;ADO;Jensen-Abbew;V;1.25;8;0.1;492656;Jonas Jensen-Abbew;;14;-6;korte naam
+gekoppeld;ADO;Jensen-Abbew;V;1.25;8;0.1;492656;Jonas Jensen-Abbew;;8;0;korte naam
 gekoppeld;ADO;Jimenez;M;1.25;1;0.4;498049;Mylian Jiménez;;1;0;korte naam
 gekoppeld;ADO;Kilo;M;1.50;22;1.5;554438;Juho Kilo;;22;0;korte naam
 gekoppeld;ADO;Kramer;K;1.00;0;3.1;703872;Caleb Kramer;;0;0;korte naam
-gekoppeld;ADO;Mulder;V;1.50;0;0.8;557881;Pascal Mulder;;3;-3;korte naam
+gekoppeld;ADO;Mulder;V;1.50;0;0.8;557881;Pascal Mulder;;0;0;korte naam
 gekoppeld;ADO;Nikiema;K;1.50;17;19.5;492165;Kilian Nikièma;;17;0;korte naam
-gekoppeld;ADO;Peupion;A;1.50;5;0.1;491598;Cameron Peupion;ja;6;-1;korte naam
+gekoppeld;ADO;Peupion;A;1.50;5;0.1;491598;Cameron Peupion;ja;5;0;korte naam
 gekoppeld;ADO;Pozo;M;1.50;1;0.0;234548;Álex Pozo;;1;0;korte naam
-gekoppeld;ADO;Raterink;V;1.50;3;0.1;621217;Othniël Raterink;;15;-12;korte naam
+gekoppeld;ADO;Raterink;V;1.50;3;0.1;621217;Othniël Raterink;;3;0;korte naam
 gekoppeld;ADO;Reischl;A;1.50;0;0.2;492915;Luka Reischl;;0;0;korte naam
-gekoppeld;ADO;Rottier;A;1.50;23;0.5;510620;Evan Rottier;ja;34;-11;korte naam
+gekoppeld;ADO;Rottier;A;1.50;23;0.5;510620;Evan Rottier;ja;25;-2;korte naam
 gekoppeld;ADO;Sin;M;1.50;5;0.1;568281;Matej Sín;;13;-8;korte naam
-gekoppeld;ADO;Sylla;V;1.50;10;2.3;448159;Sékou Sylla;;22;-12;korte naam
+gekoppeld;ADO;Sylla;V;1.50;10;2.3;448159;Sékou Sylla;;10;0;korte naam
 gekoppeld;ADO;Thiede;K;1.25;0;0.4;452589;Niclas Thiede;;0;0;korte naam
-gekoppeld;ADO;Thomas;A;1.25;28;0.9;450074;Nigel Thomas;ja;37;-9;korte naam
+gekoppeld;ADO;Thomas;A;1.25;28;0.9;450074;Nigel Thomas;ja;28;0;korte naam
 gekoppeld;ADO;Van Loenen;A;1.00;0;1.3;724917;Dani van Loenen;ja;0;0;korte naam
-gekoppeld;ADO;Van Mieghem;A;1.50;15;0.8;103189;Daryl van Mieghem;ja;20;-5;korte naam
-gekoppeld;ADO;Waem;V;1.50;-8;0.4;513426;Matteo Waem;;-5;-3;korte naam
-gekoppeld;ADO;Wilhelm;V;1.25;6;0.1;515429;Lasse Wilhelm;;9;-3;korte naam
+gekoppeld;ADO;Van Mieghem;A;1.50;15;0.8;103189;Daryl van Mieghem;ja;17;-2;korte naam
+gekoppeld;ADO;Waem;V;1.50;-8;0.4;513426;Matteo Waem;;-8;0;korte naam
+gekoppeld;ADO;Wilhelm;V;1.25;6;0.1;515429;Lasse Wilhelm;;6;0;korte naam
 gekoppeld;ADO;Zamburek;M;1.50;8;0.2;420922;Jan Zamburek;;8;0;korte naam
 gekoppeld;AJA;Abdalla;M;1.25;0;0.0;650643;Mohamed Abdalla;;0;0;korte naam
 gekoppeld;AJA;Adingra;A;2.75;1;0.0;535818;Simon Adingra;ja;1;0;korte naam
@@ -53,17 +53,17 @@ gekoppeld;AJA;Arokodare;A;2.50;66;34.6;488213;Tolu Arokodare;;68;-2;achternaam
 gekoppeld;AJA;Baas;V;2.75;41;1.9;498040;Youri Baas;;41;0;korte naam
 gekoppeld;AJA;Berghuis;M;2.50;27;0.6;88935;Steven Berghuis;;27;0;korte naam
 gekoppeld;AJA;Bissouma;M;2.25;13;0.0;227127;Yves Bissouma;;13;0;korte naam
-gekoppeld;AJA;Blind;V;2.50;10;0.2;58877;Daley Blind;;13;-3;korte naam
+gekoppeld;AJA;Blind;V;2.50;10;0.2;58877;Daley Blind;;10;0;korte naam
 gekoppeld;AJA;Bounida;M;2.00;15;0.3;560116;Rayane Bounida;;15;0;korte naam
-gekoppeld;AJA;Bouwman;V;2.50;34;0.5;624879;Aaron Bouwman;;37;-3;korte naam
+gekoppeld;AJA;Bouwman;V;2.50;34;0.5;624879;Aaron Bouwman;;34;0;korte naam
 gekoppeld;AJA;Brandt;M;2.75;78;44.6;177591;Julian Brandt;;78;0;korte naam
-gekoppeld;AJA;Caio Henrique;V;2.50;21;0.4;230971;Caio Henrique Oliveira Silva;;24;-3;deel van naam
+gekoppeld;AJA;Caio Henrique;V;2.50;21;0.4;230971;Caio Henrique Oliveira Silva;;21;0;deel van naam
 gekoppeld;AJA;Dolberg;A;2.50;29;0.1;209914;Kasper Dolberg;;29;0;korte naam
 gekoppeld;AJA;Edvardsen;A;2.00;11;0.0;493014;Oliver Edvardsen;ja;11;0;korte naam
 gekoppeld;AJA;Gaaei;V;2.50;10;0.1;565013;Anton Gaaei;;10;0;korte naam
 gekoppeld;AJA;Gloukh;M;2.75;51;4.6;549458;Oscar Gloukh;;51;0;korte naam
 gekoppeld;AJA;Heerkens;K;1.75;0;0.0;596599;Joeri Heerkens;;0;0;korte naam
-gekoppeld;AJA;Janse;V;2.00;13;0.1;615379;Dies Janse;;16;-3;korte naam
+gekoppeld;AJA;Janse;V;2.00;13;0.1;615379;Dies Janse;;13;0;korte naam
 gekoppeld;AJA;Kehrer;V;2.50;25;0.1;201057;Thilo Kehrer;;25;0;korte naam
 gekoppeld;AJA;Klaassen;M;2.75;66;5.8;109065;Davy Klaassen;;66;0;korte naam
 gekoppeld;AJA;Marcos Leonardo;A;3.00;21;0.7;478011;Marcos Leonardo Santos Almeida;;26;-5;deel van naam
@@ -73,31 +73,31 @@ gekoppeld;AJA;Paes;K;2.00;11;0.0;229595;Maarten Paes;;11;0;korte naam
 gekoppeld;AJA;Rosa;V;2.25;26;0.1;477625;Lucas Rosa;;26;0;korte naam
 gekoppeld;AJA;Ter Stegen;K;2.75;43;1.4;77318;Marc ter Stegen;;44;-1;korte naam
 gekoppeld;AJA;Torrents;V;2.25;6;0.0;669937;Jofre Torrents;;6;0;korte naam
-gekoppeld;AJA;Tsyhankov;A;3.00;19;0.0;194282;Viktor Tsygankov;ja;22;-3;lijkt op naam
-gekoppeld;AJA;Wijndal;V;2.00;25;0.2;222702;Owen Wijndal;;31;-6;korte naam
-gekoppeld;AZ;Bouziane;A;1.25;5;0.0;647853;Wassim Bouziane;ja;6;-1;korte naam
+gekoppeld;AJA;Tsyhankov;A;3.00;19;0.0;194282;Viktor Tsygankov;ja;19;0;lijkt op naam
+gekoppeld;AJA;Wijndal;V;2.00;25;0.2;222702;Owen Wijndal;;25;0;korte naam
+gekoppeld;AZ;Bouziane;A;1.25;5;0.0;647853;Wassim Bouziane;ja;5;0;korte naam
 gekoppeld;AZ;Byskov;M;2.00;20;0.1;568423;Valdemar Byskov;;20;0;korte naam
-gekoppeld;AZ;Chávez;V;2.00;82;34.5;646065;Mateo Chávez;;85;-3;korte naam
+gekoppeld;AZ;Chávez;V;2.00;82;34.5;646065;Mateo Chávez;;82;0;korte naam
 gekoppeld;AZ;Clasie;M;1.75;25;0.1;85654;Jordy Clasie;;25;0;korte naam
-gekoppeld;AZ;Daal;A;2.00;59;8.1;550228;Ro-Zangelo Daal;ja;74;-15;korte naam
+gekoppeld;AZ;Daal;A;2.00;59;8.1;550228;Ro-Zangelo Daal;ja;59;0;korte naam
 gekoppeld;AZ;De Busser;K;2.25;41;4.7;420687;Jari De Busser;;41;0;korte naam
 gekoppeld;AZ;De Wit;M;1.25;3;0.0;682039;Hessel de Wit;;3;0;achternaam + positie
-gekoppeld;AZ;Dijkstra;V;2.00;32;2.8;576739;Elijah Dijkstra;;39;-7;korte naam
+gekoppeld;AZ;Dijkstra;V;2.00;32;2.8;576739;Elijah Dijkstra;;36;-4;korte naam
 gekoppeld;AZ;Goes;V;2.25;33;1.1;550226;Wouter Goes;;33;0;korte naam
-gekoppeld;AZ;Hoedt;V;2.00;6;0.0;167075;Wesley Hoedt;;12;-6;korte naam
+gekoppeld;AZ;Hoedt;V;2.00;6;0.0;167075;Wesley Hoedt;;6;0;korte naam
 gekoppeld;AZ;Hornkamp;A;2.00;19;0.0;441441;Jizz Hornkamp;;19;0;korte naam
-gekoppeld;AZ;Ichihara;V;1.75;3;0.0;622188;Rion Ichihara;;6;-3;korte naam
+gekoppeld;AZ;Ichihara;V;1.75;3;0.0;622188;Rion Ichihara;;3;0;korte naam
 gekoppeld;AZ;Ka;K;1.50;0;0.0;634626;Ismail Ka;;0;0;korte naam
-gekoppeld;AZ;Kasius;V;2.25;3;0.2;498481;Denso Kasius;;12;-9;korte naam
+gekoppeld;AZ;Kasius;V;2.25;3;0.2;498481;Denso Kasius;;3;0;korte naam
 gekoppeld;AZ;Koopmeiners;M;2.00;31;2.4;219262;Peer Koopmeiners;;31;0;korte naam
 gekoppeld;AZ;Kovács;A;1.25;5;0.0;672422;Bendegúz Kovács;;5;0;korte naam
 gekoppeld;AZ;Kwakman;M;1.50;45;0.9;550227;Dave Kwakman;;45;0;korte naam
-gekoppeld;AZ;Maikuma;V;2.00;34;0.0;565905;Seiya Maikuma;;43;-9;korte naam
+gekoppeld;AZ;Maikuma;V;2.00;34;0.0;565905;Seiya Maikuma;;34;0;korte naam
 gekoppeld;AZ;Meerdink;A;2.50;62;38.1;563877;Mexx Meerdink;;66;-4;korte naam
 gekoppeld;AZ;Natali;V;1.25;0;0.0;631118;Andrea Natali;;0;0;korte naam
-gekoppeld;AZ;Oufkir;A;1.75;32;0.3;637895;Ayoub Oufkir;ja;41;-9;korte naam
+gekoppeld;AZ;Oufkir;A;1.75;32;0.3;637895;Ayoub Oufkir;ja;34;-2;korte naam
 gekoppeld;AZ;Owusu-Oduro;K;2.25;0;0.0;563876;Rome-Jayden Owusu-Oduro;;0;0;korte naam
-gekoppeld;AZ;Patati;A;2.00;19;0.2;560551;Weslley Pinto Batista;ja;21;-2;korte naam
+gekoppeld;AZ;Patati;A;2.00;19;0.2;560551;Weslley Pinto Batista;ja;19;0;korte naam
 gekoppeld;AZ;Resink;M;1.75;0;0.0;520262;Stije Resink;;0;0;korte naam
 gekoppeld;AZ;Schouten;M;1.25;22;0.1;560374;Lewis Schouten;;22;0;korte naam
 gekoppeld;AZ;Smit;M;2.00;24;1.5;568188;Kees Smit;;24;0;korte naam
@@ -107,37 +107,37 @@ gekoppeld;AZ;Zoet;K;2.00;0;0.0;59108;Jeroen Zoet;;0;0;korte naam
 gekoppeld;CAM;Amofa;V;1.50;18;0.9;512129;Jamal Amofa;;18;0;korte naam
 gekoppeld;CAM;Apkakou;M;1.25;7;0.3;669397;Ethan Apkakou;;7;0;korte naam
 gekoppeld;CAM;Asselman;M;1.25;3;0.0;549945;Wout Asselman;;3;0;korte naam
-gekoppeld;CAM;Baouf;V;1.50;34;6.7;578361;Ismaël Baouf;;47;-13;korte naam
-gekoppeld;CAM;Berkhout;V;1.25;4;0.2;512318;Jorn Berkhout;;7;-3;korte naam
+gekoppeld;CAM;Baouf;V;1.50;34;6.7;578361;Ismaël Baouf;;44;-10;korte naam
+gekoppeld;CAM;Berkhout;V;1.25;4;0.2;512318;Jorn Berkhout;;4;0;korte naam
 gekoppeld;CAM;Binder;A;1.25;54;1.6;513579;Nicolas Binder;;54;0;korte naam
-gekoppeld;CAM;Bouah;V;1.25;16;0.1;437878;Devid Eugene Bouah;;17;-1;korte naam
+gekoppeld;CAM;Bouah;V;1.25;16;0.1;437878;Devid Eugene Bouah;;14;2;korte naam
 gekoppeld;CAM;Bouhoudane;A;1.25;16;0.3;624906;Sami Bouhoudane;;18;-2;korte naam
-gekoppeld;CAM;Ceka;A;1.25;27;0.0;488357;Jason Çeka;ja;33;-6;korte naam
-gekoppeld;CAM;Costarelli;V;1.25;39;1.4;675342;Morgan Costarelli;;42;-3;korte naam
+gekoppeld;CAM;Ceka;A;1.25;27;0.0;488357;Jason Çeka;ja;27;0;korte naam
+gekoppeld;CAM;Costarelli;V;1.25;39;1.4;675342;Morgan Costarelli;;39;0;korte naam
 gekoppeld;CAM;El Arguioui;M;1.50;72;45.3;573060;Rafik El Arguioui;;72;0;korte naam
 gekoppeld;CAM;Hamache;A;1.50;60;3.7;545713;Ilyès Hamache;ja;60;0;korte naam
 gekoppeld;CAM;Henstra;M;1.25;27;1.1;632961;Iwan Henstra;;27;0;korte naam
 gekoppeld;CAM;Jansen;K;1.50;35;10.7;494964;Thijs Jansen;;35;0;korte naam
 gekoppeld;CAM;Jetten;V;1.25;1;0.7;624929;Lucas Jetten;;1;0;korte naam
 gekoppeld;CAM;Kalisvaart;K;1.25;0;0.3;700278;Matthijs Kalisvaart;;0;0;korte naam
-gekoppeld;CAM;Kooistra;A;1.25;7;0.2;625192;Wiebe Kooistra;ja;11;-4;korte naam
-gekoppeld;CAM;Kvam;A;1.25;14;0.1;692988;Fabian Kvam;ja;16;-2;korte naam
+gekoppeld;CAM;Kooistra;A;1.25;7;0.2;625192;Wiebe Kooistra;ja;9;-2;korte naam
+gekoppeld;CAM;Kvam;A;1.25;14;0.1;692988;Fabian Kvam;ja;14;0;korte naam
 gekoppeld;CAM;Look;A;1.25;0;0.0;724919;Danyello Look;ja;0;0;korte naam
 gekoppeld;CAM;Maertens;M;1.75;9;0.0;177890;Mathieu Maertens;;9;0;korte naam
 gekoppeld;CAM;Meijster;K;1.00;0;1.7;554604;Jasper Meijster;;0;0;korte naam
-gekoppeld;CAM;Mulders;M;1.50;8;0.2;491412;Rik Mulders;ja;17;-9;korte naam
+gekoppeld;CAM;Mulders;M;1.50;8;0.2;491412;Rik Mulders;ja;8;0;korte naam
 gekoppeld;CAM;Plogmann;K;1.50;0;0.0;247708;Luca Plogmann;;0;0;korte naam
 gekoppeld;CAM;Souren;M;1.50;20;0.3;429439;Nicky Souren;;20;0;korte naam
-gekoppeld;CAM;Van Duijl;V;1.50;42;8.7;577122;Billy Van Duijl;;45;-3;korte naam
+gekoppeld;CAM;Van Duijl;V;1.50;42;8.7;577122;Billy Van Duijl;;42;0;korte naam
 gekoppeld;CAM;Van der Goot;M;1.25;0;0.0;738028;Wessel van der Goot;;0;0;korte naam
 gekoppeld;CAM;Van der Heide;M;1.00;0;1.1;703219;Wiebe van der Heide;;0;0;korte naam
 gekoppeld;CAM;Vink;A;1.50;10;0.5;576753;Skye Vink;;10;0;korte naam
 gekoppeld;CAM;Visser;M;1.25;3;0.1;694232;Daan Visser;;3;0;korte naam
 gekoppeld;CAM;Westerhof;M;1.00;0;0.0;748139;Damian Westerhof;;0;0;korte naam
 gekoppeld;EXC;Biai;K;1.25;0;0.1;437615;Celton Biai;;0;0;korte naam
-gekoppeld;EXC;Bos;V;1.50;5;0.5;625950;Kasey Bos;;14;-9;achternaam
+gekoppeld;EXC;Bos;V;1.50;5;0.5;625950;Kasey Bos;;5;0;achternaam
 gekoppeld;EXC;Cairo;V;1.00;6;0.6;664268;Guilliano Cairo;;6;0;korte naam
-gekoppeld;EXC;Da Silva Moreira;V;1.25;11;0.0;569014;Eric da Silva Moreira;;17;-6;korte naam
+gekoppeld;EXC;Da Silva Moreira;V;1.25;11;0.0;569014;Eric da Silva Moreira;;11;0;korte naam
 gekoppeld;EXC;Domínguez;A;1.50;7;0.0;577318;Mario Domínguez;;9;-2;korte naam
 gekoppeld;EXC;Finey;M;1.50;0;0.1;649943;Yacqub Finey;;0;0;korte naam
 gekoppeld;EXC;Garden;A;1.25;32;2.0;554203;David Garden;;32;0;korte naam
@@ -145,14 +145,14 @@ gekoppeld;EXC;Groen;A;1.00;5;1.0;584686;Nesto Groen;;5;0;korte naam
 gekoppeld;EXC;Hartjes;M;1.25;16;0.7;543294;Lennard Hartjes;;16;0;korte naam
 gekoppeld;EXC;Holla;K;1.00;0;0.7;678524;Tijmen Holla;;0;0;korte naam
 gekoppeld;EXC;Jahanbakhsh;A;1.75;5;0.1;165210;Alireza Jahanbakhsh;ja;5;0;korte naam
-gekoppeld;EXC;Janssen;V;1.25;26;4.1;463214;Simon Janssen;;29;-3;korte naam
+gekoppeld;EXC;Janssen;V;1.25;26;4.1;463214;Simon Janssen;;26;0;korte naam
 gekoppeld;EXC;Meissen;V;1.50;27;1.0;511268;Rick Meissen;;27;0;korte naam
 gekoppeld;EXC;Naujoks;M;1.75;22;7.0;494959;Noah Naujoks;;22;0;korte naam
 gekoppeld;EXC;Plug;V;1.50;14;0.9;634249;Jan Plug;;14;0;korte naam
 gekoppeld;EXC;Silva Timas;M;1.50;17;0.1;579076;Ilano Silva Timas;;17;0;korte naam
-gekoppeld;EXC;Sliti;A;1.50;36;2.0;576736;Aymen Sliti;ja;44;-8;korte naam
+gekoppeld;EXC;Sliti;A;1.50;36;2.0;576736;Aymen Sliti;ja;36;0;korte naam
 gekoppeld;EXC;Sulzbacher;M;1.25;3;0.1;513209;Valentin Sulzbacher;;3;0;korte naam
-gekoppeld;EXC;Thorsteinsson;A;1.50;9;0.0;543467;Ágúst Thorsteinsson;ja;14;-5;korte naam
+gekoppeld;EXC;Thorsteinsson;A;1.50;9;0.0;543467;Ágúst Thorsteinsson;ja;11;-2;korte naam
 gekoppeld;EXC;Turay;V;1.25;6;0.1;648444;Osman Turay;;6;0;korte naam
 gekoppeld;EXC;Van Gassel;K;1.75;33;23.1;175948;Stijn van Gassel;;33;0;korte naam
 gekoppeld;EXC;Van Vianen;M;1.25;6;0.1;554179;Daniël van Vianen;;9;-3;korte naam
@@ -161,25 +161,25 @@ gekoppeld;EXC;Widell;V;1.50;40;11.8;508546;Casper Widell;;40;0;korte naam
 gekoppeld;EXC;Yegoian;M;1.75;47;26.0;582592;Irakli Yegoian;;55;-8;korte naam
 gekoppeld;FEY;Beelen;V;1.75;0;0.0;547590;Thomas Beelen;;0;0;korte naam
 gekoppeld;FEY;Berger;K;1.25;0;0.0;585931;Mannou Berger;;0;0;korte naam
-gekoppeld;FEY;Borges;A;2.00;1;0.0;465634;Gonçalo Borges;ja;4;-3;korte naam
+gekoppeld;FEY;Borges;A;2.00;1;0.0;465634;Gonçalo Borges;ja;3;-2;korte naam
 gekoppeld;FEY;Bos;V;3.25;0;0.1;465797;Jordan Bos;;0;0;achternaam
 gekoppeld;FEY;Bossin;K;1.25;0;0.0;212583;Liam Bossin;;0;0;korte naam
 gekoppeld;FEY;Carrillo;A;1.50;0;0.0;560653;Stephano Carrillo;;0;0;korte naam
-gekoppeld;FEY;Deijl;V;2.25;9;0.1;208748;Mats Deijl;;12;-3;korte naam
+gekoppeld;FEY;Deijl;V;2.25;9;0.1;208748;Mats Deijl;;9;0;korte naam
 gekoppeld;FEY;Delianidis;A;1.25;0;0.0;655494;Theodoros Delianidis;;0;0;korte naam
-gekoppeld;FEY;Diarra;A;2.00;32;0.1;648777;Gaoussou Diarra;ja;37;-5;korte naam
+gekoppeld;FEY;Diarra;A;2.00;32;0.1;648777;Gaoussou Diarra;ja;32;0;korte naam
 gekoppeld;FEY;Ernst;K;3.00;48;0.4;513429;Tjark Ernst;;48;0;korte naam
 gekoppeld;FEY;Ferri;A;2.50;67;12.8;547218;Nacho Ferri;;71;-4;korte naam
 gekoppeld;FEY;Hadj Moussa;A;3.00;62;8.2;581136;Anis Hadj Moussa;ja;62;0;korte naam
 gekoppeld;FEY;Kastenmeier;K;2.00;0;0.1;241270;Florian Kastenmeier;;0;0;korte naam
 gekoppeld;FEY;Kraaijeveld;M;1.75;15;0.0;582587;Thijs Kraaijeveld;;15;0;korte naam
-gekoppeld;FEY;López;V;2.25;25;0.0;484406;Javi López;;28;-3;korte naam
+gekoppeld;FEY;López;V;2.25;25;0.0;484406;Javi López;;25;0;korte naam
 gekoppeld;FEY;Moder;M;2.00;1;0.0;243505;Jakub Moder;;1;0;korte naam
 gekoppeld;FEY;Mármol;V;2.50;41;0.5;465677;Mika Mármol;;49;-8;korte naam
 gekoppeld;FEY;Nelson;A;2.50;3;0.0;200641;Reiss Nelson;ja;3;0;korte naam
 gekoppeld;FEY;Nieuwkoop;V;2.00;0;0.0;202072;Bart Nieuwkoop;;0;0;korte naam
 gekoppeld;FEY;Read;V;2.75;67;6.5;573121;Givairo Read;;79;-12;korte naam
-gekoppeld;FEY;Schaken;A;1.75;11;0.0;687190;Jerayno Schaken;ja;14;-3;korte naam
+gekoppeld;FEY;Schaken;A;1.75;11;0.0;687190;Jerayno Schaken;ja;11;0;korte naam
 gekoppeld;FEY;Smal;V;2.00;0;0.0;231652;Gijs Smal;;0;0;korte naam
 gekoppeld;FEY;St. Juste;V;2.00;32;0.2;202911;Jeremiah St. Juste;;32;0;korte naam
 gekoppeld;FEY;Steijn;M;3.00;34;0.6;460855;Sem Steijn;;38;-4;korte naam
@@ -188,44 +188,44 @@ gekoppeld;FEY;Valente;M;2.75;64;12.3;538779;Luciano Valente;;71;-7;korte naam
 gekoppeld;FEY;Van Persie;A;2.00;14;0.7;615392;Shaqueel van Persie;;14;0;korte naam
 gekoppeld;FEY;Van den Elshout;M;1.75;13;0.0;648689;Tobias van den Elshout;;13;0;korte naam
 gekoppeld;FEY;Vanhoutte;M;1.75;19;0.0;453106;Charles Vanhoutte;;19;0;korte naam
-gekoppeld;FEY;Watanabe;V;2.75;26;0.2;458185;Tsuyoshi Watanabe;;33;-7;korte naam
+gekoppeld;FEY;Watanabe;V;2.75;26;0.2;458185;Tsuyoshi Watanabe;;30;-4;korte naam
 gekoppeld;FEY;Wessels;V;1.50;6;0.0;669858;Tijme Wessels;;6;0;korte naam
 gekoppeld;FEY;Zechiël;M;2.00;71;55.3;597036;Gjivai Zechiël;;71;0;korte naam
-gekoppeld;FEY;Zinhagel;A;1.50;12;0.0;650641;Jivayno Zinhagel;ja;14;-2;korte naam
+gekoppeld;FEY;Zinhagel;A;1.50;12;0.0;650641;Jivayno Zinhagel;ja;12;0;korte naam
 gekoppeld;FOR;'t Zand;M;1.50;29;0.4;574369;Shiloh 't Zand;;29;0;korte naam
 gekoppeld;FOR;Bayram;K;1.00;0;0.3;656329;Ramazan Bayram;;0;0;korte naam
 gekoppeld;FOR;Branderhorst;K;1.75;41;18.2;93687;Mattijs Branderhorst;;41;0;korte naam
 gekoppeld;FOR;Brittijn;M;1.50;36;1.6;546518;Philip Brittijn;;36;0;korte naam
 gekoppeld;FOR;Büyükhan;M;1.25;1;0.0;740019;Ganni Buyukhan;;1;0;korte naam
 gekoppeld;FOR;Dahlhaus;V;1.50;31;2.4;475560;Jasper Dahlhaus;;35;-4;korte naam
-gekoppeld;FOR;De Groot;M;1.25;18;0.1;546734;Nick de Groot;ja;33;-15;korte naam
+gekoppeld;FOR;De Groot;M;1.25;18;0.1;546734;Nick de Groot;ja;18;0;korte naam
 gekoppeld;FOR;Descotte;A;1.75;56;3.1;499036;Anthony Descotte;;56;0;korte naam
 gekoppeld;FOR;Gbemou;M;1.00;7;0.4;703215;Moussa Gbemou;;7;0;korte naam
-gekoppeld;FOR;Guth;V;1.75;35;1.5;434384;Rodrigo Guth;;38;-3;korte naam
+gekoppeld;FOR;Guth;V;1.75;35;1.5;434384;Rodrigo Guth;;35;0;korte naam
 gekoppeld;FOR;Hubner;V;1.50;26;1.7;504750;Justin Hubner;;26;0;korte naam
 gekoppeld;FOR;Ihattaren;M;2.00;59;50.7;441301;Mohamed Ihattaren;;63;-4;korte naam
 gekoppeld;FOR;Koopmans;K;1.50;10;1.3;88276;Luuk Koopmans;;9;1;korte naam
 gekoppeld;FOR;Michut;M;1.50;29;0.5;493349;Édouard Michut;;29;0;korte naam
 gekoppeld;FOR;Márquez;V;1.75;11;0.4;244287;Iván Márquez;;11;0;korte naam
 gekoppeld;FOR;Oukili;M;1.50;11;0.1;476616;Yassin Oukili;;11;0;korte naam
-gekoppeld;FOR;Peterson;A;1.75;15;0.2;109014;Kristoffer Peterson;ja;16;-1;korte naam
+gekoppeld;FOR;Peterson;A;1.75;15;0.2;109014;Kristoffer Peterson;ja;15;0;korte naam
 gekoppeld;FOR;Pinto;V;1.75;33;4.4;52980;Ivo Pinto;;33;0;korte naam
 gekoppeld;FOR;Reitmaier;K;1.25;0;0.0;620072;Kaylen Reitmaier;;0;0;korte naam
 gekoppeld;FOR;Romeny;A;1.50;8;0.6;443609;Ole Romeny;;8;0;korte naam
 gekoppeld;FOR;Simons;M;1.25;7;0.1;571329;Sven Simons;;7;0;korte naam
-gekoppeld;FOR;Sinkgraven;V;1.50;9;0.0;167432;Daley Sinkgraven;;15;-6;korte naam
+gekoppeld;FOR;Sinkgraven;V;1.50;9;0.0;167432;Daley Sinkgraven;;9;0;korte naam
 gekoppeld;FOR;Stockbrink;A;1.00;0;0.0;750137;David Stockbrink;ja;0;0;korte naam
 gekoppeld;FOR;Van Burgsteden;V;1.25;0;0.0;748279;Kevin van Burgsteden;;0;0;korte naam
 gekoppeld;FOR;Van Ottele;V;1.50;29;1.0;441297;Syb van Ottele;;29;0;korte naam
-gekoppeld;FOR;Wylin;V;1.25;14;0.9;554214;Siebe Wylin;;23;-9;korte naam
+gekoppeld;FOR;Wylin;V;1.25;14;0.9;554214;Siebe Wylin;;14;0;korte naam
 gekoppeld;FOR;Zeefuik;A;1.75;27;2.3;537472;Lequincio Zeefuik;;29;-2;korte naam
 gekoppeld;GAE;Baeten;A;1.50;11;0.1;248885;Thibo Baeten;;13;-2;korte naam
 gekoppeld;GAE;Boakye;A;1.00;0;0.3;689065;Ofosu Boakye;;0;0;korte naam
 gekoppeld;GAE;Cillessen;K;1.50;8;2.9;72162;Jasper Cillessen;;8;0;korte naam
-gekoppeld;GAE;Dirksen;V;1.50;19;1.4;492770;Julius Dirksen;;22;-3;korte naam
+gekoppeld;GAE;Dirksen;V;1.50;19;1.4;492770;Julius Dirksen;;19;0;korte naam
 gekoppeld;GAE;Edvardsen;A;2.00;39;1.3;477408;Victor Edvardsen;;43;-4;korte naam
 gekoppeld;GAE;Flataker;A;1.75;18;0.0;554831;Erik Flataker;;18;0;korte naam
-gekoppeld;GAE;Galvez;V;1.50;11;0.2;533713;Tomas Galvez;;17;-6;korte naam
+gekoppeld;GAE;Galvez;V;1.50;11;0.2;533713;Tomas Galvez;;11;0;korte naam
 gekoppeld;GAE;Haug;K;1.50;15;3.9;198242;Kjetil Haug;;15;0;korte naam
 gekoppeld;GAE;Hulleman;K;1.00;0;0.0;730497;Thomas Hulleman;;0;0;korte naam
 gekoppeld;GAE;James;V;1.75;19;5.9;491278;Dean James;;19;0;korte naam
@@ -235,24 +235,24 @@ gekoppeld;GAE;Linthorst;M;1.50;25;1.1;449414;Evert Linthorst;;25;0;korte naam
 gekoppeld;GAE;Margaret;A;1.50;4;0.1;475357;Richonell Margaret;ja;4;0;korte naam
 gekoppeld;GAE;Marsman;K;1.50;0;0.3;86822;Nick Marsman;;0;0;korte naam
 gekoppeld;GAE;Meulensteen;M;1.75;30;4.2;246074;Melle Meulensteen;;33;-3;korte naam
-gekoppeld;GAE;Nauber;V;1.75;3;0.4;211559;Gerrit Nauber;;6;-3;korte naam
+gekoppeld;GAE;Nauber;V;1.75;3;0.4;211559;Gerrit Nauber;;3;0;korte naam
 gekoppeld;GAE;Saathof;V;1.00;0;0.2;588736;Pim Saathof;;0;0;korte naam
 gekoppeld;GAE;Salah Rahmouni;M;1.25;10;0.1;699925;Yassir Salah Rahmouni;;10;0;korte naam
 gekoppeld;GAE;Sampsted;V;1.75;24;4.4;228653;Alfons Sampsted;;24;0;korte naam
 gekoppeld;GAE;Sigurdarson;A;1.75;43;0.7;491792;Stefán Sigurdarson;;43;0;korte naam
-gekoppeld;GAE;Sivertsen;A;1.25;15;0.1;505422;Oskar Sivertsen;ja;19;-4;korte naam
-gekoppeld;GAE;Suray;A;2.25;43;2.3;422185;Mathis Suray;ja;53;-10;korte naam
+gekoppeld;GAE;Sivertsen;A;1.25;15;0.1;505422;Oskar Sivertsen;ja;17;-2;korte naam
+gekoppeld;GAE;Suray;A;2.25;43;2.3;422185;Mathis Suray;ja;43;0;korte naam
 gekoppeld;GAE;Tengstedt;A;1.75;72;54.5;486465;Søren Tengstedt;ja;72;0;korte naam
 gekoppeld;GAE;Tijman;A;1.00;0;0.1;722367;Dani Tijman;ja;0;0;korte naam
-gekoppeld;GAE;Van Zwam;V;1.50;10;0.1;538072;Giovanni van Zwam;;19;-9;korte naam
+gekoppeld;GAE;Van Zwam;V;1.50;10;0.1;538072;Giovanni van Zwam;;10;0;korte naam
 gekoppeld;GAE;Verdoni;K;1.00;0;0.2;566401;Nando Verdoni;;0;0;korte naam
 gekoppeld;GAE;Waayers;V;1.25;0;0.0;615380;Eus Waayers;;0;0;korte naam
 gekoppeld;GAE;Weijenberg;M;1.25;3;0.0;588737;Robbin Weijenberg;;3;0;korte naam
 gekoppeld;GRO;Blokzijl;V;2.00;23;9.4;538777;Thijmen Blokzijl;;27;-4;korte naam
 gekoppeld;GRO;Boevink;K;1.25;0;0.0;232566;Pelle Boevink;;0;0;korte naam
-gekoppeld;GRO;Brandis;V;1.75;4;0.0;658130;Nikolas Brandis;;10;-6;korte naam
+gekoppeld;GRO;Brandis;V;1.75;4;0.0;658130;Nikolas Brandis;;4;0;korte naam
 gekoppeld;GRO;Clement;M;1.75;22;1.1;209604;Pelle Clement;;22;0;korte naam
-gekoppeld;GRO;Csinger;V;1.75;10;0.3;485123;Márk Csinger;;16;-6;korte naam
+gekoppeld;GRO;Csinger;V;1.75;10;0.3;485123;Márk Csinger;;10;0;korte naam
 gekoppeld;GRO;De Jonge;M;1.75;13;0.2;538778;Tika de Jonge;;19;-6;korte naam
 gekoppeld;GRO;Dillema;M;1.00;0;0.0;703855;Jismerai Dillema;;0;0;korte naam
 gekoppeld;GRO;Eggens;A;1.25;17;0.0;644574;Nils Eggens;;17;0;korte naam
@@ -266,14 +266,14 @@ gekoppeld;GRO;Mercera;V;1.50;3;0.1;639577;Tyrique Mercera;;3;0;korte naam
 gekoppeld;GRO;Metu;A;1.25;6;0.0;727095;Ryan Metu;ja;6;0;korte naam
 gekoppeld;GRO;Mosselaar;V;1.25;6;0.0;742188;Jesper Mosselaar;;6;0;korte naam
 gekoppeld;GRO;Nordin;M;1.50;3;0.0;673549;Alvin Nordin;;3;0;korte naam
-gekoppeld;GRO;Ondrejka;A;1.75;23;0.1;506214;Jacob Ondrejka;ja;28;-5;korte naam
-gekoppeld;GRO;Prins;V;1.75;10;0.7;633744;Wouter Prins;;22;-12;korte naam
-gekoppeld;GRO;Rente;V;2.25;35;10.7;428920;Marco Rente;;38;-3;korte naam
+gekoppeld;GRO;Ondrejka;A;1.75;23;0.1;506214;Jacob Ondrejka;ja;23;0;korte naam
+gekoppeld;GRO;Prins;V;1.75;10;0.7;633744;Wouter Prins;;10;0;korte naam
+gekoppeld;GRO;Rente;V;2.25;35;10.7;428920;Marco Rente;;35;0;korte naam
 gekoppeld;GRO;Schreuders;M;1.75;24;0.8;601181;Jorg Schreuders;;33;-9;korte naam
 gekoppeld;GRO;Stubljar;K;1.25;0;0.1;581593;Lovro Stubljar;;0;0;korte naam
 gekoppeld;GRO;Vaessen;K;2.25;25;7.2;216139;Etienne Vaessen;;23;2;korte naam
 gekoppeld;GRO;Van Bergen;A;2.25;75;22.3;597363;Thom van Bergen;;79;-4;korte naam
-gekoppeld;GRO;Van der Laan;V;1.00;7;0.3;649808;Elvis van der Laan;;13;-6;korte naam
+gekoppeld;GRO;Van der Laan;V;1.00;7;0.3;649808;Elvis van der Laan;;7;0;korte naam
 gekoppeld;GRO;Van der Werff;M;1.75;32;6.5;659908;David van der Werff;;32;0;korte naam
 gekoppeld;GRO;Willumsson;A;1.75;69;31.9;434030;Brynjólfur Willumsson;;69;0;korte naam
 gekoppeld;GRO;Zawada;A;1.50;6;0.1;192382;Oskar Zawada;;8;-2;korte naam
@@ -281,9 +281,9 @@ gekoppeld;HEE;Bladi;V;1.50;6;0.1;609641;Darling Bladi;;6;0;korte naam
 gekoppeld;HEE;Bouziane;M;1.00;3;0.0;669179;Anass Bouziane;;0;3;korte naam
 gekoppeld;HEE;Braude;V;1.75;54;21.0;554837;Oliver Braude;;54;0;korte naam
 gekoppeld;HEE;Courtens;M;1.25;36;1.2;560108;Nolhan Courtens;;36;0;korte naam
-gekoppeld;HEE;Egbring;V;1.25;9;0.1;629311;Mats Egbring;;15;-6;korte naam
-gekoppeld;HEE;Farji;A;1.75;16;0.0;549738;Marko Farji;ja;18;-2;korte naam
-gekoppeld;HEE;Hilgers;V;1.75;6;0.0;511168;Mees Hilgers;;12;-6;korte naam
+gekoppeld;HEE;Egbring;V;1.25;9;0.1;629311;Mats Egbring;;9;0;korte naam
+gekoppeld;HEE;Farji;A;1.75;16;0.0;549738;Marko Farji;ja;16;0;korte naam
+gekoppeld;HEE;Hilgers;V;1.75;6;0.0;511168;Mees Hilgers;;6;0;korte naam
 gekoppeld;HEE;Kersten;V;1.75;40;2.4;233375;Sam Kersten;;40;0;korte naam
 gekoppeld;HEE;Klaverboer;K;2.00;53;15.7;578503;Bernt Klaverboer;;53;0;korte naam
 gekoppeld;HEE;Kremers;K;1.25;0;0.0;550223;Sten Kremers;;0;0;korte naam
@@ -292,10 +292,10 @@ gekoppeld;HEE;Machine;A;1.75;7;0.1;696404;Lanroy Machine;;7;0;korte naam
 gekoppeld;HEE;Meerveld;M;2.25;70;13.4;490245;Ringo Meerveld;;70;0;korte naam
 gekoppeld;HEE;Noppert;K;1.75;0;0.1;165388;Andries Noppert;;0;0;korte naam
 gekoppeld;HEE;Oyen;M;1.50;43;0.7;492976;Luca Oyen;;43;0;korte naam
-gekoppeld;HEE;Petrov;V;1.50;20;0.1;535089;Hristiyan Petrov;;32;-12;korte naam
+gekoppeld;HEE;Petrov;V;1.50;20;0.1;535089;Hristiyan Petrov;;20;0;korte naam
 gekoppeld;HEE;Proper;M;1.75;19;0.3;441300;Dirk Proper;;19;0;korte naam
 gekoppeld;HEE;Rijssel;A;1.00;0;0.2;591233;Jermaine Rijssel;ja;0;0;korte naam
-gekoppeld;HEE;Rivera;A;1.75;39;0.5;501599;Maxence Rivera;ja;46;-7;korte naam
+gekoppeld;HEE;Rivera;A;1.75;39;0.5;501599;Maxence Rivera;ja;39;0;korte naam
 gekoppeld;HEE;Schaken;A;1.25;0;0.0;722005;Kirayno Schaken;ja;0;0;korte naam
 gekoppeld;HEE;Scholten;V;1.25;0;0.0;748353;Jimte Scholten;;0;0;korte naam
 gekoppeld;HEE;Schreuder;K;1.00;0;0.0;703186;Timo Schreuder;;0;0;korte naam
@@ -305,48 +305,48 @@ gekoppeld;HEE;Uldrikis;A;1.75;10;0.0;219177;Roberts Uldrikis;;12;-2;korte naam
 gekoppeld;HEE;Vente;A;2.00;45;2.1;222699;Dylan Vente;;49;-4;korte naam
 gekoppeld;HEE;Willemsen;V;1.75;49;2.8;546517;Maas Willemsen;;49;0;korte naam
 gekoppeld;HEE;Zagaritis;V;2.00;30;4.9;487709;Vasilios Zagaritis;;30;0;korte naam
-gekoppeld;NEC;Bakker;V;2.00;5;1.1;247957;Mitchel Bakker;;14;-9;korte naam
-gekoppeld;NEC;Bischoff;A;2.00;14;0.2;635361;Clement Bischoff;ja;17;-3;korte naam
-gekoppeld;NEC;Brás;V;1.75;3;0.0;503593;Gabriel Brás;;9;-6;achternaam
+gekoppeld;NEC;Bakker;V;2.00;5;1.1;247957;Mitchel Bakker;;5;0;korte naam
+gekoppeld;NEC;Bischoff;A;2.00;14;0.2;635361;Clement Bischoff;ja;14;0;korte naam
+gekoppeld;NEC;Brás;V;1.75;3;0.0;503593;Gabriel Brás;;3;0;achternaam
 gekoppeld;NEC;Chery;M;2.75;38;53.2;55882;Tjaronn Chery;;50;-12;korte naam
 gekoppeld;NEC;Crettaz;K;2.25;12;2.9;490731;Gonzalo Crettaz;;12;0;korte naam
 gekoppeld;NEC;De Laat;M;1.25;0;0.0;703749;Sam de Laat;;0;0;korte naam
 gekoppeld;NEC;Entius;K;1.00;0;0.0;593016;Freek Entius;;0;0;korte naam
-gekoppeld;NEC;Fonville;V;2.00;16;1.9;568125;Deveron Fonville;;19;-3;korte naam
+gekoppeld;NEC;Fonville;V;2.00;16;1.9;568125;Deveron Fonville;;16;0;korte naam
 gekoppeld;NEC;Geiger;M;1.75;6;0.0;218358;Dennis Geiger;;6;0;korte naam
 gekoppeld;NEC;Geneste;K;1.25;0;0.0;624891;Joep Geneste;;0;0;korte naam
 gekoppeld;NEC;Hansen-Aarøen;M;1.50;-2;0.0;489855;Isak Hansen-Aarøen;;-2;0;korte naam
-gekoppeld;NEC;Kabar;V;1.75;0;0.0;569009;Almugera Kabar;;3;-3;korte naam
-gekoppeld;NEC;Kaplan;V;2.00;3;0.3;497857;Ahmetcan Kaplan;;6;-3;korte naam
-gekoppeld;NEC;Kers;A;1.00;20;0.2;623206;Kevin Kers;ja;24;-4;korte naam
+gekoppeld;NEC;Kabar;V;1.75;0;0.0;569009;Almugera Kabar;;0;0;korte naam
+gekoppeld;NEC;Kaplan;V;2.00;3;0.3;497857;Ahmetcan Kaplan;;3;0;korte naam
+gekoppeld;NEC;Kers;A;1.00;20;0.2;623206;Kevin Kers;ja;20;0;korte naam
 gekoppeld;NEC;Lebreton;M;2.25;24;3.8;552034;Noé Lebreton;;27;-3;korte naam
 gekoppeld;NEC;Linssen;A;2.50;16;2.5;55543;Bryan Linssen;;16;0;korte naam
 gekoppeld;NEC;Monteiro;M;1.75;11;0.1;217119;Jamiro Monteiro;;11;0;korte naam
-gekoppeld;NEC;Mor;A;2.25;8;0.0;220046;Emre Mor;ja;9;-1;korte naam
+gekoppeld;NEC;Mor;A;2.25;8;0.0;220046;Emre Mor;ja;8;0;korte naam
 gekoppeld;NEC;Moslih;V;1.00;0;0.0;705927;Yassin Moslih;;0;0;korte naam
 gekoppeld;NEC;Nejašmic;M;1.75;21;0.7;458683;Darko Nejasmic;;24;-3;korte naam
-gekoppeld;NEC;Nuytinck;V;1.75;8;0.1;76623;Bram Nuytinck;;14;-6;korte naam
+gekoppeld;NEC;Nuytinck;V;1.75;8;0.1;76623;Bram Nuytinck;;8;0;korte naam
 gekoppeld;NEC;Polster;K;1.75;3;0.0;488025;Nikolas Polster;;3;0;korte naam
-gekoppeld;NEC;Sandler;V;2.00;1;0.3;230428;Philippe Sandler;;7;-6;korte naam
-gekoppeld;NEC;Schuurs;V;2.00;36;9.6;223203;Perr Schuurs;;45;-9;korte naam
+gekoppeld;NEC;Sandler;V;2.00;1;0.3;230428;Philippe Sandler;;1;0;korte naam
+gekoppeld;NEC;Schuurs;V;2.00;36;9.6;223203;Perr Schuurs;;36;0;korte naam
 gekoppeld;NEC;Sierhuis;A;2.00;17;1.2;240860;Kaj Sierhuis;;19;-2;korte naam
-gekoppeld;NEC;Storm;V;1.75;8;0.4;565011;Tobias Storm;;17;-9;korte naam
-gekoppeld;NEC;Tadic;A;2.50;23;1.7;62399;Dusan Tadić;ja;28;-5;korte naam
+gekoppeld;NEC;Storm;V;1.75;8;0.4;565011;Tobias Storm;;8;0;korte naam
+gekoppeld;NEC;Tadic;A;2.50;23;1.7;62399;Dusan Tadić;ja;23;0;korte naam
 gekoppeld;NEC;Tahaui;M;1.75;26;1.0;664261;Adam Tahaui;;26;0;korte naam
 gekoppeld;NEC;Thomas;A;1.75;-1;0.0;638556;Ayodele Thomas;ja;-1;0;korte naam
 gekoppeld;NEC;Van de Wiel;M;1.00;0;0.0;711438;Merijn van de Wiel;;0;0;korte naam
 gekoppeld;NEC;Willumsson;M;2.00;17;0.1;422078;Willum Willumsson;;17;0;korte naam
-gekoppeld;PEC;Aertssen;V;1.50;15;1.3;512115;Olivier Aertssen;;18;-3;korte naam
-gekoppeld;PEC;Bürger;V;1.50;14;0.0;589895;Jan Bürger;;26;-12;korte naam
-gekoppeld;PEC;Cissoko;A;1.75;18;0.4;544005;Ibrahim Cissoko;ja;23;-5;korte naam
+gekoppeld;PEC;Aertssen;V;1.50;15;1.3;512115;Olivier Aertssen;;15;0;korte naam
+gekoppeld;PEC;Bürger;V;1.50;14;0.0;589895;Jan Bürger;;14;0;korte naam
+gekoppeld;PEC;Cissoko;A;1.75;18;0.4;544005;Ibrahim Cissoko;ja;18;0;korte naam
 gekoppeld;PEC;De Graaff;K;1.75;0;0.7;551220;Tom De Graaff;;0;0;korte naam
 gekoppeld;PEC;Fichtinger;M;1.50;4;0.1;625317;Nick Fichtinger;;4;0;korte naam
 gekoppeld;PEC;Floranus;V;1.75;-13;0.8;204641;Sherel Floranus;;-13;0;korte naam
 gekoppeld;PEC;Graves;V;1.50;24;0.9;446023;Simon Graves;;24;0;korte naam
 gekoppeld;PEC;Kostons;A;2.25;19;2.0;233378;Koen Kostons;;21;-2;korte naam
 gekoppeld;PEC;Krastev;M;2.00;0;0.0;455784;Filip Krastev;;0;0;korte naam
-gekoppeld;PEC;Mbayo;A;1.50;41;2.2;470845;Dylan Mbayo;ja;54;-13;korte naam
-gekoppeld;PEC;Namli;A;2.00;11;0.6;202127;Younes Namli;ja;13;-2;korte naam
+gekoppeld;PEC;Mbayo;A;1.50;41;2.2;470845;Dylan Mbayo;ja;43;-2;korte naam
+gekoppeld;PEC;Namli;A;2.00;11;0.6;202127;Younes Namli;ja;11;0;korte naam
 gekoppeld;PEC;Oosting;M;2.00;37;6.2;247958;Thijs Oosting;;37;0;korte naam
 gekoppeld;PEC;Pereira da Gama;M;1.25;0;0.2;681499;Jadiel Pereira da Gama;;0;0;korte naam
 gekoppeld;PEC;Rahajaän;M;1.00;0;0.6;636862;Givaro Rahajaän;;0;0;korte naam
@@ -354,29 +354,29 @@ gekoppeld;PEC;Reiziger;M;1.25;1;0.3;660647;Gabriel Reiziger;;1;0;korte naam
 gekoppeld;PEC;Ruward;V;1.25;0;0.0;646060;Dylan Ruward;;0;0;korte naam
 gekoppeld;PEC;Schendelaar;K;1.75;29;16.4;219250;Jasper Schendelaar;;29;0;korte naam
 gekoppeld;PEC;Sommer;M;1.50;9;0.2;513594;Tobias Sommer;;9;0;korte naam
-gekoppeld;PEC;Sørensen;A;1.75;18;0.4;240795;Elias Sørensen;ja;22;-4;korte naam
+gekoppeld;PEC;Sørensen;A;1.75;18;0.4;240795;Elias Sørensen;ja;18;0;korte naam
 gekoppeld;PEC;Thomas;M;1.50;12;0.7;173827;Ryan Thomas;;12;0;korte naam
 gekoppeld;PEC;Van Hooijdonk;A;2.00;26;0.9;459655;Sydney van Hooijdonk;;26;0;korte naam
-gekoppeld;PEC;Van der Haar;V;1.50;25;2.5;565814;Damian van der Haar;;37;-12;korte naam
+gekoppeld;PEC;Van der Haar;V;1.50;25;2.5;565814;Damian van der Haar;;25;0;korte naam
 gekoppeld;PEC;Van der Wal;M;1.25;2;0.1;722747;Gilles van der Wal;;2;0;korte naam
 gekoppeld;PEC;Velanas;M;1.75;4;0.3;204650;Odysseus Velanas;;4;0;korte naam
-gekoppeld;PEC;Velthuis;V;1.25;19;0.8;492630;Tijs Velthuis;;28;-9;korte naam
+gekoppeld;PEC;Velthuis;V;1.25;19;0.8;492630;Tijs Velthuis;;19;0;korte naam
 gekoppeld;PEC;Verduin;K;1.00;0;1.5;543310;Duke Verduin;;0;0;korte naam
 gekoppeld;PEC;Viergever;V;1.75;31;21.8;59836;Nick Viergever;;31;0;korte naam
-gekoppeld;PSV;Bajraktarevic;A;2.25;38;0.1;549127;Esmir Bajraktarevic;ja;48;-10;korte naam
-gekoppeld;PSV;Bouhamdi;A;1.75;17;0.0;650593;Amir Bouhamdi;ja;19;-2;korte naam
+gekoppeld;PSV;Bajraktarevic;A;2.25;38;0.1;549127;Esmir Bajraktarevic;ja;40;-2;korte naam
+gekoppeld;PSV;Bouhamdi;A;1.75;17;0.0;650593;Amir Bouhamdi;ja;17;0;korte naam
 gekoppeld;PSV;Bro Hansen;A;2.00;1;0.0;685552;Mikkel Hansen;;1;0;korte naam
 gekoppeld;PSV;Cornecion;M;1.50;15;0.0;650596;Shuryjano Cornecion;;15;0;korte naam
-gekoppeld;PSV;Dest;V;3.25;63;8.8;250676;Sergiño Dest;;70;-7;korte naam
+gekoppeld;PSV;Dest;V;3.25;63;8.8;250676;Sergiño Dest;;67;-4;korte naam
 gekoppeld;PSV;Fernandez;M;1.75;24;0.1;651260;Noah Fernandez;;24;0;korte naam
-gekoppeld;PSV;Flamingo;V;3.00;32;0.4;510162;Ryan Flamingo;;38;-6;korte naam
-gekoppeld;PSV;Gasiorowski;V;3.00;18;0.0;554683;Yarek Gasiorowski;;24;-6;korte naam
-gekoppeld;PSV;Geertruida;V;3.00;34;0.4;247955;Lutsharel Geertruida;;40;-6;korte naam
-gekoppeld;PSV;Kostic;V;3.00;20;0.2;104215;Filip Kostić;;30;-10;korte naam
+gekoppeld;PSV;Flamingo;V;3.00;32;0.4;510162;Ryan Flamingo;;32;0;korte naam
+gekoppeld;PSV;Gasiorowski;V;3.00;18;0.0;554683;Yarek Gasiorowski;;18;0;korte naam
+gekoppeld;PSV;Geertruida;V;3.00;34;0.4;247955;Lutsharel Geertruida;;37;-3;korte naam
+gekoppeld;PSV;Kostic;V;3.00;20;0.2;104215;Filip Kostić;;24;-4;korte naam
 gekoppeld;PSV;Kovár;K;3.00;43;0.6;446189;Matej Kovar;;43;0;korte naam
 gekoppeld;PSV;Lammers;A;2.50;0;0.0;215145;Sam Lammers;;3;-3;korte naam
 gekoppeld;PSV;Man;A;3.00;8;0.0;235905;Dennis Man;ja;8;0;korte naam
-gekoppeld;PSV;Mauro Júnior;V;3.00;60;2.1;429171;Mauro Júnior;;63;-3;volledige naam
+gekoppeld;PSV;Mauro Júnior;V;3.00;60;2.1;429171;Mauro Júnior;;60;0;volledige naam
 gekoppeld;PSV;Merién;V;1.00;0;0.0;636864;Fabian Merién;;0;0;korte naam
 gekoppeld;PSV;Mijnans;M;3.75;95;27.2;463414;Sven Mijnans;;96;-1;korte naam
 gekoppeld;PSV;Nagalo;V;1.75;0;0.0;534223;Adamo Nagalo;;0;0;korte naam
@@ -385,15 +385,15 @@ gekoppeld;PSV;Obispo;V;2.50;30;0.2;240244;Armando Obispo;;34;-4;korte naam
 gekoppeld;PSV;Olij;K;2.00;0;0.0;167073;Nick Olij;;0;0;korte naam
 gekoppeld;PSV;Ouaissa;A;2.75;0;0.0;588352;Sami Ouaissa;ja;0;0;korte naam
 gekoppeld;PSV;Pepi;A;3.75;49;2.8;439742;Ricardo Pepi;;51;-2;korte naam
-gekoppeld;PSV;Perišic;A;3.75;38;1.2;45034;Ivan Perisic;ja;47;-9;korte naam
+gekoppeld;PSV;Perišic;A;3.75;38;1.2;45034;Ivan Perisic;ja;40;-2;korte naam
 gekoppeld;PSV;Pléa;A;2.50;3;0.0;108168;Alassane Pléa;;3;0;korte naam
 gekoppeld;PSV;Sano;M;2.50;41;0.5;568331;Kodai Sano;;41;0;korte naam
 gekoppeld;PSV;Santos;M;2.00;23;0.0;630312;Ayoni Santos;;30;-7;korte naam
 gekoppeld;PSV;Schouten;M;2.50;0;0.1;230152;Jerdy Schouten;;0;0;korte naam
-gekoppeld;PSV;Sildillia;V;2.50;10;0.0;501441;Kiliann Sildillia;;13;-3;korte naam
+gekoppeld;PSV;Sildillia;V;2.50;10;0.0;501441;Kiliann Sildillia;;10;0;korte naam
 gekoppeld;PSV;Smolenaars;K;1.00;0;0.0;583584;Tijn Smolenaars;;0;0;korte naam
 gekoppeld;PSV;Til;M;4.00;85;45.8;231765;Guus Til;;91;-6;korte naam
-gekoppeld;PSV;Van Bommel;A;3.25;58;8.7;577717;Ruben van Bommel;ja;81;-23;korte naam
+gekoppeld;PSV;Van Bommel;A;3.25;58;8.7;577717;Ruben van Bommel;ja;64;-6;korte naam
 gekoppeld;PSV;Wanner;M;2.75;22;0.2;546410;Paul Wanner;;28;-6;korte naam
 gekoppeld;SPA;Baas;M;1.50;2;0.4;510170;Julian Baas;;2;0;korte naam
 gekoppeld;SPA;Babadi;M;1.75;24;1.8;538157;Isaac Babadi;;24;0;korte naam
@@ -402,7 +402,7 @@ gekoppeld;SPA;Brouwer;K;1.50;11;2.0;120043;Michael Brouwer;;12;-1;korte naam
 gekoppeld;SPA;De Ligt;V;1.00;0;0.5;587115;Max de Ligt;;0;0;korte naam
 gekoppeld;SPA;Giersthove;V;1.00;0;0.0;634247;Djomar Giersthove;;0;0;korte naam
 gekoppeld;SPA;Hatenboer;M;1.75;10;0.1;646066;Cedric Hatenboer;;10;0;korte naam
-gekoppeld;SPA;Ideho;A;1.50;3;0.1;511784;Joel Ideho;ja;4;-1;korte naam
+gekoppeld;SPA;Ideho;A;1.50;3;0.1;511784;Joel Ideho;ja;3;0;korte naam
 gekoppeld;SPA;Kostic;A;1.75;8;0.0;652959;Andrej Kostic;;10;-2;korte naam
 gekoppeld;SPA;Kuiper;K;1.25;0;0.2;515847;Pascal Kuiper;;0;0;korte naam
 gekoppeld;SPA;Kuipers;V;1.75;28;12.2;166377;Bas Kuipers;;28;0;korte naam
@@ -410,34 +410,34 @@ gekoppeld;SPA;Lindhout;K;1.00;0;0.0;728234;Duncan Lindhout;;0;0;korte naam
 gekoppeld;SPA;Martes;V;1.00;20;11.5;672642;Lushendry Martes;;20;0;korte naam
 gekoppeld;SPA;Martins Indi;V;1.75;-3;1.3;85352;Bruno Martins Indi;;-5;2;korte naam
 gekoppeld;SPA;Mito;M;2.00;17;3.1;468815;Shunsuke Mito;;17;0;korte naam
-gekoppeld;SPA;Quintero;V;1.75;11;0.4;498217;Teo Quintero;;23;-12;korte naam
+gekoppeld;SPA;Quintero;V;1.75;11;0.4;498217;Teo Quintero;;11;0;korte naam
 gekoppeld;SPA;Reith;V;1.25;0;0.1;222693;Boyd Reith;;0;0;korte naam
 gekoppeld;SPA;Roaldsøy;M;1.25;4;0.1;489856;Alwande Roaldsøy;;4;0;korte naam
 gekoppeld;SPA;Suur;K;1.00;0;0.0;666742;Rik Suur;;0;0;korte naam
-gekoppeld;SPA;Terho;A;1.25;9;0.1;492260;Casper Terho;ja;11;-2;korte naam
+gekoppeld;SPA;Terho;A;1.25;9;0.1;492260;Casper Terho;ja;9;0;korte naam
 gekoppeld;SPA;Toornstra;M;1.75;27;1.2;79901;Jens Toornstra;;27;0;korte naam
-gekoppeld;SPA;Van Bergen;A;2.00;10;0.5;220600;Mitchell van Bergen;ja;11;-1;korte naam
+gekoppeld;SPA;Van Bergen;A;2.00;10;0.5;220600;Mitchell van Bergen;ja;10;0;korte naam
 gekoppeld;SPA;Van Cruijsen;M;1.75;19;0.8;703696;Robin van Cruijsen;;19;0;korte naam
-gekoppeld;SPA;Verschuren;V;1.50;22;2.5;630606;Nick Verschuren;;25;-3;korte naam
-gekoppeld;SPA;Vianello;A;1.25;3;0.1;643481;Giannino Vianello;ja;6;-3;korte naam
+gekoppeld;SPA;Verschuren;V;1.50;22;2.5;630606;Nick Verschuren;;22;0;korte naam
+gekoppeld;SPA;Vianello;A;1.25;3;0.1;643481;Giannino Vianello;ja;3;0;korte naam
 gekoppeld;SPA;Young;V;1.75;33;24.6;609883;Marvin Young;;37;-4;korte naam
 gekoppeld;SPA;Zonneveld;A;1.75;55;20.4;546601;Milan Zonneveld;;57;-2;korte naam
 gekoppeld;TEL;Ahmed;M;1.25;2;0.1;664539;Isaiah Ahmed;;2;0;korte naam
-gekoppeld;TEL;Alders;V;1.50;3;0.5;593017;Gerald Alders;;12;-9;korte naam
-gekoppeld;TEL;Aning;V;1.25;5;0.0;550225;Prince Aning;;14;-9;korte naam
+gekoppeld;TEL;Alders;V;1.50;3;0.5;593017;Gerald Alders;;3;0;korte naam
+gekoppeld;TEL;Aning;V;1.25;5;0.0;550225;Prince Aning;;5;0;korte naam
 gekoppeld;TEL;Benzzine;V;1.00;0;0.4;664274;Abdelrafie Benzzine;;0;0;korte naam
-gekoppeld;TEL;Brouwer;A;1.75;31;1.4;501776;Patrick Brouwer;ja;46;-15;korte naam
-gekoppeld;TEL;Caschili;M;1.25;7;0.0;498047;Gabi Caschili;ja;11;-4;korte naam
+gekoppeld;TEL;Brouwer;A;1.75;31;1.4;501776;Patrick Brouwer;ja;35;-4;korte naam
+gekoppeld;TEL;Caschili;M;1.25;7;0.0;498047;Gabi Caschili;ja;10;-3;korte naam
 gekoppeld;TEL;Demircan;A;1.50;8;0.0;547098;Emirhan Demircan;ja;8;0;korte naam
-gekoppeld;TEL;Hardeveld;V;2.00;11;6.5;179350;Jeff Hardeveld;;20;-9;korte naam
+gekoppeld;TEL;Hardeveld;V;2.00;11;6.5;179350;Jeff Hardeveld;;11;0;korte naam
 gekoppeld;TEL;Koeman;K;1.75;27;37.3;132100;Ronald Koeman Jr.;;43;-16;deel van naam
 gekoppeld;TEL;Kuster;M;1.50;0;0.1;626619;Harrie Kuster;;0;0;korte naam
-gekoppeld;TEL;Martha;A;1.50;13;0.0;492765;Ar'Jany Martha;ja;16;-3;korte naam
-gekoppeld;TEL;Mendes;A;1.50;9;0.3;546398;Rui Jorge Monteiro Mendes;ja;11;-2;achternaam
+gekoppeld;TEL;Martha;A;1.50;13;0.0;492765;Ar'Jany Martha;ja;13;0;korte naam
+gekoppeld;TEL;Mendes;A;1.50;9;0.3;546398;Rui Jorge Monteiro Mendes;ja;9;0;achternaam
 gekoppeld;TEL;Mulder;K;1.00;0;0.4;650550;Finn Mulder;;0;0;korte naam
 gekoppeld;TEL;Ogidi Nwankwo;V;1.25;0;0.2;466381;Nigel Ogidi Nwankwo;;0;0;korte naam
 gekoppeld;TEL;Olfers;V;1.00;0;0.4;611882;Mano Olfers;;0;0;korte naam
-gekoppeld;TEL;Oudsten;M;1.25;5;0.1;611885;Rojendro Oudsten;ja;20;-15;korte naam
+gekoppeld;TEL;Oudsten;M;1.25;5;0.1;611885;Rojendro Oudsten;ja;5;0;korte naam
 gekoppeld;TEL;Owusu;M;1.25;50;13.7;510779;Tyrone Owusu;;53;-3;korte naam
 gekoppeld;TEL;Peersman;V;1.75;7;1.6;134408;Marvin Peersman;;7;0;korte naam
 gekoppeld;TEL;Reiziger;K;1.25;0;0.2;465180;Daan Reiziger;;0;0;korte naam
@@ -449,7 +449,7 @@ gekoppeld;TEL;Soualhia;V;1.25;38;19.3;607727;Abdelnour Soualhia;;42;-4;korte naa
 gekoppeld;TEL;Thórisson;A;1.50;12;0.1;482550;Nökkvi Thórisson;;18;-6;korte naam
 gekoppeld;TEL;Turay;A;1.25;3;0.0;622034;Fofin Turay;ja;3;0;korte naam
 gekoppeld;TEL;Valk;V;1.50;21;0.4;494962;Sem Valk;;21;0;korte naam
-gekoppeld;TWE;Adelgaard;V;1.50;33;2.4;588756;Aske Adelgaard;;36;-3;korte naam
+gekoppeld;TWE;Adelgaard;V;1.50;33;2.4;588756;Aske Adelgaard;;33;0;korte naam
 gekoppeld;TWE;Bawuah;M;1.50;17;0.0;633740;Jordy Bawuah;;20;-3;korte naam
 gekoppeld;TWE;Besselink;M;1.25;0;0.0;613579;Gijs Besselink;;0;0;korte naam
 gekoppeld;TWE;Bruns;V;1.75;20;0.2;521064;Max Bruns;;20;0;korte naam
@@ -458,34 +458,34 @@ gekoppeld;TWE;Gerritsen;K;1.00;0;0.0;668057;Yannick Gerritsen;;0;0;korte naam
 gekoppeld;TWE;Groenewald;A;1.25;0;0.0;655383;Nigel Groenewald;ja;0;0;korte naam
 gekoppeld;TWE;Hlynsson;M;2.75;13;0.9;511786;Kristian Hlynsson;;13;0;korte naam
 gekoppeld;TWE;Kurowski;V;1.25;3;0.0;616386;Krzysztof Kurowski;;7;-4;korte naam
-gekoppeld;TWE;Lemkin;V;1.75;3;0.0;521880;Stav Lemkin;;6;-3;korte naam
+gekoppeld;TWE;Lemkin;V;1.75;3;0.0;521880;Stav Lemkin;;3;0;korte naam
 gekoppeld;TWE;Meilink;V;1.00;0;0.0;655369;Jip Meilink;;0;0;korte naam
 gekoppeld;TWE;Mesbahi;V;1.00;0;0.0;576740;Juliën Mesbahi;;0;0;korte naam
 gekoppeld;TWE;Nijstad;V;2.00;46;10.7;636868;Ruud Nijstad;;46;0;korte naam
 gekoppeld;TWE;Pasveer;K;1.75;0;0.0;38989;Remko Pasveer;;0;0;korte naam
-gekoppeld;TWE;Pjaca;A;2.00;45;0.3;102228;Marko Pjaca;ja;51;-6;korte naam
+gekoppeld;TWE;Pjaca;A;2.00;45;0.3;102228;Marko Pjaca;ja;45;0;korte naam
 gekoppeld;TWE;Pröpper;V;2.00;53;17.9;109236;Robin Pröpper;;53;0;korte naam
-gekoppeld;TWE;Rosiak;M;1.50;6;0.0;554192;Michal Rosiak;ja;12;-6;korte naam
+gekoppeld;TWE;Rosiak;M;1.50;6;0.0;554192;Michal Rosiak;ja;6;0;korte naam
 gekoppeld;TWE;Rots;A;2.50;41;0.8;511167;Daan Rots;ja;43;-2;achternaam
 gekoppeld;TWE;Taha;M;2.00;46;6.0;546604;Younes Taha;;52;-6;korte naam
 gekoppeld;TWE;Thorvaldsen;A;2.25;16;0.0;597008;Filip Thorvaldsen;ja;16;0;korte naam
 gekoppeld;TWE;Titulaer;V;1.00;0;0.0;721209;Bjorn Titulaer;;0;0;korte naam
 gekoppeld;TWE;Unnerstall;K;2.50;24;1.2;84164;Lars Unnerstall;;24;0;korte naam
-gekoppeld;TWE;Van Rooij;V;2.50;40;10.6;463005;Bart van Rooij;;43;-3;korte naam
+gekoppeld;TWE;Van Rooij;V;2.50;40;10.6;463005;Bart van Rooij;;40;0;korte naam
 gekoppeld;TWE;Van den Belt;M;2.00;35;0.3;462095;Thomas van den Belt;;35;0;korte naam
 gekoppeld;TWE;Vennegoor of Hesselink;A;1.25;24;0.1;647148;Lucas Vennegoor of Hesselink;;24;0;korte naam
 gekoppeld;TWE;Weghorst;A;2.75;71;31.9;120202;Wout Weghorst;;77;-6;korte naam
 gekoppeld;TWE;Weidmann;M;1.75;45;8.1;550822;Daouda Weidmann;;49;-4;korte naam
 gekoppeld;TWE;Zerrouki;M;2.00;36;1.2;488355;Ramiz Zerrouki;;43;-7;korte naam
-gekoppeld;TWE;Ørjasæter;A;2.25;49;3.2;584447;Sondre Ørjasæter;ja;60;-11;korte naam
+gekoppeld;TWE;Ørjasæter;A;2.25;49;3.2;584447;Sondre Ørjasæter;ja;49;0;korte naam
 gekoppeld;TWE;Ünüvar;A;1.75;0;0.0;465996;Naci Ünüvar;ja;0;0;korte naam
 gekoppeld;UTR;Agougil;M;1.25;7;0.1;550451;Oualid Agougil;;7;0;korte naam
-gekoppeld;UTR;Alarcón;A;2.25;38;2.6;500032;Ángel Alarcón;ja;47;-9;korte naam
-gekoppeld;UTR;Amrabat;A;1.75;3;0.0;44604;Nordin Amrabat;ja;4;-1;achternaam
+gekoppeld;UTR;Alarcón;A;2.25;38;2.6;500032;Ángel Alarcón;ja;38;0;korte naam
+gekoppeld;UTR;Amrabat;A;1.75;3;0.0;44604;Nordin Amrabat;ja;3;0;achternaam
 gekoppeld;UTR;Barkas;K;2.50;9;3.4;166227;Vasilios Barkas;;9;0;korte naam
-gekoppeld;UTR;Blake;A;1.75;28;0.7;533719;Adrian Blake;ja;37;-9;korte naam
+gekoppeld;UTR;Blake;A;1.75;28;0.7;533719;Adrian Blake;ja;30;-2;korte naam
 gekoppeld;UTR;Broholm;M;2.00;7;0.1;544947;Marius Broholm;;7;0;korte naam
-gekoppeld;UTR;Cathline;A;2.00;34;2.5;511356;Yoann Cathline;ja;44;-10;korte naam
+gekoppeld;UTR;Cathline;A;2.00;34;2.5;511356;Yoann Cathline;ja;34;0;korte naam
 gekoppeld;UTR;Chigozie Owen;A;1.25;0;0.0;627583;Emmanuel Chigozie Owen;ja;0;0;korte naam
 gekoppeld;UTR;De Wit;M;2.25;27;7.6;204651;Dani de Wit;;27;0;achternaam
 gekoppeld;UTR;Didden;V;1.75;32;35.8;492979;Matisse Didden;;32;0;korte naam
@@ -495,14 +495,14 @@ gekoppeld;UTR;Gadellaa;K;1.00;0;0.1;530183;Kevin Gadellaa;;0;0;korte naam
 gekoppeld;UTR;Horemans;V;2.00;6;3.6;179515;Siebe Horemans;;6;0;korte naam
 gekoppeld;UTR;Jensen;M;2.25;0;0.3;425617;Victor Jensen;;0;0;korte naam
 gekoppeld;UTR;Jonathans;A;1.50;0;0.0;577636;Miliano Jonathans;ja;0;0;korte naam
-gekoppeld;UTR;Kloosterboer;V;1.00;1;0.2;625589;Per Kloosterboer;;4;-3;korte naam
-gekoppeld;UTR;Medic;V;1.75;4;0.0;429905;Jakov Medic;;16;-12;korte naam
-gekoppeld;UTR;Offerhaus;V;1.75;-4;0.3;510660;Guus Offerhaus;;-1;-3;korte naam
+gekoppeld;UTR;Kloosterboer;V;1.00;1;0.2;625589;Per Kloosterboer;;1;0;korte naam
+gekoppeld;UTR;Medic;V;1.75;4;0.0;429905;Jakov Medic;;4;0;korte naam
+gekoppeld;UTR;Offerhaus;V;1.75;-4;0.3;510660;Guus Offerhaus;;-4;0;korte naam
 gekoppeld;UTR;Ogidi Nwankwo;V;1.50;1;0.1;599622;Neville Ogidi Nwankwo;;1;0;korte naam
 gekoppeld;UTR;Ohio;A;1.50;0;0.1;432717;Noah Ohio;;0;0;korte naam
 gekoppeld;UTR;Padt;K;1.50;4;0.4;57133;Sergio Padt;;4;0;korte naam
 gekoppeld;UTR;Panagiotou;V;1.75;5;0.0;456307;Nikolas Panagiotou;;5;0;korte naam
-gekoppeld;UTR;Paredes;V;1.75;1;0.2;468746;Kevin Paredes;;4;-3;korte naam
+gekoppeld;UTR;Paredes;V;1.75;1;0.2;468746;Kevin Paredes;;1;0;korte naam
 gekoppeld;UTR;Pohl;V;1.25;-3;0.1;593263;Ferdinand Pohl;;-3;0;korte naam
 gekoppeld;UTR;Schuldes;V;1.25;0;0.0;589007;Jamie Schuldes;;0;0;korte naam
 gekoppeld;UTR;Stepanov;A;2.25;34;6.3;593232;Artem Stepanov;;36;-2;korte naam
@@ -510,32 +510,32 @@ gekoppeld;UTR;Van Duijn;A;2.00;23;0.0;548721;Sem van Duijn;;23;0;korte naam
 gekoppeld;UTR;Van Ommeren;M;1.25;0;0.0;636869;Jaygo van Ommeren;;0;0;korte naam
 gekoppeld;UTR;Van Overeem;M;2.00;10;0.5;167720;Joris van Overeem;;10;0;korte naam
 gekoppeld;UTR;Van den Berg;M;1.75;12;0.7;464744;Davy van den Berg;;18;-6;korte naam
-gekoppeld;UTR;Vesterlund;V;1.75;19;5.2;226957;Niklas Vesterlund;;22;-3;korte naam
+gekoppeld;UTR;Vesterlund;V;1.75;19;5.2;226957;Niklas Vesterlund;;19;0;korte naam
 gekoppeld;UTR;Zagré;V;1.75;11;7.9;437726;Arthur Zagré;;15;-4;korte naam
 gekoppeld;WIL;Boogaard;M;1.50;-2;0.2;647866;Kasper Boogaard;;-2;0;korte naam
-gekoppeld;WIL;Ciranni;V;1.25;12;1.0;219064;Alessandro Ciranni;;18;-6;korte naam
+gekoppeld;WIL;Ciranni;V;1.25;12;1.0;219064;Alessandro Ciranni;;12;0;korte naam
 gekoppeld;WIL;Culum;A;1.50;0;0.1;649758;Armin Culum;ja;0;0;korte naam
 gekoppeld;WIL;De Leeuw;K;1.00;2;3.7;682041;Karst de Leeuw;;2;0;korte naam
 gekoppeld;WIL;Dekker;V;1.50;0;0.0;538037;Maxim Dekker;;0;0;korte naam
 gekoppeld;WIL;Delanghe;K;1.25;6;2.0;465548;Maxime Delanghe;;7;-1;korte naam
 gekoppeld;WIL;Didillon-Hödl;K;1.50;1;3.4;165457;Thomas Didillon-Hödl;;1;0;korte naam
-gekoppeld;WIL;Et-Taïbi;V;1.25;2;0.2;492954;Amine Et-Taïbi;;5;-3;korte naam
+gekoppeld;WIL;Et-Taïbi;V;1.25;2;0.2;492954;Amine Et-Taïbi;;2;0;korte naam
 gekoppeld;WIL;Fernandez Iglesias;M;1.00;0;0.0;748271;Divano Iglesias;;0;0;deel van naam
 gekoppeld;WIL;Gürbüz;A;1.50;3;0.2;638558;Eser Gürbüz;ja;3;0;korte naam
 gekoppeld;WIL;Haen;A;1.75;27;3.7;533633;Devin Haen;;27;0;korte naam
-gekoppeld;WIL;Hoogma;V;1.50;1;0.9;223841;Justin Hoogma;;4;-3;korte naam
+gekoppeld;WIL;Hoogma;V;1.50;1;0.9;223841;Justin Hoogma;;1;0;korte naam
 gekoppeld;WIL;Lachkar;M;1.25;0;0.2;599149;Amine Lachkar;;0;0;korte naam
-gekoppeld;WIL;Lemmens;V;1.25;4;0.2;492980;Mats Lemmens;;22;-18;korte naam
+gekoppeld;WIL;Lemmens;V;1.25;4;0.2;492980;Mats Lemmens;;4;0;korte naam
 gekoppeld;WIL;Mathijsen;V;1.00;0;1.9;664432;Jens Mathijsen;;0;0;korte naam
 gekoppeld;WIL;Mouhoul;A;1.00;-3;0.0;748274;Ismael Mouhoul;ja;-3;0;korte naam
 gekoppeld;WIL;Muller;M;1.25;0;0.0;662216;Thijs Muller;;0;0;korte naam
 gekoppeld;WIL;Obi;A;1.75;-3;0.1;596047;Chido Obi;;-3;0;korte naam
 gekoppeld;WIL;Scheepens;V;1.25;0;0.0;730412;Kayen Scheepens;;0;0;korte naam
 gekoppeld;WIL;Schuurman;M;1.25;1;0.3;184511;Jari Schuurman;;1;0;korte naam
-gekoppeld;WIL;Slory;A;1.50;3;0.9;550456;Jaden Slory;ja;5;-2;korte naam
-gekoppeld;WIL;Stam;V;1.25;-2;1.0;540409;Finn Stam;;1;-3;korte naam
-gekoppeld;WIL;Ter Avest;V;1.50;19;1.7;184508;Hidde ter Avest;;22;-3;korte naam
-gekoppeld;WIL;Tjoe-a-on;V;1.50;-1;1.1;489651;Nathan Tjoe-A-On;;0;-1;korte naam
+gekoppeld;WIL;Slory;A;1.50;3;0.9;550456;Jaden Slory;ja;3;0;korte naam
+gekoppeld;WIL;Stam;V;1.25;-2;1.0;540409;Finn Stam;;-2;0;korte naam
+gekoppeld;WIL;Ter Avest;V;1.50;19;1.7;184508;Hidde ter Avest;;19;0;korte naam
+gekoppeld;WIL;Tjoe-a-on;V;1.50;-1;1.1;489651;Nathan Tjoe-A-On;;-3;2;korte naam
 gekoppeld;WIL;Twigt;M;1.50;15;0.1;514353;Calvin Twigt;;19;-4;korte naam
 gekoppeld;WIL;Van Aalst;M;1.50;22;1.5;680672;Uriël van Aalst;;22;0;korte naam
 gekoppeld;WIL;Van Crooij;M;1.75;-1;0.1;179412;Vito van Crooij;;2;-3;korte naam

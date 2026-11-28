@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT))
 
 from cvhj import spelregels as R  # noqa: E402
 from cvhj import verwachting as V  # noqa: E402
+from cvhj import verwachte_punten as VP  # noqa: E402
 
 DATA = ROOT / "data"
 UIT = ROOT / "web" / "data.js"
@@ -433,6 +434,7 @@ def maak():
     cvhj = {r["opta_id"]: r for r in lees("cvhj_import.csv") if r.get("status") == "gekoppeld"}
     if len(cvhj) >= 300:  # alleen bij een (vrijwel) volledige export
         data["cvhjLijst"] = len(cvhj)
+        data["assistFactor"] = VP.ASSIST_FACTOR
         for sp in data["spelers"]:
             r = cvhj.get(sp["id"])
             sp["inCvhj"] = r is not None

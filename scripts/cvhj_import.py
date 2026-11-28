@@ -4,6 +4,7 @@ Coach van het Jaar-site (de spelerslijst, 20 spelers per pagina).
 Gebruik:
     python scripts/cvhj_import.py pagina1.htm pagina2.htm ...
     python scripts/cvhj_import.py map/met/htm-bestanden
+    python scripts/cvhj_import.py export.zip
 
 Wat het doet:
 - Leest per speler club, naam, positie, prijs en CVHJ-punten uit de tabel.
@@ -20,10 +21,12 @@ of in de map invoer/ (die negeert git).
 
 import csv
 import difflib
+import json
 import html
 import re
 import sys
 import unicodedata
+import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -74,6 +77,12 @@ class SpelerTabel(HTMLParser):
             self._cel.append(t)
 
 
+def _tekst(pad):
+    if isinstance(pad, ZipPagina):
+        return pad.read_text()
+    return Path(pad).read_text(encoding="utf-8", errors="replace")
+
+
 def prijs_getal(tekst):
     m = re.fullmatch(r"€\s*([\d.,]+)\s*M", tekst.strip())
     return float(m.group(1).replace(",", ".")) if m else None
@@ -82,7 +91,7 @@ def prijs_getal(tekst):
 def lees_pagina(pad):
     """Spelers uit één HTML-pagina: dicts met afk, club, naam, pos, prijs, punten."""
     p = SpelerTabel()
-    p.feed(Path(pad).read_text(encoding="utf-8", errors="replace"))
+    p.feed(_tekst(pad))
     uit = []
     for r in p.rijen:
         c = r["cellen"]
@@ -102,7 +111,7 @@ def lees_pagina(pad):
 def lees_eigen_team(pad):
     """Het eigen team staat ook op de pagina (blok "Wedstrijden" met per
     wedstrijd club, positie en naam van je spelers) plus de formatie."""
-    tekst = Path(pad).read_text(encoding="utf-8", errors="replace")
+    tekst = _tekst(pad)
     tekst = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", tekst, flags=re.S)
     regels = [x.strip() for x in re.sub(r"<[^>]+>", "\n", tekst).split("\n") if x.strip()]
     regels = [html.unescape(x) for x in regels]
@@ -179,15 +188,59 @@ def koppel(cvhj, spelers, afk_naar_club):
     return None, "niet gevonden bij " + club
 
 
+def ijk_assists(rapport, spelers):
+    """Factor waarmee onze assists (uit de Fantasy-bron) naar CVHJ-assists gaan.
+
+    Na de clean-sheet-correctie zit het verschil tussen officiële en eigen
+    punten vooral in assists. Kleinste kwadraten: verschil ≈ (f - 1) × eigen
+    assistpunten, over alle gekoppelde spelers."""
+    sys.path.insert(0, str(ROOT))
+    from cvhj import spelregels as R
+    per_id = {s["opta_id"]: s for s in spelers}
+    teller = noemer = exact = n = 0
+    for r in rapport:
+        s = per_id.get(r.get("opta_id"))
+        if r.get("status") != "gekoppeld" or not s or r.get("cvhj_punten") in ("", None):
+            continue
+        verschil = int(r["cvhj_punten"]) - int(float(s.get("cvhj_punten") or 0))
+        a = int(float(s.get("assists") or 0)) * R.PUNTEN["assist"][s["positie"]]
+        teller += verschil * a
+        noemer += a * a
+        exact += verschil == 0
+        n += 1
+    if n < 300 or not noemer:
+        return None
+    f = round(min(1.0, max(0.5, 1 + teller / noemer)), 2)
+    return {"assist_factor": f, "spelers": n, "exact": exact}
+
+
 def bestanden(args):
+    """HTML-bestanden uit losse bestanden, mappen of een ZIP (zoals de export
+    uit de browser: pagina's met een _files-map). Uit een ZIP lezen we alleen
+    de .htm/.html-bestanden, zonder iets uit te pakken."""
     uit = []
     for a in args:
         p = Path(a)
         if p.is_dir():
-            uit += sorted(x for x in p.iterdir() if x.suffix.lower() in (".htm", ".html"))
+            uit += sorted(x for x in p.rglob("*") if x.suffix.lower() in (".htm", ".html"))
+        elif p.suffix.lower() == ".zip":
+            with zipfile.ZipFile(p) as z:
+                for info in z.infolist():
+                    if info.filename.lower().endswith((".htm", ".html")):
+                        uit.append(ZipPagina(Path(info.filename).name, z.read(info).decode("utf-8", "replace")))
         else:
             uit.append(p)
     return uit
+
+
+class ZipPagina:
+    """Een HTML-pagina uit een ZIP, met dezelfde vorm als een Path."""
+
+    def __init__(self, name, tekst):
+        self.name, self._tekst = name, tekst
+
+    def read_text(self, encoding="utf-8", errors="replace"):
+        return self._tekst
 
 
 def main(args):
@@ -278,6 +331,12 @@ def main(args):
             print(f"Eigen team ({formatie}, {len(ids)} spelers), open in de webapp:")
             print(f"  https://unhold06.github.io/Eredivisie-CVHJ/#team={team_code(ids, formatie)}")
             break
+
+    ijk = ijk_assists(oud.values(), spelers)
+    if ijk:
+        (DATA / "cvhj_ijking.json").write_text(json.dumps(ijk, indent=2) + "\n", encoding="utf-8")
+        print(f"IJking: CVHJ telt {ijk['assist_factor']:.0%} van de Fantasy-assists "
+              f"({ijk['spelers']} spelers; {ijk['exact']} hebben exact dezelfde punten).")
 
     niet = [r for r in rapport if r["status"] != "gekoppeld"]
     print(f"Gekoppeld: {len(rapport) - len(niet)} van {len(rapport)}. Prijzen gewijzigd: {n_prijs}. Posities gewijzigd: {n_pos}.")

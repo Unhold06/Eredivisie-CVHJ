@@ -22,8 +22,10 @@ uitslagenmodel (cvhj/uitslagen.py). Per speler en per nog te spelen wedstrijd:
 - Penalty's zitten niet apart in de bron en dus ook niet in deze schatting.
 """
 
+import json
 import math
 from collections import defaultdict
+from pathlib import Path
 
 from . import spelregels as R
 
@@ -96,6 +98,23 @@ def punten_reddingen(verwacht):
     return e
 
 
+IJKING = Path(__file__).resolve().parent.parent / "data" / "cvhj_ijking.json"
+
+
+def assist_factor():
+    """Hoeveel van de Fantasy-assists CVHJ als assist telt. Wordt bij elke
+    import van de officiële spelerslijst opnieuw bepaald (scripts/cvhj_import.py
+    schrijft data/cvhj_ijking.json). Zonder ijking: 1."""
+    try:
+        f = float(json.loads(IJKING.read_text(encoding="utf-8"))["assist_factor"])
+        return min(1.0, max(0.5, f))
+    except (OSError, ValueError, KeyError, TypeError):
+        return 1.0
+
+
+ASSIST_FACTOR = assist_factor()
+
+
 def wedstrijd_punten(v, tempo, team_verw, team_gem, tegen_verw, tegen_gem,
                      kans_winst, kans_gelijk, kans_cs, kans_spelen):
     """Verwachte CVHJ-punten van één speler in één wedstrijd.
@@ -114,7 +133,8 @@ def wedstrijd_punten(v, tempo, team_verw, team_gem, tegen_verw, tegen_gem,
     min_per_keer = min(90.0, minuten / speelkans)
     factor = team_verw / team_gem if team_gem else 1.0
     xg = _getal(v["xg90"]) * minuten / 90 * factor
-    xa = _getal(v["xa90"]) * minuten / 90 * factor
+    # Assists: de bron telt ruimer dan CVHJ; geijkt op de officiële punten.
+    xa = _getal(v["xa90"]) * minuten / 90 * factor * ASSIST_FACTOR
     # Clean sheet: CVHJ kijkt naar de hele wedstrijd van de ploeg (zie
     # spelregels.CLEAN_SHEET_HELE_WEDSTRIJD), dus speelkans × kans op 0 tegen.
     if R.CLEAN_SHEET_HELE_WEDSTRIJD:

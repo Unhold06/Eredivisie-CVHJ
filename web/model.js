@@ -124,7 +124,7 @@
     const gem = this.clubGem[sp.club] || m.voor;
     const aanvalFactor = gem > 0 ? m.voor / gem : 1;
     const xg = sp.xg90 * aanvalFactor * f;
-    const xa = sp.xa90 * aanvalFactor * f;
+    const xa = sp.xa90 * aanvalFactor * f * (this.data.assistFactor || 1); // geijkt op CVHJ-assists
     // CVHJ: clean sheet geldt voor de hele wedstrijd van de ploeg (geijkt op de officiële punten).
     const pCs = m.pCs;
     const onderdelen = {

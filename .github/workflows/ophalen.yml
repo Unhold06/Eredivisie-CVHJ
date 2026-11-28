@@ -12,6 +12,8 @@ on:
     paths:
       - data/posities.csv
       - data/prijzen.csv
+      - data/cvhj_import.csv
+      - data/cvhj_ijking.json
   workflow_dispatch: {}
 
 # Nooit twee runs tegelijk, zodat ze elkaars commits niet in de weg zitten.
