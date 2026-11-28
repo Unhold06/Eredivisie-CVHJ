@@ -115,9 +115,13 @@ def wedstrijd_punten(v, tempo, team_verw, team_gem, tegen_verw, tegen_gem,
     factor = team_verw / team_gem if team_gem else 1.0
     xg = _getal(v["xg90"]) * minuten / 90 * factor
     xa = _getal(v["xa90"]) * minuten / 90 * factor
-    # Clean sheet: kans dat de tegenstander niet scoort zolang hij op het veld staat.
-    lam_tegen = -math.log(max(kans_cs, 1e-9))
-    cs = speelkans * math.exp(-lam_tegen * min_per_keer / 90)
+    # Clean sheet: CVHJ kijkt naar de hele wedstrijd van de ploeg (zie
+    # spelregels.CLEAN_SHEET_HELE_WEDSTRIJD), dus speelkans × kans op 0 tegen.
+    if R.CLEAN_SHEET_HELE_WEDSTRIJD:
+        cs = speelkans * kans_cs
+    else:
+        lam_tegen = -math.log(max(kans_cs, 1e-9))
+        cs = speelkans * math.exp(-lam_tegen * min_per_keer / 90)
     o = {
         "goals": xg * P["goal"][pos],
         "assists": xa * P["assist"][pos],

@@ -55,8 +55,12 @@ PUNTEN = {
 
 # --- Aannames (de bron levert deze details niet; controleer en pas aan) ---
 
-# Minimaal aantal speelminuten voor een clean sheet. De bron telt
-# tegendoelpunten alleen terwijl de speler op het veld stond.
+# Clean sheet: telt de wedstrijd van de hele ploeg (0 tegengoals in de hele
+# wedstrijd), niet alleen de minuten dat de speler op het veld stond. Geijkt op
+# de officiële CVHJ-punten van 528 spelers (28 nov 2026): met de hele ploeg
+# kloppen 438 spelers precies, met "alleen op het veld" 362. Ook een invaller
+# krijgt de clean sheet, mits hij minimaal CLEAN_SHEET_MIN_MINUTEN speelde.
+CLEAN_SHEET_HELE_WEDSTRIJD = True
 CLEAN_SHEET_MIN_MINUTEN = 1
 
 # De bron registreert een 2e gele kaart als 1 geel + 1 rood. Staat er in één
