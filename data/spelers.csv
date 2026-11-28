@@ -1,0 +1,610 @@
+﻿speler_id;opta_id;naam;korte_naam;club;positie;positie_fantasy;status;kans_volgende_ronde;nieuws;minuten;goals;assists;geel;rood;reddingen;fantasy_startprijs;prijs;prijs_bron;cvhj_punten
+360;463414;Sven Mijnans;Mijnans;PSV;M;M;a;100;;684;9;4;1;1;0;11.0;3.75;ingevoerd;96
+348;231765;Guus Til;Til;PSV;M;M;a;100;;1008;7;4;2;0;0;12.0;3.5;geschat;91
+63;646065;Mateo Chávez;Chávez;AZ;V;V;a;;;989;3;5;1;0;0;5.0;2.0;ingevoerd;85
+347;577717;Ruben van Bommel;Van Bommel;PSV;M;M;a;100;;800;5;7;3;0;0;9.0;2.75;geschat;81
+129;597363;Thom van Bergen;Van Bergen;FC Groningen;A;A;a;;;1238;10;4;1;0;0;7.5;2.25;ingevoerd;79
+210;573121;Givairo Read;Read;Feyenoord;V;V;a;100;;1107;1;8;0;0;0;6.5;2.0;geschat;79
+509;177591;Julian Brandt;Brandt;Ajax;M;M;a;100;;745;6;2;1;0;0;9.5;2.75;ingevoerd;78
+224;581136;Anis Hadj Moussa;Hadj Moussa;Feyenoord;M;M;a;100;;974;7;2;2;0;0;11.0;3.25;geschat;78
+165;120202;Wout Weghorst;Weghorst;FC Twente;A;A;a;;;1096;9;2;2;0;0;8.5;2.75;ingevoerd;77
+382;545713;Ilyès Hamache;Hamache;SC Cambuur;M;M;a;;;1005;6;3;0;0;0;5.5;1.75;geschat;75
+71;550228;Ro-Zangelo Daal;Daal;AZ;M;M;a;100;;1048;6;3;3;0;0;7.0;2.25;geschat;74
+275;486465;Søren Tengstedt;Tengstedt;Go Ahead Eagles;A;M;a;;;1099;9;2;1;0;0;6.5;1.75;ingevoerd;72
+190;573060;Rafik El Arguioui;El Arguioui;SC Cambuur;M;M;a;100;;1126;6;4;2;0;0;4.5;1.5;geschat;72
+222;538779;Luciano Valente;Valente;Feyenoord;M;M;a;100;;1035;5;2;0;0;0;8.0;2.5;geschat;71
+234;597036;Gjivai Zechiël;Zechiël;Feyenoord;M;M;a;;;1116;5;4;2;0;0;8.0;2.0;ingevoerd;71
+240;547218;Nacho Ferri;Ferri;Feyenoord;A;A;a;;;742;7;4;1;0;0;8.5;2.5;geschat;71
+340;250676;Sergiño Dest;Dest;PSV;V;V;a;100;;997;2;4;1;0;0;6.5;2.0;geschat;70
+406;490245;Ringo Meerveld;Meerveld;sc Heerenveen;M;M;a;;;722;5;2;0;0;0;7.0;2.25;geschat;70
+130;434030;Brynjólfur Willumsson;Willumsson;FC Groningen;A;A;a;;;1092;9;1;1;0;0;6.5;2.0;geschat;69
+401;515937;Jacob Trenskow;Trenskow;sc Heerenveen;A;M;a;;;1132;6;6;1;0;0;8.5;2.5;geschat;69
+502;488213;Tolu Arokodare;Tolu;Ajax;A;A;a;;;669;7;2;1;0;0;8.5;2.5;geschat;68
+38;109065;Davy Klaassen;Klaassen;Ajax;M;M;a;;;766;5;2;2;0;0;8.5;2.5;geschat;66
+83;563877;Mexx Meerdink;Meerdink;AZ;A;A;a;100;;1074;6;3;0;0;0;9.0;2.75;geschat;66
+253;441301;Mohamed Ihattaren;Ihattaren;Fortuna Sittard;M;M;a;100;;851;4;4;1;0;0;7.5;2.0;ingevoerd;63
+341;429171;Mauro Júnior;Mauro Jr.;PSV;V;V;i;0;Liesblessure;1024;2;2;1;0;0;7.0;2.25;geschat;63
+27;650530;Jorthy Mokio;Mokio;Ajax;M;M;i;0;Kuitbeenblessure;923;4;2;2;0;0;6.0;2.0;geschat;60
+148;584447;Sondre Ørjasæter;Ørjasæter;FC Twente;M;M;a;100;;887;2;7;1;0;0;7.0;2.25;geschat;60
+433;546601;Milan Zonneveld;Zonneveld;Sparta Rotterdam;A;A;a;;;911;7;3;1;0;0;6.0;2.0;geschat;57
+494;499036;Anthony Descotte;Descotte;Fortuna Sittard;A;A;a;100;;790;6;0;0;0;0;6.0;2.0;geschat;56
+98;582592;Irakli Yegoian;Yegoian;Excelsior;M;M;a;;;1126;4;5;2;0;0;6.0;2.0;geschat;55
+325;470845;Dylan Mbayo;Mbayo;PEC Zwolle;M;M;a;;;940;3;5;0;0;0;5.5;1.75;geschat;54
+392;554837;Oliver Braude;Braude;sc Heerenveen;V;V;a;100;;1035;2;1;1;0;0;5.5;1.75;ingevoerd;54
+384;513579;Nicolas Binder;Binder;SC Cambuur;A;A;a;100;;638;6;2;1;0;0;5.0;1.5;geschat;54
+143;109236;Robin Pröpper;Pröpper;FC Twente;V;V;a;;;1034;2;0;2;0;0;5.0;1.5;geschat;53
+277;422185;Mathis Suray;Suray;Go Ahead Eagles;M;M;a;100;;1077;3;4;0;0;0;7.0;2.25;geschat;53
+385;578503;Bernt Klaverboer;Klaverboer;sc Heerenveen;K;K;a;;;1170;0;0;0;0;35;5.0;1.5;geschat;53
+446;510779;Tyrone Owusu;Owusu;Telstar;M;M;a;;;1108;5;2;1;0;0;5.0;1.5;geschat;53
+157;546604;Younes Taha;Taha;FC Twente;M;M;a;;;854;2;5;1;0;0;7.0;2.25;geschat;52
+37;549458;Oscar Gloukh;Gloukh;Ajax;M;M;a;;;813;1;7;2;0;0;9.5;3.0;geschat;51
+218;235628;Calvin Stengs;Stengs;AZ;M;M;a;100;;601;2;3;0;0;0;6.0;2.0;geschat;51
+150;102228;Marko Pjaca;Pjaca;FC Twente;M;M;a;;;531;3;0;0;0;0;6.5;2.0;geschat;51
+160;511167;Daan Rots;D. Rots;FC Twente;M;M;a;;;807;3;2;1;0;0;7.5;2.25;geschat;51
+361;439742;Ricardo Pepi;Pepi;PSV;A;A;a;100;;502;4;1;0;0;0;11.5;3.5;geschat;51
+299;55882;Tjaronn Chery;Chery;N.E.C.;M;M;a;;;930;4;2;0;0;0;8.0;2.5;geschat;50
+149;550822;Daouda Weidmann;Weidmann;FC Twente;M;M;a;100;;881;3;4;1;1;0;5.0;1.5;geschat;49
+214;465677;Mika Mármol;Mármol;Feyenoord;V;V;a;;;1140;0;3;0;0;0;5.5;1.75;geschat;49
+389;546517;Maas Willemsen;Willemsen;sc Heerenveen;V;V;a;;;1165;1;0;0;0;0;4.5;1.5;geschat;49
+410;222699;Dylan Vente;Vente;sc Heerenveen;A;A;a;100;;1091;4;2;1;0;0;7.0;2.25;geschat;49
+485;513429;Tjark Ernst;Ernst;Feyenoord;K;K;a;;;1170;0;0;0;0;36;5.5;1.75;geschat;48
+352;549127;Esmir Bajraktarevic;Bajraktarevic;PSV;M;M;a;;;401;1;6;0;0;0;8.0;2.5;geschat;48
+193;500032;Ángel Alarcón;Alarcón;FC Utrecht;M;M;i;0;Blessure;772;4;1;0;0;0;7.5;2.25;geschat;47
+351;45034;Ivan Perisic;Perisic;PSV;M;M;d;50;Blessure;720;3;1;2;0;0;10.0;3.0;geschat;47
+367;578361;Ismaël Baouf;Baouf;SC Cambuur;V;V;a;;;1121;2;0;1;0;0;5.0;1.5;geschat;47
+144;636868;Ruud Nijstad;Nijstad;FC Twente;V;V;a;;;1035;1;0;1;0;0;5.5;1.75;geschat;46
+404;501599;Maxence Rivera;Rivera;sc Heerenveen;M;M;a;100;;733;2;3;0;0;0;7.0;2.25;geschat;46
+449;501776;Patrick Brouwer;Brouwer;Telstar;M;M;a;100;;1036;3;5;0;0;0;6.0;2.0;geschat;46
+79;550227;Dave Kwakman;Kwakman;AZ;M;M;a;;;929;2;1;0;0;0;5.5;1.75;geschat;45
+293;223203;Perr Schuurs;Schuurs;N.E.C.;V;V;i;0;Hamstringblessure;306;2;2;0;0;0;5.5;1.75;geschat;45
+64;577122;Billy Van Duijl;Van Duijl;SC Cambuur;V;V;a;100;;874;1;2;1;0;0;4.5;1.5;geschat;45
+516;77318;Marc ter Stegen;Ter Stegen;Ajax;K;K;a;;;990;0;0;0;0;34;5.5;1.75;geschat;44
+184;511356;Yoann Cathline;Cathline;FC Utrecht;M;M;a;;;903;4;2;2;0;0;7.0;2.25;geschat;44
+225;576736;Aymen Sliti;Sliti;Excelsior;M;M;a;100;;776;3;2;0;0;0;5.0;1.5;geschat;44
+58;565905;Seiya Maikuma;Maikuma;AZ;V;V;a;;;52;1;0;0;0;0;5.5;1.75;geschat;43
+139;463005;Bart van Rooij;Van Rooij;FC Twente;V;V;a;100;;1079;0;1;1;0;0;6.5;2.0;geschat;43
+233;488355;Ramiz Zerrouki;Zerrouki;FC Twente;M;M;a;;;1156;2;2;2;0;0;7.0;2.25;geschat;43
+281;477408;Victor Edvardsen;Edvardsen;Go Ahead Eagles;A;A;a;;;1045;3;4;0;0;0;7.0;2.25;geschat;43
+284;491792;Stefán Sigurdarson;Sigurdarson;Go Ahead Eagles;A;A;a;;;752;4;1;0;0;0;6.0;2.0;geschat;43
+335;446189;Matej Kovar;Kovar;PSV;K;K;a;;;1170;0;0;0;0;39;5.5;1.75;geschat;43
+409;492976;Luca Oyen;Oyen;sc Heerenveen;M;M;a;100;;225;2;2;1;0;0;6.0;2.0;geschat;43
+434;132100;Ronald Koeman Jr.;Koeman Jr.;Telstar;K;K;a;;;1170;2;0;2;0;51;4.5;1.5;geschat;43
+444;607727;Abdelnour Soualhia;Soualhia;Telstar;V;V;a;;;1170;3;2;3;0;0;4.5;1.25;ingevoerd;42
+372;675342;Morgan Costarelli;Costarelli;SC Cambuur;V;V;a;;;926;1;2;2;0;0;4.5;1.5;geschat;42
+24;498040;Youri Baas;Baas;Ajax;V;V;a;;;990;1;0;2;0;0;6.5;2.0;geschat;41
+55;420687;Jari De Busser;De Busser;AZ;K;K;a;;;1170;0;0;0;0;23;5.0;1.5;geschat;41
+72;637895;Ayoub Oufkir;Oufkir;AZ;M;M;a;100;;424;3;1;4;0;0;6.5;2.0;geschat;41
+241;93687;Mattijs Branderhorst;Branderhorst;Fortuna Sittard;K;K;d;50;Blessure;1080;0;0;0;0;52;5.0;1.5;geschat;41
+296;568331;Kodai Sano;Sano;PSV;M;M;a;100;;1002;2;1;2;0;0;7.5;2.25;geschat;41
+546;247955;Lutsharel Geertruida;Geertruida;PSV;V;V;a;100;;702;1;2;1;0;0;6.5;2.0;geschat;40
+388;233375;Sam Kersten;Kersten;sc Heerenveen;V;V;a;;;1097;0;1;1;0;0;4.5;1.5;geschat;40
+91;508546;Casper Widell;Widell;Excelsior;V;V;a;;;1095;2;0;0;0;0;4.5;1.5;geschat;40
+62;576739;Elijah Dijkstra;Dijkstra;AZ;V;V;a;100;;1059;0;1;1;0;0;5.0;1.5;geschat;39
+114;428920;Marco Rente;Rente;FC Groningen;V;V;a;100;;560;2;1;1;0;0;5.5;1.75;geschat;38
+221;460855;Sem Steijn;Steijn;Feyenoord;M;M;a;;;258;3;1;0;0;0;10.5;3.25;geschat;38
+543;434384;Rodrigo Guth;Guth;Fortuna Sittard;V;V;a;100;;754;1;1;2;0;0;5.0;1.5;geschat;38
+339;510162;Ryan Flamingo;Flamingo;PSV;V;V;a;;;526;1;0;0;0;0;5.5;1.75;geschat;38
+31;624879;Aaron Bouwman;Bouwman;Ajax;V;V;a;100;;731;1;0;2;0;0;5.5;1.75;geschat;37
+183;533719;Adrian Blake;Blake;FC Utrecht;M;M;a;;;379;2;3;0;0;0;5.5;1.75;geschat;37
+227;648777;Gaoussou Diarra;Diarra;Feyenoord;M;M;a;100;;422;2;1;1;0;0;5.5;1.75;geschat;37
+318;565814;Damian van der Haar;Van der Haar;PEC Zwolle;V;V;a;;;717;0;1;0;0;0;4.5;1.5;geschat;37
+330;247958;Thijs Oosting;Oosting;PEC Zwolle;M;M;a;;;741;2;2;0;0;0;6.5;2.0;geschat;37
+398;546816;Levi Smans;Smans;sc Heerenveen;M;M;a;100;;589;1;5;1;0;0;6.5;2.0;geschat;37
+413;609883;Marvin Young;Young;Sparta Rotterdam;V;V;a;;;1151;2;2;1;0;0;5.5;1.75;geschat;37
+16;450074;Nigel Thomas;Thomas;ADO Den Haag;M;M;a;100;;501;4;1;1;0;0;5.5;1.75;geschat;37
+146;588756;Aske Adelgaard;Adelgaard;FC Twente;V;V;a;100;;808;0;1;0;0;0;5.5;1.75;geschat;36
+196;593232;Artem Stepanov;Stepanov;FC Utrecht;A;A;a;100;;627;6;0;2;0;0;7.5;2.25;geschat;36
+251;546518;Philip Brittijn;Brittijn;Fortuna Sittard;M;M;a;;;1149;2;0;1;0;0;6.0;2.0;geschat;36
+407;560108;Nolhan Courtens;Courtens;sc Heerenveen;M;M;a;;;851;2;0;1;0;0;4.5;1.5;geschat;36
+159;462095;Thomas van den Belt;Van den Belt;FC Twente;M;M;i;0;Blessure;318;1;1;0;0;0;6.0;2.0;geschat;35
+337;194122;Joël Drommel;Drommel;FC Twente;K;K;a;;;630;0;2;0;0;13;5.0;1.5;geschat;35
+246;475560;Jasper Dahlhaus;Dahlhaus;Fortuna Sittard;V;V;a;100;;816;0;2;1;0;0;4.5;1.5;geschat;35
+363;494964;Thijs Jansen;Jansen;SC Cambuur;K;K;a;;;1170;0;0;1;0;42;4.5;1.5;geschat;35
+338;240244;Armando Obispo;Obispo;PSV;V;V;a;;;1128;0;2;3;0;0;5.0;1.5;geschat;34
+15;510620;Evan Rottier;Rottier;ADO Den Haag;M;M;a;;;1062;2;5;2;0;0;6.0;2.0;geschat;34
+56;550226;Wouter Goes;Goes;AZ;V;V;a;100;;977;0;1;2;0;0;5.5;1.75;geschat;33
+119;601181;Jorg Schreuders;Schreuders;FC Groningen;M;M;a;;;1195;1;4;1;0;0;6.0;2.0;geschat;33
+202;458185;Tsuyoshi Watanabe;Watanabe;Feyenoord;V;V;a;100;;866;0;2;1;0;0;6.0;2.0;geschat;33
+247;52980;Ivo Pinto;Pinto;Fortuna Sittard;V;V;a;;;1058;0;1;1;0;0;4.5;1.5;geschat;33
+486;546734;Nick de Groot;De Groot;Fortuna Sittard;V;V;a;;;210;0;0;0;0;0;4.5;1.5;geschat;33
+280;246074;Melle Meulensteen;Meulensteen;Go Ahead Eagles;M;M;a;100;;1042;1;3;0;0;0;6.0;2.0;geschat;33
+86;175948;Stijn van Gassel;Van Gassel;Excelsior;K;K;a;;;1170;0;1;0;0;42;4.5;1.5;geschat;33
+579;488357;Jason Çeka;Ceka;SC Cambuur;M;M;a;100;;459;2;2;1;0;0;5.0;1.5;geschat;33
+47;650628;Abdellah Ouazane;Ouazane;Ajax;M;M;a;;;437;2;1;4;0;0;4.5;1.5;geschat;32
+121;659908;David van der Werff;Van der Werff;FC Groningen;M;M;a;100;;944;2;3;3;0;0;6.0;2.0;geschat;32
+127;576754;Tygo Land;Land;FC Groningen;M;M;a;;;630;2;1;1;0;0;5.5;1.75;geschat;32
+172;492979;Matisse Didden;Didden;FC Utrecht;V;V;a;100;;923;2;0;0;0;0;5.0;1.5;geschat;32
+206;202911;Jeremiah St. Juste;St. Juste;Feyenoord;V;V;i;0;Scheenblessure;663;0;0;0;0;0;5.0;1.5;geschat;32
+391;535089;Hristiyan Petrov;Petrov;sc Heerenveen;V;V;d;50;Blessure;93;0;0;0;0;0;4.5;1.5;geschat;32
+108;554203;David Garden;Garden;Excelsior;A;A;a;;;695;3;0;0;0;0;5.0;1.5;geschat;32
+28;222702;Owen Wijndal;Wijndal;Ajax;V;V;a;;;583;0;1;1;0;0;5.0;1.5;geschat;31
+66;219262;Peer Koopmeiners;Koopmeiners;AZ;M;M;a;;;1164;1;1;2;0;0;6.5;2.0;geschat;31
+321;59836;Nick Viergever;Viergever;PEC Zwolle;V;V;a;;;1170;1;0;0;0;0;4.5;1.5;geschat;31
+426;630312;Ayoni Santos;Santos;PSV;M;M;a;100;;390;1;1;0;0;0;5.5;1.75;geschat;30
+517;104215;Filip Kostić;Kostić;PSV;V;V;a;100;;417;1;1;3;0;0;6.5;2.0;geschat;30
+393;487709;Vasilios Zagaritis;Zagaritis;sc Heerenveen;V;V;a;;;1160;0;0;3;0;0;5.5;1.75;geschat;30
+50;209914;Kasper Dolberg;Dolberg;Ajax;A;A;i;0;Knieblessure;326;2;3;0;0;0;8.5;2.5;geschat;29
+219;574369;Shiloh 't Zand;'t Zand;Fortuna Sittard;M;M;a;;;936;2;1;4;0;0;4.5;1.5;geschat;29
+245;441297;Syb van Ottele;Van Ottele;Fortuna Sittard;V;V;a;;;813;0;0;1;0;0;4.5;1.5;geschat;29
+249;493349;Édouard Michut;Michut;Fortuna Sittard;M;M;i;0;Blessure;784;1;2;1;0;0;5.5;1.75;geschat;29
+258;537472;Lequincio Zeefuik;Zeefuik;Fortuna Sittard;A;A;i;0;Blessure;691;3;2;3;0;0;6.0;2.0;geschat;29
+313;219250;Jasper Schendelaar;Schendelaar;PEC Zwolle;K;K;a;;;1170;0;0;0;0;56;4.5;1.75;ingevoerd;29
+94;463214;Simon Janssen;Janssen;Excelsior;V;V;a;100;;669;0;3;1;0;0;4.5;1.5;geschat;29
+537;506214;Jacob Ondrejka;Ondrejka;FC Groningen;M;M;a;;;561;2;1;1;0;0;6.5;2.0;geschat;28
+237;451341;Ayase Ueda;Ueda;Feyenoord;A;A;u;0;Vertrokken naar Lille;305;3;1;0;0;0;12.0;3.5;geschat;28
+540;484406;Javi López;López;Feyenoord;V;V;a;;;516;1;0;2;0;0;5.5;1.75;geschat;28
+501;62399;Dusan Tadić;Tadić;N.E.C.;M;M;a;100;;796;2;1;1;0;0;8.5;2.5;geschat;28
+319;492630;Tijs Velthuis;Velthuis;PEC Zwolle;V;V;a;;;199;0;0;0;0;0;4.5;1.5;geschat;28
+356;546410;Paul Wanner;Wanner;PSV;M;M;d;50;Blessure;400;0;4;0;0;0;9.0;2.75;geschat;28
+418;166377;Bas Kuipers;Kuipers;Sparta Rotterdam;V;V;a;;;1146;1;3;2;0;0;5.0;1.5;geschat;28
+41;88935;Steven Berghuis;Berghuis;Ajax;M;M;a;100;;436;1;2;2;0;0;8.0;2.5;geschat;27
+113;538777;Thijmen Blokzijl;Blokzijl;FC Groningen;V;V;a;;;1260;0;2;0;0;0;5.5;1.75;geschat;27
+186;204651;Dani de Wit;D. De Wit;FC Utrecht;M;M;a;100;;1134;3;1;4;0;0;7.5;2.25;geschat;27
+301;552034;Noé Lebreton;Lebreton;N.E.C.;M;M;a;;;967;2;1;2;0;0;7.0;2.25;geschat;27
+425;79901;Jens Toornstra;Toornstra;Sparta Rotterdam;M;M;a;;;475;2;1;1;0;0;5.5;1.75;geschat;27
+89;511268;Rick Meissen;Meissen;Excelsior;V;V;a;;;1170;1;0;1;0;0;4.5;1.5;geschat;27
+380;632961;Iwan Henstra;Henstra;SC Cambuur;M;M;a;;;436;2;0;1;0;0;5.0;1.5;geschat;27
+472;533633;Devin Haen;Haen;Willem II;A;A;a;;;1245;4;1;1;0;0;5.5;1.75;geschat;27
+26;477625;Lucas Rosa;Rosa;Ajax;V;V;a;100;;763;0;2;4;0;0;5.5;1.75;geschat;26
+487;478011;Marcos Leonardo Santos Almeida;M. Leonardo;Ajax;A;A;a;;;252;1;1;0;0;0;11.5;3.5;geschat;26
+61;431637;Mees de Wit;M. De Wit;AZ;V;V;a;100;;174;0;1;1;0;0;5.5;1.75;geschat;26
+244;504750;Justin Hubner;Hubner;Fortuna Sittard;V;V;a;;;1170;0;0;2;0;0;4.5;1.5;geschat;26
+308;664261;Adam Tahaui;Tahaui;N.E.C.;M;M;a;;;395;2;0;0;0;0;6.0;2.0;geschat;26
+539;589895;Jan Bürger;Bürger;PEC Zwolle;V;V;a;100;;162;0;0;0;0;0;4.0;1.25;geschat;26
+564;459655;Sydney van Hooijdonk;Van Hooijdonk;PEC Zwolle;A;A;a;;;558;2;1;0;0;0;6.5;2.0;geschat;26
+574;201057;Thilo Kehrer;Kehrer;Ajax;V;V;a;100;;442;1;1;0;0;0;6.0;2.0;geschat;25
+67;85654;Jordy Clasie;Clasie;AZ;M;M;a;100;;395;1;0;0;0;0;6.0;2.0;geschat;25
+274;449414;Evert Linthorst;Linthorst;Go Ahead Eagles;M;M;a;100;;839;1;1;0;0;0;5.5;1.75;geschat;25
+419;630606;Nick Verschuren;Verschuren;Sparta Rotterdam;V;V;a;100;;708;1;0;0;0;0;4.5;1.5;geschat;25
+35;230971;Caio Henrique Oliveira Silva;C. Henrique;Ajax;V;V;d;50;Fysieke klachten;486;0;1;1;0;0;6.5;2.0;geschat;24
+68;568188;Kees Smit;Smit;AZ;M;M;i;0;Blessure;369;0;2;0;0;0;7.5;2.25;geschat;24
+133;84164;Lars Unnerstall;Unnerstall;FC Twente;K;K;i;0;Rugblessure;540;0;0;0;0;16;5.0;1.5;geschat;24
+163;647148;Lucas Vennegoor of Hesselink;Vennegoor of Hesselink;FC Twente;A;A;a;;;157;1;0;0;0;0;5.0;1.5;geschat;24
+270;228653;Alfons Sampsted;Sampsted;Go Ahead Eagles;V;V;a;;;1016;0;1;0;0;0;5.0;1.5;geschat;24
+302;458683;Darko Nejasmic;Nejašmić;N.E.C.;M;M;a;100;;899;1;2;0;0;0;6.5;2.0;geschat;24
+303;623206;Kevin Kers;Kers;N.E.C.;M;M;a;;;534;2;0;0;0;0;4.5;1.5;geschat;24
+317;446023;Simon Graves;Graves;PEC Zwolle;V;V;a;100;;1080;0;1;0;0;0;4.5;1.5;geschat;24
+344;554683;Yarek Gasiorowski;Gasiorowski;PSV;V;V;a;;;123;0;0;0;0;0;6.0;2.0;geschat;24
+357;651260;Noah Fernandez;Fernandez;PSV;M;M;a;100;;422;1;0;2;0;0;6.0;2.0;geschat;24
+584;538157;Isaac Babadi;Babadi;Sparta Rotterdam;M;M;a;;;601;2;3;3;0;0;5.5;1.75;geschat;24
+109;216139;Etienne Vaessen;Vaessen;FC Groningen;K;K;a;100;;1167;0;1;1;1;43;5.0;1.5;geschat;23
+85;548721;Sem van Duijn;Van Duijn;FC Utrecht;A;A;a;;;171;2;0;0;0;0;6.0;2.0;geschat;23
+476;554214;Siebe Wylin;Wylin;Fortuna Sittard;V;V;a;100;;284;0;0;0;0;0;4.5;1.5;geschat;23
+496;544005;Ibrahim Cissoko;Cissoko;PEC Zwolle;M;M;a;100;;428;2;1;3;0;0;5.5;1.75;geschat;23
+414;498217;Teo Quintero;Quintero;Sparta Rotterdam;V;V;i;0;Bovenbeenblessure;248;0;0;0;0;0;5.0;1.5;geschat;23
+450;704343;Noach Shenkman;Shenkman;Telstar;M;M;a;;;312;1;2;0;0;0;4.5;1.5;geschat;23
+551;194282;Viktor Tsygankov;Tsygankov;Ajax;M;M;d;50;Blessure;248;1;1;0;0;0;9.0;2.75;geschat;22
+80;560374;Lewis Schouten;Schouten;AZ;M;M;i;0;Hamstringblessure;984;1;0;2;0;0;5.0;1.5;geschat;22
+112;633744;Wouter Prins;Prins;FC Groningen;V;V;a;100;;682;0;0;0;0;0;5.0;1.5;geschat;22
+128;209604;Pelle Clement;Clement;FC Groningen;M;M;a;;;1194;0;3;1;0;0;6.0;2.0;geschat;22
+171;226957;Niklas Vesterlund;Vesterlund;FC Utrecht;V;V;a;100;;893;0;2;0;0;0;5.0;1.5;geschat;22
+266;492770;Julius Dirksen;Dirksen;Go Ahead Eagles;V;V;a;100;;820;1;0;3;0;0;4.5;1.5;geschat;22
+332;240795;Elias Sørensen;Sørensen;PEC Zwolle;M;M;a;100;;421;2;0;0;0;0;5.0;1.5;geschat;22
+101;494959;Noah Naujoks;Naujoks;Excelsior;M;M;a;100;;377;2;0;0;0;0;6.5;2.0;geschat;22
+6;448159;Sékou Sylla;Sylla;ADO Den Haag;V;V;a;;;572;1;0;3;0;0;4.5;1.5;geschat;22
+11;554438;Juho Kilo;Kilo;ADO Den Haag;M;M;a;;;1170;2;1;2;0;0;5.5;1.75;geschat;22
+488;587537;Yannick Eduardo;Eduardo;ADO Den Haag;A;A;a;100;;864;3;2;2;0;0;6.0;2.0;geschat;22
+468;680672;Uriël van Aalst;Van Aalst;Willem II;M;M;i;0;Blessure;1109;2;2;1;0;0;5.0;1.5;geschat;22
+499;492980;Mats Lemmens;Lemmens;Willem II;V;V;a;;;495;0;0;0;0;0;4.5;1.5;geschat;22
+506;184508;Hidde ter Avest;Ter Avest;Willem II;V;V;a;100;;1042;1;2;1;0;0;4.5;1.5;geschat;22
+74;560551;Weslley Pinto Batista;Patati;AZ;M;M;i;0;Blessure;521;1;0;2;0;0;7.0;2.25;geschat;21
+220;482257;Oussama Targhalline;Targhalline;Feyenoord;M;M;a;100;;702;0;1;2;0;0;6.5;2.0;geschat;21
+333;233378;Koen Kostons;Kostons;PEC Zwolle;A;A;a;;;670;4;0;3;0;0;7.0;2.25;geschat;21
+549;494962;Sem Valk;Valk;Telstar;V;V;a;;;990;1;1;1;0;0;4.5;1.5;geschat;21
+556;568423;Valdemar Byskov;Byskov;AZ;M;M;a;;;325;0;2;0;0;0;6.5;2.0;geschat;20
+140;521064;Max Bruns;Bruns;FC Twente;V;V;i;0;Blessure;455;0;1;1;0;0;4.5;1.5;geschat;20
+358;633740;Jordy Bawuah;Bawuah;FC Twente;M;M;a;;;60;1;1;0;0;0;4.5;1.5;geschat;20
+422;672642;Lushendry Martes;Martes;Sparta Rotterdam;V;V;a;;;1151;2;0;4;0;0;4.5;1.5;geschat;20
+438;179350;Jeff Hardeveld;Hardeveld;Telstar;V;V;a;;;574;0;0;0;0;0;5.5;1.75;geschat;20
+439;611885;Rojendro Oudsten;Oudsten;Telstar;V;V;d;50;Blessure;178;0;0;0;0;0;4.0;1.25;geschat;20
+17;103189;Daryl van Mieghem;Van Mieghem;ADO Den Haag;M;M;a;;;612;1;1;0;0;0;6.0;2.0;geschat;20
+378;429439;Nicky Souren;Souren;SC Cambuur;M;M;a;;;1157;1;1;3;0;0;5.0;1.5;geschat;20
+84;441441;Jizz Hornkamp;Hornkamp;AZ;A;A;i;0;Blessure;76;2;0;0;0;0;7.0;2.25;geschat;19
+120;538778;Tika de Jonge;De Jonge;FC Groningen;M;M;a;;;1218;0;2;1;0;0;6.0;2.0;geschat;19
+235;453106;Charles Vanhoutte;Vanhoutte;Feyenoord;M;M;a;;;932;0;1;3;0;0;6.5;2.0;geschat;19
+265;491278;Dean James;James;Go Ahead Eagles;V;V;i;0;Lichte klachten;802;0;2;1;0;0;5.5;1.75;geschat;19
+269;538072;Giovanni van Zwam;Van Zwam;Go Ahead Eagles;V;V;a;100;;318;0;0;0;0;0;4.0;1.25;geschat;19
+278;505422;Oskar Sivertsen;Sivertsen;Go Ahead Eagles;M;M;a;;;258;0;2;0;0;0;5.5;1.75;geschat;19
+292;568125;Deveron Fonville;Fonville;N.E.C.;V;V;a;100;;561;0;1;0;0;0;5.0;1.5;geschat;19
+311;240860;Kaj Sierhuis;Sierhuis;N.E.C.;A;A;a;100;;328;2;1;0;0;0;8.0;2.5;geschat;19
+513;650593;Amir Bouhamdi;Bouhamdi;PSV;M;M;a;;;197;0;2;0;0;0;4.5;1.5;geschat;19
+298;441300;Dirk Proper;Proper;sc Heerenveen;M;M;a;100;;442;1;1;1;0;0;5.5;1.75;geschat;19
+508;703696;Robin van Cruijsen;Van Cruijsen;Sparta Rotterdam;M;M;a;100;;484;1;0;0;0;0;6.0;2.0;geschat;19
+273;514353;Calvin Twigt;Twigt;Willem II;M;M;a;100;;985;1;1;0;0;0;5.0;1.5;geschat;19
+557;172912;Sofyan Amrabat;S. Amrabat;Ajax;M;M;a;100;;563;0;0;0;0;0;6.5;2.0;geschat;18
+187;464744;Davy van den Berg;Van den Berg;FC Utrecht;M;M;a;;;514;0;4;2;0;0;5.5;1.75;geschat;18
+285;554831;Erik Flataker;Flataker;Go Ahead Eagles;A;A;a;;;282;1;0;0;0;0;6.0;2.0;geschat;18
+316;512115;Olivier Aertssen;Aertssen;PEC Zwolle;V;V;a;;;1040;0;0;2;0;0;4.5;1.5;geschat;18
+565;549738;Marko Farji;Farji;sc Heerenveen;M;M;a;;;73;1;0;1;0;0;6.5;2.0;geschat;18
+432;482550;Nökkvi Thórisson;Thórisson;Telstar;A;A;a;100;;717;2;3;1;1;0;5.5;1.75;geschat;18
+366;512129;Jamal Amofa;Amofa;SC Cambuur;V;V;i;0;Blessure;463;0;1;0;0;0;5.0;1.5;geschat;18
+519;624906;Sami Bouhoudane;Bouhoudane;SC Cambuur;A;A;a;;;482;0;3;1;0;0;5.0;1.5;geschat;18
+458;219064;Alessandro Ciranni;Ciranni;Willem II;V;V;a;;;247;1;0;0;0;0;4.5;1.5;geschat;18
+132;644574;Nils Eggens;Eggens;FC Groningen;A;A;a;;;78;1;0;0;0;0;4.5;1.5;geschat;17
+271;533713;Tomas Galvez;Galvez;Go Ahead Eagles;V;V;a;100;;208;0;1;1;0;0;5.0;1.5;geschat;17
+294;565011;Tobias Storm;Storm;N.E.C.;V;V;a;100;;858;0;0;2;0;0;4.5;1.5;geschat;17
+305;422078;Willum Willumsson;Willumsson;N.E.C.;M;M;a;;;179;1;1;1;0;0;6.5;2.0;geschat;17
+495;635361;Clement Bischoff;Bischoff;N.E.C.;M;M;a;100;;678;1;1;2;0;0;7.0;2.25;geschat;17
+423;468815;Shunsuke Mito;Mito;Sparta Rotterdam;M;M;a;100;;571;0;3;0;0;0;7.0;2.25;geschat;17
+484;579076;Ilano Silva Timas;Silva Timas;Excelsior;M;M;a;100;;233;0;1;0;0;0;5.0;1.5;geschat;17
+554;569014;Eric da Silva Moreira;Da Silva Moreira;Excelsior;V;V;a;;;499;0;0;1;0;0;4.5;1.5;geschat;17
+2;492165;Kilian Nikièma;Nikièma;ADO Den Haag;K;K;a;100;;1170;0;0;0;0;62;4.5;1.5;geschat;17
+369;491412;Rik Mulders;Mulders;SC Cambuur;V;V;a;;;190;0;0;1;0;0;4.5;1.5;geschat;17
+542;437878;Devid Eugene Bouah;Bouah;SC Cambuur;V;V;a;100;;653;0;1;2;1;0;4.5;1.5;geschat;17
+23;615379;Dies Janse;Janse;Ajax;V;V;a;100;;373;0;0;1;0;0;5.5;1.75;geschat;16
+538;485123;Márk Csinger;Csinger;FC Groningen;V;V;a;;;883;0;0;2;0;0;5.0;1.5;geschat;16
+530;597008;Filip Thorvaldsen;Thorvaldsen;FC Twente;M;M;i;0;Blessure;176;0;0;0;0;0;6.5;2.0;geschat;16
+569;429905;Jakov Medic;Medić;FC Utrecht;V;V;a;;;52;0;0;0;0;0;4.5;1.5;geschat;16
+250;109014;Kristoffer Peterson;Peterson;Fortuna Sittard;M;M;a;100;;285;0;1;0;0;0;6.0;2.0;geschat;16
+310;55543;Bryan Linssen;Linssen;N.E.C.;A;A;a;100;;904;2;0;3;0;0;8.0;2.5;geschat;16
+399;644623;Marcus Linday;Linday;sc Heerenveen;M;M;a;100;;889;0;1;3;0;0;6.0;2.0;geschat;16
+582;492765;Ar'Jany Martha;Martha;Telstar;M;M;a;;;454;1;1;0;0;0;4.5;1.5;geschat;16
+102;543294;Lennard Hartjes;Hartjes;Excelsior;M;M;a;;;1147;1;0;2;0;0;5.0;1.5;geschat;16
+374;692988;Fabian Kvam;Kvam;SC Cambuur;M;M;a;;;343;1;0;0;0;0;5.0;1.5;geschat;16
+42;560116;Rayane Bounida;Bounida;Ajax;M;M;a;100;;108;1;0;0;0;0;7.0;2.25;geschat;15
+475;437726;Arthur Zagré;Zagré;FC Utrecht;V;V;a;;;910;0;3;3;0;0;5.0;1.5;geschat;15
+217;582587;Thijs Kraaijeveld;Kraaijeveld;Feyenoord;M;M;a;;;293;0;0;0;0;0;4.5;1.5;geschat;15
+603;167432;Daley Sinkgraven;Sinkgraven;Fortuna Sittard;V;V;i;0;Fitheid;59;0;0;0;0;0;4.0;1.25;geschat;15
+262;198242;Kjetil Haug;Haug;Go Ahead Eagles;K;K;a;;;900;0;0;0;0;27;4.5;1.5;geschat;15
+515;650596;Shuryjano Cornecion;Cornecion;PSV;M;M;a;;;55;1;0;0;0;0;4.5;1.5;geschat;15
+394;629311;Mats Egbring;Egbring;sc Heerenveen;V;V;a;100;;91;0;0;0;0;0;4.0;1.25;geschat;15
+532;621217;Othniël Raterink;Raterink;ADO Den Haag;V;V;a;;;617;0;0;1;0;0;4.5;1.5;geschat;15
+231;650641;Jivayno Zinhagel;Zinhagel;Feyenoord;M;M;i;0;Hamstringblessure;44;1;0;0;0;0;4.5;1.5;geschat;14
+238;615392;Shaqueel van Persie;Van Persie;Feyenoord;A;A;a;100;;136;0;0;0;0;0;6.0;2.0;geschat;14
+585;687190;Jerayno Schaken;Schaken;Feyenoord;M;M;a;;;119;1;1;0;0;0;4.5;1.5;geschat;14
+264;208365;Joris Kramer;Kramer;Go Ahead Eagles;V;V;a;;;1170;0;0;2;0;0;5.5;1.75;geschat;14
+291;76623;Bram Nuytinck;Nuytinck;N.E.C.;V;V;i;0;Blessure;249;0;0;0;0;0;4.5;1.5;geschat;14
+602;247957;Mitchel Bakker;Bakker;N.E.C.;V;V;a;;;258;0;1;1;0;0;5.0;1.5;geschat;14
+497;550225;Prince Aning;Aning;Telstar;V;V;a;;;110;0;0;0;0;0;4.0;1.25;geschat;14
+95;625950;Kasey Bos;K. Bos;Excelsior;V;V;a;100;;502;0;0;1;0;0;4.5;1.5;geschat;14
+203;634249;Jan Plug;Plug;Excelsior;V;V;a;;;1170;0;0;2;0;0;4.0;1.25;geschat;14
+547;543467;Ágúst Thorsteinsson;Thorsteinsson;Excelsior;M;M;a;;;675;0;3;2;0;0;5.0;1.5;geschat;14
+18;577017;Jesse Bal;Bal;ADO Den Haag;A;A;a;100;;392;1;0;0;0;0;5.0;1.5;geschat;14
+553;492656;Jonas Jensen-Abbew;Jensen-Abbew;ADO Den Haag;V;V;a;;;551;0;0;0;0;0;4.5;1.5;geschat;14
+32;58877;Daley Blind;Blind;Ajax;V;V;a;100;;29;0;0;0;0;0;5.5;1.75;geschat;13
+598;227127;Yves Bissouma;Bissouma;Ajax;M;M;a;100;;216;0;0;0;0;0;6.5;2.0;geschat;13
+117;649808;Elvis van der Laan;Van der Laan;FC Groningen;V;V;a;100;;171;0;0;0;0;0;4.0;1.25;geschat;13
+153;511786;Kristian Hlynsson;Hlynsson;FC Twente;M;M;a;100;;165;0;1;0;0;0;7.5;2.25;geschat;13
+230;648689;Tobias van den Elshout;Van den Elshout;Feyenoord;M;M;a;;;69;0;0;0;0;0;5.0;1.5;geschat;13
+283;248885;Thibo Baeten;Baeten;Go Ahead Eagles;A;A;a;;;381;0;1;2;0;0;5.0;1.5;geschat;13
+331;202127;Younes Namli;Namli;PEC Zwolle;M;M;a;100;;223;0;2;0;0;0;6.5;2.0;geschat;13
+346;501441;Kiliann Sildillia;Sildillia;PSV;V;V;a;100;;71;0;0;0;0;0;5.0;1.5;geschat;13
+75;568281;Matej Sín;Sín;ADO Den Haag;M;M;a;100;;363;1;0;0;0;0;6.5;2.0;geschat;13
+60;498481;Denso Kasius;Kasius;AZ;V;V;a;100;;55;0;0;0;0;0;6.0;2.0;geschat;12
+561;167075;Wesley Hoedt;Hoedt;AZ;V;V;a;;;287;0;0;0;0;0;5.0;1.5;geschat;12
+580;554192;Michal Rosiak;Rosiak;FC Twente;V;V;a;;;62;0;0;0;0;0;4.5;1.5;geschat;12
+212;208748;Mats Deijl;Deijl;Feyenoord;V;V;a;;;25;0;0;0;0;0;5.5;1.75;geschat;12
+286;490731;Gonzalo Crettaz;Crettaz;N.E.C.;K;K;a;100;;945;0;0;0;0;18;5.0;1.5;geschat;12
+323;173827;Ryan Thomas;Thomas;PEC Zwolle;M;M;a;100;;955;0;0;1;0;0;5.5;1.75;geschat;12
+137;511168;Mees Hilgers;Hilgers;sc Heerenveen;V;V;a;100;;25;0;0;0;0;0;5.0;1.5;geschat;12
+576;219177;Roberts Uldrikis;Uldrikis;sc Heerenveen;A;A;a;;;86;0;1;0;0;0;5.5;1.75;geschat;12
+167;120043;Michael Brouwer;Brouwer;Sparta Rotterdam;K;K;i;0;Enkelblessure;797;0;0;0;0;38;4.5;1.5;geschat;12
+443;593017;Gerald Alders;Alders;Telstar;V;V;a;100;;624;0;0;2;0;0;4.5;1.5;geschat;12
+20;229595;Maarten Paes;Paes;Ajax;K;K;a;;;180;0;0;0;0;4;5.0;1.5;geschat;11
+44;493014;Oliver Edvardsen;Edvardsen;Ajax;M;M;a;100;;134;0;0;0;0;0;7.0;2.25;geschat;11
+211;229707;Jordan Lotomba;Lotomba;Feyenoord;V;V;u;0;Vertrokken naar Celtic;34;0;1;0;0;0;5.0;1.5;geschat;11
+248;244287;Iván Márquez;Márquez;Fortuna Sittard;V;V;a;100;;132;0;0;1;0;0;4.5;1.5;geschat;11
+254;476616;Yassin Oukili;Oukili;Fortuna Sittard;M;M;d;50;Blessure;245;0;0;0;0;0;5.5;1.75;geschat;11
+480;217119;Jamiro Monteiro;Monteiro;N.E.C.;M;M;a;100;;607;0;0;1;0;0;6.0;2.0;geschat;11
+424;220600;Mitchell van Bergen;Van Bergen;Sparta Rotterdam;M;M;a;100;;602;0;1;1;0;0;6.5;2.0;geschat;11
+430;492260;Casper Terho;Terho;Sparta Rotterdam;M;M;a;;;439;1;0;1;0;0;5.5;1.75;geschat;11
+481;546398;Rui Jorge Monteiro Mendes;Rui Mendes;Telstar;M;M;a;100;;559;1;0;1;0;0;5.0;1.5;geschat;11
+520;498047;Gabi Caschili;Caschili;Telstar;V;V;a;;;346;0;1;0;0;0;4.0;1.25;geschat;11
+381;625192;Wiebe Kooistra;Kooistra;SC Cambuur;M;M;a;100;;197;0;2;1;0;0;5.0;1.5;geschat;11
+25;565013;Anton Gaaei;Gaaei;Ajax;V;V;a;100;;388;0;0;2;0;0;5.5;1.75;geschat;10
+493;658130;Nikolas Brandis;Brandis;FC Groningen;V;V;a;100;;46;0;0;0;0;0;5.0;1.5;geschat;10
+405;167720;Joris van Overeem;Van Overeem;FC Utrecht;M;M;d;50;Ziek;698;0;2;2;0;0;6.5;2.0;geschat;10
+272;699925;Yassir Salah Rahmouni;Salah Rahmouni;Go Ahead Eagles;M;M;a;;;364;0;0;1;0;0;5.0;1.5;geschat;10
+544;652959;Andrej Kostic;Kostić;Sparta Rotterdam;A;A;a;100;;139;1;1;1;0;0;6.0;2.0;geschat;10
+559;646066;Cedric Hatenboer;Hatenboer;Sparta Rotterdam;M;M;a;;;776;1;0;2;0;0;5.5;1.75;geschat;10
+447;564251;Nils Rossen;Rossen;Telstar;M;M;a;100;;1106;0;0;0;0;0;5.5;1.75;geschat;10
+383;576753;Skye Vink;Vink;SC Cambuur;A;A;d;50;Blessure;259;0;0;0;0;0;5.0;1.5;geschat;10
+142;499139;Guilherme Peixoto;Peixoto;FC Twente;V;V;u;0;Verhuurd aan Roda JC;26;0;0;0;0;0;4.5;1.5;geschat;9
+166;166227;Vasilios Barkas;Barkas;FC Utrecht;K;K;a;100;;810;0;0;1;0;38;5.0;1.5;geschat;9
+242;88276;Luuk Koopmans;Koopmans;Fortuna Sittard;K;K;a;;;90;0;0;0;0;8;4.5;1.5;geschat;9
+491;220046;Emre Mor;Mor;N.E.C.;M;M;u;0;Profcarrière onderbroken;73;0;1;0;0;0;7.0;2.25;geschat;9
+534;503593;Gabriel Brás;Gabriel;N.E.C.;V;V;a;;;451;0;0;1;0;0;4.5;1.5;geschat;9
+329;513594;Tobias Sommer;Sommer;PEC Zwolle;M;M;a;;;1063;0;1;2;0;0;5.5;1.75;geschat;9
+105;554179;Daniël van Vianen;Van Vianen;Excelsior;M;M;a;;;412;0;0;0;0;0;5.0;1.5;geschat;9
+529;577318;Mario Domínguez;Domínguez;Excelsior;A;A;a;100;;282;1;1;1;0;0;5.5;1.75;geschat;9
+9;444853;Jalen Hawkins;Hawkins;ADO Den Haag;M;M;a;100;;560;0;1;1;0;0;5.0;1.5;geschat;9
+478;515429;Lasse Wilhelm;Wilhelm;ADO Den Haag;V;V;a;;;183;0;0;0;0;0;4.0;1.25;geschat;9
+548;177890;Mathieu Maertens;Maertens;SC Cambuur;M;M;a;;;550;0;0;3;0;0;5.0;1.5;geschat;9
+467;641712;Anass Zarrouk;Zarrouk;Willem II;M;M;a;100;;279;1;0;0;0;0;5.0;1.5;geschat;9
+131;192382;Oskar Zawada;Zawada;FC Groningen;A;A;a;100;;96;0;1;0;0;0;6.0;2.0;geschat;8
+477;443609;Ole Romeny;Romeny;Fortuna Sittard;A;A;i;0;Enkelblessure;356;1;0;0;1;0;6.5;2.0;geschat;8
+605;72162;Jasper Cillessen;Cillessen;Go Ahead Eagles;K;K;a;;;270;0;0;0;0;6;4.5;1.5;geschat;8
+355;235905;Dennis Man;Man;PSV;M;M;a;100;;109;0;0;1;0;0;8.5;2.5;geschat;8
+188;547098;Emirhan Demircan;Demircan;Telstar;M;M;a;;;288;0;0;0;0;0;4.5;1.5;geschat;8
+479;420922;Jan Zamburek;Zamburek;ADO Den Haag;M;M;a;;;241;0;0;0;0;0;5.0;1.5;geschat;8
+483;437370;Donát Bárány;Bárány;ADO Den Haag;A;A;a;100;;75;1;0;0;0;0;6.0;2.0;geschat;8
+552;111285;Tonny Vilhena;Vilhena;Willem II;M;M;a;100;;637;1;0;1;0;0;5.5;1.75;geschat;8
+147;616386;Krzysztof Kurowski;Kurowski;FC Twente;V;V;i;0;Blessure;13;0;1;0;0;0;4.5;1.5;geschat;7
+191;550451;Oualid Agougil;Agougil;FC Utrecht;M;M;a;100;;350;0;1;1;0;0;4.5;1.5;geschat;7
+545;544947;Marius Broholm;Broholm;FC Utrecht;M;M;a;100;;370;0;1;1;0;0;7.0;2.25;geschat;7
+252;703215;Moussa Gbemou;Gbemou;Fortuna Sittard;M;M;a;;;9;0;0;0;0;0;5.0;1.5;geschat;7
+256;571329;Sven Simons;Simons;Fortuna Sittard;M;M;a;100;;179;0;1;2;0;0;5.5;1.75;geschat;7
+562;643167;Tino Jukic;Jukic;Go Ahead Eagles;V;V;a;;;23;0;0;0;0;0;4.5;1.5;geschat;7
+289;230428;Philippe Sandler;Sandler;N.E.C.;V;V;i;0;Blessure;141;0;0;1;0;0;5.0;1.5;geschat;7
+505;696404;Lanroy Machine;Machine;sc Heerenveen;A;A;a;;;102;0;0;0;0;0;5.5;1.75;geschat;7
+445;134408;Marvin Peersman;Peersman;Telstar;V;V;a;100;;1093;0;0;2;0;0;5.0;1.5;geschat;7
+8;675896;Illaijh de Ruijter;De Ruijter;ADO Den Haag;V;V;a;;;268;0;0;0;0;0;4.5;1.5;geschat;7
+368;512318;Jorn Berkhout;Berkhout;SC Cambuur;V;V;d;50;Blessure;107;0;0;0;0;0;4.5;1.5;geschat;7
+375;669397;Ethan Apkakou;Apkakou;SC Cambuur;M;M;a;;;161;0;0;0;0;0;5.0;1.5;geschat;7
+570;465548;Maxime Delanghe;Delanghe;Willem II;K;K;a;;;900;0;0;0;0;42;4.5;1.5;geschat;7
+39;568465;Mika Godts;Godts;Ajax;M;M;u;0;Vertrokken naar Paris Saint-Germain;29;0;1;0;0;0;12.5;3.75;geschat;6
+541;669937;Jofre Torrents;Torrents;Ajax;V;V;a;;;8;0;0;0;0;0;5.0;1.5;geschat;6
+65;622188;Rion Ichihara;Ichihara;AZ;V;V;a;;;10;0;0;0;0;0;4.5;1.5;geschat;6
+77;647853;Wassim Bouziane;Bouziane;AZ;M;M;a;;;10;0;1;0;0;0;5.0;1.5;geschat;6
+126;727095;Ryan Metu;Metu;FC Groningen;M;M;a;100;;31;0;0;0;0;0;4.5;1.5;geschat;6
+589;742188;Jesper Mosselaar;Mosselaar;FC Groningen;V;V;a;;;1;0;0;0;0;0;4.0;1.25;geschat;6
+141;521880;Stav Lemkin;Lemkin;FC Twente;V;V;a;100;;3;0;0;0;0;0;5.0;1.5;geschat;6
+170;179515;Siebe Horemans;Horemans;FC Utrecht;V;V;a;;;929;0;0;2;0;0;5.0;1.5;geschat;6
+526;669858;Tijme Wessels;Wessels;Feyenoord;V;V;i;0;Knieblessure;18;0;0;0;0;0;4.0;1.25;geschat;6
+263;211559;Gerrit Nauber;Nauber;Go Ahead Eagles;V;V;a;100;;11;0;0;1;0;0;5.0;1.5;geschat;6
+36;497857;Ahmetcan Kaplan;Kaplan;N.E.C.;V;V;a;100;;433;0;0;1;0;0;5.0;1.5;geschat;6
+288;469265;Brayann Pereira;Pereira;N.E.C.;V;V;u;0;Vertrokken naar West Bromwich Albion FC;190;0;0;1;0;0;5.0;1.5;geschat;6
+558;218358;Dennis Geiger;Geiger;N.E.C.;M;M;a;100;;266;0;1;0;0;0;6.0;2.0;geschat;6
+390;538834;Nikolai Hopland;Hopland;sc Heerenveen;V;V;u;0;Vertrokken naar Randers FC;7;0;0;0;0;0;4.5;1.5;geschat;6
+396;609641;Darling Bladi;Bladi;sc Heerenveen;V;V;a;;;7;0;0;0;0;0;5.0;1.5;geschat;6
+421;643481;Giannino Vianello;Vianello;Sparta Rotterdam;V;V;a;;;26;0;0;0;0;0;4.0;1.25;geschat;6
+92;513535;Nolan Martens;Martens;Excelsior;V;V;u;0;Vertrokken naar De Graafschap;119;0;0;0;0;0;4.0;1.25;geschat;6
+93;664268;Guilliano Cairo;Cairo;Excelsior;V;V;a;;;13;0;0;0;0;0;4.0;1.25;geschat;6
+104;550219;Gyan de Regt;De Regt;Excelsior;M;M;u;0;Vertrokken naar Holstein Kiel;84;0;1;0;0;0;5.5;1.75;geschat;6
+504;648444;Osman Turay;Turay;Excelsior;V;V;a;;;78;0;0;0;0;0;4.0;1.25;geschat;6
+14;491598;Cameron Peupion;Peupion;ADO Den Haag;M;M;a;100;;88;0;1;0;0;0;5.5;1.75;geschat;6
+473;174454;Thomas Verheydt;Verheydt;Willem II;A;A;a;100;;146;1;0;1;0;0;5.0;1.5;geschat;6
+81;672422;Bendegúz Kovács;Kovács;AZ;A;A;a;;;71;0;0;0;0;0;5.0;1.5;geschat;5
+82;447235;Troy Parrott;Parrott;AZ;A;A;u;0;Vertrokken naar Real Betis;33;0;1;0;0;0;10.0;3.0;geschat;5
+124;592436;Travis Hernes;Hernes;FC Groningen;M;M;i;0;Knieblessure;49;0;0;1;0;0;5.0;1.5;geschat;5
+578;456307;Nikolas Panagiotou;Panagiotou;FC Utrecht;V;V;a;;;776;0;0;2;0;0;5.0;1.5;geschat;5
+412;107645;Filip Bednarek;Bednarek;Sparta Rotterdam;K;K;a;;;462;0;0;0;0;14;4.5;1.5;geschat;5
+107;584686;Nesto Groen;Groen;Excelsior;A;A;a;100;;163;1;0;1;1;0;4.5;1.5;geschat;5
+528;165210;Alireza Jahanbakhsh;Jahanbakhsh;Excelsior;M;M;a;;;139;0;0;1;0;0;6.0;2.0;geschat;5
+459;492954;Amine Et-Taïbi;Et-Taïbi;Willem II;V;V;a;;;85;0;0;0;0;0;4.0;1.25;geschat;5
+471;550456;Jaden Slory;Slory;Willem II;M;M;a;100;;827;1;0;2;0;0;6.0;2.0;geschat;5
+599;170135;Hans Hateboer;Hateboer;FC Groningen;V;V;a;100;;545;0;1;1;1;0;5.0;1.5;geschat;4
+177;468746;Kevin Paredes;Paredes;FC Utrecht;V;V;i;0;Enkelblessure;67;0;0;0;0;0;5.5;1.75;geschat;4
+490;625589;Per Kloosterboer;Kloosterboer;FC Utrecht;V;V;a;;;247;0;0;1;0;0;4.5;1.5;geschat;4
+566;44604;Nordin Amrabat;N. Amrabat;FC Utrecht;M;M;a;;;94;0;1;1;0;0;5.5;1.75;geschat;4
+597;57133;Sergio Padt;Padt;FC Utrecht;K;K;a;;;270;0;0;0;0;11;4.5;1.5;geschat;4
+228;465634;Gonçalo Borges;Borges;Feyenoord;M;M;a;100;;52;0;1;0;0;0;7.5;2.25;geschat;4
+279;475357;Richonell Margaret;Margaret;Go Ahead Eagles;M;M;i;0;Blessure;63;0;0;0;0;0;6.0;2.0;geschat;4
+322;204650;Odysseus Velanas;Velanas;PEC Zwolle;M;M;a;;;108;0;0;0;0;0;6.0;2.0;geschat;4
+324;625317;Nick Fichtinger;Fichtinger;PEC Zwolle;M;M;a;;;242;0;0;0;0;0;5.0;1.5;geschat;4
+429;489856;Alwande Roaldsøy;Roaldsøy;Sparta Rotterdam;M;M;a;;;89;0;0;1;0;0;5.0;1.5;geschat;4
+431;511784;Joel Ideho;Ideho;Sparta Rotterdam;M;M;a;;;104;0;1;0;0;0;5.0;1.5;geschat;4
+452;680600;Jelani Seedorf;Seedorf;Telstar;A;A;d;50;Blessure;503;0;0;1;0;0;4.5;1.5;geschat;4
+460;223841;Justin Hoogma;Hoogma;Willem II;V;V;i;0;Knieblessure;225;0;0;0;0;0;4.5;1.5;geschat;4
+522;682039;Hessel de Wit;H. De Wit;AZ;M;M;a;;;18;0;0;0;0;0;4.5;1.5;geschat;3
+116;639577;Tyrique Mercera;Mercera;FC Groningen;V;V;a;100;;46;0;0;0;0;0;5.0;1.5;geschat;3
+518;673549;Alvin Nordin;Nordin;FC Groningen;M;M;a;100;;13;0;0;0;0;0;5.0;1.5;geschat;3
+572;200641;Reiss Nelson;Nelson;Feyenoord;M;M;a;100;;75;0;0;0;0;0;7.5;2.25;geschat;3
+276;588737;Robbin Weijenberg;Weijenberg;Go Ahead Eagles;M;M;a;100;;19;0;0;0;0;0;4.5;1.5;geschat;3
+531;488025;Nikolas Polster;Polster;N.E.C.;K;K;a;;;225;0;0;0;0;9;4.5;1.5;geschat;3
+535;569009;Almugera Kabar;Kabar;N.E.C.;V;V;a;100;;221;0;0;2;0;0;5.0;1.5;geschat;3
+164;215145;Sam Lammers;Lammers;PSV;A;A;a;100;;21;0;0;0;0;0;7.5;2.25;geschat;3
+350;231653;Joey Veerman;Veerman;PSV;M;M;u;0;Vertrokken naar Borussia Dortmund;90;0;0;0;0;0;11.0;3.25;geschat;3
+362;108168;Alassane Pléa;Pléa;PSV;A;A;i;0;Blessure;22;0;1;0;0;0;9.5;3.0;geschat;3
+453;590863;Soufiane Hetli;Hetli;Telstar;A;A;u;0;Vertrokken naar Wydad Casablanca;152;0;0;0;0;0;5.0;1.5;geschat;3
+498;550458;Fabiano Rust;Rust;Telstar;M;M;a;;;38;0;0;0;0;0;4.5;1.5;geschat;3
+555;622034;Fofin Turay;Turay;Telstar;M;M;a;;;13;0;0;0;0;0;4.5;1.5;geschat;3
+503;513209;Valentin Sulzbacher;Sulzbacher;Excelsior;M;M;a;;;115;1;0;2;0;0;5.0;1.5;geschat;3
+5;557881;Pascal Mulder;Mulder;ADO Den Haag;V;V;a;100;;1080;0;0;3;0;0;4.5;1.5;geschat;3
+376;694232;Daan Visser;Visser;SC Cambuur;M;M;a;100;;45;0;0;1;0;0;4.5;1.5;geschat;3
+581;549945;Wout Asselman;Asselman;SC Cambuur;M;M;a;100;;9;0;0;0;0;0;4.5;1.5;geschat;3
+402;638558;Eser Gürbüz;Gürbüz;Willem II;M;M;a;;;438;0;0;0;0;0;5.0;1.5;geschat;3
+594;722747;Gilles van der Wal;Van der Wal;PEC Zwolle;M;M;d;50;Blessure;330;0;0;2;0;0;4.5;1.5;geschat;2
+427;510170;Julian Baas;Baas;Sparta Rotterdam;M;M;a;100;;548;0;1;2;0;0;5.0;1.5;geschat;2
+400;664539;Isaiah Ahmed;Ahmed;Telstar;M;M;a;;;310;0;0;2;0;0;4.5;1.5;geschat;2
+4;574370;Milan Hokke;Hokke;ADO Den Haag;V;V;a;100;;915;0;1;0;1;0;4.5;1.5;geschat;2
+306;179412;Vito van Crooij;Van Crooij;Willem II;M;M;a;100;;516;0;3;3;0;0;6.5;2.0;geschat;2
+455;682041;Karst de Leeuw;De Leeuw;Willem II;K;K;a;;;180;0;0;0;0;9;4.0;1.25;geschat;2
+40;492629;Youri Regeer;Regeer;Ajax;M;M;u;0;Verhuurd aan Werder Bremen;150;0;0;1;0;0;6.5;2.0;geschat;1
+571;535818;Simon Adingra;Adingra;Ajax;M;M;i;0;Blessure;30;0;0;0;0;0;8.5;2.5;geschat;1
+176;599622;Neville Ogidi Nwankwo;Ogidi Nwankwo;FC Utrecht;V;V;a;100;;171;0;0;0;0;0;4.5;1.5;geschat;1
+197;472094;David Min;Min;FC Utrecht;A;A;u;0;Verhuurd aan Arminia Bielefeld;78;0;0;0;0;0;6.0;2.0;geschat;1
+216;243505;Jakub Moder;Moder;Feyenoord;M;M;d;50;Knieblessure;1;0;0;0;0;0;7.0;2.25;geschat;1
+255;740019;Ganni Buyukhan;Buyukhan;Fortuna Sittard;M;M;a;;;3;0;0;0;0;0;4.5;1.5;geschat;1
+327;660647;Gabriel Reiziger;Reiziger;PEC Zwolle;M;M;a;;;148;0;0;2;0;0;4.5;1.5;geschat;1
+575;685552;Mikkel Hansen;Bro Hansen;PSV;A;A;a;100;;64;0;0;0;0;0;6.0;2.0;geschat;1
+397;208749;Luuk Brouwers;Brouwers;sc Heerenveen;M;M;u;0;Vertrokken naar Omonia Nicosia;31;0;0;0;0;0;6.5;2.0;geschat;1
+10;498049;Mylian Jiménez;Jiménez;ADO Den Haag;M;M;a;100;;262;0;0;1;0;0;5.0;1.5;geschat;1
+600;234548;Álex Pozo;Pozo;ADO Den Haag;M;M;a;100;;74;0;0;1;0;0;5.5;1.75;geschat;1
+371;624929;Lucas Jetten;Jetten;SC Cambuur;V;V;a;;;348;0;0;1;0;0;4.0;1.25;geschat;1
+454;165457;Thomas Didillon-Hödl;Didillon-Hödl;Willem II;K;K;i;0;Fitheid;157;0;0;0;0;8;4.5;1.5;geschat;1
+457;540409;Finn Stam;Stam;Willem II;V;V;a;;;1164;0;0;2;0;0;4.5;1.5;geschat;1
+466;184511;Jari Schuurman;Schuurman;Willem II;M;M;a;100;;44;0;0;0;0;0;5.0;1.5;geschat;1
+21;596599;Joeri Heerkens;Heerkens;Ajax;K;K;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+22;593028;Paul Reverson;Reverson;Ajax;K;K;u;0;Verhuurd aan De Graafschap;0;0;0;0;0;0;4.0;1.25;geschat;0
+29;210906;Ko Itakura;Itakura;Ajax;V;V;u;0;Vertrokken naar Borussia Mönchengladbach;0;0;0;0;0;0;6.0;2.0;geschat;0
+30;240992;Josip Sutalo;Sutalo;Ajax;V;V;u;0;Vertrokken naar Lazio;0;0;0;0;0;0;6.0;2.0;geschat;0
+33;648146;Jinairo Johnson;Johnson;Ajax;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+34;550224;Tristan Gooijer;Gooijer;Ajax;V;V;u;0;Vertrokken naar Lommel SK;0;0;0;0;0;0;4.0;1.25;geschat;0
+43;492771;Kian Fitz-Jim;Fitz-Jim;Ajax;M;M;u;0;Vertrokken naar Torino FC;0;0;0;0;0;0;6.0;2.0;geschat;0
+45;641213;Maher Carrizo;Carrizo;Ajax;M;M;u;0;Verhuurd aan FC Kopenhagen;0;0;0;0;0;0;8.0;2.5;geschat;0
+46;650561;Pharell Nash;Nash;Ajax;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+48;505199;Amourricho van Axel Dongen;Van Axel Dongen;Ajax;M;M;u;0;Contract ontbonden;0;0;0;0;0;0;5.0;1.5;geschat;0
+49;567732;Jan Faberski;Faberski;Ajax;M;M;a;100;;0;0;0;0;0;0;5.0;1.5;geschat;0
+51;593012;Don-Angelo Konadu;Konadu;Ajax;A;A;u;0;Verhuurd aan Lommel SK;0;0;0;0;0;0;5.0;1.5;geschat;0
+492;650643;Mohamed Abdalla;Abdalla;Ajax;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+52;563876;Rome-Jayden Owusu-Oduro;Owusu-Oduro;AZ;K;K;a;100;;0;0;0;0;0;0;5.0;1.5;geschat;0
+53;86912;Hobie Verhulst;Verhulst;AZ;K;K;a;100;;0;0;0;0;0;0;4.5;1.5;geschat;0
+54;59108;Jeroen Zoet;Zoet;AZ;K;K;a;100;;0;0;0;0;0;0;4.5;1.5;geschat;0
+57;465987;Alexandre Penetra;Penetra;AZ;V;V;u;0;Verhuurd aan Çorum FK;0;0;0;0;0;0;5.5;1.75;geschat;0
+69;438251;Ibrahim Sadiq;Sadiq;AZ;M;M;u;0;Vertrokken naar Colorado Rapids;0;0;0;0;0;0;7.0;2.25;geschat;0
+70;509478;Mayckel Lahdo;Lahdo;AZ;M;M;u;0;Vertrokken naar Malmö FF;0;0;0;0;0;0;5.0;1.5;geschat;0
+73;513456;Isak Jensen;Jensen;AZ;M;M;u;0;Verhuurd aan FC Lorient;0;0;0;0;0;0;7.0;2.25;geschat;0
+78;647873;Rio Robbemond;Robbemond;AZ;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+118;520262;Stije Resink;Resink;AZ;M;M;i;0;Knieblessure;0;0;0;0;0;0;7.0;2.25;geschat;0
+500;568471;Sam de Grand;De Grand;AZ;V;V;u;0;Verhuurd aan Lommel SK;0;0;0;0;0;0;5.5;1.75;geschat;0
+510;631118;Andrea Natali;Natali;AZ;V;V;a;100;;0;0;0;0;0;0;4.5;1.5;geschat;0
+587;634626;Ismail Ka;Ka;AZ;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+110;581593;Lovro Stubljar;Stubljar;FC Groningen;K;K;a;;;91;0;0;0;0;2;4.5;1.5;geschat;0
+111;497264;Rijk Janse;Janse;FC Groningen;K;K;i;0;Knieblessure;0;0;0;0;0;0;4.0;1.25;geschat;0
+115;646652;Sven Bouland;Bouland;FC Groningen;V;V;u;0;Vertrokken naar MVV;0;0;0;0;0;0;4.0;1.25;geschat;0
+122;490132;Noam Emeran;Emeran;FC Groningen;M;M;u;0;Contract ontbonden;0;0;0;0;0;0;4.5;1.5;geschat;0
+123;703860;Mark Hoekstra;Hoekstra;FC Groningen;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+125;703855;Jismerai Dillema;Dillema;FC Groningen;M;M;a;;;7;0;0;0;0;0;4.5;1.5;geschat;0
+507;616925;Malcolm Jeng;Jeng;FC Groningen;V;V;i;0;Achillespeesblessure;0;0;0;0;0;0;4.5;1.5;geschat;0
+583;232566;Pelle Boevink;Boevink;FC Groningen;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+588;742190;Jahelille Hall;Hall;FC Groningen;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+134;436493;Issam El Maach;El Maach;FC Twente;K;K;u;0;Contract ontbonden;0;0;0;0;0;0;4.0;1.25;geschat;0
+135;668057;Yannick Gerritsen;Gerritsen;FC Twente;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+136;38989;Remko Pasveer;Pasveer;FC Twente;K;K;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+138;576740;Juliën Mesbahi;Mesbahi;FC Twente;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+145;721209;Bjorn Titulaer;Titulaer;FC Twente;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+151;450043;Mathias Kjølø;Kjølø;FC Twente;M;M;u;0;Vertrokken naar Rosenborg BK;22;0;0;0;0;0;5.0;1.5;geschat;0
+152;223345;Taylor Booth;Booth;FC Twente;M;M;u;0;Verhuurd aan Real Salt Lake City;0;0;0;0;0;0;5.5;1.75;geschat;0
+155;178974;Arno Verschueren;Verschueren;FC Twente;M;M;u;0;Vertrokken naar SK Beveren;0;0;0;0;0;0;5.5;1.75;geschat;0
+156;613579;Gijs Besselink;Besselink;FC Twente;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+158;655383;Nigel Groenewald;Groenewald;FC Twente;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+161;581797;Sayfallah Ltaief;Ltaief;FC Twente;M;M;u;0;Vertrokken naar KS Cracovia SA;0;0;0;0;0;0;5.0;1.5;geschat;0
+162;465996;Naci Ünüvar;Ünüvar;FC Twente;M;M;a;;;0;0;0;0;0;0;5.5;1.75;geschat;0
+606;655369;Jip Meilink;Meilink;FC Twente;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+168;530183;Kevin Gadellaa;Gadellaa;FC Utrecht;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+169;613318;Mees Eppink;Eppink;FC Utrecht;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+173;451735;Mike Eerdhuijzen;Eerdhuijzen;FC Utrecht;V;V;u;0;Vertrokken naar KV Mechelen;135;0;0;0;0;0;5.0;1.5;geschat;0
+174;610439;Emeka Adiele;Adiele;FC Utrecht;V;V;u;0;Verhuurd aan Burton Albion FC;0;0;0;0;0;0;4.5;1.5;geschat;0
+179;589007;Jamie Schuldes;Schuldes;FC Utrecht;V;V;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+180;425617;Victor Jensen;Jensen;FC Utrecht;M;M;i;0;Knieblessure;0;0;0;0;0;0;7.5;2.25;geschat;0
+181;461548;Zidane Aamar Iqbal;Iqbal;FC Utrecht;M;M;u;0;Vertrokken naar Dundee United;57;0;0;0;0;0;5.0;1.5;geschat;0
+182;543668;Alonzo Engwanda;Engwanda;FC Utrecht;M;M;i;0;Hamstringblessure;0;0;0;0;0;0;5.5;1.75;geschat;0
+185;494932;Miguel Rodríguez;Rodríguez;FC Utrecht;M;M;u;0;Vertrokken naar Deportivo Alavés;0;0;0;0;0;0;7.0;2.25;geschat;0
+189;636869;Jaygo van Ommeren;Van Ommeren;FC Utrecht;M;M;a;100;;0;0;0;0;0;0;4.5;1.5;geschat;0
+192;684169;Björn Menzo;Menzo;FC Utrecht;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+194;627583;Emmanuel Chigozie Owen;Chigozie Owen;FC Utrecht;M;M;a;;;6;0;0;0;0;0;5.0;1.5;geschat;0
+195;577636;Miliano Jonathans;Jonathans;FC Utrecht;M;M;i;0;Knieblessure;0;0;0;0;0;0;5.5;1.75;geschat;0
+198;432717;Noah Ohio;Ohio;FC Utrecht;A;A;i;0;Knieblessure;0;0;0;0;0;0;5.5;1.75;geschat;0
+199;585931;Mannou Berger;Berger;Feyenoord;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+200;145175;Timon Wellenreuther;Wellenreuther;Feyenoord;K;K;u;0;Vertrokken naar VfL Wolfsburg;0;0;0;0;0;0;5.5;1.75;geschat;0
+201;212583;Liam Bossin;Bossin;Feyenoord;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+204;465797;Jordan Bos;J. Bos;Feyenoord;V;V;i;0;Knieblessure;0;0;0;0;0;0;6.5;2.0;geschat;0
+205;233821;Anel Ahmedhodzic;Ahmedhodzic;Feyenoord;V;V;u;0;Vertrokken naar Burnley FC;0;0;0;0;0;0;5.5;1.75;geschat;0
+207;202072;Bart Nieuwkoop;Nieuwkoop;Feyenoord;V;V;i;0;Blessure;0;0;0;0;0;0;5.0;1.5;geschat;0
+208;547590;Thomas Beelen;Beelen;Feyenoord;V;V;i;0;Beenblessure;0;0;0;0;0;0;5.5;1.75;geschat;0
+209;231652;Gijs Smal;Smal;Feyenoord;V;V;a;100;;0;0;0;0;0;0;5.5;1.75;geschat;0
+213;441273;Neraysho Kasanwirjo;Kasanwirjo;Feyenoord;V;V;u;0;Vertrokken naar SK Brann;0;0;0;0;0;0;4.5;1.5;geschat;0
+215;455605;In-Beom Hwang;Hwang;Feyenoord;M;M;u;0;Vertrokken naar FC Porto;0;0;0;0;0;0;6.5;2.0;geschat;0
+223;218378;Luka Ivanusec;Ivanusec;Feyenoord;M;M;u;0;Contract ontbonden;0;0;0;0;0;0;5.5;1.75;geschat;0
+226;556187;Leo Sauer;Sauer;Feyenoord;M;M;u;0;Vertrokken naar VfB Stuttgart;0;0;0;0;0;0;7.5;2.25;geschat;0
+229;633010;Ayoub Ouarghi;Ouarghi;Feyenoord;M;M;u;0;Verhuurd aan FC Dordrecht;0;0;0;0;0;0;4.5;1.5;geschat;0
+232;689727;Ilai Grootfaam;Grootfaam;Feyenoord;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+236;560653;Stephano Carrillo;Carrillo;Feyenoord;A;A;a;;;0;0;0;0;0;0;5.0;1.5;geschat;0
+239;477682;Casper Tengstedt;Tengstedt;Feyenoord;A;A;u;0;Vertrokken naar Toulouse FC;0;0;0;0;0;0;7.5;2.25;geschat;0
+567;241270;Florian Kastenmeier;Kastenmeier;Feyenoord;K;K;a;;;0;0;0;0;0;0;5.0;1.5;geschat;0
+608;655494;Theodoros Delianidis;Delianidis;Feyenoord;A;A;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+243;656329;Ramazan Bayram;Bayram;Fortuna Sittard;K;K;i;0;Knieblessure;0;0;0;0;0;0;4.0;1.25;geschat;0
+257;640351;Owen Johnson;Johnson;Fortuna Sittard;A;A;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+259;713163;Amin Laoukili;Laoukili;Fortuna Sittard;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+533;620072;Kaylen Reitmaier;Reitmaier;Fortuna Sittard;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+590;750137;David Stockbrink;Stockbrink;Fortuna Sittard;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+591;748279;Kevin van Burgsteden;Van Burgsteden;Fortuna Sittard;V;V;a;;;1;0;0;0;0;0;4.0;1.25;geschat;0
+260;566401;Nando Verdoni;Verdoni;Go Ahead Eagles;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+261;86822;Nick Marsman;Marsman;Go Ahead Eagles;K;K;i;0;Blessure;0;0;0;0;0;0;4.5;1.5;geschat;0
+267;588736;Pim Saathof;Saathof;Go Ahead Eagles;V;V;i;0;Knieblessure;0;0;0;0;0;0;4.0;1.25;geschat;0
+268;615380;Eus Waayers;Waayers;Go Ahead Eagles;V;V;a;100;;31;0;0;0;0;0;4.0;1.25;geschat;0
+282;689065;Ofosu Boakye;Boakye;Go Ahead Eagles;A;A;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+592;722367;Dani Tijman;Tijman;Go Ahead Eagles;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+593;730497;Thomas Hulleman;Hulleman;Go Ahead Eagles;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+287;593016;Freek Entius;Entius;N.E.C.;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+290;218127;Thomas Ouwejan;Ouwejan;N.E.C.;V;V;u;0;Vertrokken naar FC Machida Zelvia;0;0;0;0;0;0;4.5;1.5;geschat;0
+295;685672;Yousri Sbai;Sbai;N.E.C.;V;V;u;0;Verhuurd aan Jong FC Utrecht;0;0;0;0;0;0;4.0;1.25;geschat;0
+300;703749;Sam de Laat;De Laat;N.E.C.;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+307;711438;Merijn van de Wiel;Van de Wiel;N.E.C.;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+309;223707;Koki Ogawa;Ogawa;N.E.C.;A;A;u;0;Vertrokken naar FC Machida Zelvia;0;0;0;0;0;0;7.0;2.25;geschat;0
+511;624891;Joep Geneste;Geneste;N.E.C.;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+512;705927;Yassin Moslih;Moslih;N.E.C.;V;V;a;100;;0;0;0;0;0;0;4.0;1.25;geschat;0
+312;551220;Tom De Graaff;De Graaff;PEC Zwolle;K;K;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+314;543310;Duke Verduin;Verduin;PEC Zwolle;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+320;646060;Dylan Ruward;Ruward;PEC Zwolle;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+326;681499;Jadiel Pereira da Gama;Pereira da Gama;PEC Zwolle;M;M;a;;;0;0;0;0;0;0;5.0;1.5;geschat;0
+328;636862;Givaro Rahajaän;Rahajaän;PEC Zwolle;M;M;i;0;Schouderblessure;0;0;0;0;0;0;4.5;1.5;geschat;0
+573;455784;Filip Krastev;Krastev;PEC Zwolle;M;M;i;0;Achillespeesblessure;0;0;0;0;0;0;6.5;2.0;geschat;0
+297;588352;Sami Ouaissa;Ouaissa;PSV;M;M;i;0;Blessure;78;0;0;0;0;0;7.5;2.25;geschat;0
+334;167073;Nick Olij;Olij;PSV;K;K;a;;;0;0;0;0;0;0;5.0;1.5;geschat;0
+336;583584;Tijn Smolenaars;Smolenaars;PSV;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+342;615389;Wessel Kuhn;Kuhn;PSV;V;V;i;0;Knieblessure;0;0;0;0;0;0;4.0;1.25;geschat;0
+343;534223;Adamo Nagalo;Nagalo;PSV;V;V;i;0;Blessure;0;0;0;0;0;0;4.5;1.5;geschat;0
+345;636864;Fabian Merién;Merién;PSV;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+349;230152;Jerdy Schouten;Schouten;PSV;M;M;i;0;Knieblessure;0;0;0;0;0;0;6.5;2.0;geschat;0
+353;510657;Couhaib Driouech;Driouech;PSV;M;M;u;0;Vertrokken naar Celta de Vigo;0;0;0;0;0;0;7.5;2.25;geschat;0
+354;624896;Joel van den Berg;Van den Berg;PSV;M;M;u;0;Vertrokken naar Celtic;0;0;0;0;0;0;5.0;1.5;geschat;0
+359;624893;Jim Koller;Koller;PSV;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+514;576738;Essien Bassey;Bassey;PSV;V;V;u;0;Vertrokken naar Viking FK;0;0;0;0;0;0;4.0;1.25;geschat;0
+550;664246;Khadim Ngom;Ngom;PSV;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+386;165388;Andries Noppert;Noppert;sc Heerenveen;K;K;a;100;;0;0;0;0;0;0;4.5;1.5;geschat;0
+387;703186;Timo Schreuder;Schreuder;sc Heerenveen;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+395;681898;Robin Bouw;Bouw;sc Heerenveen;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+403;690499;Kai Jansen;Jansen;sc Heerenveen;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+408;591233;Jermaine Rijssel;Rijssel;sc Heerenveen;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+595;748353;Jimte Scholten;Scholten;sc Heerenveen;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+596;722005;Kirayno Schaken;Schaken;sc Heerenveen;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+601;550223;Sten Kremers;Kremers;sc Heerenveen;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+604;669179;Anass Bouziane;Bouziane;sc Heerenveen;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+411;515847;Pascal Kuiper;Kuiper;Sparta Rotterdam;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+415;550453;Mike Kleijn;Kleijn;Sparta Rotterdam;V;V;u;0;Verhuurd aan FC Volendam;0;0;0;0;0;0;4.5;1.5;geschat;0
+416;222693;Boyd Reith;Reith;Sparta Rotterdam;V;V;a;;;18;0;0;0;0;0;4.5;1.5;geschat;0
+420;587115;Max de Ligt;De Ligt;Sparta Rotterdam;V;V;a;100;;0;0;0;0;0;0;4.0;1.25;geschat;0
+428;643483;Younes Jaber el Meftahi;el Meftahi;Sparta Rotterdam;M;M;u;0;Verhuurd aan FC Volendam;0;0;0;0;0;0;4.5;1.5;geschat;0
+525;728234;Duncan Lindhout;Lindhout;Sparta Rotterdam;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+527;666742;Rik Suur;Suur;Sparta Rotterdam;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+609;634247;Djomar Giersthove;Giersthove;Sparta Rotterdam;V;V;a;;;10;0;0;0;0;0;4.0;1.25;geschat;0
+154;626619;Harrie Kuster;Kuster;Telstar;M;M;a;;;74;0;0;1;0;0;5.0;1.5;geschat;0
+435;650550;Finn Mulder;Mulder;Telstar;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+436;465180;Daan Reiziger;Reiziger;Telstar;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+437;664274;Abdelrafie Benzzine;Benzzine;Telstar;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+440;611882;Mano Olfers;Olfers;Telstar;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+441;582400;Tyrese Noslin;Noslin;Telstar;V;V;u;0;Vertrokken naar Barnsley FC;0;0;0;0;0;0;5.0;1.5;geschat;0
+442;466381;Nigel Ogidi Nwankwo;Ogidi Nwankwo;Telstar;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+448;698792;Rayyan Koubini;Koubini;Telstar;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+451;231655;Kay Tejan;Tejan;Telstar;A;A;u;0;Vertrokken naar Selangor FC;0;0;0;0;0;0;5.0;1.5;geschat;0
+87;441276;Calvin Raatsie;Raatsie;Excelsior;K;K;u;0;Vertrokken naar FC Dordrecht;0;0;0;0;0;0;4.5;1.5;geschat;0
+88;678524;Tijmen Holla;Holla;Excelsior;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+90;546834;Stan Henderikx;Henderikx;Excelsior;V;V;u;0;Verhuurd aan FC Dordrecht;0;0;0;0;0;0;4.0;1.25;geschat;0
+96;702226;Marlon van de Wetering;Van de Wetering;Excelsior;V;V;a;100;;0;0;0;0;0;0;4.5;1.5;geschat;0
+97;531036;Adam Carlén;Carlén;Excelsior;M;M;u;0;Vertrokken naar SK Artis Brno;0;0;0;0;0;0;5.0;1.5;geschat;0
+99;717603;Noa El Hamdaoui;El Hamdaoui;Excelsior;M;M;u;0;Verhuurd aan MVV;0;0;0;0;0;0;4.5;1.5;geschat;0
+100;465550;Mathijs Tielemans;Tielemans;Excelsior;M;M;u;0;Vertrokken naar Aalborg BK;0;0;0;0;0;0;5.0;1.5;geschat;0
+103;510171;Derensili Sanches Fernandes;Sanches Fernandes;Excelsior;M;M;u;0;Vertrokken naar Huddersfield Town;0;0;0;0;0;0;5.5;1.75;geschat;0
+106;649943;Yacqub Finey;Finey;Excelsior;M;M;a;;;21;0;0;0;0;0;5.5;1.75;geschat;0
+489;437615;Celton Biai;Biai;Excelsior;K;K;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+1;703872;Caleb Kramer;Kramer;ADO Den Haag;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+3;707136;Sanyika Bergtop;Bergtop;ADO Den Haag;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+12;645067;Finn de Bruin;De Bruin;ADO Den Haag;M;M;a;;;175;0;1;1;0;0;5.0;1.5;geschat;0
+13;724917;Dani van Loenen;Van Loenen;ADO Den Haag;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+19;492915;Luka Reischl;Reischl;ADO Den Haag;A;A;i;0;Liesblessure;57;0;0;0;0;0;5.5;1.75;geschat;0
+482;452589;Niclas Thiede;Thiede;ADO Den Haag;K;K;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+586;644573;Sem Eekhout;Eekhout;ADO Den Haag;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+364;700278;Matthijs Kalisvaart;Kalisvaart;SC Cambuur;K;K;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+365;554604;Jasper Meijster;Meijster;SC Cambuur;K;K;i;0;Handblessure;0;0;0;0;0;0;4.0;1.25;geschat;0
+370;669176;Jelte Priem;Priem;SC Cambuur;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+373;671098;Ryan van de Pavert;Van de Pavert;SC Cambuur;M;M;u;0;Teruggekeerd naar Jong Ajax;45;0;0;0;0;0;4.5;1.5;geschat;0
+377;724919;Danyello Look;Look;SC Cambuur;M;M;a;;;0;0;0;0;0;0;5.0;1.5;geschat;0
+379;703219;Wiebe van der Heide;Van der Heide;SC Cambuur;M;M;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+521;738028;Wessel van der Goot;Van der Goot;SC Cambuur;M;M;a;;;17;0;0;0;0;0;4.5;1.5;geschat;0
+568;247708;Luca Plogmann;Plogmann;SC Cambuur;K;K;a;;;0;0;0;0;0;0;4.5;1.5;geschat;0
+607;748139;Damian Westerhof;Westerhof;SC Cambuur;M;M;i;0;Schouderblessure;0;0;0;0;0;0;4.5;1.5;geschat;0
+59;538037;Maxim Dekker;Dekker;Willem II;V;V;a;;;890;0;0;1;0;0;4.5;1.5;geschat;0
+456;90092;Wouter van der Steen;Van der Steen;Willem II;K;K;a;100;;22;0;0;0;0;3;4.0;1.25;geschat;0
+461;664432;Jens Mathijsen;Mathijsen;Willem II;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+462;730412;Kayen Scheepens;Scheepens;Willem II;V;V;a;;;0;0;0;0;0;0;4.0;1.25;geschat;0
+463;489651;Nathan Tjoe-A-On;Tjoe-A-On;Willem II;V;V;s;0;Geschorst t/m speelronde 14 (27 nov.);1063;0;2;2;1;0;4.5;1.5;geschat;0
+464;664435;Per van Loon;Van Loon;Willem II;V;V;a;100;;400;0;0;1;0;0;4.5;1.5;geschat;0
+465;599149;Amine Lachkar;Lachkar;Willem II;M;M;i;0;Liesblessure;0;0;0;0;0;0;5.0;1.5;geschat;0
+469;614294;Lasse Abildgaard;Abildgaard;Willem II;M;M;u;0;Verhuurd aan FC Eindhoven;0;0;0;0;0;0;5.0;1.5;geschat;0
+470;649758;Armin Culum;Culum;Willem II;M;M;a;100;;45;0;0;0;0;0;5.0;1.5;geschat;0
+474;703876;Siegert Baartmans;Baartmans;Willem II;A;A;u;0;Verhuurd aan FC Eindhoven;0;0;0;0;0;0;4.5;1.5;geschat;0
+523;736839;Julian van Esdonk;Van Esdonk;Willem II;M;M;a;;;1;0;0;0;0;0;4.5;1.5;geschat;0
+536;748271;Divano Iglesias;Iglesias;Willem II;M;M;a;;;1;0;0;0;0;0;4.5;1.5;geschat;0
+560;662216;Thijs Muller;Muller;Willem II;M;M;a;100;;0;0;0;0;0;0;5.0;1.5;geschat;0
+175;510660;Guus Offerhaus;Offerhaus;FC Utrecht;V;V;a;;;273;0;0;2;0;0;5.0;1.5;geschat;-1
+563;638556;Ayodele Thomas;Thomas;N.E.C.;M;M;d;50;Disciplinaire maatregelen;195;0;0;1;0;0;7.0;2.25;geschat;-1
+304;489855;Isak Hansen-Aarøen;Hansen-Aarøen;N.E.C.;M;M;a;;;152;0;0;1;0;0;5.0;1.5;geschat;-2
+76;647866;Kasper Boogaard;Boogaard;Willem II;M;M;a;100;;582;0;0;2;0;0;5.5;1.75;geschat;-2
+178;593263;Ferdinand Pohl;Pohl;FC Utrecht;V;V;a;100;;122;0;0;1;0;0;4.5;1.5;geschat;-3
+524;748274;Ismael Mouhoul;Mouhoul;Willem II;M;M;a;;;1;0;0;1;0;0;4.5;1.5;geschat;-3
+577;596047;Chido Obi;Obi;Willem II;A;A;a;;;62;0;0;1;0;0;5.5;1.75;geschat;-3
+417;85352;Bruno Martins Indi;Martins Indi;Sparta Rotterdam;V;V;s;0;Geschorst t/m speelronde 14 (28 nov.);971;0;0;2;1;0;4.5;1.5;geschat;-5
+7;513426;Matteo Waem;Waem;ADO Den Haag;V;V;s;0;Geschorst t/m speelronde 14 (29 nov.);835;0;0;3;1;0;4.5;1.5;geschat;-5
+315;204641;Sherel Floranus;Floranus;PEC Zwolle;V;V;a;100;;419;0;0;3;1;0;4.5;1.5;geschat;-13
