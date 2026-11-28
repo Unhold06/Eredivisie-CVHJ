@@ -1,4 +1,4 @@
-"""Zet de CSV's in data/ om naar één bestand voor de webapp: web/data.json.
+"""Zet de CSV's in data/ om naar één bestand voor de webapp: web/data.js.
 
 Gebruik:
 
@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 from cvhj import spelregels as R  # noqa: E402
 
 DATA = ROOT / "data"
-UIT = ROOT / "web" / "data.json"
+UIT = ROOT / "web" / "data.js"
 
 # --- Parameters vervangend uitslagenmodel ---
 # Denkbeeldige wedstrijden op het competitiegemiddelde (regressie).
@@ -347,13 +347,21 @@ def maak():
             "v": voorspellingen.get(w["wedstrijd_id"]),
         } for w in wedstrijden],
         "spelers": spelers_info(spelers, sw, verwachting),
+        "modelToets": [{
+            "model": r["model"], "wedstrijden": int(getal(r["wedstrijden"])),
+            "toto": getal(r["toto_goed"]), "exact": getal(r["uitslag_goed"]),
+        } for r in lees("model_toets.csv")],
     }
     if vp_rijen:
         for sp in data["spelers"]:
             sp["vp"] = vp.get(sp["id"], [])
     UIT.parent.mkdir(parents=True, exist_ok=True)
+    # Als JavaScript-bestand, zodat de app ook werkt door index.html
+    # gewoon te openen (dubbelklik), zonder webserver.
     with open(UIT, "w", encoding="utf-8") as f:
+        f.write("window.CVHJ_DATA = ")
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+        f.write(";\n")
     return data
 
 
