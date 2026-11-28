@@ -143,15 +143,16 @@ De webapp staat in `web/`. Vier tabbladen: wedstrijden (voorspeld en echt,
 filter op ploeg), opstelling (beste CVHJ-selectie per formatie, max 1 per club,
 optioneel €32 mln, zelf bewerken), spelers (rating en opbouw) en uitleg.
 
+**Online (ook op je telefoon):** https://unhold06.github.io/Eredivisie-CVHJ/
+
 **Openen op je eigen computer:** dubbelklik op `Webapp openen.bat` (Windows) of
 open `web/index.html` in je browser. Er is geen Python of server nodig: alle
 data zit in `web/data.js`, dat GitHub Actions twee keer per dag bijwerkt.
 
 - `scripts/webdata.py` zet de CSV's om naar `web/data.js`.
 - `web/model.js` rekent rating, status en de optimalisatie van de opstelling.
-- `.github/workflows/webapp.yml` publiceert de app op GitHub Pages. Dat werkt
-  pas als de repository publiek is (of met GitHub Pro) en *Settings → Pages →
-  Source: GitHub Actions* aanstaat.
+- `.github/workflows/webapp.yml` publiceert de app op GitHub Pages na elke push
+  naar `main` en na elke data-update: **https://unhold06.github.io/Eredivisie-CVHJ/**
 
 ## Tests
 
