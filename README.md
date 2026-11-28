@@ -36,6 +36,12 @@ in, bijvoorbeeld `1,5` of `1.5`. Beide werken. De koppeling gaat via
 nieuwe ophaalrun blijven je ingevulde prijzen staan en komen nieuwe spelers
 erbij.
 
+Voor spelers zonder ingevoerde prijs schat de tool een prijs uit de Eredivisie
+Fantasy-startprijs: *0,14 + 0,29 × startprijs*, afgerond op €0,25M. In
+`spelers.csv` geeft de kolom `prijs_bron` aan of de prijs `ingevoerd` of
+`geschat` is. De schatting kan er tot €0,50M naast zitten, dus voer de prijzen
+in van spelers die je echt overweegt.
+
 ## Bron
 
 [TopMarx/eredivisie](https://github.com/TopMarx/eredivisie): een kopie van de
