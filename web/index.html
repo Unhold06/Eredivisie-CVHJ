@@ -20,7 +20,7 @@
       </div>
       <nav class="tabs" id="tabs" aria-label="Tabbladen">
         <a href="#wedstrijden" data-tab="wedstrijden"><span class="ico">📅</span><span>Wedstrijden</span></a>
-        <a href="#opstelling" data-tab="opstelling"><span class="ico">🧩</span><span>Opstelling</span></a>
+        <a href="#team" data-tab="team"><span class="ico">👕</span><span>Mijn team</span></a>
         <a href="#spelers" data-tab="spelers"><span class="ico">📊</span><span>Spelers</span></a>
         <a href="#uitleg" data-tab="uitleg"><span class="ico">ℹ️</span><span>Uitleg</span></a>
       </nav>
@@ -31,23 +31,46 @@
     <!-- Tab 1: wedstrijden -->
     <section class="tab" id="tab-wedstrijden" hidden>
       <div class="balk">
-        <label class="veld">Ploeg
+        <div class="schakel" id="w-weergave" role="tablist" aria-label="Weergave">
+          <button type="button" data-weergave="lijst">Lijst</button>
+          <button type="button" data-weergave="schema">Programma</button>
+        </div>
+        <label class="veld w-lijst-veld">Ploeg
           <select id="w-club"><option value="">Alle ploegen</option></select>
         </label>
-        <label class="veld">Wedstrijden
+        <label class="veld w-lijst-veld">Wedstrijden
           <select id="w-filter">
             <option value="komend">Nog te spelen</option>
             <option value="gespeeld">Gespeeld</option>
             <option value="alles">Alles</option>
           </select>
         </label>
+        <label class="veld w-schema-veld">Rondes
+          <select id="ps-rondes"></select>
+        </label>
+        <label class="veld w-schema-veld">Moeilijkheid voor
+          <select id="ps-maat">
+            <option value="win">Winst (iedereen)</option>
+            <option value="goals">Goals maken (aanvallers, middenvelders)</option>
+            <option value="cs">Clean sheet (keepers, verdedigers)</option>
+          </select>
+        </label>
       </div>
-      <div id="w-samenvatting" class="samenvatting"></div>
-      <div id="w-lijst"></div>
+      <div id="w-lijstweergave">
+        <div id="w-samenvatting" class="samenvatting"></div>
+        <div id="w-lijst"></div>
+      </div>
+      <div id="w-schema" hidden></div>
     </section>
 
-    <!-- Tab 2: opstelling -->
-    <section class="tab" id="tab-opstelling" hidden>
+    <!-- Tab 2: mijn team (met transferplanner) en de beste opstelling -->
+    <section class="tab" id="tab-team" hidden>
+      <div class="schakel groot" id="t-weergave" role="tablist" aria-label="Weergave">
+        <button type="button" data-tweergave="mijn">Mijn team</button>
+        <button type="button" data-tweergave="beste">Beste opstelling</button>
+      </div>
+      <div id="t-mijn"></div>
+      <div id="t-beste" hidden>
       <div class="balk">
         <label class="veld">Formatie
           <select id="o-formatie"></select>
@@ -68,6 +91,7 @@
       </div>
       <h3 class="bank-kop">Reserves <small>(tellen voor de helft als ze niet invallen)</small></h3>
       <div class="bank" id="o-bank"></div>
+          </div>
     </section>
 
     <!-- Tab 3: spelers -->
@@ -97,11 +121,13 @@
         <table class="spelers" id="s-tabel">
           <thead>
             <tr>
+              <th class="vk" title="Aanvinken om te vergelijken">⇄</th>
               <th class="nr">#</th>
               <th data-sort="naam" class="links">Speler</th>
               <th data-sort="prijs">Prijs</th>
               <th data-sort="rating" class="actief">Rating</th>
               <th data-sort="ep">Verw. ptn</th>
+              <th data-sort="pm" title="Verwachte punten per miljoen">Ptn/€M</th>
               <th data-sort="pts" class="breed">Punten</th>
               <th data-sort="min" class="breed">Min</th>
               <th data-sort="g" class="breed">G</th>
@@ -114,6 +140,7 @@
         </table>
       </div>
       <div class="meer" id="s-meer"></div>
+      <div class="vergelijkbalk" id="s-vergelijk" hidden></div>
     </section>
 
     <!-- Tab 4: uitleg -->
