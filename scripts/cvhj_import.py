@@ -5,6 +5,8 @@ Gebruik:
     python scripts/cvhj_import.py pagina1.htm pagina2.htm ...
     python scripts/cvhj_import.py map/met/htm-bestanden
     python scripts/cvhj_import.py export.zip
+    python scripts/cvhj_import.py --penalties   alleen penalty's en ijking opnieuw
+                                                (uit data/cvhj_import.csv)
 
 Wat het doet:
 - Leest per speler club, naam, positie, prijs en CVHJ-punten uit de tabel.
@@ -14,6 +16,11 @@ Wat het doet:
 - Schrijft een overzicht naar data/cvhj_import.csv (alleen afgeleide waarden),
   inclusief spelers die niet gekoppeld konden worden en het verschil tussen
   de officiële punten en onze eigen berekening.
+- Leidt uit dat verschil per speler de benutte penalty's af (CVHJ geeft voor
+  een benutte penalty 4 punten in plaats van de goalpunten; onze bron ziet een
+  penalty als gewone goal) en schrijft die naar data/penalties.csv. Zie
+  cvhj/penalties.py.
+- IJkt daarna de assistfactor op het verschil dat overblijft.
 
 De HTML-bestanden zelf horen NIET in de repository: zet ze buiten de repo
 of in de map invoer/ (die negeert git).
@@ -188,14 +195,49 @@ def koppel(cvhj, spelers, afk_naar_club):
     return None, "niet gevonden bij " + club
 
 
-def ijk_assists(rapport, spelers):
+def penalties_en_ijking(rapport, spelers):
+    """Benutte penalty's per speler afleiden (data/penalties.csv) en daarna de
+    assistfactor ijken op het verschil dat overblijft (data/cvhj_ijking.json)."""
+    sys.path.insert(0, str(ROOT))
+    from cvhj import penalties as PEN
+    gemist = {}
+    pad = DATA / "speler_wedstrijden.csv"
+    if pad.exists():
+        for w in lees_csv(pad):
+            gemist[w["opta_id"]] = gemist.get(w["opta_id"], 0) + int(float(w.get("penalty_gemist") or 0))
+    per_id = {s["opta_id"]: s for s in spelers}
+    invoer = []
+    for r in rapport:
+        s = per_id.get(r.get("opta_id"))
+        if r.get("status") != "gekoppeld" or not s or r.get("cvhj_punten") in ("", None):
+            continue
+        invoer.append({"opta_id": s["opta_id"], "naam": s["naam"], "club": s["club"], "positie": s["positie"],
+                       "goals": int(float(s.get("goals") or 0)), "assists": int(float(s.get("assists") or 0)),
+                       "gemist": gemist.get(s["opta_id"], 0),
+                       "verschil": int(r["cvhj_punten"]) - int(float(s.get("cvhj_punten") or 0))})
+    pen = PEN.afleiden(invoer)
+    PEN.schrijf(pen.values())
+    n_pen = sum(r["penalty_goals"] for r in pen.values())
+    print(f"Penalty's: {n_pen} benutte penalty's afgeleid bij {sum(1 for r in pen.values() if r['penalty_goals'])} spelers "
+          f"(data/penalties.csv).")
+    ijk = ijk_assists(rapport, spelers, pen)
+    if ijk:
+        (DATA / "cvhj_ijking.json").write_text(json.dumps(ijk, indent=2) + "\n", encoding="utf-8")
+        print(f"IJking: CVHJ telt {ijk['assist_factor']:.0%} van de Fantasy-assists "
+              f"({ijk['spelers']} spelers; {ijk['exact']} hebben exact dezelfde punten).")
+    return pen, ijk
+
+
+def ijk_assists(rapport, spelers, penalties=None):
     """Factor waarmee onze assists (uit de Fantasy-bron) naar CVHJ-assists gaan.
 
-    Na de clean-sheet-correctie zit het verschil tussen officiële en eigen
-    punten vooral in assists. Kleinste kwadraten: verschil ≈ (f - 1) × eigen
-    assistpunten, over alle gekoppelde spelers."""
+    Na de clean-sheet- en penaltycorrectie zit het verschil tussen officiële en
+    eigen punten vooral in assists. Kleinste kwadraten: verschil ≈ (f - 1) ×
+    eigen assistpunten, over alle gekoppelde spelers."""
     sys.path.insert(0, str(ROOT))
     from cvhj import spelregels as R
+    from cvhj import penalties as PEN
+    penalties = penalties or {}
     per_id = {s["opta_id"]: s for s in spelers}
     teller = noemer = exact = n = 0
     for r in rapport:
@@ -203,10 +245,12 @@ def ijk_assists(rapport, spelers):
         if r.get("status") != "gekoppeld" or not s or r.get("cvhj_punten") in ("", None):
             continue
         verschil = int(r["cvhj_punten"]) - int(float(s.get("cvhj_punten") or 0))
+        exact += verschil == 0
+        p = penalties.get(s["opta_id"], {}).get("penalty_goals", 0)
+        verschil += p * PEN.winst_per_penalty(s["positie"])
         a = int(float(s.get("assists") or 0)) * R.PUNTEN["assist"][s["positie"]]
         teller += verschil * a
         noemer += a * a
-        exact += verschil == 0
         n += 1
     if n < 300 or not noemer:
         return None
@@ -244,6 +288,9 @@ class ZipPagina:
 
 
 def main(args):
+    if args == ["--penalties"]:
+        penalties_en_ijking(lees_csv(DATA / "cvhj_import.csv"), lees_csv(DATA / "spelers.csv"))
+        return 0
     paden = bestanden(args)
     if not paden:
         print(__doc__)
@@ -332,11 +379,7 @@ def main(args):
             print(f"  https://unhold06.github.io/Eredivisie-CVHJ/#team={team_code(ids, formatie)}")
             break
 
-    ijk = ijk_assists(oud.values(), spelers)
-    if ijk:
-        (DATA / "cvhj_ijking.json").write_text(json.dumps(ijk, indent=2) + "\n", encoding="utf-8")
-        print(f"IJking: CVHJ telt {ijk['assist_factor']:.0%} van de Fantasy-assists "
-              f"({ijk['spelers']} spelers; {ijk['exact']} hebben exact dezelfde punten).")
+    penalties_en_ijking(list(oud.values()), spelers)
 
     niet = [r for r in rapport if r["status"] != "gekoppeld"]
     print(f"Gekoppeld: {len(rapport) - len(niet)} van {len(rapport)}. Prijzen gewijzigd: {n_prijs}. Posities gewijzigd: {n_pos}.")

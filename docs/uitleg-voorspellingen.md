@@ -105,5 +105,8 @@ verwachten we 40% meer goals en assists dan normaal.
 
 Opgeteld per periode zie je zo welke spelers een gunstig programma hebben.
 
-Niet meegenomen, omdat de bron het niet levert: benutte en gemiste penalty's
-en penalty's stoppen.
+Penalty's: een benutte penalty telt in CVHJ voor 4 punten in plaats van de
+goalpunten. Welke spelers penalty's benutten, leidt `scripts/cvhj_import.py`
+af uit de officiële punten (`data/penalties.csv`). Bij die spelers telt het
+deel van de verwachte goals dat uit penalty's komt voor 4 punten. Gemiste en
+gestopte penalty's worden niet apart voorspeld.

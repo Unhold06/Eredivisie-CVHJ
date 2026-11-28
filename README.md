@@ -104,7 +104,11 @@ officiële Eredivisie Fantasy API, meerdere keren per dag ververst.
 
 De bron levert niet alles wat CVHJ gebruikt. Zie `cvhj/spelregels.py`:
 
-- **Benutte penalty's (+4)** zijn niet apart te herkennen en worden niet meegeteld.
+- **Benutte penalty's** zijn in de bron niet apart te herkennen. CVHJ geeft er 4
+  punten voor in plaats van de goalpunten. `scripts/cvhj_import.py` leidt per
+  speler de benutte penalty's af uit het verschil met de officiële punten
+  (`data/penalties.csv`); de verwachte punten gebruiken dat voor penaltynemers.
+  De eigen punten per wedstrijd tellen een penalty nog als gewone goal.
 - **2e gele kaart:** de bron registreert die als geel + rood. Geel en rood in
   dezelfde wedstrijd tellen we als geel + 2e geel (-6), alleen rood als -8.
 - **Clean sheet:** geen tegendoelpunten terwijl de speler op het veld stond,

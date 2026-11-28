@@ -22,7 +22,10 @@ uitslagenmodel (cvhj/uitslagen.py). Per speler en per nog te spelen wedstrijd:
   aanval van de tegenstander is; 1 punt per 5 reddingen.
 - Kaarten: gele en rode kaarten per 90 uit eigen historie (met regressie naar
   het gemiddelde), maal de punten.
-- Penalty's zitten niet apart in de bron en dus ook niet in deze schatting.
+- Penalty's: een benutte penalty levert in CVHJ 4 punten op in plaats van de
+  goalpunten. Voor penaltynemers (afgeleid uit de officiële punten, zie
+  cvhj/penalties.py) telt het deel van hun verwachte goals dat uit penalty's
+  komt daarom voor 4 punten.
 """
 
 import json
@@ -30,6 +33,7 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
+from . import penalties as PEN
 from . import spelregels as R
 
 # Regressie voor kaarten en reddingen (denkbeeldige minuten op het gemiddelde).
@@ -122,6 +126,14 @@ def assist_factor():
 
 ASSIST_FACTOR = assist_factor()
 
+# Benutte penalty's per speler: {opta_id: (penalty_goals, goals)}.
+PENALTIES = PEN.lees()
+
+
+def penalty_aandeel(opta_id):
+    p = PENALTIES.get(str(opta_id))
+    return PEN.aandeel(*p) if p else 0.0
+
 
 def wedstrijd_punten(v, tempo, team_verw, team_gem, tegen_verw, tegen_gem,
                      kans_winst, kans_gelijk, kans_cs, kans_spelen):
@@ -151,7 +163,7 @@ def wedstrijd_punten(v, tempo, team_verw, team_gem, tegen_verw, tegen_gem,
         lam_tegen = -math.log(max(kans_cs, 1e-9))
         cs = speelkans * math.exp(-lam_tegen * min_per_keer / 90)
     o = {
-        "goals": xg * P["goal"][pos],
+        "goals": xg * PEN.goalpunten(pos, penalty_aandeel(v.get("opta_id"))),
         "assists": xa * P["assist"][pos],
         "winst": speelkans * kans_winst * P["winst"][pos],
         "gelijk": speelkans * kans_gelijk * P["gelijk"][pos],
