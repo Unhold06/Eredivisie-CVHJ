@@ -12,6 +12,7 @@ Resultaat in de map data/:
     speelrondes.csv         speelrondes met deadline en periode
     wedstrijden.csv         alle wedstrijden met uitslag
     spelers.csv             spelers met status, blessurenieuws, kans om te spelen en CVHJ-prijs
+                            (prijs_bron: 'ingevoerd' uit prijzen.csv of 'geschat')
     speler_wedstrijden.csv  per speler per wedstrijd de statistieken en CVHJ-punten
     prijzen.csv             CVHJ-prijzen (vul je zelf in; nieuwe spelers worden toegevoegd)
 De ruwe JSON komt in data/ruw/ (niet in git).
@@ -185,6 +186,7 @@ def main():
             "geel": e["yellow_cards"],
             "rood": e["red_cards"],
             "reddingen": e["saves"],
+            "fantasy_startprijs": (e["now_cost"] - e["cost_change_start"]) / 10,
         })
     prijzen = bijwerken_prijzen(spelers)
 
@@ -232,7 +234,11 @@ def main():
     schrijf_csv(DATA / "speler_wedstrijden.csv", rijen, list(rijen[0]) if rijen else ["ronde"])
 
     for s in spelers:
-        s["prijs"] = prijzen.get(str(s["opta_id"]))
+        ingevoerd = prijzen.get(str(s["opta_id"]))
+        if ingevoerd is not None:
+            s["prijs"], s["prijs_bron"] = ingevoerd, "ingevoerd"
+        else:
+            s["prijs"], s["prijs_bron"] = R.schat_prijs(s["fantasy_startprijs"]), "geschat"
         s["cvhj_punten"] = totaal.get(s["speler_id"], 0)
     spelers.sort(key=lambda s: -s["cvhj_punten"])
     schrijf_csv(DATA / "spelers.csv", spelers, list(spelers[0]))

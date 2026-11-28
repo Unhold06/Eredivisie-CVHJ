@@ -70,3 +70,21 @@ def periode_van_ronde(ronde):
         if start <= ronde <= eind:
             return p
     return None
+
+
+# --- Prijsschatting ---
+# CVHJ-prijzen staan niet in de bron. Voor spelers zonder ingevoerde prijs
+# schatten we die uit de Eredivisie Fantasy-startprijs. Gefit op 11 echte
+# prijzen (28 nov 2026): de fout kan oplopen tot €0,50M, dus voer de prijzen
+# van spelers die je echt overweegt zelf in.
+PRIJS_MIN = 1.0
+PRIJS_MAX = 4.5
+PRIJS_STAP = 0.25
+PRIJS_SCHATTING_A = 0.14
+PRIJS_SCHATTING_B = 0.29
+
+
+def schat_prijs(fantasy_startprijs):
+    ruw = PRIJS_SCHATTING_A + PRIJS_SCHATTING_B * fantasy_startprijs
+    afgerond = round(ruw / PRIJS_STAP) * PRIJS_STAP
+    return min(PRIJS_MAX, max(PRIJS_MIN, afgerond))

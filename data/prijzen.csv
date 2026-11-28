@@ -37,7 +37,7 @@
 631118;Andrea Natali;AZ;V;
 498481;Denso Kasius;AZ;V;
 576739;Elijah Dijkstra;AZ;V;
-646065;Mateo Chávez;AZ;V;
+646065;Mateo Chávez;AZ;V;2.00
 431637;Mees de Wit;AZ;V;
 622188;Rion Ichihara;AZ;V;
 568471;Sam de Grand;AZ;V;
@@ -88,7 +88,7 @@
 109065;Davy Klaassen;Ajax;M;
 567732;Jan Faberski;Ajax;M;
 650530;Jorthy Mokio;Ajax;M;
-177591;Julian Brandt;Ajax;M;
+177591;Julian Brandt;Ajax;M;2.75
 492771;Kian Fitz-Jim;Ajax;M;
 641213;Maher Carrizo;Ajax;M;
 568465;Mika Godts;Ajax;M;
@@ -171,7 +171,7 @@
 434030;Brynjólfur Willumsson;FC Groningen;A;
 644574;Nils Eggens;FC Groningen;A;
 192382;Oskar Zawada;FC Groningen;A;
-597363;Thom van Bergen;FC Groningen;A;
+597363;Thom van Bergen;FC Groningen;A;2.25
 436493;Issam El Maach;FC Twente;K;
 194122;Joël Drommel;FC Twente;K;
 84164;Lars Unnerstall;FC Twente;K;
@@ -207,7 +207,7 @@
 462095;Thomas van den Belt;FC Twente;M;
 546604;Younes Taha;FC Twente;M;
 647148;Lucas Vennegoor of Hesselink;FC Twente;A;
-120202;Wout Weghorst;FC Twente;A;
+120202;Wout Weghorst;FC Twente;A;2.75
 530183;Kevin Gadellaa;FC Utrecht;K;
 613318;Mees Eppink;FC Utrecht;K;
 57133;Sergio Padt;FC Utrecht;K;
@@ -270,7 +270,7 @@
 633010;Ayoub Ouarghi;Feyenoord;M;
 453106;Charles Vanhoutte;Feyenoord;M;
 648777;Gaoussou Diarra;Feyenoord;M;
-597036;Gjivai Zechiël;Feyenoord;M;
+597036;Gjivai Zechiël;Feyenoord;M;2.00
 465634;Gonçalo Borges;Feyenoord;M;
 689727;Ilai Grootfaam;Feyenoord;M;
 455605;In-Beom Hwang;Feyenoord;M;
@@ -309,7 +309,7 @@
 750137;David Stockbrink;Fortuna Sittard;M;
 740019;Ganni Buyukhan;Fortuna Sittard;M;
 109014;Kristoffer Peterson;Fortuna Sittard;M;
-441301;Mohamed Ihattaren;Fortuna Sittard;M;
+441301;Mohamed Ihattaren;Fortuna Sittard;M;2.00
 703215;Moussa Gbemou;Fortuna Sittard;M;
 546518;Philip Brittijn;Fortuna Sittard;M;
 574369;Shiloh 't Zand;Fortuna Sittard;M;
@@ -385,7 +385,7 @@
 240860;Kaj Sierhuis;N.E.C.;A;
 223707;Koki Ogawa;N.E.C.;A;
 543310;Duke Verduin;PEC Zwolle;K;
-219250;Jasper Schendelaar;PEC Zwolle;K;
+219250;Jasper Schendelaar;PEC Zwolle;K;1.75
 551220;Tom De Graaff;PEC Zwolle;K;
 565814;Damian van der Haar;PEC Zwolle;V;
 646060;Dylan Ruward;PEC Zwolle;V;
@@ -444,7 +444,7 @@
 577717;Ruben van Bommel;PSV;M;
 588352;Sami Ouaissa;PSV;M;
 650596;Shuryjano Cornecion;PSV;M;
-463414;Sven Mijnans;PSV;M;
+463414;Sven Mijnans;PSV;M;3.75
 108168;Alassane Pléa;PSV;A;
 685552;Mikkel Hansen;PSV;A;
 439742;Ricardo Pepi;PSV;A;
@@ -513,7 +513,7 @@
 465180;Daan Reiziger;Telstar;K;
 650550;Finn Mulder;Telstar;K;
 132100;Ronald Koeman Jr.;Telstar;K;
-607727;Abdelnour Soualhia;Telstar;V;
+607727;Abdelnour Soualhia;Telstar;V;1.25
 664274;Abdelrafie Benzzine;Telstar;V;
 498047;Gabi Caschili;Telstar;V;
 593017;Gerald Alders;Telstar;V;
@@ -587,7 +587,7 @@
 629311;Mats Egbring;sc Heerenveen;V;
 511168;Mees Hilgers;sc Heerenveen;V;
 538834;Nikolai Hopland;sc Heerenveen;V;
-554837;Oliver Braude;sc Heerenveen;V;
+554837;Oliver Braude;sc Heerenveen;V;1.75
 681898;Robin Bouw;sc Heerenveen;V;
 233375;Sam Kersten;sc Heerenveen;V;
 487709;Vasilios Zagaritis;sc Heerenveen;V;
