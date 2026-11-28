@@ -54,3 +54,8 @@ jobs:
             git pull --rebase
             git push
           fi
+      # Laatste stap: faalt als de bron (TopMarx) al 2 dagen niet is bijgewerkt
+      # of onvolledig was. De data is dan al opgeslagen; GitHub mailt je de
+      # mislukte run, zodat een vastgelopen bron opvalt.
+      - name: Versheid van de bron controleren
+        run: python scripts/bron_check.py

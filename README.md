@@ -30,6 +30,11 @@ GitHub Actions haalt de data twee keer per dag automatisch op en zet die in de
 repository (`.github/workflows/ophalen.yml`). Handmatig starten kan via
 *Actions → Data ophalen → Run workflow*.
 
+De ophaalrun schrijft ook `data/bron.json`: wanneer de bron (TopMarx) voor het
+laatst is bijgewerkt. Is dat meer dan 2 dagen geleden of was die run
+onvolledig, dan faalt de laatste stap (`scripts/bron_check.py`), zodat GitHub
+je een e-mail stuurt, en toont de webapp bovenaan een waarschuwing.
+
 ## Prijzen invullen
 
 Open `data/prijzen.csv` en vul in de kolom `prijs` de CVHJ-prijs in miljoenen

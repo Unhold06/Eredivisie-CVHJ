@@ -73,6 +73,21 @@ def schrijf_csv(pad, rijen, kolommen):
     print(f"  {pad.relative_to(ROOT)}: {len(rijen)} rijen")
 
 
+def schrijf_bron(manifest):
+    """Hoe vers is de bron? Voor de waarschuwing in de webapp en scripts/bron_check.py.
+    Alleen gegevens van de bron zelf, zodat het bestand niet bij elke run verandert."""
+    bron = {
+        "bron": "TopMarx/eredivisie",
+        "seizoen": manifest.get("season"),
+        "laatste_run": manifest.get("last_run"),
+        "huidige_ronde": manifest.get("current_gw"),
+        "laatste_afgesloten_ronde": manifest.get("last_closed_gw"),
+        "compleet": manifest.get("completed"),
+        "mislukt": len(manifest.get("failed_ids") or []),
+    }
+    (DATA / "bron.json").write_text(json.dumps(bron, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def lees_prijs(tekst):
     tekst = (tekst or "").strip().replace("€", "").replace(",", ".")
     if not tekst:
@@ -143,6 +158,7 @@ def main():
     if not boot or fixtures is None:
         raise SystemExit("Bootstrap of wedstrijden niet gevonden bij de bron.")
     print(f"  seizoen {manifest.get('season')}, laatste ophaalrun bron: {manifest.get('last_run')}")
+    schrijf_bron(manifest)
 
     clubs = {t["id"]: t for t in boot["teams"]}
 

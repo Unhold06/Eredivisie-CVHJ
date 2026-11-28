@@ -60,6 +60,19 @@
     return new Date(iso).toLocaleString("nl-NL", Object.assign({ timeZone: "Europe/Amsterdam" }, opties));
   }
 
+  // Waarschuwing als de bron al meer dan 2 dagen niet is bijgewerkt (of de
+  // laatste run onvolledig was). De bron draait normaal elke nacht.
+  function toonBronMelding() {
+    const b = D.bron, el = $("#bron-melding");
+    if (!b || !b.laatste_run || !el) return;
+    const uur = (Date.now() - new Date(b.laatste_run).getTime()) / 3600000;
+    const meld = [];
+    if (uur > 48) meld.push(`<b>Let op:</b> de databron is sinds ${esc(datum(b.laatste_run, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }))} niet meer bijgewerkt. Uitslagen, blessures en verwachte punten kunnen achterlopen.`);
+    if (b.compleet === false || b.mislukt > 0) meld.push("De laatste ophaalrun van de bron was niet compleet: sommige spelers of wedstrijden kunnen ontbreken of verouderd zijn.");
+    el.innerHTML = meld.join("<br>");
+    el.hidden = !meld.length;
+  }
+
   /* ---------------- Opstarten ---------------- */
   async function start() {
     try {
@@ -72,8 +85,13 @@
     M = new C.Model(D);
     H = M.horizonOpties();
     $("#shirt-defs").innerHTML = C.shirtDefs();
-    $("#bijgewerkt").textContent = "Bijgewerkt " + datum(D.bijgewerkt, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) +
+    // Tijdstip van de data zelf (laatste run van de bron), niet van het bouwen van de app.
+    const kort = { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" };
+    const bronTijd = D.bron && D.bron.laatste_run;
+    $("#bijgewerkt").textContent = (bronTijd ? "Data van " + datum(bronTijd, kort) : "Bijgewerkt " + datum(D.bijgewerkt, kort)) +
       ` · volgende: speelronde ${M.startRonde}`;
+    $("#bijgewerkt").title = "App bijgewerkt " + datum(D.bijgewerkt, kort);
+    toonBronMelding();
 
     // Filters vullen
     const clubs = D.clubs.map(c => c.naam).sort((a, b) => a.localeCompare(b, "nl"));
@@ -907,12 +925,17 @@
       const lijn = spelers.filter(s => s.pos === pos)
         .map(s => ({ s, p: M.puntenRonde(s, ronde) }))
         .sort((a, b) => b.p - a.p);
-      // Zelf gekozen reserve: naar de bankplek van deze linie.
+      // Zelf gekozen reserve: naar de bankplek van deze linie. Anders de
+      // reserve die het model kiest (met de invalregel).
       const eigen = (staat.bankKeuze[ronde] || {})[pos];
       const j = lijn.findIndex(x => x.s.id === eigen);
+      const ja = lijn.findIndex(x => rr.reserves.includes(x.s.id));
       if (j >= 0 && j < nodig[pos] && lijn.length >= nodig[pos]) {
         const [x] = lijn.splice(j, 1);
         x.eigenBank = true;
+        lijn.splice(basisN[pos], 0, x);
+      } else if (ja >= 0 && ja < nodig[pos] && lijn.length >= nodig[pos]) {
+        const [x] = lijn.splice(ja, 1);
         lijn.splice(basisN[pos], 0, x);
       }
       const plekken = [];
@@ -926,10 +949,10 @@
       });
     });
 
-    // Punten met jouw bankkeuze: basis telt volledig, reserve voor de helft.
-    const rf = D.spelregels.reserveFactor;
-    const metKeuze = ["K", "V", "M", "A"].reduce((t, p) => t + veld[p].reduce((a, x) => a + (x.s ? x.p : 0), 0), 0)
-      + bank.reduce((a, x) => a + (x.s ? rf * x.p : 0), 0);
+    // Punten met jouw bankkeuze: basis telt volledig; de reserve valt in als
+    // een basisspeler van zijn linie niet speelt, en telt anders voor de helft.
+    const metKeuze = M.indelingScore(["K", "V", "M", "A"].flatMap(p => veld[p]).concat(bank).filter(x => x.s).map(x => x.s),
+      bank.filter(x => x.s).map(x => x.s.id), ronde);
     const eigenBank = bank.some(x => x.eigenBank);
     const bankKost = eigenBank ? rr.totaal - metKeuze : 0;
     staat._indeling = { ronde, bank: bank.filter(x => x.s).map(x => ({ id: x.s.id, eigen: !!x.eigenBank })), basis: ["K", "V", "M", "A"].flatMap(p => veld[p]).filter(x => x.s).map(x => x.s.id) };
@@ -961,7 +984,7 @@
         <div class="${overBudget ? "fout" : ""}"><b>€${nl2(info.prijs)}</b><small>mln, ${overBudget ? "boven" : "binnen"} €${budget}</small></div>
         <div class="${verschil < -0.05 ? "min" : "plus"}"><b>${verschil >= 0 ? "+" : ""}${nl1(verschil)}</b><small>t.o.v. beste opstelling (${nl1(beste.punten)})</small></div>
       </div></div>
-      <p class="uitleg-klein midden-tekst">Per linie speelt de speler met de meeste verwachte punten voor deze ronde (met de tegenstander erin verwerkt); de laagste zit op de bank (telt 50%). Tik op een speler om hem zelf op de bank te zetten of te vervangen.</p>
+      <p class="uitleg-klein midden-tekst">Per linie speelt de speler met de meeste verwachte punten voor deze ronde (met de tegenstander erin verwerkt); de reserve valt in als een basisspeler niet speelt, en telt anders voor 50%. Tik op een speler om hem zelf op de bank te zetten of te vervangen.</p>
       <div class="veld-wrap"><div class="pitch">
         <div class="lijnen"><span class="middencirkel"></span><span class="strafschop"></span></div>
         ${["A", "M", "V", "K"].map(p => `<div class="linie">${veld[p].map(x => mijnVeldSpeler(x, ronde)).join("")}</div>`).join("")}
@@ -1636,7 +1659,7 @@
       <h3>2. Verwachte CVHJ-punten per speler</h3>
       <p>Voor elke komende wedstrijd van zijn club wordt per speler berekend:</p>
       <ul>
-        <li><b>Minuten en speelkans</b>: zijn gemiddelde minuten van de laatste rondes, maal de kans om te spelen (blessures en schorsingen uit de bron, en hoe vaak hij de laatste rondes speelde).</li>
+        <li><b>Minuten en speelkans</b>: zijn gemiddelde minuten van de laatste rondes, maal de kans om te spelen (blessures en schorsingen uit de bron, en hoe vaak hij de laatste rondes speelde). Die kans is getoetst op eerdere rondes: wie de laatste vijf rondes altijd speelde, speelt in de praktijk zo'n 91% van de wedstrijden (onverwachte blessures, kaarten, rotatie). De app rekent daarom nooit met 100%.</li>
         <li><b>Winst/gelijk</b>: kans op winst × 3 + kans op gelijk × 1, uit de wedstrijdvoorspelling, als hij speelt.</li>
         <li><b>Goals en assists</b>: eigen verwachte goals (xG90) en assists (xA90) per 90 minuten × minuten × punten voor zijn positie × de <b>tegenstanderfactor</b>: hoeveel goals zijn team in deze wedstrijd naar verwachting maakt, gedeeld door wat het tegen een gemiddelde tegenstander maakt. Thuis tegen de zwakste verdediging is dat bijvoorbeeld 1,4: 40% meer goals en assists dan normaal.</li>
         <li><b>Clean sheet</b> (keepers en verdedigers): kans dat de ploeg de hele wedstrijd geen goal tegen krijgt, als hij speelt. CVHJ geeft de clean sheet voor de hele wedstrijd, ook aan een invaller; dat bleek uit een vergelijking met de officiële punten.</li>
@@ -1664,7 +1687,7 @@
 
       <h3>5. Mijn team</h3>
       <p>Op het tabblad <b>Mijn team</b> zet je je echte CVHJ-team neer: 15 spelers, 11 basisspelers in een formatie en 1 reserve per linie, maximaal 1 per club en samen maximaal €${D.spelregels.budget} mln. Je kunt beginnen met de beste opstelling en die aanpassen, of zelf spelers kiezen. Tik op een speler om hem te vervangen; de kiezer zet bovenaan de spelers die je team de meeste verwachte punten opleveren (het getal met + of −).</p>
-      <p>Volgens de spelregels mag je elke ronde onbeperkt schuiven tussen basis en bank. De app zet daarom per ronde in elke linie de speler met de meeste verwachte punten in de basis en de laagste op de bank (die telt voor de helft). Dat gaat op de verwachte punten voor die ene ronde, dus inclusief de wedstrijdvoorspelling: wie een zware tegenstander heeft, zakt eerder naar de bank. Kies bij <b>Opstelling voor</b> de ronde die je wilt zien.</p>
+      <p>Volgens de spelregels mag je elke ronde onbeperkt schuiven tussen basis en bank. De app kiest daarom per ronde in elke linie de reserve die je de meeste verwachte punten oplevert. Daarbij telt de <b>invalregel</b>: speelt een basisspeler niet, dan valt de reserve van zijn linie automatisch in en telt hij voor 100%; alleen als alle basisspelers van de linie spelen, telt de reserve voor de helft. Een reserve met een goede kans om te spelen is dus meer waard dan de helft van zijn punten, zeker als er in de basis van die linie twijfelgevallen staan. Meestal komt de speler met de minste verwachte punten op de bank. Dat gaat op de verwachte punten voor die ene ronde, dus inclusief de wedstrijdvoorspelling: wie een zware tegenstander heeft, zakt eerder naar de bank. Kies bij <b>Opstelling voor</b> de ronde die je wilt zien.</p>
       <p>Wil je zelf kiezen? Tik op een basisspeler en kies <b>Op de bank in ronde …</b>. Hij ruilt dan met de reserve van zijn linie. De app laat zien hoeveel punten jouw keuze naar verwachting kost; met <b>Automatisch kiezen</b> zet je het terug. Je keuze geldt per ronde en wordt in je browser bewaard.</p>
       <p><b>Opslaan zonder account.</b> Je team wordt alleen in je eigen browser bewaard (localStorage), niet op een server. Op een ander apparaat zet je het met <b>Deellink</b>: die link bevat je formatie en spelers als korte code. Open hem op je telefoon of computer, of plak hem bij <b>Code laden</b>. Wis je je browsergegevens, dan is het team weg, dus bewaar de link ergens. Wie de link heeft, ziet je team, maar kan er niets aan veranderen.</p>
       <p><b>Als de data verandert.</b> Je opgeslagen team verandert niet mee als een positie in de data wordt aangepast of een speler uit de bron verdwijnt. Bij het openen controleert de app je team daarom opnieuw. Verdwenen spelers haalt hij weg. Staat een linie te vol, dan kiest hij de formatie die het best past. Wat hij niet zelf kan beslissen, zoals welke speler eruit moet, meldt hij onder "Wat te doen": de spelers die te veel zijn krijgen een rode rand en tellen niet mee in de punten. Een team kan nooit meer dan 15 spelers krijgen.</p>
@@ -1676,17 +1699,17 @@
         <li>Na elke speelronde 1 transfer; vóór de eerste ronde van een nieuwe periode 3. Transfers sparen kan niet.</li>
         <li>Inactieve spelers (vertrokken, verhuurd of niet meer in het spel) vervang je gratis. De planner doet dat eerst en telt het niet als transfer.</li>
         <li>Na elke transfer blijft het team geldig: €${D.spelregels.budget} mln, 1 per club, 2 keepers en een geldige formatie met 1 reserve per linie. Een verdediger voor een middenvelder ruilen mag dus als je formatie daarna nog bestaat.</li>
-        <li>Onder elke transfer staat <b>Waarom?</b>: de verwachte punten van beide spelers per ronde met de tegenstander, en de belangrijkste redenen, zoals blessure of weinig speeltijd, speelkans, programma (winkans), waar het verschil in punten vandaan komt (goals, assists, clean sheets), vorm en prijsverschil. Het totaal voor je team kan iets afwijken van het verschil tussen de twee spelers, omdat de zwakste speler per linie reserve staat en half meetelt.</li>
+        <li>Onder elke transfer staat <b>Waarom?</b>: de verwachte punten van beide spelers per ronde met de tegenstander, en de belangrijkste redenen, zoals blessure of weinig speeltijd, speelkans, programma (winkans), waar het verschil in punten vandaan komt (goals, assists, clean sheets), vorm en prijsverschil. Het totaal voor je team kan iets afwijken van het verschil tussen de twee spelers, omdat per linie één speler reserve staat: die telt voor de helft, of helemaal als hij invalt voor een basisspeler die niet speelt.</li>
         <li>Ben je het niet eens met een advies? Kies <b>Negeren</b> om die transfer over te slaan, of <b>Andere kiezen</b> voor een lijst met andere transfers die punten opleveren, de beste bovenaan. Met <b>+ Zelf een transfer kiezen</b> vul je een ronde zonder advies. De planner rekent de rondes daarna opnieuw uit met jouw keuze. Met <b>Advies terugzetten</b> haal je een eigen keuze weg.</li>
       </ul>
-      <p>Hoe het rekent: voor elke ronde probeert de planner alle combinaties van één speler eruit en één speler erin (de 60 beste per positie) en kiest de ruil die over de komende rondes (instelbaar, standaard 3) de meeste verwachte punten toevoegt, met per ronde de sterkste elf. Levert de beste ruil minder dan 0,5 punt op, dan raadt hij aan je team te laten staan. Een speler die het plan eerder verkoopt, koopt het later niet terug. Het is een stap-voor-stap plan, geen garantie op het allerbeste plan over alle rondes, maar het zit er in de praktijk dichtbij.</p>
+      <p>Hoe het rekent: voor elke ronde probeert de planner alle combinaties van één speler eruit en één speler erin (de 60 beste per positie) en kiest de ruil die over de komende rondes (instelbaar, standaard 3) de meeste verwachte punten toevoegt, met per ronde de sterkste elf en de invalregel voor de reserves. Levert de beste ruil minder dan 0,5 punt op, dan raadt hij aan je team te laten staan. Een speler die het plan eerder verkoopt, koopt het later niet terug. Het is een stap-voor-stap plan, geen garantie op het allerbeste plan over alle rondes, maar het zit er in de praktijk dichtbij.</p>
       <p>Met <b>Doorvoeren in mijn team</b> neem je de transfer van de eerstvolgende ronde over. De app weet niet wat je in Coach van het Jaar zelf al hebt gedaan: heb je je transfer voor deze ronde al gebruikt, vink dan <b>Transfer al gedaan</b> aan, dan begint het plan een ronde later.</p>
       <p>Verder vooruit dan een paar rondes worden verwachtingen onzekerder: blessures, schorsingen en vorm zijn dan nog niet bekend.</p>
 
       <h3>7. De beste opstelling</h3>
       <p>Bij <b>Beste opstelling</b> stelt de app zelf het team met de meeste verwachte punten samen. Door de regel "1 per club" kun je niet zomaar de 15 hoogste ratings pakken. De app lost het daarom op als een <b>toewijzingsprobleem</b>: elke club mag op hoogstens één plek, en de app zoekt met de Hongaarse methode de verdeling met de meeste verwachte punten. Met het vinkje <b>max €32 mln</b> krijgt elke miljoen een strafprijs die stapsgewijs omhoog gaat tot de selectie binnen budget valt; daarna probeert de app nog losse wissels die binnen het budget passen.</p>
       <p>De keuzelijst toont de verwachte punten per formatie, en "Beste formatie" kiest automatisch de hoogste. Met <b>Opstelling bewerken</b> zet je spelers vast (🔒) en wordt de rest eromheen geoptimaliseerd. Met <b>Gebruik als mijn team</b> neem je de opstelling over als je eigen team.</p>
-      <p>De <b>teamrating</b> is de som van de ratings van de basisspelers plus de helft van die van de reserves, dus 100 × de verwachte teampunten per ronde.</p>
+      <p>De <b>teamrating</b> is 100 × de verwachte teampunten per ronde: de basisspelers volledig, en de reserves met de invalregel (de helft, of alles als hij invalt voor een basisspeler die niet speelt). De app houdt bij het samenstellen rekening met die regel.</p>
 
       <h3>8. Programmaschema</h3>
       <p>Bij <b>Wedstrijden</b> schakel je tussen de lijst en het <b>Programma</b>: per club de tegenstanders per ronde, gekleurd van makkelijk (groen) tot zwaar (rood). Kies waarvoor je kijkt: <b>winst</b> (winkans, telt voor iedereen), <b>goals maken</b> (verwachte goals van de club, belangrijk voor aanvallers en middenvelders) of <b>clean sheet</b> (kans dat de tegenstander niet scoort, voor keepers en verdedigers). Tik in de lijst op een wedstrijd (<b>Waarom?</b>) voor de uitleg van de voorspelling: hoe de verwachte goals uit aanval, verdediging en thuisvoordeel volgen, de kansen per uitslag, vorm en Elo van beide ploegen en, bij gespeelde wedstrijden, voorspeld tegenover echt.
@@ -1709,12 +1732,22 @@
       <h3>12. Prijzen en posities</h3>
       <p>CVHJ-prijzen staan niet in de bron. Ingevoerde prijzen komen uit <code>data/prijzen.csv</code>; voor de rest schat de app een prijs uit de Eredivisie Fantasy-startprijs (0,14 + 0,29 × startprijs, afgerond op €0,25 mln). Die schatting kan €0,50 mln afwijken. CVHJ-posities die afwijken van de bron zet je in <code>data/posities.csv</code>.</p>
 
+      <h3>13. Databronnen en verversing</h3>
+      <p>De app haalt alles uit gratis bronnen en draait op GitHub, zonder eigen server. Zo komt de data binnen:</p>
+      <ul>
+        <li><b>Wedstrijden, uitslagen en spelersstatistieken</b> komen uit de officiële Eredivisie Fantasy-gegevens. Die worden verzameld door het openbare project TopMarx/eredivisie op GitHub, dat elke nacht (rond 03:30) en na het afsluiten van een speelronde bijwerkt. Blessures, schorsingen en de kans om te spelen komen ook daaruit.</li>
+        <li><b>Ophalen en doorrekenen</b>: twee keer per dag haalt de app die data op, om <b>06:15</b> en <b>20:15</b> Nederlandse tijd (in de zomertijd om 07:15 en 21:15). Daarna worden de verwachte goals, het uitslagenmodel en de verwachte punten opnieuw berekend en wordt de app opnieuw gepubliceerd. Dat duurt samen zo'n 3 tot 5 minuten, en GitHub start geplande taken soms een half uur later. Uitslagen van een speelronde zie je daardoor meestal de ochtend erna, soms dezelfde avond al.</li>
+        <li><b>Carrièredata</b> (vorige seizoenen en marktwaarde) komt uit een gratis Transfermarkt-dataset. De app kijkt elke <b>maandag om 05:30</b> (zomertijd 06:30) of er een nieuwe versie is. De maker werkt die dataset op dit moment niet bij${D.carriere && D.carriere.peildatum ? `; de nieuwste gegevens zijn van ${korteDatum(D.carriere.peildatum)}` : ""}.</li>
+        <li><b>CVHJ-prijzen, posities, officiële punten en % coaches</b> komen uit een export van de spelerslijst in de CVHJ-app. Die wordt <b>met de hand</b> ingelezen, af en toe en in elk geval na de wintertransfers. Na een nieuwe export of een aanpassing van prijzen of posities rekent GitHub alles vanzelf opnieuw door en staat de nieuwe versie binnen 3 tot 5 minuten online.</li>
+      </ul>
+      <p><b>Hoe vers is de data?</b> Bovenaan staat "Data van …": het moment waarop de bron voor het laatst is bijgewerkt. Is dat langer dan 2 dagen geleden, of was de laatste run van de bron onvolledig, dan verschijnt bovenaan een rode waarschuwing. De dagelijkse taak op GitHub mislukt dan ook, en GitHub stuurt daar een e-mail over.</p>
+
       <h3>Puntentabel CVHJ</h3>
       <div class="tabel-wrap"><table class="opbouw">
         <thead><tr><th class="links"></th><th>K</th><th>V</th><th>M</th><th>A</th></tr></thead>
         <tbody>${rij("Winst", "winst")}${rij("Gelijk", "gelijk")}${rij("Goal", "goal")}${rij("Assist", "assist")}${rij("Clean sheet", "clean_sheet")}${rij("Per 5 reddingen", "per_5_reddingen")}${rij("Geel", "geel")}${rij("Rood", "rood")}</tbody>
       </table></div>
-      <p class="uitleg-klein">Data bijgewerkt: ${datum(D.bijgewerkt, { dateStyle: "long", timeStyle: "short" })}. Shirtjes zijn eenvoudige tekeningen in clubkleuren, geen officiële logo's.</p>`;
+      <p class="uitleg-klein">${D.bron && D.bron.laatste_run ? `Bron bijgewerkt: ${datum(D.bron.laatste_run, { dateStyle: "long", timeStyle: "short" })}. ` : ""}App bijgewerkt: ${datum(D.bijgewerkt, { dateStyle: "long", timeStyle: "short" })}. Shirtjes zijn eenvoudige tekeningen in clubkleuren, geen officiële logo's.</p>`;
   }
 
   start();
