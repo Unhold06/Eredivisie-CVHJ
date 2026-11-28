@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from cvhj import spelregels as R  # noqa: E402
+from cvhj import verwachting as V  # noqa: E402
 
 DATA = ROOT / "data"
 UIT = ROOT / "web" / "data.js"
@@ -290,6 +291,68 @@ def punten_per_ronde(rijen, vanaf):
     return {sid: [[ronde, round(p, 2)] for ronde, p in sorted(per.items())] for sid, per in som.items()}
 
 
+COMPETITIE_TYPE = {"domestic_league": "L", "domestic_cup": "B", "international_cup": "E",
+                   "national_team_competition": "I"}
+
+
+def competitie_naam(slug):
+    """'uefa-europa-league' -> 'Uefa Europa League', 'eredivisie' -> 'Eredivisie'."""
+    s = (slug or "").replace("-", " ").strip()
+    s = s[:1].upper() + s[1:] if s else "Onbekend"
+    return s.replace("Uefa ", "UEFA ").replace("Knvb ", "KNVB ")
+
+
+def carriere(speler_ids):
+    """Carrièredata (Transfermarkt-dump in data/carriere/) compact voor de app.
+
+    Per speler: rijen [seizoen, competitie-index, club-index, wedstrijden,
+    minuten, goals, assists, geel, rood], nieuwste seizoen eerst, en de
+    koppeling (geboortedatum, marktwaarde, link). Competities en clubs staan
+    één keer in een opzoeklijst, zodat data.js klein blijft."""
+    rijen = lees("carriere/carriere_seizoenen.csv")
+    if not rijen:
+        return None, {}
+    comps, comp_idx, clubs, club_idx = [], {}, [], {}
+    per = defaultdict(list)
+    for r in rijen:
+        sid = r["opta_id"]
+        if sid not in speler_ids:
+            continue
+        ck = r["competitie_id"]
+        if ck not in comp_idx:
+            comp_idx[ck] = len(comps)
+            type_ = COMPETITIE_TYPE.get(r["type"], "E" if "uefa" in r["competitie"] else "O")
+            comps.append({"id": ck, "naam": competitie_naam(r["competitie"]), "land": r["land"], "type": type_,
+                          "factor": V.COMPETITIE_FACTOR.get(ck, V.COMPETITIE_FACTOR_STANDAARD)})
+        if r["club"] not in club_idx:
+            club_idx[r["club"]] = len(clubs)
+            clubs.append(r["club"])
+        per[sid].append([r["seizoen"], comp_idx[ck], club_idx[r["club"]], int(getal(r["wedstrijden"])),
+                         int(getal(r["minuten"])), int(getal(r["goals"])), int(getal(r["assists"])),
+                         int(getal(r["geel"])), int(getal(r["rood"]))])
+    for sid in per:
+        # Nieuwste seizoen eerst, binnen een seizoen de competitie vóór bekers.
+        per[sid].sort(key=lambda x: (x[0], comps[x[1]]["type"] == "L", x[4]), reverse=True)
+    koppeling = {}
+    for r in lees("carriere/koppeling.csv"):
+        if r["opta_id"] in speler_ids and r.get("tm_speler_id"):
+            koppeling[r["opta_id"]] = {
+                "geb": r.get("geboortedatum") or None,
+                "mw": int(getal(r.get("marktwaarde_eur"))) or None,
+                "mwMax": int(getal(r.get("hoogste_marktwaarde_eur"))) or None,
+                "url": r.get("tm_url") or None,
+                "zeker": not ("controleren" in (r.get("methode") or "")),
+            }
+    info = {
+        "competities": comps, "clubs": clubs,
+        "huidigSeizoen": V.HUIDIG_SEIZOEN, "gewichten": V.SEIZOEN_GEWICHT,
+        "maxMinuten": V.MAX_CARRIERE_MINUTEN,
+    }
+    uit = {sid: {"s": per.get(sid, []), "k": koppeling.get(sid)} for sid in speler_ids
+           if per.get(sid) or koppeling.get(sid)}
+    return info, uit
+
+
 def start_ronde(rondes):
     """Eerste ronde waarvoor je je CVHJ-team nog kunt aanpassen."""
     for r in rondes:
@@ -365,6 +428,14 @@ def maak():
             "toto": getal(r["toto_goed"]), "exact": getal(r["uitslag_goed"]),
         } for r in lees("model_toets.csv")],
     }
+    car_info, car = carriere({sp["id"] for sp in data["spelers"]})
+    if car_info:
+        data["carriere"] = car_info
+        for sp in data["spelers"]:
+            if sp["id"] in car:
+                sp["car"] = car[sp["id"]]["s"]
+                if car[sp["id"]]["k"]:
+                    sp["tm"] = car[sp["id"]]["k"]
     if vp_rijen:
         vpk = punten_per_ronde(vp_rijen, start)
         data["vpBereik"] = [start, eind]

@@ -245,11 +245,78 @@
         <div><b>${sp.geel}/${sp.rood}</b><small>geel/rood</small></div>
         ${sp.pos === "K" ? `<div><b>${sp.red}</b><small>reddingen</small></div>` : ""}
       </div>
+      ${carriereHtml(sp)}
       ${sp.vorm.length ? `<h3>Vorm (CVHJ-punten per ronde)</h3><div class="vorm">${sp.vorm.map(([r, p]) =>
         `<div><span style="height:${Math.max(4, Math.min(60, p * 2.5 + 4))}px" class="${p < 0 ? "neg" : ""}"></span><b>${p}</b><small>r${r}</small></div>`).join("")}</div>` : ""}
 
       <h3>Status: <span class="bol ${st.kleur} stil"></span></h3>
       <ul class="redenen">${st.redenen.map(r => `<li><span class="bol ${r.niveau} stil klein"></span>${esc(r.tekst)}</li>`).join("")}</ul>`);
+  }
+
+  /* ---------------- Carrière (Transfermarkt-dump) ---------------- */
+  function leeftijd(geb) {
+    if (!geb) return null;
+    const d = new Date(geb), nu = new Date();
+    let j = nu.getFullYear() - d.getFullYear();
+    if (nu < new Date(nu.getFullYear(), d.getMonth(), d.getDate())) j--;
+    return j;
+  }
+  function miljoen(eur) {
+    if (!eur) return "-";
+    return eur >= 1e6 ? "€" + nl1(eur / 1e6) + " mln" : "€" + Math.round(eur / 1e3) + "k";
+  }
+  // Gewicht waarmee een seizoen meetelt in de verwachte goals en assists.
+  function carriereGewicht(seizoen, comp) {
+    const ci = D.carriere;
+    if (!ci || comp.type !== "L") return null;
+    const idx = parseInt(ci.huidigSeizoen, 10) - parseInt(seizoen, 10) - 1;
+    if (idx < 0 || idx >= ci.gewichten.length) return null;
+    return ci.gewichten[idx];
+  }
+  function carriereRijen(sp) {
+    const ci = D.carriere;
+    if (!ci) return [];
+    return (sp.car || []).map(([seizoen, c, club, w, min, g, a, geel, rood]) =>
+      ({ seizoen, comp: ci.competities[c], club: ci.clubs[club], w, min, g, a, geel, rood }));
+  }
+  const kortSeizoen = x => x.replace(/^20(\d\d)\/20(\d\d)$/, "$1/$2");
+  function carriereHtml(sp) {
+    const ci = D.carriere;
+    if (!ci) return "";
+    const rijen = carriereRijen(sp);
+    const tm = sp.tm;
+    const kop = `<h3>Carrière</h3>`;
+    if (!rijen.length && !tm) {
+      return kop + `<p class="uitleg-klein">Geen carrièredata gevonden. De gratis Transfermarkt-dataset mist de Eerste Divisie en kleinere competities, en de koppeling op naam lukt niet altijd. Een koppeling zet je in <code>data/carriere/koppeling_handmatig.csv</code>.</p>`;
+    }
+    const comp = rijen.filter(r => r.comp.type === "L");
+    const tot = comp.reduce((t, r) => ({ w: t.w + r.w, min: t.min + r.min, g: t.g + r.g, a: t.a + r.a }), { w: 0, min: 0, g: 0, a: 0 });
+    const jr = tm && leeftijd(tm.geb);
+    const kaartjes = `<div class="kaartjes">
+      ${jr ? `<div><b>${jr}</b><small>jaar</small></div>` : ""}
+      ${tm && tm.mw ? `<div><b>${miljoen(tm.mw)}</b><small>marktwaarde${tm.mwMax && tm.mwMax > tm.mw ? ` (top ${miljoen(tm.mwMax)})` : ""}</small></div>` : ""}
+      <div><b>${tot.w}</b><small>competitieduels t/m ${kortSeizoen(rijen[0] ? rijen[0].seizoen : "-")}</small></div>
+      <div><b>${tot.g} / ${tot.a}</b><small>goals / assists in competitie</small></div>
+      <div><b>${tot.min ? nl2((tot.g + tot.a) / tot.min * 90) : "-"}</b><small>G+A per 90</small></div>
+    </div>`;
+    const ditSeizoen = `<tr class="nu"><td class="links">${esc(kortSeizoen(ci.huidigSeizoen))}</td><td class="links">${esc(sp.club)}</td><td class="links">Eredivisie</td>
+      <td>${sp.wedstr}</td><td>${sp.min}</td><td>${sp.g}</td><td>${sp.a}</td><td>${sp.min ? nl2((sp.g + sp.a) / sp.min * 90) : "-"}</td><td>volledig</td></tr>`;
+    const regel = (r, i) => {
+      const w = carriereGewicht(r.seizoen, r.comp);
+      const telt = w ? `${pct(w)}${r.comp.factor !== 1 ? ` × ${nl2(r.comp.factor)}` : ""}` : "";
+      return `<tr class="${r.comp.type === "L" ? "" : "beker"}${i >= 8 ? " meer-car" : ""}"${i >= 8 ? " hidden" : ""}>
+        <td class="links">${esc(kortSeizoen(r.seizoen))}</td><td class="links">${esc(r.club)}</td><td class="links" title="${esc(r.comp.land || "")}">${esc(r.comp.naam)}</td>
+        <td>${r.w}</td><td>${r.min}</td><td>${r.g}</td><td>${r.a}</td><td>${r.min ? nl2((r.g + r.a) / r.min * 90) : "-"}</td><td>${telt}</td></tr>`;
+    };
+    return kop + kaartjes + (rijen.length ? `
+      <div class="tabel-wrap"><table class="opbouw carriere">
+        <thead><tr><th class="links">Seizoen</th><th class="links">Club</th><th class="links">Competitie</th><th>W</th><th>Min</th><th>G</th><th>A</th><th>G+A/90</th><th title="Hoe zwaar dit seizoen meetelt in de verwachte goals en assists">Telt mee</th></tr></thead>
+        <tbody>${ditSeizoen}${rijen.map(regel).join("")}</tbody>
+      </table></div>
+      ${rijen.length > 8 ? `<button type="button" class="knop licht klein" data-actie="carriere-meer">Toon hele carrière (${rijen.length} regels)</button>` : ""}` : "") +
+      `<p class="uitleg-klein">Bron: gratis Transfermarkt-dataset (tot en met 2025/26), dit seizoen uit de Eredivisie-data. "Telt mee" is het gewicht in de verwachte goals en assists:
+      competitieseizoenen van de laatste ${ci.gewichten.length} jaar tellen mee (${ci.gewichten.map(pct).join(", ")}), maal de sterkte van de competitie. Bekers en Europees voetbal (grijs) tellen niet mee.
+      ${tm && tm.url ? `<a href="${esc(tm.url)}" target="_blank" rel="noopener">Profiel op Transfermarkt</a>.` : ""}${tm && !tm.zeker ? " Let op: gekoppeld op naam, even controleren." : ""}</p>`;
   }
 
   /* ---------------- Tab 1: wedstrijden ---------------- */
@@ -991,6 +1058,11 @@
           ${rij("xG per 90", x => x.s.xg90, nl2)}
           ${rij("xA per 90", x => x.s.xa90, nl2)}
           ${rij("Speelkans (laatste rondes)", x => x.s.pSpeel, pct)}
+          ${D.carriere ? `<tr><th class="links">Leeftijd</th>${vs.map(({ s }) => `<td>${s.tm && leeftijd(s.tm.geb) ? leeftijd(s.tm.geb) : "-"}</td>`).join("")}</tr>
+          <tr><th class="links">Marktwaarde</th>${vs.map(({ s }) => `<td>${miljoen(s.tm && s.tm.mw)}</td>`).join("")}</tr>
+          ${rij("Competitiegoals vorig seizoen", x => vorigSeizoen(x.s).g, getal)}
+          ${rij("Competitie-assists vorig seizoen", x => vorigSeizoen(x.s).a, getal)}
+          ${rij("Competitieduels carrière", x => carriereRijen(x.s).filter(r => r.comp.type === "L").reduce((t, r) => t + r.w, 0), getal)}` : ""}
           ${rij("Gele kaarten", x => x.s.geel, getal, false)}
           <tr><th class="links">Status</th>${vs.map(({ s }) => { const st = M.status(s, h); return `<td><span class="bol ${st.kleur} stil"></span> <small>${esc(st.redenen[0] ? st.redenen[0].tekst : "")}</small></td>`; }).join("")}</tr>
           ${rondes.map(r => `<tr><th class="links">r${r}</th>${vs.map(({ s }) => {
@@ -999,6 +1071,13 @@
           }).join("")}</tr>`).join("")}
         </tbody></table></div>
       <p class="uitleg-klein">Vet = beste van de ${vs.length}. Verwachte punten per ronde met de tegenstander (t = thuis, u = uit).</p>`, "wijd");
+  }
+
+  function vorigSeizoen(sp) {
+    const ci = D.carriere;
+    const jaar = parseInt(ci.huidigSeizoen, 10) - 1;
+    return carriereRijen(sp).filter(r => r.comp.type === "L" && parseInt(r.seizoen, 10) === jaar)
+      .reduce((t, r) => ({ g: t.g + r.g, a: t.a + r.a }), { g: 0, a: 0 });
   }
 
   /* ---------------- Acties ---------------- */
@@ -1043,6 +1122,7 @@
     "team-wissen": () => teamWissen(),
     "wissen-ok": () => { staat.mijn = null; sluitModal(); bewaarMijn(); },
     "vergelijk": () => toonVergelijk(),
+    "carriere-meer": (id, knop) => { $$(".meer-car").forEach(r => (r.hidden = false)); knop.hidden = true; },
     "vergelijk-wis": () => { staat.vergelijk = []; tekenSpelers(); },
   };
 
@@ -1144,10 +1224,12 @@
       <p>Echte xG gebruikt schotgegevens die niet gratis zijn. Deze app gebruikt een eigen, eenvoudigere versie: het geschatte onderliggende tempo van goals en assists per 90 minuten.</p>
       <ul>
         <li>Recente wedstrijden wegen zwaarder: een wedstrijd van 10 rondes geleden telt half.</li>
-        <li>Vorige seizoenen tellen mee (vorig seizoen volledig, twee terug half, drie terug een kwart), gecorrigeerd voor de sterkte van de competitie.</li>
+        <li><b>Carrière</b>: vorige seizoenen tellen mee (vorig seizoen volledig, twee terug half, drie terug een kwart), alleen in de nationale competitie. Bekers en Europees voetbal tellen niet mee, omdat de tegenstand daar te wisselend is. Samen tellen ze voor hoogstens ${D.carriere ? D.carriere.maxMinuten : 3000} minuten, zodat een oud topseizoen het lopende seizoen niet overstemt.</li>
+        <li>Goals en assists uit een andere competitie worden omgerekend naar de Eredivisie met een ruwe sterktefactor, bijvoorbeeld Premier League × 1,35, Bundesliga × 1,3, België × 0,95 en onbekende competities × 0,75. In de terugtoets hielp de carrièredata het meest van alles; de factoren zelf maakten weinig verschil, omdat weinig spelers uit het buitenland komen.</li>
         <li>Iedereen wordt naar het gemiddelde van zijn positie getrokken (1500 minuten voor goals, 2500 voor assists). Eén goal in een invalbeurt maakt van een verdediger dus geen spits.</li>
       </ul>
       <p>Hetzelfde idee (terugtrekken naar het positiegemiddelde) geldt voor kaarten en reddingen, met 900 minuten.</p>
+      <p><b>Carrièredata bekijken</b>: tik op een speler. Onder "Carrière" staan leeftijd, marktwaarde en per seizoen club, competitie, wedstrijden, minuten, goals en assists, met in de kolom "Telt mee" hoe zwaar dat seizoen in zijn verwachte goals weegt. De bron is een gratis Transfermarkt-dataset die tot en met 2025/26 loopt en de Eerste Divisie mist; dit seizoen komt uit de Eredivisie-data. Bij spelers vergelijken staan leeftijd, marktwaarde en de cijfers van vorig seizoen erbij.</p>
 
       <h3>4. Rating (onze "ELO" voor spelers)</h3>
       <p>Echte ELO is gemaakt voor teams die tegen elkaar spelen, niet voor spelers. Daarom gebruikt de app een eigen <b>rating</b>: de verwachte CVHJ-punten per speelronde × 100 over de gekozen horizon. Rating 450 betekent dus 4,5 verwachte punten per ronde.</p>

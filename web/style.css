@@ -339,3 +339,9 @@ table.vergelijk td small { display: block; font-size: .7rem; }
 .v-kop { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .v-kop small { font-weight: 400; }
 @media (max-width: 640px) { table.spelers td.vk, table.spelers th.vk { padding: 6px 2px; } }
+
+/* Carrière */
+table.carriere tr.beker td { color: var(--zacht); }
+table.carriere tr.nu td { font-weight: 700; background: #eef7f1; }
+table.carriere td.links { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.knop.klein { padding: 5px 10px; font-size: .85rem; margin: 6px 0; }
