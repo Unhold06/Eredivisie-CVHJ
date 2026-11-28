@@ -277,6 +277,19 @@ def verwachte_punten(rijen, rondes):
     return uit
 
 
+def punten_per_ronde(rijen, vanaf):
+    """Per speler de verwachte punten per ronde (dubbele rondes opgeteld) voor
+    alle rondes vanaf `vanaf`, compact: [[ronde, punten], ...]. Gebruikt door de
+    transferplanner en het programmaschema, die verder vooruitkijken dan de
+    gedetailleerde opbouw."""
+    som = defaultdict(lambda: defaultdict(float))
+    for r in rijen:
+        ronde = int(getal(r["ronde"]))
+        if ronde >= vanaf:
+            som[r["opta_id"]][ronde] += getal(r["verw_punten"])
+    return {sid: [[ronde, round(p, 2)] for ronde, p in sorted(per.items())] for sid, per in som.items()}
+
+
 def start_ronde(rondes):
     """Eerste ronde waarvoor je je CVHJ-team nog kunt aanpassen."""
     for r in rondes:
@@ -353,8 +366,11 @@ def maak():
         } for r in lees("model_toets.csv")],
     }
     if vp_rijen:
+        vpk = punten_per_ronde(vp_rijen, start)
+        data["vpBereik"] = [start, eind]
         for sp in data["spelers"]:
             sp["vp"] = vp.get(sp["id"], [])
+            sp["vpk"] = vpk.get(sp["id"], [])
     UIT.parent.mkdir(parents=True, exist_ok=True)
     # Als JavaScript-bestand, zodat de app ook werkt door index.html
     # gewoon te openen (dubbelklik), zonder webserver.

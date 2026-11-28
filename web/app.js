@@ -16,7 +16,19 @@
     vast: JSON.parse(localStorage.getItem("vast") || "{}"), // {formatie: {sleutel: id}}
     sorteer: { veld: "rating", op: false },
     zichtbaar: 100,
+    wWeergave: localStorage.getItem("w-weergave") || "lijst",
+    psRondes: localStorage.getItem("ps-rondes") || "",
+    psMaat: localStorage.getItem("ps-maat") || "win",
+    tWeergave: localStorage.getItem("t-weergave") || "mijn",
+    mijn: leesJson("mijnTeam", null),       // { formatie, ids: [...] }
+    teamRonde: null,
+    planTot: localStorage.getItem("plan-tot") || "",
+    planVooruit: Number(localStorage.getItem("plan-vooruit") || 3),
+    vergelijk: [],
   };
+  function leesJson(sleutel, standaard) {
+    try { const x = JSON.parse(localStorage.getItem(sleutel)); return x == null ? standaard : x; } catch (e) { return standaard; }
+  }
 
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const nl1 = x => (Math.round(x * 10) / 10).toLocaleString("nl-NL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -69,7 +81,7 @@
         staat.horizon = sel.value;
         localStorage.setItem("horizon", sel.value);
         $$(".horizon").forEach(s => (s.value = sel.value));
-        tekenOpstelling(); tekenSpelers();
+        tekenOpstelling(); tekenSpelers(); tekenMijn();
       });
     });
     $("#w-club").value = localStorage.getItem("w-club") || "";
@@ -92,20 +104,42 @@
       tekenSpelers();
     }));
 
+    // Wedstrijden: lijst of programmaschema
+    vulSchemaKeuzes();
+    $("#ps-rondes").addEventListener("change", e => { staat.psRondes = e.target.value; localStorage.setItem("ps-rondes", staat.psRondes); tekenSchema(); });
+    $("#ps-maat").value = staat.psMaat;
+    $("#ps-maat").addEventListener("change", e => { staat.psMaat = e.target.value; localStorage.setItem("ps-maat", staat.psMaat); tekenSchema(); });
+    $("#s-tabel tbody").addEventListener("change", e => {
+      const t = e.target.closest("[data-vergelijk]");
+      if (t) wisselVergelijk(t.dataset.vergelijk, t.checked);
+    });
+    staat.teamRonde = M.startRonde;
+
     // Klikken: status, spelerdetail, modal sluiten
     document.addEventListener("click", klik);
     document.addEventListener("keydown", e => { if (e.key === "Escape") sluitModal(); });
     window.addEventListener("hashchange", toonTab);
 
     tekenWedstrijden();
+    tekenSchema();
+    zetWeergaveW(staat.wWeergave);
     tekenOpstelling();
+    zetWeergaveT(staat.tWeergave);
     tekenSpelers();
     tekenUitleg();
     toonTab();
   }
 
   function toonTab() {
-    const tab = (location.hash || "#wedstrijden").slice(1);
+    let tab = (location.hash || "#wedstrijden").slice(1);
+    if (tab.startsWith("team=")) {
+      // Deellink: team uit de link laden (na bevestiging)
+      const code = tab;
+      history.replaceState(null, "", "#team");
+      tab = "team";
+      setTimeout(() => vraagTeamLaden(code), 0);
+    }
+    if (tab === "opstelling") tab = "team"; // oude link
     const bestaat = $("#tab-" + tab) ? tab : "wedstrijden";
     $$(".tab").forEach(t => (t.hidden = t.id !== "tab-" + bestaat));
     $$("#tabs a").forEach(a => a.classList.toggle("actief", a.dataset.tab === bestaat));
@@ -113,9 +147,13 @@
   }
 
   function klik(e) {
-    const t = e.target.closest("[data-status],[data-speler],[data-sluit],[data-kies],[data-plek],[data-slot],[data-meer]");
+    const t = e.target.closest("[data-status],[data-speler],[data-sluit],[data-kies],[data-plek],[data-slot],[data-meer],[data-actie],[data-weergave],[data-tweergave],[data-vergelijk]");
     if (!t) return;
+    if (t.dataset.vergelijk) { e.stopPropagation(); return; } // vinkje: afgehandeld via "change"
     if (t.dataset.sluit !== undefined) return sluitModal();
+    if (t.dataset.weergave) return zetWeergaveW(t.dataset.weergave);
+    if (t.dataset.tweergave) return zetWeergaveT(t.dataset.tweergave);
+    if (t.dataset.actie) { e.stopPropagation(); return ACTIES[t.dataset.actie] && ACTIES[t.dataset.actie](t.dataset.id, t); }
     if (t.dataset.status) { e.stopPropagation(); return toonStatus(t.dataset.status); }
     if (t.dataset.kies) return kiesSpeler(t.dataset.kies);
     if (t.dataset.slot) { e.stopPropagation(); return wisselVast(t.dataset.slot); }
@@ -331,6 +369,7 @@
         <div class="${overBudget ? "fout" : ""}"><b>€${nl2(team.prijs)}</b><small>mln, ${overBudget ? "boven" : "binnen"} €${budget}</small></div>
         <div><b>${formatie}</b><small>formatie</small></div>
       </div>
+      <div class="knoppen"><button type="button" class="knop licht" data-actie="beste-overnemen">Gebruik als mijn team</button></div>
       ${team.onhaalbaar ? `<div class="melding fout">Met de vastgezette spelers past de selectie niet binnen €${budget} mln. Dit is de goedkoopste optie.</div>` : ""}`;
     $("#o-bewerkbalk").hidden = !staat.bewerk;
 
@@ -420,6 +459,593 @@
     tekenOpstelling();
   }
 
+  /* ---------------- Wedstrijden: lijst of programmaschema ---------------- */
+  function zetWeergaveW(w) {
+    staat.wWeergave = w === "schema" ? "schema" : "lijst";
+    localStorage.setItem("w-weergave", staat.wWeergave);
+    const schema = staat.wWeergave === "schema";
+    $$("#w-weergave button").forEach(b => b.classList.toggle("actief", b.dataset.weergave === staat.wWeergave));
+    $$(".w-lijst-veld").forEach(el => (el.hidden = schema));
+    $$(".w-schema-veld").forEach(el => (el.hidden = !schema));
+    $("#w-lijstweergave").hidden = schema;
+    $("#w-schema").hidden = !schema;
+  }
+
+  // Keuzes voor de rondes in het schema: rest van de huidige periode, de
+  // volgende periodes en een vast aantal rondes vooruit.
+  function schemaOpties() {
+    const r0 = M.startRonde, laatste = M.laatsteRonde();
+    const per = D.spelregels.periodes;
+    const tot = x => Math.min(laatste, x);
+    const opties = [];
+    Object.keys(per).map(Number).forEach(p => {
+      const [a, b] = per[p];
+      if (b < r0) return;
+      const van = Math.max(a, r0);
+      opties.push({ id: "p" + p, naam: (van > a ? `Rest van periode ${p}` : `Periode ${p}`) + ` (r${van}-${b})`, van, tot: b });
+    });
+    opties.push({ id: "n5", naam: `Volgende 5 rondes (r${r0}-${tot(r0 + 4)})`, van: r0, tot: tot(r0 + 4) });
+    opties.push({ id: "n10", naam: `Volgende 10 rondes (r${r0}-${tot(r0 + 9)})`, van: r0, tot: tot(r0 + 9) });
+    return opties;
+  }
+  function vulSchemaKeuzes() {
+    const opties = schemaOpties();
+    const sel = $("#ps-rondes");
+    sel.innerHTML = opties.map(o => `<option value="${o.id}">${esc(o.naam)}</option>`).join("");
+    if (!opties.some(o => o.id === staat.psRondes)) staat.psRondes = opties[0] ? opties[0].id : "";
+    sel.value = staat.psRondes;
+  }
+
+  // Moeilijkheid 1 (makkelijk) tot 5 (zwaar), per maatstaf.
+  const MAAT = {
+    win: { naam: "verwachte winsten", waarde: m => m.pWin, grenzen: [0.52, 0.4, 0.3, 0.2], fmt: x => nl1(x) },
+    goals: { naam: "verwachte goals", waarde: m => m.voor, grenzen: [2.3, 1.9, 1.6, 1.3], fmt: x => nl1(x) },
+    cs: { naam: "verwachte clean sheets", waarde: m => m.pCs, grenzen: [0.24, 0.18, 0.13, 0.09], fmt: x => nl1(x) },
+  };
+  function niveau(maat, x) {
+    const g = MAAT[maat].grenzen;
+    for (let i = 0; i < g.length; i++) if (x >= g[i]) return i + 1;
+    return 5;
+  }
+
+  function tekenSchema() {
+    const o = schemaOpties().find(x => x.id === staat.psRondes) || schemaOpties()[0];
+    if (!o) { $("#w-schema").innerHTML = `<p class="leeg">Geen wedstrijden meer dit seizoen.</p>`; return; }
+    const maat = MAAT[staat.psMaat] ? staat.psMaat : "win";
+    const rondes = [];
+    for (let r = o.van; r <= o.tot; r++) rondes.push(r);
+    const mijnClubs = new Set(mijnSpelers().map(s => s.club));
+    const rijen = D.clubs.map(c => {
+      const prog = M.programma(c.naam, rondes);
+      const perRonde = rondes.map(r => prog.filter(m => m.ronde === r));
+      const totaal = prog.reduce((s, m) => s + MAAT[maat].waarde(m), 0);
+      return { club: c.naam, perRonde, totaal };
+    }).sort((a, b) => b.totaal - a.totaal);
+    const cel = lijst => {
+      if (!lijst.length) return `<td class="ps-cel leeg" title="Speelt niet">–</td>`;
+      return `<td class="ps-cel">${lijst.map(m => {
+        const x = MAAT[maat].waarde(m);
+        const titel = `${m.thuis ? "Thuis" : "Uit"} tegen ${m.tegen}: winkans ${pct(m.pWin)}, verwachte goals ${nl1(m.voor)}, kans op clean sheet ${pct(m.pCs)}`;
+        return `<span class="ps n${niveau(maat, x)}" title="${esc(titel)}">${esc(afk(m.tegen))}<small>${m.thuis ? "t" : "u"}</small></span>`;
+      }).join("")}</td>`;
+    };
+    $("#w-schema").innerHTML = `
+      <div class="ps-legenda"><span class="ps n1">makkelijk</span><span class="ps n2"></span><span class="ps n3"></span><span class="ps n4"></span><span class="ps n5">zwaar</span>
+        <small>t = thuis, u = uit, – = speelt niet${mijnClubs.size ? ", ★ = club uit je team" : ""}. Gesorteerd op ${MAAT[maat].naam} (Totaal), makkelijkste programma bovenaan.</small></div>
+      <div class="tabel-wrap ps-wrap"><table class="ps-tabel">
+        <thead><tr><th class="links ps-club">Club</th>${rondes.map(r => `<th>r${r}</th>`).join("")}<th title="${esc(MAAT[maat].naam)}">Totaal</th></tr></thead>
+        <tbody>${rijen.map(r => `<tr>
+          <th class="links ps-club"><button type="button" class="ps-naam" data-actie="schema-club" data-id="${esc(r.club)}">${shirt(r.club)}<span>${esc(r.club)}${mijnClubs.has(r.club) ? " ★" : ""}</span></button></th>
+          ${r.perRonde.map(cel).join("")}
+          <td class="ps-tot">${MAAT[maat].fmt(r.totaal)}</td></tr>`).join("")}</tbody>
+      </table></div>
+      <p class="uitleg-klein">De kleur komt uit de wedstrijdvoorspelling: bij "Winst" de winkans, bij "Goals maken" het verwachte aantal goals van de club, bij "Clean sheet" de kans dat de tegenstander niet scoort. Tik op een club voor de wedstrijden.</p>`;
+  }
+
+  /* ---------------- Tab 2: mijn team ---------------- */
+  function zetWeergaveT(w) {
+    staat.tWeergave = w === "beste" ? "beste" : "mijn";
+    localStorage.setItem("t-weergave", staat.tWeergave);
+    $$("#t-weergave button").forEach(b => b.classList.toggle("actief", b.dataset.tweergave === staat.tWeergave));
+    $("#t-mijn").hidden = staat.tWeergave !== "mijn";
+    $("#t-beste").hidden = staat.tWeergave !== "beste";
+    if (staat.tWeergave === "mijn") tekenMijn();
+  }
+
+  const mijnSpelers = () => (staat.mijn ? staat.mijn.ids.map(speler).filter(Boolean) : []);
+  function bewaarMijn() {
+    if (staat.mijn) localStorage.setItem("mijnTeam", JSON.stringify(staat.mijn));
+    else localStorage.removeItem("mijnTeam");
+    tekenMijn();
+    tekenSchema();
+  }
+  function nodigPerLinie(formatie) {
+    const [v, m, a] = D.spelregels.formaties[formatie];
+    return { K: 2, V: v + 1, M: m + 1, A: a + 1 };
+  }
+  // Formatie volgt uit de spelers als het team compleet en geldig is.
+  function formatieUitSpelers(spelers, standaard) {
+    const info = M.selectieInfo(spelers);
+    return info.formatie || standaard;
+  }
+
+  function besteVoorMijn() {
+    // Beste opstelling binnen €32 mln over de gekozen horizon, alle formaties.
+    const h = horizon();
+    const sleutel = h.id;
+    if (staat._beste && staat._beste.sleutel === sleutel) return staat._beste;
+    let beste = null;
+    Object.keys(D.spelregels.formaties).forEach(f => {
+      const t = M.optimaliseer({ formatie: f, horizon: h, budget: D.spelregels.budget, vast: {} });
+      const sp = t.regels.map(r => r.speler).filter(Boolean);
+      const punten = M.selectieTotaal(sp, h.rondes);
+      if (!beste || punten > beste.punten) beste = { formatie: f, spelers: sp, punten, prijs: t.prijs };
+    });
+    staat._beste = Object.assign({ sleutel }, beste);
+    return staat._beste;
+  }
+
+  function tekenMijn() {
+    if (!M || staat.tWeergave !== "mijn") return;
+    const doos = $("#t-mijn");
+    if (!staat.mijn) {
+      doos.innerHTML = `<div class="kaart leeg-team">
+        <h2>Stel je eigen CVHJ-team in</h2>
+        <p>Zet hier het team neer dat je echt in Coach van het Jaar hebt. De app laat dan per ronde zien wie er het beste kan spelen, welke transfer de meeste punten oplevert en hoe je team zich verhoudt tot de beste opstelling.</p>
+        <p class="uitleg-klein">Je team wordt alleen in deze browser bewaard, niet op een server. Met een deellink zet je het op een ander apparaat.</p>
+        <div class="knoppen">
+          <button type="button" class="knop" data-actie="start-beste">Begin met de beste opstelling</button>
+          <button type="button" class="knop licht" data-actie="start-leeg">Zelf samenstellen</button>
+          <button type="button" class="knop licht" data-actie="code-laden">Team laden met code of link</button>
+        </div></div>`;
+      return;
+    }
+    const spelers = mijnSpelers();
+    const info = M.selectieInfo(spelers);
+    if (info.formatie && info.formatie !== staat.mijn.formatie) staat.mijn.formatie = info.formatie;
+    const formatie = staat.mijn.formatie;
+    const h = horizon();
+    const r0 = M.startRonde;
+    const laatste = M.laatsteRonde();
+    const rondeOpties = [];
+    for (let r = r0; r <= Math.min(laatste, r0 + 4); r++) rondeOpties.push(r);
+    if (!rondeOpties.includes(staat.teamRonde)) staat.teamRonde = r0;
+    const ronde = staat.teamRonde;
+    const rr = M.selectieRonde(spelers, ronde);
+    const puntenH = M.selectieTotaal(spelers, h.rondes);
+    const beste = besteVoorMijn();
+    const verschil = puntenH - beste.punten;
+    const budget = D.spelregels.budget;
+    const overBudget = info.prijs > budget + 1e-9;
+
+    // Indeling voor de gekozen ronde: per linie de sterkste spelen, de zwakste is reserve.
+    const nodig = nodigPerLinie(formatie);
+    const basisN = { K: 1, V: nodig.V - 1, M: nodig.M - 1, A: nodig.A - 1 };
+    const veld = { K: [], V: [], M: [], A: [] }, bank = [];
+    ["K", "V", "M", "A"].forEach(pos => {
+      const lijn = spelers.filter(s => s.pos === pos)
+        .map(s => ({ s, p: M.puntenRonde(s, ronde) }))
+        .sort((a, b) => b.p - a.p);
+      const plekken = [];
+      for (let i = 0; i < Math.max(nodig[pos], lijn.length); i++) plekken.push(lijn[i] || { s: null, pos });
+      // Lege plek eerst naar de bank als er spelers ontbreken? Nee: basis eerst vullen.
+      plekken.forEach((x, i) => {
+        x.pos = pos;
+        if (i < basisN[pos]) veld[pos].push(x); else bank.push(x);
+      });
+    });
+
+    const formatieKeuze = Object.keys(D.spelregels.formaties).map(f => `<option value="${f}"${f === formatie ? " selected" : ""}>${f}</option>`).join("");
+    doos.innerHTML = `
+      <div class="balk">
+        <label class="veld">Formatie
+          <select id="m-formatie">${formatieKeuze}</select>
+        </label>
+        <label class="veld">Opstelling voor
+          <select id="m-ronde">${rondeOpties.map(r => `<option value="${r}"${r === ronde ? " selected" : ""}>Speelronde ${r}</option>`).join("")}</select>
+        </label>
+        <label class="veld">Horizon
+          <select class="horizon" id="m-horizon">${H.map(x => `<option value="${x.id}"${x.id === h.id ? " selected" : ""}>${esc(x.naam)}</option>`).join("")}</select>
+        </label>
+        <div class="knoppen rechts">
+          <button type="button" class="knop licht" data-actie="deellink">🔗 Deellink</button>
+          <button type="button" class="knop licht" data-actie="code-laden">Code laden</button>
+          <button type="button" class="knop licht" data-actie="team-wissen">Wissen</button>
+        </div>
+      </div>
+      ${info.problemen.length ? `<div class="melding fout">${info.problemen.map(esc).join("<br>")}</div>` : ""}
+      ${info.inactief.length ? `<div class="melding">Inactief (vertrokken of niet meer in het spel): <b>${info.inactief.map(s => esc(s.kort)).join(", ")}</b>. Die mag je gratis vervangen; de transferplanner doet dat ook.</div>` : ""}
+      <div class="totalen"><div class="kaartjes">
+        <div><b>${nl1(rr.totaal)}</b><small>verw. punten r${ronde}</small></div>
+        <div><b>${nl1(puntenH)}</b><small>verw. punten ${esc(korteHorizon(h))}</small></div>
+        <div class="${overBudget ? "fout" : ""}"><b>€${nl2(info.prijs)}</b><small>mln, ${overBudget ? "boven" : "binnen"} €${budget}</small></div>
+        <div class="${verschil < -0.05 ? "min" : "plus"}"><b>${verschil >= 0 ? "+" : ""}${nl1(verschil)}</b><small>t.o.v. beste opstelling (${nl1(beste.punten)})</small></div>
+      </div></div>
+      <p class="uitleg-klein midden-tekst">Per linie speelt de speler met de meeste verwachte punten; de laagste zit op de bank (telt 50%). Tik op een speler om hem te vervangen.</p>
+      <div class="veld-wrap"><div class="pitch">
+        <div class="lijnen"><span class="middencirkel"></span><span class="strafschop"></span></div>
+        ${["A", "M", "V", "K"].map(p => `<div class="linie">${veld[p].map(x => mijnVeldSpeler(x, ronde)).join("")}</div>`).join("")}
+      </div></div>
+      <h3 class="bank-kop">Reserves <small>(ronde ${ronde})</small></h3>
+      <div class="bank">${bank.map(x => mijnVeldSpeler(x, ronde)).join("")}</div>
+      <div id="m-planner"></div>`;
+    $("#m-formatie").addEventListener("change", e => wijzigFormatie(e.target.value));
+    $("#m-ronde").addEventListener("change", e => { staat.teamRonde = Number(e.target.value); tekenMijn(); });
+    $("#m-horizon").addEventListener("change", e => {
+      staat.horizon = e.target.value; localStorage.setItem("horizon", staat.horizon);
+      $$(".horizon").forEach(s => (s.value = staat.horizon));
+      tekenOpstelling(); tekenSpelers(); tekenMijn();
+    });
+    tekenPlanner(spelers, info);
+  }
+
+  function korteHorizon(h) {
+    return h.rondes.length === 1 ? `r${h.rondes[0]}` : `r${h.rondes[0]}-${h.rondes[h.rondes.length - 1]}`;
+  }
+
+  function mijnVeldSpeler(x, ronde) {
+    if (!x.s) return `<div class="vs leeg" data-actie="mijn-leeg" data-id="${x.pos}"><span class="shirt leeg">+</span><span class="naam">${POS_NAAM[x.pos]}</span></div>`;
+    const sp = x.s;
+    const inact = C.inactief(sp);
+    return `<div class="vs${inact ? " inactief" : ""}" data-actie="mijn-speler" data-id="${sp.id}">
+      <div class="vs-shirt">${shirt(sp.club)}${bolletje(sp, "op-shirt")}</div>
+      <span class="naam">${esc(sp.kort)}</span>
+      <span class="info">${nl2(sp.prijs)} · ${nl1(x.p)} ptn</span>
+    </div>`;
+  }
+
+  function wijzigFormatie(f) {
+    const nodig = nodigPerLinie(f);
+    const spelers = mijnSpelers();
+    const weg = [];
+    const h = horizon();
+    ["V", "M", "A"].forEach(pos => {
+      const lijn = spelers.filter(s => s.pos === pos).sort((a, b) => M.verwachting(b, h).totaal - M.verwachting(a, h).totaal);
+      lijn.slice(nodig[pos]).forEach(s => weg.push(s));
+    });
+    staat.mijn = { formatie: f, ids: staat.mijn.ids.filter(id => !weg.some(s => s.id === id)) };
+    bewaarMijn();
+    if (weg.length) melding(`Formatie ${f}: ${weg.map(s => s.kort).join(", ")} uit je team gehaald, want die linie is kleiner. Vul de lege plekken weer aan.`);
+  }
+
+  function melding(tekst) {
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = tekst;
+    document.body.appendChild(el);
+    setTimeout(() => el.classList.add("weg"), 3800);
+    setTimeout(() => el.remove(), 4300);
+  }
+
+  /* Spelermenu in mijn team */
+  function mijnSpelerMenu(id) {
+    const sp = speler(id);
+    const r0 = M.startRonde;
+    const rondes = [];
+    for (let r = r0; r <= Math.min(M.laatsteRonde(), r0 + 4); r++) rondes.push(r);
+    const prog = M.programma(sp.club, rondes);
+    openModal(`
+      <div class="modal-kop">${shirt(sp.club, "groot")}<div><h2>${esc(sp.naam)} ${bolletje(sp)}</h2>
+        <div class="sub">${esc(sp.club)} · ${POS_NAAM[sp.pos]} · ${geld(sp.prijs)}</div></div></div>
+      <div class="mini-prog">${rondes.map(r => {
+        const ms = prog.filter(m => m.ronde === r);
+        return `<div><small>r${r}</small><b>${nl1(M.puntenRonde(sp, r))}</b><span>${ms.map(m => `${esc(afk(m.tegen))} ${m.thuis ? "t" : "u"}`).join(" + ") || "–"}</span></div>`;
+      }).join("")}</div>
+      <p class="uitleg-klein">Verwachte CVHJ-punten per ronde en de tegenstander.</p>
+      <div class="knoppen">
+        <button type="button" class="knop" data-actie="vervang" data-id="${sp.id}">Vervangen (transfer)</button>
+        <button type="button" class="knop licht" data-speler="${sp.id}">Statistieken</button>
+        <button type="button" class="knop licht rood" data-actie="verwijder" data-id="${sp.id}">Uit team halen</button>
+      </div>`, "smal");
+  }
+
+  /* Kiezer voor een lege plek of een transfer, gesorteerd op winst voor je team. */
+  let mijnKiezer = null;
+  function openMijnKiezer(pos, uitId) {
+    mijnKiezer = { pos, uit: uitId || null };
+    const uit = uitId ? speler(uitId) : null;
+    openModal(`<h2>${uit ? `${esc(uit.kort)} vervangen` : `${POS_NAAM[pos]} toevoegen`}</h2>
+      <p class="uitleg-klein">Gesorteerd op hoeveel verwachte punten je team erbij krijgt over ${esc(horizon().naam.toLowerCase())}, met de juiste reserve per linie.
+      Spelers van een club die al in je team staat zijn grijs (max 1 per club).</p>
+      <input type="search" id="k-zoek" placeholder="Zoek op naam of club" autocomplete="off">
+      <div id="k-lijst" class="kiezer"></div>`, "wijd");
+    const inp = $("#k-zoek");
+    inp.addEventListener("input", tekenMijnKiezer);
+    tekenMijnKiezer();
+    if (window.matchMedia("(pointer: fine)").matches) inp.focus();
+  }
+
+  function tekenMijnKiezer() {
+    const { pos, uit } = mijnKiezer;
+    const h = horizon();
+    const q = ($("#k-zoek").value || "").toLowerCase();
+    const team = mijnSpelers();
+    const zonder = team.filter(s => s.id !== uit);
+    const clubs = new Set(zonder.map(s => s.club));
+    const basis = M.selectieTotaal(team, h.rondes);
+    const prijsZonder = zonder.reduce((a, s) => a + (s.prijs || 0), 0);
+    const ids = new Set(team.map(s => s.id));
+    const lijst = D.spelers.filter(s => s.pos === pos && !ids.has(s.id) && !C.inactief(s))
+      .filter(s => !q || s.naam.toLowerCase().includes(q) || s.club.toLowerCase().includes(q))
+      .map(s => ({ s, winst: M.selectieTotaal(zonder.concat([s]), h.rondes) - basis }))
+      .sort((a, b) => b.winst - a.winst)
+      .slice(0, 80);
+    $("#k-lijst").innerHTML = lijst.map(({ s, winst }) => {
+      const bezet = clubs.has(s.club);
+      const teDuur = prijsZonder + s.prijs > D.spelregels.budget + 1e-9;
+      return `<button type="button" class="kies${bezet ? " bezet" : ""}" ${bezet ? "disabled" : `data-actie="mijn-kies" data-id="${s.id}"`}>
+        ${shirt(s.club)}
+        <span class="k-naam"><b>${esc(s.naam)}</b><small>${esc(s.club)}${bezet ? " · club al in team" : ""}${teDuur ? " · past niet in €32 mln" : ""}</small></span>
+        <span class="k-prijs">${nl2(s.prijs)}</span>
+        <span class="k-winst ${winst >= 0 ? "plus" : "min"}">${winst >= 0 ? "+" : ""}${nl1(winst)}</span>
+        <span class="bol ${M.status(s, h).kleur} stil"></span>
+      </button>`;
+    }).join("") || `<p class="leeg">Niemand gevonden.</p>`;
+  }
+
+  function mijnKies(id) {
+    const { uit } = mijnKiezer;
+    let ids = staat.mijn.ids.slice();
+    if (uit) ids = ids.map(x => (x === uit ? id : x)); else ids.push(id);
+    const sp = ids.map(speler).filter(Boolean);
+    staat.mijn = { formatie: formatieUitSpelers(sp, staat.mijn.formatie), ids };
+    sluitModal();
+    bewaarMijn();
+  }
+
+  /* Transferplanner */
+  function planOpties() {
+    const r0 = M.startRonde, laatste = M.laatsteRonde();
+    const per = D.spelregels.periodes;
+    const opties = [];
+    Object.keys(per).map(Number).forEach(p => {
+      const b = per[p][1];
+      if (b >= r0 && opties.length < 3) opties.push({ tot: Math.min(b, laatste), naam: `Tot einde periode ${p} (r${b})` });
+    });
+    return opties;
+  }
+
+  function tekenPlanner(spelers, info) {
+    const doos = $("#m-planner");
+    const r0 = M.startRonde;
+    const opties = planOpties();
+    if (!opties.some(o => String(o.tot) === staat.planTot)) staat.planTot = String(opties[Math.min(1, opties.length - 1)].tot);
+    const gedaan = localStorage.getItem("plan-gedaan") === String(r0);
+    const kop = `<h2 class="sectie-kop">Transferplanner</h2>
+      <div class="balk">
+        <label class="veld">Plannen
+          <select id="p-tot">${opties.map(o => `<option value="${o.tot}"${String(o.tot) === staat.planTot ? " selected" : ""}>${esc(o.naam)}</option>`).join("")}</select>
+        </label>
+        <label class="veld">Elke transfer kijkt vooruit
+          <select id="p-vooruit">${[1, 2, 3, 4, 5].map(n => `<option value="${n}"${n === staat.planVooruit ? " selected" : ""}>${n} ronde${n > 1 ? "s" : ""}</option>`).join("")}</select>
+        </label>
+        <label class="vink"><input type="checkbox" id="p-gedaan"${gedaan ? " checked" : ""}> Transfer voor r${r0} al gedaan</label>
+      </div>`;
+    if (spelers.length !== 15) {
+      doos.innerHTML = kop + `<p class="leeg">Maak je team eerst compleet (15 spelers), dan rekent de planner je transfers uit.</p>`;
+      bindPlanner();
+      return;
+    }
+    const van = gedaan ? r0 + 1 : r0;
+    const tot = Number(staat.planTot);
+    const uit = M.planTransfers({ spelers, van, tot, vooruit: staat.planVooruit, budget: D.spelregels.budget });
+    staat.plan = uit;
+    const winst = uit.metPlan - uit.zonder;
+    doos.innerHTML = kop + `
+      <div class="kaartjes">
+        <div><b>${nl1(uit.metPlan)}</b><small>verw. punten met plan (r${van}-${tot})</small></div>
+        <div><b>${nl1(uit.zonder)}</b><small>zonder transfers</small></div>
+        <div class="plus"><b>+${nl1(winst)}</b><small>winst door transfers</small></div>
+      </div>
+      <div class="plan">${uit.plan.map((p, i) => planRonde(p, i === 0 && !gedaan)).join("")}</div>
+      <p class="uitleg-klein">Elke ronde mag 1 transfer, vóór de eerste ronde van een periode 3. Niet gebruikte transfers vervallen. Inactieve spelers vervangt de planner gratis.
+      Per moment kiest de planner de transfer die over de komende ${staat.planVooruit} ronde${staat.planVooruit > 1 ? "s" : ""} de meeste punten oplevert, binnen €${D.spelregels.budget} mln en max 1 per club. Een transfer mag van positie wisselen als je formatie geldig blijft.</p>`;
+    bindPlanner();
+  }
+
+  function bindPlanner() {
+    $("#p-tot").addEventListener("change", e => { staat.planTot = e.target.value; localStorage.setItem("plan-tot", staat.planTot); tekenMijn(); });
+    $("#p-vooruit").addEventListener("change", e => { staat.planVooruit = Number(e.target.value); localStorage.setItem("plan-vooruit", staat.planVooruit); tekenMijn(); });
+    $("#p-gedaan").addEventListener("change", e => {
+      if (e.target.checked) localStorage.setItem("plan-gedaan", String(M.startRonde)); else localStorage.removeItem("plan-gedaan");
+      tekenMijn();
+    });
+  }
+
+  function planRonde(p, doorvoerbaar) {
+    const r = D.rondes.find(x => x.ronde === p.ronde);
+    const dl = r && r.deadline ? " · deadline " + datum(r.deadline, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+    const regels = p.transfers.length ? p.transfers.map(t => `
+      <div class="transfer">
+        <span class="t-uit">${shirt(t.uit.club)}<span><b>${esc(t.uit.kort)}</b><small>${t.uit.pos} · ${nl2(t.uit.prijs)}</small></span></span>
+        <span class="pijl">→</span>
+        <span class="t-in">${shirt(t.in.club)}<span><b>${esc(t.in.kort)}</b><small>${t.in.pos} · ${nl2(t.in.prijs)}</small></span></span>
+        <span class="t-winst">${t.gratis ? `<span class="label goed">gratis</span>` : ""} +${nl1(t.winst)}</span>
+      </div>`).join("") : `<div class="geen-transfer">Geen transfer die punten oplevert. Laat je team staan.</div>`;
+    return `<div class="plan-ronde">
+      <div class="plan-kop"><b>Voor ronde ${p.ronde}</b> <small>periode ${p.periode} · ${p.toegestaan} transfer${p.toegestaan > 1 ? "s" : ""}${dl}</small>
+        <span class="plan-ptn">${nl1(p.punten)} ptn</span></div>
+      ${regels}
+      ${doorvoerbaar && p.transfers.length ? `<div class="knoppen"><button type="button" class="knop" data-actie="doorvoeren">Doorvoeren in mijn team</button></div>` : ""}
+    </div>`;
+  }
+
+  function doorvoeren() {
+    const p = staat.plan && staat.plan.plan[0];
+    if (!p) return;
+    let ids = staat.mijn.ids.slice();
+    p.transfers.forEach(t => (ids = ids.map(x => (x === t.uit.id ? t.in.id : x))));
+    const sp = ids.map(speler).filter(Boolean);
+    staat.mijn = { formatie: formatieUitSpelers(sp, staat.mijn.formatie), ids };
+    if (p.transfers.some(t => !t.gratis)) localStorage.setItem("plan-gedaan", String(M.startRonde));
+    bewaarMijn();
+    melding(`Doorgevoerd: ${p.transfers.map(t => `${t.uit.kort} → ${t.in.kort}`).join(", ")}. Vergeet niet de transfer ook in Coach van het Jaar te doen.`);
+  }
+
+  /* Deellink en code */
+  function deellink() {
+    const sp = mijnSpelers();
+    const code = C.teamCode(sp.map(s => s.id), staat.mijn.formatie);
+    const link = location.href.split("#")[0] + "#team=" + code;
+    openModal(`<h2>Je team op een ander apparaat</h2>
+      <p>Open deze link op je telefoon of computer. Je team wordt daar dan in de browser gezet. Er is geen account nodig en er wordt niets op een server bewaard.</p>
+      <input type="text" class="deel-veld" id="deel-link" readonly value="${esc(link)}">
+      <div class="knoppen">
+        <button type="button" class="knop" data-actie="kopieer">Kopieer link</button>
+        ${navigator.share ? `<button type="button" class="knop licht" data-actie="deel">Delen…</button>` : ""}
+      </div>
+      <p class="uitleg-klein">Alleen de code? <code>${esc(code)}</code>. Plak die op het andere apparaat bij <b>Code laden</b>. Let op: wie de link heeft, ziet je team.</p>`, "smal");
+  }
+  async function kopieer() {
+    const inp = $("#deel-link");
+    try { await navigator.clipboard.writeText(inp.value); melding("Link gekopieerd."); }
+    catch (e) { inp.select(); document.execCommand && document.execCommand("copy"); melding("Link geselecteerd: kopieer hem met je toetsenbord of menu."); }
+  }
+  function codeLaden() {
+    openModal(`<h2>Team laden</h2>
+      <p>Plak hier de deellink of de code van je team.</p>
+      <textarea id="code-veld" class="deel-veld" rows="3" placeholder="https://…#team=1.433… of 1.433…"></textarea>
+      <div id="code-fout"></div>
+      <div class="knoppen"><button type="button" class="knop" data-actie="code-ok">Laden</button></div>`, "smal");
+  }
+  function laadCode(tekst) {
+    const t = C.leesTeamCode(tekst);
+    if (!t || !D.spelregels.formaties[t.formatie]) return { fout: "Dit is geen geldige teamcode." };
+    const gevonden = t.ids.filter(id => speler(id));
+    return { formatie: t.formatie, ids: gevonden, mist: t.ids.length - gevonden.length };
+  }
+  function zetGeladen(t) {
+    staat.mijn = { formatie: t.formatie, ids: t.ids };
+    staat.tWeergave = "mijn";
+    sluitModal();
+    bewaarMijn();
+    zetWeergaveT("mijn");
+    melding(`Team geladen (${t.ids.length} spelers)${t.mist ? `; ${t.mist} speler(s) niet meer gevonden` : ""}.`);
+  }
+  function vraagTeamLaden(code) {
+    const t = laadCode(code);
+    if (t.fout) return melding(t.fout);
+    staat._teLaden = t;
+    const namen = t.ids.map(speler).map(s => esc(s.kort)).join(", ");
+    openModal(`<h2>Team uit link laden?</h2>
+      <p>Formatie ${t.formatie}, ${t.ids.length} spelers: ${namen}.</p>
+      ${staat.mijn ? `<div class="melding">Dit vervangt het team dat nu op dit apparaat staat.</div>` : ""}
+      <div class="knoppen"><button type="button" class="knop" data-actie="link-ok">Laden</button><button type="button" class="knop licht" data-sluit>Annuleren</button></div>`, "smal");
+  }
+  function teamWissen() {
+    openModal(`<h2>Team wissen?</h2><p>Je team wordt van dit apparaat verwijderd. Maak eerst een deellink als je het wilt bewaren.</p>
+      <div class="knoppen"><button type="button" class="knop rood" data-actie="wissen-ok">Wissen</button><button type="button" class="knop licht" data-sluit>Annuleren</button></div>`, "smal");
+  }
+
+  /* ---------------- Spelers vergelijken ---------------- */
+  const perMiljoen = x => (x.s.prijs ? x.v.totaal / x.s.prijs : 0);
+  function wisselVergelijk(id, aan) {
+    staat.vergelijk = staat.vergelijk.filter(x => x !== id);
+    if (aan) {
+      if (staat.vergelijk.length >= 3) {
+        melding("Je kunt maximaal 3 spelers vergelijken.");
+        const cb = $(`[data-vergelijk="${id}"]`); if (cb) cb.checked = false;
+        return;
+      }
+      staat.vergelijk.push(id);
+    }
+    const rij = $(`tr[data-speler="${id}"]`); if (rij) rij.classList.toggle("gekozen", aan);
+    tekenVergelijkbalk();
+  }
+  function tekenVergelijkbalk() {
+    const n = staat.vergelijk.length;
+    const balk = $("#s-vergelijk");
+    balk.hidden = n === 0;
+    if (!n) return;
+    balk.innerHTML = `<span>${staat.vergelijk.map(id => esc(speler(id).kort)).join(", ")}</span>
+      <button type="button" class="knop" data-actie="vergelijk"${n < 2 ? " disabled" : ""}>Vergelijk${n < 2 ? " (kies er nog 1)" : ` (${n})`}</button>
+      <button type="button" class="knop licht" data-actie="vergelijk-wis">Wis</button>`;
+  }
+  function toonVergelijk() {
+    const h = horizon();
+    const sps = staat.vergelijk.map(speler);
+    const vs = sps.map(s => ({ s, v: M.verwachting(s, h) }));
+    const r0 = M.startRonde;
+    const rondes = [];
+    for (let r = r0; r <= Math.min(M.laatsteRonde(), r0 + 4); r++) rondes.push(r);
+    // Rij met de beste waarde vetgedrukt
+    const rij = (naam, f, fmt, hoogIsBeter = true) => {
+      const w = vs.map(f);
+      const best = hoogIsBeter ? Math.max(...w) : Math.min(...w);
+      return `<tr><th class="links">${naam}</th>${w.map(x => `<td class="${x === best && w.some(y => y !== best) ? "beste" : ""}">${fmt(x)}</td>`).join("")}</tr>`;
+    };
+    const getal = x => String(Math.round(x));
+    openModal(`<h2>Spelers vergelijken</h2>
+      <div class="tabel-wrap"><table class="opbouw vergelijk">
+        <thead><tr><th></th>${vs.map(({ s }) => `<th><div class="v-kop">${shirt(s.club)}<b>${esc(s.kort)}</b><small>${esc(afk(s.club))} · ${s.pos}</small></div></th>`).join("")}</tr></thead>
+        <tbody>
+          ${rij("Prijs (€ mln)", x => x.s.prijs, nl2, false)}
+          ${rij("Rating", x => x.v.rating, getal)}
+          ${rij(`Verw. punten (${esc(korteHorizon(h))})`, x => x.v.totaal, nl1)}
+          ${rij("Verw. punten per €M", perMiljoen, nl2)}
+          ${rij("CVHJ-punten seizoen", x => x.s.pts, getal)}
+          ${rij("Seizoenspunten per €M", x => (x.s.prijs ? x.s.pts / x.s.prijs : 0), nl1)}
+          ${rij("Minuten", x => x.s.min, getal)}
+          ${rij("Goals", x => x.s.g, getal)}
+          ${rij("Assists", x => x.s.a, getal)}
+          ${rij("xG per 90", x => x.s.xg90, nl2)}
+          ${rij("xA per 90", x => x.s.xa90, nl2)}
+          ${rij("Speelkans (laatste rondes)", x => x.s.pSpeel, pct)}
+          ${rij("Gele kaarten", x => x.s.geel, getal, false)}
+          <tr><th class="links">Status</th>${vs.map(({ s }) => { const st = M.status(s, h); return `<td><span class="bol ${st.kleur} stil"></span> <small>${esc(st.redenen[0] ? st.redenen[0].tekst : "")}</small></td>`; }).join("")}</tr>
+          ${rondes.map(r => `<tr><th class="links">r${r}</th>${vs.map(({ s }) => {
+            const ms = M.programma(s.club, [r]);
+            return `<td>${nl1(M.puntenRonde(s, r))} <small>${ms.map(m => `${esc(afk(m.tegen))} ${m.thuis ? "t" : "u"}`).join("+") || "–"}</small></td>`;
+          }).join("")}</tr>`).join("")}
+        </tbody></table></div>
+      <p class="uitleg-klein">Vet = beste van de ${vs.length}. Verwachte punten per ronde met de tegenstander (t = thuis, u = uit).</p>`, "wijd");
+  }
+
+  /* ---------------- Acties ---------------- */
+  const ACTIES = {
+    "schema-club": club => {
+      $("#w-club").value = club; localStorage.setItem("w-club", club);
+      $("#w-filter").value = "komend"; localStorage.setItem("w-filter", "komend");
+      tekenWedstrijden(); zetWeergaveW("lijst"); window.scrollTo(0, 0);
+    },
+    "start-beste": () => {
+      const b = besteVoorMijn();
+      staat.mijn = { formatie: b.formatie, ids: b.spelers.map(s => s.id) };
+      bewaarMijn();
+      melding("De beste opstelling staat nu als je team. Pas hem aan naar je echte CVHJ-team.");
+    },
+    "start-leeg": () => { staat.mijn = { formatie: "4-3-3", ids: [] }; bewaarMijn(); },
+    "beste-overnemen": () => {
+      const t = staat.team;
+      const ids = t.regels.map(r => r.speler).filter(Boolean).map(s => s.id);
+      if (staat.mijn && staat.mijn.ids.length) {
+        staat._teLaden = { formatie: t.formatie, ids, mist: 0 };
+        openModal(`<h2>Beste opstelling als mijn team?</h2><p>Dit vervangt het team dat je nu hebt.</p>
+          <div class="knoppen"><button type="button" class="knop" data-actie="link-ok">Vervangen</button><button type="button" class="knop licht" data-sluit>Annuleren</button></div>`, "smal");
+      } else zetGeladen({ formatie: t.formatie, ids, mist: 0 });
+    },
+    "mijn-speler": id => mijnSpelerMenu(id),
+    "mijn-leeg": pos => openMijnKiezer(pos, null),
+    "vervang": id => openMijnKiezer(speler(id).pos, id),
+    "verwijder": id => { staat.mijn.ids = staat.mijn.ids.filter(x => x !== id); sluitModal(); bewaarMijn(); },
+    "mijn-kies": id => mijnKies(id),
+    "doorvoeren": () => doorvoeren(),
+    "deellink": () => deellink(),
+    "kopieer": () => kopieer(),
+    "deel": () => navigator.share({ title: "Mijn CVHJ-team", url: $("#deel-link").value }).catch(() => {}),
+    "code-laden": () => codeLaden(),
+    "code-ok": () => {
+      const t = laadCode($("#code-veld").value);
+      if (t.fout) { $("#code-fout").innerHTML = `<div class="melding fout">${esc(t.fout)}</div>`; return; }
+      zetGeladen(t);
+    },
+    "link-ok": () => zetGeladen(staat._teLaden),
+    "team-wissen": () => teamWissen(),
+    "wissen-ok": () => { staat.mijn = null; sluitModal(); bewaarMijn(); },
+    "vergelijk": () => toonVergelijk(),
+    "vergelijk-wis": () => { staat.vergelijk = []; tekenSpelers(); },
+  };
+
   /* ---------------- Tab 3: spelers ---------------- */
   function tekenSpelers() {
     const h = horizon();
@@ -434,7 +1060,7 @@
       .filter(s => !fit || !["u", "n"].includes(s.status))
       .map(s => ({ s, v: M.verwachting(s, h) }));
     const { veld, op } = staat.sorteer;
-    const waarde = x => veld === "rating" ? x.v.rating : veld === "ep" ? x.v.totaal : veld === "naam" ? x.s.naam : x.s[veld];
+    const waarde = x => veld === "rating" ? x.v.rating : veld === "ep" ? x.v.totaal : veld === "pm" ? perMiljoen(x) : veld === "naam" ? x.s.naam : x.s[veld];
     lijst.sort((a, b) => {
       const va = waarde(a), vb = waarde(b);
       const c = typeof va === "string" ? va.localeCompare(vb, "nl") : va - vb;
@@ -443,12 +1069,14 @@
     const totaal = lijst.length;
     lijst = lijst.slice(0, staat.zichtbaar);
     $("#s-tabel tbody").innerHTML = lijst.map(({ s, v }, i) => `
-      <tr data-speler="${s.id}">
+      <tr data-speler="${s.id}"${staat.vergelijk.includes(s.id) ? ' class="gekozen"' : ""}>
+        <td class="vk"><input type="checkbox" data-vergelijk="${s.id}" aria-label="Vergelijk ${esc(s.naam)}"${staat.vergelijk.includes(s.id) ? " checked" : ""}></td>
         <td class="nr">${i + 1}</td>
         <td class="links speler-cel">${shirt(s.club)}<span><b>${esc(s.naam)}</b><small>${esc(s.club)} · ${s.pos}</small></span></td>
         <td>${nl2(s.prijs)}${s.prijsBron === "geschat" ? "<sup title='geschat'>*</sup>" : ""}</td>
         <td class="rating">${v.rating}</td>
         <td>${nl1(v.totaal)}</td>
+        <td>${s.prijs ? nl2(perMiljoen({ s, v })) : "-"}</td>
         <td class="breed">${s.pts}</td>
         <td class="breed">${s.min}</td>
         <td class="breed">${s.g}</td>
@@ -457,7 +1085,8 @@
         <td>${bolletje(s)}</td>
       </tr>`).join("");
     $("#s-meer").innerHTML = (totaal > lijst.length ? `<button type="button" class="knop" data-meer="1">Toon meer (${totaal - lijst.length} over)</button>` : "") +
-      `<p class="uitleg-klein">${totaal} spelers. Prijs in € mln, * = geschatte prijs. Tik op een speler voor de opbouw van de rating.</p>`;
+      `<p class="uitleg-klein">${totaal} spelers. Prijs in € mln, * = geschatte prijs. Ptn/€M = verwachte punten per miljoen. Tik op een speler voor de opbouw van de rating, of vink 2 of 3 spelers aan om ze te vergelijken.</p>`;
+    tekenVergelijkbalk();
   }
 
   /* ---------------- Tab 4: uitleg ---------------- */
@@ -486,7 +1115,7 @@
       : `<p><b>Nu actief: het uitslagenmodel</b> uit <code>data/voorspellingen.csv</code>.</p>`;
     $("#tab-uitleg").innerHTML = `
       <h2>Wat doet deze app?</h2>
-      <p>De app voorspelt Eredivisie-wedstrijden, rekent per speler uit hoeveel punten hij naar verwachting scoort volgens de spelregels van <b>Coach van het Jaar</b> (klassiek) en stelt daarmee de beste CVHJ-opstelling samen.
+      <p>De app voorspelt Eredivisie-wedstrijden, rekent per speler uit hoeveel punten hij naar verwachting scoort volgens de spelregels van <b>Coach van het Jaar</b> (klassiek) stelt daarmee de beste CVHJ-opstelling samen en helpt je met je eigen team en transfers.
       De data komt uit de officiële Eredivisie Fantasy-gegevens (via TopMarx/eredivisie) en wordt twee keer per dag automatisch ververst.</p>
 
       <h3>1. Wedstrijdvoorspellingen</h3>
@@ -525,19 +1154,42 @@
       <p>Omdat de rating op CVHJ-punten draait, komen de spelregels er vanzelf in: een keeper scoort zelden en krijgt daarom meestal een lagere rating dan een goede spits, terwijl een verdediger van een sterke club veel clean sheets pakt. Tik op een speler om de opbouw per wedstrijd te zien.</p>
       <p>De <b>horizon</b> kies je zelf: alleen de volgende ronde, de rest van de periode, of 3 of 5 rondes vooruit. Zo zie je ook het programma van de tegenstanders.</p>
 
-      <h3>5. De beste opstelling</h3>
-      <p>Je kiest 15 spelers: 11 basisspelers in een formatie en 1 reserve per linie, met maximaal 1 speler per club. Een reserve die niet invalt telt voor de helft, dus de app rekent reserves voor 50% mee.</p>
-      <p>Door de regel "1 per club" kun je niet zomaar de 15 hoogste ratings pakken. De app lost het daarom op als een <b>toewijzingsprobleem</b>: elke club mag op hoogstens één plek, en de app zoekt met de Hongaarse methode de verdeling met de meeste verwachte punten. Met het vinkje <b>max €32 mln</b> krijgt elke miljoen een strafprijs die stapsgewijs omhoog gaat tot de selectie binnen budget valt; daarna probeert de app nog losse wissels die binnen het budget passen.</p>
-      <p>De keuzelijst toont de verwachte punten per formatie, en "Beste formatie" kiest automatisch de hoogste. Met <b>Opstelling bewerken</b> tik je op een speler om hem te vervangen. Spelers die je zelf kiest zitten vast (🔒), de rest wordt eromheen opnieuw geoptimaliseerd. Je keuzes blijven bewaard op dit apparaat.</p>
+      <h3>5. Mijn team</h3>
+      <p>Op het tabblad <b>Mijn team</b> zet je je echte CVHJ-team neer: 15 spelers, 11 basisspelers in een formatie en 1 reserve per linie, maximaal 1 per club en samen maximaal €${D.spelregels.budget} mln. Je kunt beginnen met de beste opstelling en die aanpassen, of zelf spelers kiezen. Tik op een speler om hem te vervangen; de kiezer zet bovenaan de spelers die je team de meeste verwachte punten opleveren (het getal met + of −).</p>
+      <p>Volgens de spelregels mag je elke ronde onbeperkt schuiven tussen basis en bank. De app zet daarom per ronde in elke linie de speler met de meeste verwachte punten in de basis en de laagste op de bank (die telt voor de helft). Kies bij <b>Opstelling voor</b> de ronde die je wilt zien.</p>
+      <p><b>Opslaan zonder account.</b> Je team wordt alleen in je eigen browser bewaard (localStorage), niet op een server. Op een ander apparaat zet je het met <b>Deellink</b>: die link bevat je formatie en spelers als korte code. Open hem op je telefoon of computer, of plak hem bij <b>Code laden</b>. Wis je je browsergegevens, dan is het team weg, dus bewaar de link ergens. Wie de link heeft, ziet je team, maar kan er niets aan veranderen.</p>
+      <p>Het kaartje <b>t.o.v. beste opstelling</b> vergelijkt je team met de beste opstelling binnen €${D.spelregels.budget} mln over dezelfde horizon. Die beste opstelling zie je zelf via de knop <b>Beste opstelling</b> bovenaan.</p>
+
+      <h3>6. Transferplanner</h3>
+      <p>Onder je team rekent de planner per ronde uit welke transfer de meeste punten oplevert, volgens de CVHJ-regels:</p>
+      <ul>
+        <li>Na elke speelronde 1 transfer; vóór de eerste ronde van een nieuwe periode 3. Transfers sparen kan niet.</li>
+        <li>Inactieve spelers (vertrokken, verhuurd of niet meer in het spel) vervang je gratis. De planner doet dat eerst en telt het niet als transfer.</li>
+        <li>Na elke transfer blijft het team geldig: €${D.spelregels.budget} mln, 1 per club, 2 keepers en een geldige formatie met 1 reserve per linie. Een verdediger voor een middenvelder ruilen mag dus als je formatie daarna nog bestaat.</li>
+      </ul>
+      <p>Hoe het rekent: voor elke ronde probeert de planner alle combinaties van één speler eruit en één speler erin (de 60 beste per positie) en kiest de ruil die over de komende rondes (instelbaar, standaard 3) de meeste verwachte punten toevoegt, met per ronde de sterkste elf. Levert de beste ruil minder dan 0,5 punt op, dan raadt hij aan je team te laten staan. Een speler die het plan eerder verkoopt, koopt het later niet terug. Het is een stap-voor-stap plan, geen garantie op het allerbeste plan over alle rondes, maar het zit er in de praktijk dichtbij.</p>
+      <p>Met <b>Doorvoeren in mijn team</b> neem je de transfer van de eerstvolgende ronde over. De app weet niet wat je in Coach van het Jaar zelf al hebt gedaan: heb je je transfer voor deze ronde al gebruikt, vink dan <b>Transfer al gedaan</b> aan, dan begint het plan een ronde later.</p>
+      <p>Verder vooruit dan een paar rondes worden verwachtingen onzekerder: blessures, schorsingen en vorm zijn dan nog niet bekend.</p>
+
+      <h3>7. De beste opstelling</h3>
+      <p>Bij <b>Beste opstelling</b> stelt de app zelf het team met de meeste verwachte punten samen. Door de regel "1 per club" kun je niet zomaar de 15 hoogste ratings pakken. De app lost het daarom op als een <b>toewijzingsprobleem</b>: elke club mag op hoogstens één plek, en de app zoekt met de Hongaarse methode de verdeling met de meeste verwachte punten. Met het vinkje <b>max €32 mln</b> krijgt elke miljoen een strafprijs die stapsgewijs omhoog gaat tot de selectie binnen budget valt; daarna probeert de app nog losse wissels die binnen het budget passen.</p>
+      <p>De keuzelijst toont de verwachte punten per formatie, en "Beste formatie" kiest automatisch de hoogste. Met <b>Opstelling bewerken</b> zet je spelers vast (🔒) en wordt de rest eromheen geoptimaliseerd. Met <b>Gebruik als mijn team</b> neem je de opstelling over als je eigen team.</p>
       <p>De <b>teamrating</b> is de som van de ratings van de basisspelers plus de helft van die van de reserves, dus 100 × de verwachte teampunten per ronde.</p>
 
-      <h3>6. Statusbolletjes</h3>
+      <h3>8. Programmaschema</h3>
+      <p>Bij <b>Wedstrijden</b> schakel je tussen de lijst en het <b>Programma</b>: per club de tegenstanders per ronde, gekleurd van makkelijk (groen) tot zwaar (rood). Kies waarvoor je kijkt: <b>winst</b> (winkans, telt voor iedereen), <b>goals maken</b> (verwachte goals van de club, belangrijk voor aanvallers en middenvelders) of <b>clean sheet</b> (kans dat de tegenstander niet scoort, voor keepers en verdedigers).
+      De kolom Totaal telt dat op over de gekozen rondes, dus een club met twee wedstrijden in een ronde scoort hoger en een club die een ronde niet speelt lager. Clubs met een ★ heb je in je team.</p>
+
+      <h3>9. Waarde per miljoen en vergelijken</h3>
+      <p>In de spelerslijst staat <b>Ptn/€M</b>: verwachte punten over de horizon gedeeld door de prijs. Sorteer erop om goedkope uitblinkers te vinden, handig als je budget krap is. Vink 2 of 3 spelers aan en tik op <b>Vergelijk</b> om ze naast elkaar te zien, met de beste waarde per regel vetgedrukt en hun komende wedstrijden.</p>
+
+      <h3>10. Statusbolletjes</h3>
       <p><span class="bol rood stil"></span> <b>Rood</b>: geblesseerd, geschorst, vertrokken, kans om te spelen 25% of minder, of geen minuut gespeeld in de laatste rondes.<br>
       <span class="bol geel stil"></span> <b>Geel</b>: twijfelachtig, kans om te spelen 50-75%, speelde maar de helft of minder van de laatste rondes, meestal invaller, al ${C.PARAM.geelWaarschuwing} of meer gele kaarten (schorsingsgevaar), veel kaarten per 90 minuten, weinig data, of een zwaar programma (gemiddeld minder dan 30% winkans).<br>
       <span class="bol groen stil"></span> <b>Groen</b>: geen van die punten. Een gunstig programma of goede vorm staat er als pluspunt bij.</p>
       <p>Tik op een bolletje om de redenen te zien.</p>
 
-      <h3>7. Prijzen en posities</h3>
+      <h3>11. Prijzen en posities</h3>
       <p>CVHJ-prijzen staan niet in de bron. Ingevoerde prijzen komen uit <code>data/prijzen.csv</code>; voor de rest schat de app een prijs uit de Eredivisie Fantasy-startprijs (0,14 + 0,29 × startprijs, afgerond op €0,25 mln). Die schatting kan €0,50 mln afwijken. CVHJ-posities die afwijken van de bron zet je in <code>data/posities.csv</code>.</p>
 
       <h3>Puntentabel CVHJ</h3>

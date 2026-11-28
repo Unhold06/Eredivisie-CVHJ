@@ -427,6 +427,238 @@
     return { formatie, regels, punten, prijs, rating: Math.round(rating) };
   };
 
+  /* ---------- Verwachte punten per ronde (verder vooruit) ---------- */
+
+  // Verwachte punten van een speler in één ronde (dubbele ronde opgeteld).
+  // Volgorde: opbouw uit het uitslagenmodel (vp), compacte reeks (vpk), en
+  // anders de eigen berekening van de app.
+  Model.prototype.puntenRonde = function (sp, ronde) {
+    if (!sp._pr) {
+      sp._pr = {};
+      if (sp.vpk && sp.vpk.length) sp.vpk.forEach(([r, p]) => (sp._pr[r] = p));
+      else (sp.vp || []).forEach(x => (sp._pr[x[0]] = (sp._pr[x[0]] || 0) + x[11]));
+    }
+    if (sp._pr[ronde] !== undefined) return sp._pr[ronde];
+    const bereik = this.data.vpBereik;
+    const heeftVpk = sp.vpk && sp.vpk.length;
+    const heeftVp = sp.vp && sp.vp.length;
+    // Binnen de rondes van het uitslagenmodel en geen regel: club speelt niet.
+    if (heeftVpk || (heeftVp && bereik && ronde >= bereik[0] && ronde <= bereik[1])) return (sp._pr[ronde] = 0);
+    const prog = this.programma(sp.club, [ronde]);
+    const k = Math.max(0, ronde - this.startRonde);
+    return (sp._pr[ronde] = prog.reduce((s, m) => s + this.wedstrijdPunten(sp, m, k).totaal, 0));
+  };
+
+  Model.prototype.laatsteRonde = function () {
+    return Math.max(...this.data.rondes.map(r => r.ronde));
+  };
+  Model.prototype.periodeVan = function (ronde) {
+    const per = this.data.spelregels.periodes;
+    return Number(Object.keys(per).find(p => ronde >= per[p][0] && ronde <= per[p][1]));
+  };
+  Model.prototype.isPeriodeStart = function (ronde) {
+    const per = this.data.spelregels.periodes;
+    return Object.values(per).some(([a]) => a === ronde);
+  };
+  // Aantal transfers vóór een ronde: 3 aan het begin van een periode, anders 1.
+  Model.prototype.transfersVoor = function (ronde) {
+    return this.isPeriodeStart(ronde) ? 3 : 1;
+  };
+
+  /* ---------- Mijn team: selectie van 15 spelers ---------- */
+
+  const LINIES = ["K", "V", "M", "A"];
+
+  // Inactief: vertrokken of niet meer actief in het spel (mag gratis gewisseld).
+  function inactief(sp) {
+    return sp.status === "u" || sp.status === "n";
+  }
+
+  // Score van een selectie in één ronde: per linie is de laagst verwachte
+  // speler reserve (telt voor de helft), de rest speelt. Zo kies je elke ronde
+  // je sterkste elf, zoals de spelregels toestaan.
+  function selectieScore(punten, posities, factor) {
+    let totaal = 0;
+    const perLinie = { K: [], V: [], M: [], A: [] };
+    punten.forEach((p, i) => perLinie[posities[i]].push(i));
+    const reserves = [];
+    LINIES.forEach(l => {
+      const idx = perLinie[l];
+      if (!idx.length) return;
+      let laagste = idx[0];
+      idx.forEach(i => { totaal += punten[i]; if (punten[i] < punten[laagste]) laagste = i; });
+      if (idx.length >= 2) { totaal -= (1 - factor) * punten[laagste]; reserves.push(laagste); }
+    });
+    return { totaal, reserves };
+  }
+
+  /* Controle van een selectie: aantallen, formatie, clubs en budget. */
+  Model.prototype.selectieInfo = function (spelers) {
+    const regels = this.data.spelregels;
+    const n = { K: 0, V: 0, M: 0, A: 0 };
+    spelers.forEach(s => n[s.pos]++);
+    const formatie = `${n.V - 1}-${n.M - 1}-${n.A - 1}`;
+    const geldigeFormatie = n.K === 2 && !!regels.formaties[formatie];
+    const clubs = {};
+    spelers.forEach(s => (clubs[s.club] = (clubs[s.club] || 0) + 1));
+    const dubbel = Object.keys(clubs).filter(c => clubs[c] > 1);
+    const prijs = spelers.reduce((s, x) => s + (x.prijs || 0), 0);
+    const problemen = [];
+    if (spelers.length !== 15) problemen.push(`Je team heeft ${spelers.length} van de 15 spelers.`);
+    else if (!geldigeFormatie) problemen.push(`Geen geldige selectie: ${n.K} keepers, ${n.V} verdedigers, ${n.M} middenvelders en ${n.A} aanvallers. Je hebt 2 keepers nodig en een geldige formatie plus 1 reserve per linie.`);
+    if (dubbel.length) problemen.push(`Meer dan 1 speler van: ${dubbel.join(", ")}.`);
+    if (prijs > regels.budget + 1e-9) problemen.push(`Je team kost €${prijs.toFixed(2).replace(".", ",")} mln, meer dan €${regels.budget} mln.`);
+    const inact = spelers.filter(inactief);
+    return { aantallen: n, formatie: geldigeFormatie ? formatie : null, prijs, dubbel, problemen, inactief: inact };
+  };
+
+  /* Punten van een selectie in een ronde, met wie er speelt. */
+  Model.prototype.selectieRonde = function (spelers, ronde) {
+    const punten = spelers.map(s => this.puntenRonde(s, ronde));
+    const sc = selectieScore(punten, spelers.map(s => s.pos), this.data.spelregels.reserveFactor);
+    return { totaal: sc.totaal, punten, reserves: sc.reserves.map(i => spelers[i].id) };
+  };
+
+  Model.prototype.selectieTotaal = function (spelers, rondes) {
+    return rondes.reduce((s, r) => s + this.selectieRonde(spelers, r).totaal, 0);
+  };
+
+  /* Beste transfers voor één moment.
+   * opties: { spelers, rondes (waarover de winst telt), max (aantal transfers),
+   *           budget, uitgesloten (ids die je niet wilt), alleenInactief } */
+  Model.prototype.besteTransfers = function (opties) {
+    const self = this;
+    const regels = this.data.spelregels;
+    const factor = regels.reserveFactor;
+    const rondes = opties.rondes;
+    const budget = opties.budget || regels.budget;
+    let team = opties.spelers.slice();
+    const vector = sp => rondes.map(r => self.puntenRonde(sp, r));
+    const som = v => v.reduce((a, b) => a + b, 0);
+    const teamIds = () => new Set(team.map(s => s.id));
+    const uitgesloten = new Set(opties.uitgesloten || []);
+
+    // Kandidaten per positie: de beste 60 op de verwachte punten in het venster.
+    const kand = { K: [], V: [], M: [], A: [] };
+    this.data.spelers.forEach(s => {
+      if (inactief(s) || uitgesloten.has(s.id) || !s.prijs) return;
+      kand[s.pos].push({ s, v: vector(s) });
+    });
+    LINIES.forEach(l => {
+      kand[l].sort((a, b) => som(b.v) - som(a.v));
+      kand[l] = kand[l].slice(0, 60);
+    });
+
+    function score(lijst) {
+      const vs = lijst.map(x => x.v);
+      const pos = lijst.map(x => x.s.pos);
+      let t = 0;
+      for (let k = 0; k < rondes.length; k++) {
+        t += selectieScore(vs.map(v => v[k]), pos, factor).totaal;
+      }
+      return t;
+    }
+
+    const transfers = [];
+    function stap(gratis) {
+      const huidig = team.map(s => ({ s, v: vector(s) }));
+      const basis = score(huidig);
+      const prijs = team.reduce((a, s) => a + (s.prijs || 0), 0);
+      const ids = teamIds();
+      let beste = null;
+      huidig.forEach((uit, i) => {
+        if (gratis && !inactief(uit.s)) return;
+        const andereClubs = new Set(team.filter((_, j) => j !== i).map(s => s.club));
+        const restN = { K: 0, V: 0, M: 0, A: 0 };
+        team.forEach((s, j) => { if (j !== i) restN[s.pos]++; });
+        LINIES.forEach(pos => {
+          // Positie wisselen mag als de selectie geldig blijft.
+          const n = Object.assign({}, restN); n[pos]++;
+          const f = `${n.V - 1}-${n.M - 1}-${n.A - 1}`;
+          if (team.length === 15 && (n.K !== 2 || !regels.formaties[f])) return;
+          kand[pos].forEach(c => {
+            if (ids.has(c.s.id) || andereClubs.has(c.s.club)) return;
+            const nieuwPrijs = prijs - (uit.s.prijs || 0) + c.s.prijs;
+            if (nieuwPrijs > Math.max(budget, prijs) + 1e-9) return;
+            const lijst = huidig.slice(); lijst[i] = c;
+            const winst = score(lijst) - basis;
+            if (!beste || winst > beste.winst + 1e-9 || (Math.abs(winst - beste.winst) < 1e-9 && c.s.prijs < beste.in.prijs)) {
+              beste = { uit: uit.s, in: c.s, winst, gratis: !!gratis };
+            }
+          });
+        });
+      });
+      return beste;
+    }
+
+    // Eerst inactieve spelers gratis vervangen, daarna de gewone transfers.
+    for (let i = 0; i < 15; i++) {
+      if (!team.some(inactief)) break;
+      const t = stap(true);
+      if (!t) break;
+      team = team.map(s => (s.id === t.uit.id ? t.in : s));
+      transfers.push(t);
+    }
+    if (!opties.alleenInactief) {
+      for (let i = 0; i < (opties.max || 1); i++) {
+        const t = stap(false);
+        if (!t || t.winst < (opties.drempel || 0.05)) break;
+        team = team.map(s => (s.id === t.uit.id ? t.in : s));
+        transfers.push(t);
+      }
+    }
+    return { transfers, team };
+  };
+
+  /* Transferplanner: per ronde de beste transfers (1 per ronde, 3 aan het
+   * begin van een periode, inactieve spelers gratis), steeds kijkend naar de
+   * komende `vooruit` rondes. */
+  Model.prototype.planTransfers = function (opties) {
+    const laatste = this.laatsteRonde();
+    const rondes = range(opties.van || this.startRonde, Math.min(opties.tot, laatste));
+    let team = opties.spelers.slice();
+    const plan = [];
+    let metPlan = 0, zonder = 0;
+    const verkocht = [];
+    rondes.forEach(r => {
+      const venster = range(r, Math.min(laatste, r + (opties.vooruit || 3) - 1));
+      const uit = this.besteTransfers({
+        spelers: team, rondes: venster, max: this.transfersVoor(r),
+        budget: opties.budget, uitgesloten: (opties.uitgesloten || []).concat(verkocht),
+        drempel: opties.drempel === undefined ? 0.5 : opties.drempel,
+      });
+      // Een verkochte speler later terugkopen is zelden zinvol: sluit hem uit.
+      uit.transfers.forEach(t => verkocht.push(t.uit.id));
+      team = uit.team;
+      const ronde = this.selectieRonde(team, r);
+      const basisRonde = this.selectieRonde(opties.spelers, r);
+      metPlan += ronde.totaal;
+      zonder += basisRonde.totaal;
+      plan.push({ ronde: r, periode: this.periodeVan(r), toegestaan: this.transfersVoor(r),
+        transfers: uit.transfers, team: team.slice(), punten: ronde.totaal, puntenZonder: basisRonde.totaal });
+    });
+    return { plan, metPlan, zonder };
+  };
+
+  /* ---------- Teamcode voor de deellink ---------- */
+  // Code met formatie en spelers, bv. "1.433.ajr9.ca81...". Spelers-id's in base 36.
+  function teamCode(ids, formatie) {
+    return ["1", String(formatie || "").replace(/-/g, "")].concat(ids.map(id => Number(id).toString(36))).join(".");
+  }
+  function leesTeamCode(code) {
+    let c = String(code || "").trim();
+    const i = c.indexOf("team=");
+    if (i >= 0) c = c.slice(i + 5);
+    try { c = decodeURIComponent(c); } catch (e) { return null; }
+    c = c.split(/[&\s#]/)[0];
+    const delen = c.split(".");
+    if (delen[0] !== "1" || !/^\d{3}$/.test(delen[1] || "")) return null;
+    const formatie = delen[1].split("").join("-");
+    const ids = delen.slice(2).filter(Boolean).map(x => String(parseInt(x, 36)));
+    if (ids.some(x => x === "NaN") || ids.length > 15) return null;
+    return { formatie, ids };
+  }
+
   /* ---------- Shirtjes in clubkleuren (geen officiële logo's) ---------- */
   const SHIRTS = {
     AJA: { type: "band", k: ["#ffffff", "#d2122e"] },
@@ -487,7 +719,7 @@
     return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#111" : "#fff";
   }
 
-  const api = { Model, PARAM, hongaars, plekken, beschikbaar, verwachtePer5, shirtDefs, shirtTekst, SHIRTS, poissonPmf };
+  const api = { Model, PARAM, selectieScore, teamCode, leesTeamCode, inactief, hongaars, plekken, beschikbaar, verwachtePer5, shirtDefs, shirtTekst, SHIRTS, poissonPmf };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CVHJ = api;
 })(typeof window !== "undefined" ? window : globalThis);
