@@ -109,9 +109,33 @@ Kolommen in `verwachting.csv`:
 | `xg_wedstrijd`, `xa_wedstrijd` | Verwacht voor de volgende wedstrijd, met speelkans |
 | `verwachte_aanvalspunten` | CVHJ-punten uit goals en assists in de volgende wedstrijd |
 
-Nog niet meegenomen: de tegenstander (komt met het uitslagenmodel),
-penalty's apart, en de Eerste Divisie voor gepromoveerde spelers.
+De tegenstander zit in `verwachte_punten.csv` (zie hieronder). Nog niet
+meegenomen: penalty's apart, en de Eerste Divisie voor gepromoveerde spelers.
 Alle parameters staan bovenin `cvhj/verwachting.py`.
+
+## Uitslagen voorspellen en verwachte CVHJ-punten
+
+```
+python scripts/voorspellen.py           # schrijft de bestanden hieronder
+python scripts/voorspellen.py --toets   # welke instellingen voorspellen het best?
+```
+
+Een uitgebreide uitleg in gewone taal staat in
+[`docs/uitleg-voorspellingen.md`](docs/uitleg-voorspellingen.md).
+
+| Bestand | Inhoud |
+|---|---|
+| `voorspellingen.csv` | Per wedstrijd: verwachte goals, kans thuis/gelijk/uit, clean sheet, voorspelde uitslag. Gespeelde wedstrijden met de voorspelling van vóór die ronde, naast de echte uitslag |
+| `team_ratings.csv` | Per club: Elo, aanvalsfactor, verdedigingsfactor (1,0 = gemiddeld) |
+| `team_ratings_historie.csv` | Dezelfde ratings per ronde, voor een grafiek |
+| `eindstand_simulatie.csv` | 10.000 gesimuleerde seizoenen: verwachte punten en kans per eindpositie |
+| `verwachte_punten.csv` | Per speler: verwachte CVHJ-punten volgende ronde, rest van de periode, rest van het seizoen en per periode |
+| `verwachte_punten_wedstrijden.csv` | Per speler per nog te spelen wedstrijd, met de opbouw (goals, assists, resultaat, clean sheet, reddingen, kaarten) |
+| `model_toets.csv` | Hoe goed het model tot nu toe voorspelde, vergeleken met Elo en "altijd gemiddeld" |
+| `vorig_seizoen/wedstrijden.csv` | Uitslagen 2025/26, eenmalig opgehaald |
+
+In deze bestanden staan kansen met een decimale punt (voor de webapp); in
+`verwachte_punten*.csv` met een komma, zoals in de andere spelersbestanden.
 
 ## Tests
 
