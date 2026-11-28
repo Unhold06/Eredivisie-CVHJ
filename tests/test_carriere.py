@@ -62,6 +62,17 @@ class TestCarriere(unittest.TestCase):
         self.assertIsNone(g)
         self.assertEqual((methode, len(kand)), ("twijfel", 2))
 
+    def test_zelfde_naam_andere_club_met_naamgenoten(self):
+        idx = tm_index([tm("40", "Sekou Sylla", "Sekou", "Sylla", "3"),
+                        tm("41", "Salimo Sylla", "Salimo", "Sylla", "3")])
+        g, methode, _ = C.koppel(speler("Sékou", "Sylla", "Sylla"), "ADO Den Haag", idx, self.clubs)
+        self.assertEqual((g["player_id"], methode), ("40", "naam (andere club)"))
+
+    def test_web_name_als_volledige_naam(self):
+        idx = tm_index([tm("50", "Marcos Leonardo", "Marcos", "Leonardo", "3")])
+        g, methode, _ = C.koppel(speler("Marcos Leonardo", "Santos Almeida", "Marcos Leonardo"), "Ajax", idx, self.clubs)
+        self.assertEqual(g["player_id"], "50")
+
 
 if __name__ == "__main__":
     unittest.main()
