@@ -1,13 +1,15 @@
 name: Webapp publiceren
 
+# Staat voorlopig alleen op handmatig starten: GitHub Pages werkt pas als de
+# repository publiek is (of met GitHub Pro). Zet daarna de regels hieronder aan
+# om na elke push en data-update automatisch te publiceren.
 on:
-  push:
-    branches: [main]
-  workflow_run:
-    # Na elke data-update de webapp opnieuw publiceren
-    workflows: ["Data ophalen"]
-    types: [completed]
   workflow_dispatch: {}
+  # push:
+  #   branches: [main]
+  # workflow_run:
+  #   workflows: ["Data ophalen"]
+  #   types: [completed]
 
 permissions:
   contents: read
