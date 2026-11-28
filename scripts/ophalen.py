@@ -1,6 +1,6 @@
 """Haalt alle Eredivisie-data op en zet die om naar CSV's voor CVHJ.
 
-Vervangt het oude PowerShell-script. Gebruik:
+Gebruik:
 
     python scripts/ophalen.py
 

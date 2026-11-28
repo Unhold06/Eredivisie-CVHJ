@@ -12,7 +12,7 @@ Je hebt alleen Python 3.10 of nieuwer nodig, geen extra pakketten.
 python scripts/ophalen.py
 ```
 
-Dit vervangt het oude PowerShell-script. De bestanden komen in `data/`
+De bestanden komen in `data/`
 (puntkomma-gescheiden, opent direct in Excel):
 
 | Bestand | Inhoud |
