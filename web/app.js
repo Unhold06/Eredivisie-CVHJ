@@ -377,6 +377,125 @@
     return t && t.elo ? `<small class="elo">Elo ${t.elo}</small>` : "";
   }
 
+  /* Uitleg bij een wedstrijdvoorspelling (tik op een kaartje) */
+  function ratingVoor(club, w) {
+    const u = D.ratingUitleg;
+    const gespeeld = w.afgelopen && w.v && w.v.met && w.v.met !== "nu";
+    if (u && gespeeld) {
+      const h = (u.historie[club] || []).find(x => x[0] === w.ronde);
+      if (h) return { elo: h[1], aanval: h[2], verdediging: h[3] };
+    }
+    return D.teamRatings && D.teamRatings[club];
+  }
+  function modelParams(w) {
+    const u = D.ratingUitleg;
+    if (!u) return null;
+    const gespeeld = w.afgelopen && w.v && w.v.met && w.v.met !== "nu";
+    return gespeeld ? u.perRonde[w.ronde] : u.nu;
+  }
+  // Laatste 5 gespeelde wedstrijden van een club vóór deze wedstrijd.
+  function vormVoor(club, w) {
+    return D.wedstrijden
+      .filter(x => x.afgelopen && x.tg !== null && x.aftrap < w.aftrap && (x.thuis === club || x.uit === club))
+      .sort((a, b) => b.aftrap.localeCompare(a.aftrap)).slice(0, 5)
+      .map(x => {
+        const thuis = x.thuis === club;
+        const v = thuis ? x.tg : x.ug, t = thuis ? x.ug : x.tg;
+        return { r: v > t ? "W" : v === t ? "G" : "V", tekst: `${afk(thuis ? x.uit : x.thuis)} ${thuis ? "t" : "u"} ${v}-${t}` };
+      });
+  }
+  function eloTrend(club, w) {
+    const h = D.ratingUitleg && D.ratingUitleg.historie[club];
+    if (!h || h.length < 2) return null;
+    const tot = h.filter(x => x[0] <= w.ronde);
+    const nu = tot.length ? tot[tot.length - 1] : h[h.length - 1];
+    const eerder = h.find(x => x[0] >= nu[0] - 5) || h[0];
+    return { nu: nu[1], verschil: nu[1] - eerder[1], vanaf: eerder[0] };
+  }
+  const poissonP = (k, l) => { let p = Math.exp(-l); for (let i = 1; i <= k; i++) p *= l / i; return p; };
+
+  function wedstrijdUitleg(id) {
+    const w = D.wedstrijden.find(x => String(x.id) === String(id));
+    if (!w || !w.v) return;
+    const v = w.v;
+    const speeld = w.afgelopen && w.tg !== null;
+    const rt = ratingVoor(w.thuis, w), ru = ratingVoor(w.uit, w);
+    const mp = modelParams(w);
+    const T = esc(w.thuis), U = esc(w.uit);
+    const sterk = (x, soort) => {
+      if (soort === "aanval") return x >= 1 ? `scoort ${pct(x - 1)} meer dan gemiddeld` : `scoort ${pct(1 - x)} minder dan gemiddeld`;
+      return x <= 1 ? `krijgt ${pct(1 - x)} minder tegen dan gemiddeld` : `krijgt ${pct(x - 1)} meer tegen dan gemiddeld`;
+    };
+    // Berekening van de verwachte goals
+    let berekening = "";
+    if (mp && rt && ru && rt.aanval && ru.aanval) {
+      const lt = mp.mu * mp.H * rt.aanval * ru.verdediging;
+      const lu = mp.mu * ru.aanval * rt.verdediging;
+      const klopt = Math.abs(lt - v.lt) / v.lt < 0.05 && Math.abs(lu - v.lu) / v.lu < 0.05;
+      if (klopt) {
+        berekening = `<h3>1. Verwachte goals</h3>
+        <div class="tabel-wrap"><table class="opbouw uitleg-w">
+          <thead><tr><th class="links"></th><th>${T}</th><th>${U}</th></tr></thead>
+          <tbody>
+            <tr><td class="links">Gemiddeld aantal goals per ploeg</td><td>${nl2(mp.mu)}</td><td>${nl2(mp.mu)}</td></tr>
+            <tr><td class="links">× thuisvoordeel</td><td>${nl2(mp.H)}</td><td>–</td></tr>
+            <tr><td class="links">× aanval eigen ploeg</td><td>${nl2(rt.aanval)}</td><td>${nl2(ru.aanval)}</td></tr>
+            <tr><td class="links">× verdediging tegenstander</td><td>${nl2(ru.verdediging)}</td><td>${nl2(rt.verdediging)}</td></tr>
+            <tr class="tot"><td class="links">= verwachte goals (xG)</td><td>${nl2(v.lt)}</td><td>${nl2(v.lu)}</td></tr>
+          </tbody></table></div>
+        <ul class="uitleg-lijst">
+          <li><b>${T}</b>: aanval ${nl2(rt.aanval)} (${sterk(rt.aanval, "aanval")}), verdediging ${nl2(rt.verdediging)} (${sterk(rt.verdediging, "verdediging")}).</li>
+          <li><b>${U}</b>: aanval ${nl2(ru.aanval)} (${sterk(ru.aanval, "aanval")}), verdediging ${nl2(ru.verdediging)} (${sterk(ru.verdediging, "verdediging")}).</li>
+          <li>Thuisvoordeel ${nl2(mp.H)}: de thuisploeg maakt ${pct(mp.H - 1)} meer goals dan op neutraal terrein.</li>
+        </ul>
+        <p class="uitleg-klein">Aanval en verdediging komen uit alle uitslagen ${v.met === "vorig seizoen" ? "van vorig seizoen" : v.met && v.met !== "nu" ? "tot en met " + esc(v.met) : "tot nu toe"}, recente wedstrijden tellen zwaarder (halfwaarde 90 dagen). Een aanval van 1,30 betekent 30% meer goals dan een gemiddelde ploeg; bij verdediging is lager beter.</p>`;
+      }
+    }
+    if (!berekening) {
+      berekening = `<h3>1. Verwachte goals</h3><p>${T} ${nl2(v.lt)} en ${U} ${nl2(v.lu)} verwachte goals, op basis van de aanvals- en verdedigingskracht van beide ploegen en het thuisvoordeel.</p>`;
+    }
+    // Van verwachte goals naar kansen
+    const top = v.top || [[v.score, v.pscore || 0]];
+    const kansen = `<h3>2. Van verwachte goals naar kansen</h3>
+      <p>Met de verwachte goals rekent het model voor elke uitslag (0-0, 1-0, 1-1, …) de kans uit, met een Poisson-verdeling en een kleine correctie voor gelijke spelen bij weinig goals (Dixon-Coles). Opgeteld geeft dat:</p>
+      <div class="kaartjes">
+        <div><b>${pct(v.pt)}</b><small>${T} wint</small></div>
+        <div><b>${pct(v.pg)}</b><small>gelijk</small></div>
+        <div><b>${pct(v.pu)}</b><small>${U} wint</small></div>
+      </div>
+      <p>Meest waarschijnlijke uitslagen: ${top.map(([sc, p]) => `<b>${esc(sc)}</b> ${pct(p)}`).join(", ")}. De voorspelde uitslag is de meest waarschijnlijke; die heeft zelden meer dan 15% kans.</p>
+      <p>Kans op de nul houden (clean sheet): ${T} ${pct(v.cst)}, ${U} ${pct(v.csu)}.</p>`;
+    // Vorm en Elo
+    const vormRij = (club, naam) => {
+      const vs = vormVoor(club, w);
+      const e = eloTrend(club, w);
+      return `<tr><td class="links"><b>${naam}</b></td><td class="vorm-bolletjes">${vs.length ? vs.map(x => `<span class="vb ${x.r}" title="${esc(x.tekst)}">${x.r}</span>`).join("") : "–"}</td>
+        <td>${e ? `${e.nu} <small class="${e.verschil >= 0 ? "plus" : "min"}">${e.verschil >= 0 ? "+" : ""}${e.verschil}</small>` : "–"}</td></tr>`;
+    };
+    const vorm = `<h3>3. Vorm en Elo</h3>
+      <div class="tabel-wrap"><table class="opbouw uitleg-w">
+        <thead><tr><th class="links"></th><th>Laatste 5 (nieuwste links)</th><th>Elo (trend)</th></tr></thead>
+        <tbody>${vormRij(w.thuis, T)}${vormRij(w.uit, U)}</tbody></table></div>
+      <p class="uitleg-klein">W = winst, G = gelijk, V = verlies. Elo is een losse teamrating (1500 = gemiddeld) die na elke wedstrijd verschuift; de trend is de verandering over de laatste 5 rondes. Vorm en Elo staan hier ter vergelijking: de voorspelling zelf komt uit aanval en verdediging, waarin recente wedstrijden al zwaarder tellen.</p>`;
+    // Gespeeld: voorspeld vs echt
+    let achteraf = "";
+    if (speeld) {
+      const b = beoordeel(w);
+      const echt = `${w.tg}-${w.ug}`;
+      const inTop = top.find(([sc]) => sc === echt);
+      const kansEcht = inTop ? inTop[1] : poissonP(w.tg, v.lt) * poissonP(w.ug, v.lu);
+      achteraf = `<h3>4. Voorspeld en echt</h3>
+        <p>Uitslag <b>${echt}</b>, voorspeld <b>${esc(v.score)}</b>: ${b.exact ? "precies goed" : b.toto ? "toto goed (de juiste winnaar of gelijkspel)" : "mis"}. Het model gaf deze uitslag ${inTop ? "" : "ongeveer "}${pct(kansEcht)} kans.
+        ${w.tg + w.ug > v.lt + v.lu + 1.5 ? " Er vielen veel meer goals dan verwacht." : w.tg + w.ug < v.lt + v.lu - 1.5 ? " Er vielen veel minder goals dan verwacht." : ""}</p>
+        <p class="uitleg-klein">Voorspeld vooraf, met data ${v.met === "vorig seizoen" ? "van vorig seizoen" : v.met ? "tot " + esc(v.met) : "van vóór de wedstrijd"}: de uitslag zelf is niet gebruikt.</p>`;
+    }
+    openModal(`
+      <h2>${T} - ${U}</h2>
+      <div class="sub">Speelronde ${w.ronde} · ${datum(w.aftrap, { weekday: "short", day: "numeric", month: "short" })} · voorspelling ${esc(v.score)}${speeld ? ` · uitslag ${w.tg}-${w.ug}` : ""}</div>
+      ${berekening}${kansen}${vorm}${achteraf}
+      <p class="uitleg-klein">Meer over het model staat bij Uitleg.</p>`, "wijd");
+  }
+
   function wedstrijdKaart(w, club) {
     const v = w.v;
     const speeld = w.afgelopen && w.tg !== null;
@@ -396,8 +515,8 @@
       </div>
       <div class="kansuitleg"><span>Thuis</span><span>xG ${nl1(v.lt)} - ${nl1(v.lu)}</span><span>Uit</span></div>` : "";
     const nadruk = c => (club && c === club ? " nadruk" : "");
-    return `<div class="wedstrijd${speeld ? " klaar" : ""}">
-      <div class="tijd">${esc(tijd)}</div>
+    return `<div class="wedstrijd${speeld ? " klaar" : ""}"${v ? ` data-actie="wedstrijd-uitleg" data-id="${esc(w.id)}" role="button" tabindex="0"` : ""}>
+      <div class="tijd">${esc(tijd)}${v ? `<span class="waarom-hint">Waarom? ›</span>` : ""}</div>
       <div class="teams">
         <div class="team thuis${nadruk(w.thuis)}">${shirt(w.thuis)}<span>${esc(w.thuis)}</span>${elo(w.thuis)}</div>
         <div class="midden">${midden}</div>
@@ -1362,6 +1481,7 @@
       } else zetGeladen({ formatie: t.formatie, ids, mist: 0 });
     },
     "mijn-speler": id => mijnSpelerMenu(id),
+    "wedstrijd-uitleg": id => wedstrijdUitleg(id),
     "bank-zet": id => {
       const r = staat._indeling.ronde, sp = speler(id);
       staat.bankKeuze[r] = Object.assign({}, staat.bankKeuze[r], { [sp.pos]: id });
@@ -1558,7 +1678,7 @@
       <p>De <b>teamrating</b> is de som van de ratings van de basisspelers plus de helft van die van de reserves, dus 100 × de verwachte teampunten per ronde.</p>
 
       <h3>8. Programmaschema</h3>
-      <p>Bij <b>Wedstrijden</b> schakel je tussen de lijst en het <b>Programma</b>: per club de tegenstanders per ronde, gekleurd van makkelijk (groen) tot zwaar (rood). Kies waarvoor je kijkt: <b>winst</b> (winkans, telt voor iedereen), <b>goals maken</b> (verwachte goals van de club, belangrijk voor aanvallers en middenvelders) of <b>clean sheet</b> (kans dat de tegenstander niet scoort, voor keepers en verdedigers).
+      <p>Bij <b>Wedstrijden</b> schakel je tussen de lijst en het <b>Programma</b>: per club de tegenstanders per ronde, gekleurd van makkelijk (groen) tot zwaar (rood). Kies waarvoor je kijkt: <b>winst</b> (winkans, telt voor iedereen), <b>goals maken</b> (verwachte goals van de club, belangrijk voor aanvallers en middenvelders) of <b>clean sheet</b> (kans dat de tegenstander niet scoort, voor keepers en verdedigers). Tik in de lijst op een wedstrijd (<b>Waarom?</b>) voor de uitleg van de voorspelling: hoe de verwachte goals uit aanval, verdediging en thuisvoordeel volgen, de kansen per uitslag, vorm en Elo van beide ploegen en, bij gespeelde wedstrijden, voorspeld tegenover echt.
       De kolom Totaal telt dat op over de gekozen rondes, dus een club met twee wedstrijden in een ronde scoort hoger en een club die een ronde niet speelt lager. Clubs met een ★ heb je in je team.</p>
 
       <h3>9. Officiële CVHJ-gegevens</h3>

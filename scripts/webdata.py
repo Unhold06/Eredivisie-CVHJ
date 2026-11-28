@@ -20,6 +20,7 @@ import sys
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from statistics import median
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -163,9 +164,64 @@ def voorspellingen_uit_bestand(rijen):
         }
         if r.get("kans_uitslag_voorspeld"):
             v["pscore"] = round(getal(r["kans_uitslag_voorspeld"]), 3)
+        # Meest waarschijnlijke uitslagen en met welke data voorspeld (voor de uitleg)
+        top = []
+        for deel in (r.get("top_uitslagen") or "").split("|"):
+            if ":" in deel:
+                sc, kans_ = deel.split(":", 1)
+                top.append([sc.strip(), round(getal(kans_), 3)])
+        if top:
+            v["top"] = top
+        if r.get("voorspeld_met_data_tot"):
+            v["met"] = r["voorspeld_met_data_tot"].strip()
         if not v["score"]:
             v["score"] = kansen(lt, lu)[3]
         uit[str(r["wedstrijd_id"]).strip()] = v
+    return uit
+
+
+def model_uitleg(voorspellingen, ratings, historie):
+    """Gemiddelde (mu) en thuisvoordeel (H) van het uitslagenmodel, plus de
+    ratings per ronde, zodat de app per wedstrijd kan uitleggen hoe de
+    verwachte goals tot stand komen:
+        thuis = mu * H * aanval(thuis) * verdediging(uit)
+        uit   = mu * aanval(uit) * verdediging(thuis)
+    mu en H staan niet in de bestanden; we halen ze terug uit de voorspellingen
+    (mediaan, per ronde voor gespeelde wedstrijden, met de ratings van toen)."""
+    if not voorspellingen or not ratings:
+        return None
+    nu = {r["club"]: r for r in ratings}
+    hist = {(int(r["ronde"]), r["club"]): r for r in historie}
+
+    def schat(rijen, rating_van):
+        muh, mu = [], []
+        for r in rijen:
+            t, u = rating_van(r, r["thuis"]), rating_van(r, r["uit"])
+            if not t or not u:
+                continue
+            at, dt, au, du = (getal(t["aanval"]), getal(t["verdediging"]), getal(u["aanval"]), getal(u["verdediging"]))
+            if min(at, dt, au, du) <= 0:
+                continue
+            muh.append(getal(r["verw_goals_thuis"]) / (at * du))
+            mu.append(getal(r["verw_goals_uit"]) / (au * dt))
+        if not mu:
+            return None
+        m, mh = median(mu), median(muh)
+        return {"mu": round(m, 3), "H": round(mh / m, 3)}
+
+    open_ = [r for r in voorspellingen if not waar(r.get("gespeeld"))]
+    uit = {"nu": schat(open_, lambda r, c: nu.get(c)), "perRonde": {}, "historie": defaultdict(list)}
+    gespeeld = defaultdict(list)
+    for r in voorspellingen:
+        if waar(r.get("gespeeld")):
+            gespeeld[int(r["ronde"])].append(r)
+    for ronde, rijen in sorted(gespeeld.items()):
+        x = schat(rijen, lambda r, c: hist.get((int(r["ronde"]), c)))
+        if x:
+            uit["perRonde"][ronde] = x
+    for (ronde, club), r in sorted(hist.items()):
+        uit["historie"][club].append([ronde, round(getal(r["elo"])), round(getal(r["aanval"]), 3), round(getal(r["verdediging"]), 3)])
+    uit["historie"] = dict(uit["historie"])
     return uit
 
 
@@ -386,6 +442,8 @@ def maak():
                 reserve = reserve or voorspel_poisson(wedstrijden)
                 voorspellingen[w["wedstrijd_id"]] = reserve[w["wedstrijd_id"]]
 
+    rating_uitleg = model_uitleg(bestand, lees("team_ratings.csv"), lees("team_ratings_historie.csv"))
+
     team_ratings = {r["club"]: {"elo": round(getal(r.get("elo"))), "aanval": getal(r.get("aanval")),
                                 "verdediging": getal(r.get("verdediging"))}
                     for r in lees("team_ratings.csv")}
@@ -411,6 +469,7 @@ def maak():
         },
         "clubs": [{"naam": c["naam"], "afk": c["afkorting"]} for c in clubs],
         "teamRatings": team_ratings,
+        "ratingUitleg": rating_uitleg,
         "rondes": [{
             "ronde": int(r["ronde"]), "periode": int(r["periode"]), "deadline": r["deadline"],
             "afgelopen": waar(r["afgelopen"]), "huidig": waar(r["huidig"]), "volgende": waar(r["volgende"]),
