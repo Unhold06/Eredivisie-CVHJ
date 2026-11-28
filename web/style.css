@@ -351,3 +351,18 @@ table.carriere td.links { max-width: 150px; overflow: hidden; text-overflow: ell
 .vs.te-veel .shirt { outline: 3px solid var(--rood); outline-offset: 2px; border-radius: 8px; }
 .fout-tekst { color: var(--rood); }
 #k-pos { margin: 4px 0 2px; flex-wrap: wrap; }
+
+/* Waarom deze transfer? */
+.t-waarom { margin: -2px 0 6px; font-size: .85rem; }
+.t-waarom summary { cursor: pointer; color: var(--groen2); font-weight: 600; font-size: .8rem; padding: 2px 0; width: max-content; }
+.t-waarom[open] { background: #f6f8f7; border-radius: 8px; padding: 4px 8px 6px; }
+.t-waarom ul { margin: 6px 0; padding-left: 18px; }
+.t-waarom li { margin: 3px 0; }
+.t-waarom .bol.stil { width: 10px; height: 10px; display: inline-block; vertical-align: middle; }
+table.waarom-tabel { width: 100%; border-collapse: collapse; font-size: .8rem; margin: 4px 0; }
+table.waarom-tabel th, table.waarom-tabel td { padding: 3px 4px; text-align: right; border-bottom: 1px solid var(--lijn); white-space: nowrap; }
+table.waarom-tabel .links { text-align: left; }
+table.waarom-tabel small { color: var(--zacht); font-size: .7rem; }
+table.waarom-tabel td.plus { color: var(--groenstatus); font-weight: 700; }
+table.waarom-tabel td.min { color: var(--rood); font-weight: 700; }
+table.waarom-tabel tr.tot td { font-weight: 700; border-bottom: 0; }

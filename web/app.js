@@ -1005,7 +1005,7 @@
       </div>
       <div class="plan">${uit.plan.map((p, i) => planRonde(p, i === 0 && !gedaan)).join("")}</div>
       <p class="uitleg-klein">Elke ronde mag 1 transfer, vóór de eerste ronde van een periode 3. Niet gebruikte transfers vervallen. Inactieve spelers vervangt de planner gratis.
-      Per moment kiest de planner de transfer die over de komende ${staat.planVooruit} ronde${staat.planVooruit > 1 ? "s" : ""} de meeste punten oplevert, binnen €${D.spelregels.budget} mln en max 1 per club. Een transfer mag van positie wisselen als je formatie geldig blijft.</p>`;
+      Per moment kiest de planner de transfer die over de komende ${staat.planVooruit} ronde${staat.planVooruit > 1 ? "s" : ""} de meeste punten oplevert, binnen €${D.spelregels.budget} mln en max 1 per club. Een transfer mag van positie wisselen als je formatie geldig blijft. Tik op <b>Waarom?</b> onder een transfer voor de redenen.</p>`;
     bindPlanner();
   }
 
@@ -1018,6 +1018,66 @@
     });
   }
 
+  /* Waarom deze transfer? Uitleg per advies in de planner. */
+  const ONDERDEEL_NAAM = { resultaat: "winst/gelijk", goals: "goals", assists: "assists", cleanSheet: "clean sheets", reddingen: "reddingen", kaarten: "kaarten" };
+  function transferWaarom(t) {
+    const rondes = t.rondes || [];
+    // Per wedstrijd de opbouw; buiten het bereik van het uitslagenmodel rekent de app zelf.
+    const opbouw = sp => ({ per: rondes.flatMap(r => {
+      const v = M.verwachting(sp, { id: "r" + r, rondes: [r] }).per;
+      return v.length ? v : M.programma(sp.club, [r]).map(m => M.wedstrijdPunten(sp, m, Math.max(0, r - M.startRonde)));
+    }) });
+    const vu = opbouw(t.uit), vi = opbouw(t.in);
+    const naamR = rondes.length === 1 ? `ronde ${rondes[0]}` : `rondes ${rondes[0]}-${rondes[rondes.length - 1]}`;
+    const redenen = [`Levert over ${naamR} naar verwachting <b>+${nl1(t.winst)}</b> punten op voor je team.`];
+    // Status: waarom de speler eruit moet, of waarom de nieuwe speler zeker lijkt
+    const stU = M.status(t.uit, null), stI = M.status(t.in, null);
+    const zorgen = stU.redenen.filter(r => r.niveau !== "groen");
+    if (t.gratis) redenen.push(`<b>${esc(t.uit.kort)}</b> is niet meer inzetbaar, dus deze wissel is gratis.`);
+    zorgen.slice(0, 2).forEach(r => redenen.push(`<span class="bol ${r.niveau} stil"></span> ${esc(t.uit.kort)}: ${esc(r.tekst)}`));
+    stI.redenen.filter(r => r.niveau !== "groen").slice(0, 2)
+      .forEach(r => redenen.push(`<span class="bol ${r.niveau} stil"></span> Let op, ${esc(t.in.kort)}: ${esc(r.tekst)}`));
+    // Speelkans in het venster
+    const gemKans = v => (v.per.length ? v.per.reduce((s, x) => s + (x.pSpeel || 0), 0) / v.per.length : 0);
+    const kU = gemKans(vu), kI = gemKans(vi);
+    if (kI - kU >= 0.15) redenen.push(`Speelzekerder: ${esc(t.in.kort)} speelt naar verwachting ${pct(kI)} van de wedstrijden, ${esc(t.uit.kort)} ${pct(kU)}.`);
+    // Programma
+    const winkans = sp => { const p = M.programma(sp.club, rondes); return p.length ? p.reduce((s, m) => s + m.pWin, 0) / p.length : null; };
+    const wU = winkans(t.uit), wI = winkans(t.in);
+    if (wU !== null && wI !== null && wI - wU >= 0.1) redenen.push(`Makkelijker programma: ${esc(afk(t.in.club))} heeft gemiddeld ${pct(wI)} winkans, ${esc(afk(t.uit.club))} ${pct(wU)}.`);
+    if (wU === null && wI !== null) redenen.push(`${esc(afk(t.uit.club))} speelt niet in ${naamR}.`);
+    const aantal = sp => M.programma(sp.club, rondes).length;
+    const nU = aantal(t.uit), nI = aantal(t.in);
+    if (nI > nU) redenen.push(`Meer wedstrijden: ${esc(afk(t.in.club))} speelt er ${nI} in ${naamR}, ${esc(afk(t.uit.club))} ${nU}${rondes.some(r => M.programma(t.in.club, [r]).length > 1) ? " (dubbele ronde)" : ""}.`);
+    // Waar het puntenverschil vandaan komt
+    const som = (v, k) => v.per.reduce((s, x) => s + (x.onderdelen[k] || 0), 0);
+    const verschil = Object.keys(ONDERDEEL_NAAM).map(k => ({ k, d: som(vi, k) - som(vu, k) }))
+      .filter(x => Math.abs(x.d) >= 0.2).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 3);
+    if (verschil.length) redenen.push(`Verschil zit vooral in ${verschil.map(x => `${ONDERDEEL_NAAM[x.k]} (${x.d > 0 ? "+" : ""}${nl1(x.d)})`).join(", ")}.`);
+    // Vorm
+    const vorm = sp => sp.vorm.slice(-3).reduce((s, x) => s + x[1], 0);
+    if (vorm(t.in) - vorm(t.uit) >= 10) redenen.push(`Betere vorm: ${esc(t.in.kort)} ${vorm(t.in)} punten in de laatste 3 rondes, ${esc(t.uit.kort)} ${vorm(t.uit)}.`);
+    // Prijs en positie
+    const dp = (t.in.prijs || 0) - (t.uit.prijs || 0);
+    if (Math.abs(dp) >= 0.005) redenen.push(dp > 0 ? `Kost ${geld(dp)} extra, dat past binnen je budget.` : `Levert ${geld(-dp)} op voor latere transfers.`);
+    if (t.in.pos !== t.uit.pos) redenen.push(`Andere positie (${t.uit.pos} → ${t.in.pos}): je formatie blijft geldig.`);
+    // Per ronde
+    const tegen = (sp, r) => M.programma(sp.club, [r]).map(m => `${esc(afk(m.tegen))} ${m.thuis ? "t" : "u"}`).join("+") || "–";
+    const rijen = rondes.map(r => {
+      const pu = M.puntenRonde(t.uit, r), pi = M.puntenRonde(t.in, r);
+      return `<tr><td class="links">r${r}</td><td>${nl1(pu)} <small>${tegen(t.uit, r)}</small></td><td>${nl1(pi)} <small>${tegen(t.in, r)}</small></td><td class="${pi >= pu ? "plus" : "min"}">${pi >= pu ? "+" : ""}${nl1(pi - pu)}</td></tr>`;
+    }).join("");
+    const totU = rondes.reduce((s, r) => s + M.puntenRonde(t.uit, r), 0), totI = rondes.reduce((s, r) => s + M.puntenRonde(t.in, r), 0);
+    const reserveNoot = Math.abs((totI - totU) - t.winst) >= 0.3
+      ? ` Voor je team is dat +${nl1(t.winst)}, omdat de zwakste speler per linie reserve staat en maar half meetelt.` : "";
+    return `<details class="t-waarom"><summary>Waarom?</summary>
+      ${redenen.length ? `<ul>${redenen.map(r => `<li>${r}</li>`).join("")}</ul>` : ""}
+      <table class="waarom-tabel"><thead><tr><th class="links">Verw. ptn</th><th>${esc(t.uit.kort)}</th><th>${esc(t.in.kort)}</th><th>Verschil</th></tr></thead>
+        <tbody>${rijen}<tr class="tot"><td class="links">Totaal</td><td>${nl1(totU)}</td><td>${nl1(totI)}</td><td>${totI >= totU ? "+" : ""}${nl1(totI - totU)}</td></tr></tbody></table>
+      <p class="uitleg-klein">Verwachte CVHJ-punten in ${naamR} (t = thuis, u = uit).${reserveNoot}</p>
+    </details>`;
+  }
+
   function planRonde(p, doorvoerbaar) {
     const r = D.rondes.find(x => x.ronde === p.ronde);
     const dl = r && r.deadline ? " · deadline " + datum(r.deadline, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
@@ -1027,7 +1087,7 @@
         <span class="pijl">→</span>
         <span class="t-in">${shirt(t.in.club)}<span><b>${esc(t.in.kort)}</b><small>${t.in.pos} · ${nl2(t.in.prijs)}</small></span></span>
         <span class="t-winst">${t.gratis ? `<span class="label goed">gratis</span>` : ""} +${nl1(t.winst)}</span>
-      </div>`).join("") : `<div class="geen-transfer">Geen transfer die punten oplevert. Laat je team staan.</div>`;
+      </div>${transferWaarom(t)}`).join("") : `<div class="geen-transfer">Geen transfer die punten oplevert. Laat je team staan.</div>`;
     return `<div class="plan-ronde">
       <div class="plan-kop"><b>Voor ronde ${p.ronde}</b> <small>periode ${p.periode} · ${p.toegestaan} transfer${p.toegestaan > 1 ? "s" : ""}${dl}</small>
         <span class="plan-ptn">${nl1(p.punten)} ptn</span></div>
@@ -1376,6 +1436,7 @@
         <li>Na elke speelronde 1 transfer; vóór de eerste ronde van een nieuwe periode 3. Transfers sparen kan niet.</li>
         <li>Inactieve spelers (vertrokken, verhuurd of niet meer in het spel) vervang je gratis. De planner doet dat eerst en telt het niet als transfer.</li>
         <li>Na elke transfer blijft het team geldig: €${D.spelregels.budget} mln, 1 per club, 2 keepers en een geldige formatie met 1 reserve per linie. Een verdediger voor een middenvelder ruilen mag dus als je formatie daarna nog bestaat.</li>
+        <li>Onder elke transfer staat <b>Waarom?</b>: de verwachte punten van beide spelers per ronde met de tegenstander, en de belangrijkste redenen, zoals blessure of weinig speeltijd, speelkans, programma (winkans), waar het verschil in punten vandaan komt (goals, assists, clean sheets), vorm en prijsverschil. Het totaal voor je team kan iets afwijken van het verschil tussen de twee spelers, omdat de zwakste speler per linie reserve staat en half meetelt.</li>
       </ul>
       <p>Hoe het rekent: voor elke ronde probeert de planner alle combinaties van één speler eruit en één speler erin (de 60 beste per positie) en kiest de ruil die over de komende rondes (instelbaar, standaard 3) de meeste verwachte punten toevoegt, met per ronde de sterkste elf. Levert de beste ruil minder dan 0,5 punt op, dan raadt hij aan je team te laten staan. Een speler die het plan eerder verkoopt, koopt het later niet terug. Het is een stap-voor-stap plan, geen garantie op het allerbeste plan over alle rondes, maar het zit er in de praktijk dichtbij.</p>
       <p>Met <b>Doorvoeren in mijn team</b> neem je de transfer van de eerstvolgende ronde over. De app weet niet wat je in Coach van het Jaar zelf al hebt gedaan: heb je je transfer voor deze ronde al gebruikt, vink dan <b>Transfer al gedaan</b> aan, dan begint het plan een ronde later.</p>

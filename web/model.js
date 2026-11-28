@@ -585,7 +585,7 @@
             const lijst = huidig.slice(); lijst[i] = c;
             const winst = score(lijst) - basis;
             if (!beste || winst > beste.winst + 1e-9 || (Math.abs(winst - beste.winst) < 1e-9 && c.s.prijs < beste.in.prijs)) {
-              beste = { uit: uit.s, in: c.s, winst, gratis: !!gratis };
+              beste = { uit: uit.s, in: c.s, winst, gratis: !!gratis, rondes: rondes.slice() };
             }
           });
         });
