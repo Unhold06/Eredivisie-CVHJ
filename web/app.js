@@ -45,8 +45,8 @@
   /* ---------------- Opstarten ---------------- */
   async function start() {
     try {
-      const r = await fetch("data.json", { cache: "no-cache" });
-      D = await r.json();
+      D = window.CVHJ_DATA;
+      if (!D) throw new Error("data.js ontbreekt");
     } catch (e) {
       $("#bijgewerkt").textContent = "Data kon niet geladen worden.";
       return;
@@ -461,6 +461,23 @@
   }
 
   /* ---------------- Tab 4: uitleg ---------------- */
+  function toetsTekst() {
+    const t = D.modelToets || [];
+    if (!t.length) return "";
+    const model = t[0];
+    const elo = t.find(x => /elo/i.test(x.model));
+    const thuis = t.find(x => /altijd/i.test(x.model));
+    return `<h3>Hoe goed is het uitslagenmodel?</h3>
+      <p>Elke gespeelde wedstrijd van dit seizoen (${model.wedstrijden} tot nu toe) is achteraf voorspeld met alleen de data van vóór die ronde, alsof het model toen al bestond.
+      In <b>${pct(model.toto)}</b> van de wedstrijden had het de toto goed: winst thuis, gelijk of winst uit. Het gaat dus niet om de exacte uitslag; die raak je veel minder vaak (${pct(model.exact)}).</p>
+      <div class="tabel-wrap"><table class="opbouw toets">
+        <thead><tr><th class="links">Model</th><th>Toto goed</th><th>Exacte uitslag</th></tr></thead>
+        <tbody>${t.map(x => `<tr><td class="links">${esc(x.model)}</td><td>${pct(x.toto)}</td><td>${pct(x.exact)}</td></tr>`).join("")}</tbody>
+      </table></div>
+      <p>Ter vergelijking haalt ${elo ? `een Elo-model ${pct(elo.toto)}` : "een Elo-model minder"}${thuis ? ` en blind gokken op de meest voorkomende uitkomst ${pct(thuis.toto)}` : ""}.
+      Rond de 50 tot 55% is in voetbal een goede score, want toeval speelt een grote rol. De cijfers worden bij elke data-update opnieuw berekend.</p>`;
+  }
+
   function tekenUitleg() {
     const P = D.spelregels.punten;
     const rij = (naam, k) => `<tr><td class="links">${naam}</td>${["K", "V", "M", "A"].map(p => `<td>${P[k][p]}</td>`).join("")}</tr>`;
@@ -478,7 +495,8 @@
       Die worden geschat uit alle uitslagen van dit en vorig seizoen, waarbij recente wedstrijden zwaarder tellen: een wedstrijd van 90 dagen geleden telt half. Elk team begint met een paar "denkbeeldige" wedstrijden op zijn startwaarde, zodat één grote uitslag niet alles bepaalt. Promovendi starten op het niveau van de laagst geëindigde clubs van vorig seizoen. Ook het thuisvoordeel wordt geschat.</p>
       <p>Verwachte goals thuisploeg = gemiddelde × thuisvoordeel × aanval thuis × verdediging uit (en andersom voor de uitploeg). Daarna geeft een Poisson-verdeling (met de Dixon-Coles-correctie, die 0-0 en 1-1 iets vaker maakt) de kans op elke uitslag. Opgeteld geven die de kansen op winst, gelijk en verlies, en op een clean sheet.</p>
       <p>De getoonde voorspelling is de uitslag met de grootste kans. Dat is vaak 1-1 of 2-1, ook als een team duidelijk favoriet is, omdat geen enkele uitslag echt waarschijnlijk is (meestal 8 tot 15%). Kijk daarom vooral naar de kansbalk.</p>
-      <p>Voor gespeelde wedstrijden zie je de voorspelling zoals die <b>vóór die ronde</b> was, zonder de uitslag zelf te kennen. Zo zie je eerlijk hoe goed het model is. "Toto goed" betekent winst/gelijk/verlies juist voorspeld; dat lukt in ruim de helft van de wedstrijden, en de exacte uitslag in ongeveer 1 op de 10. Dat is normaal, ook voor professionele modellen.</p>
+      <p>Voor gespeelde wedstrijden zie je de voorspelling zoals die <b>vóór die ronde</b> was, zonder de uitslag zelf te kennen. Zo zie je eerlijk hoe goed het model is. "Toto goed" betekent winst/gelijk/verlies juist voorspeld.</p>
+      ${toetsTekst()}
       <p>Het <b>Elo</b>-getal bij de clubs is een tweede, eenvoudige teamrating (1500 = gemiddeld): na elke wedstrijd krijgt de winnaar punten van de verliezer, meer als de winst onverwacht was. Het is makkelijk te lezen, maar de voorspellingen zelf komen uit het model hierboven, omdat dat in de terugtoets beter scoorde.</p>
 
       <h3>2. Verwachte CVHJ-punten per speler</h3>
