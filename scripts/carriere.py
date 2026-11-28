@@ -145,6 +145,8 @@ def naam_score(speler, tm):
     1 = achternaam gelijk en zelfde eerste letter voornaam, 0 = geen match."""
     vol = norm(f"{speler['first_name']} {speler['second_name']}")
     varianten = {vol, norm(speler.get("known_name")), norm(f"{speler['first_name']} {speler['web_name']}")} - {""}
+    if len(norm(speler.get("web_name")).split()) >= 2:  # bv. 'Marcos Leonardo'
+        varianten.add(norm(speler["web_name"]))
     tm_vol = norm(tm["name"])
     if tm_vol in varianten:
         return 3
@@ -187,10 +189,13 @@ def koppel(speler, clubnaam, index, tm_clubs):
     if len(gelijk) > 1:
         return None, "twijfel", kandidaten
     _, ns, club_ok, tm = beste
+    zelfde_naam = [k for k in kandidaten if k[1] >= ns]
     if club_ok and ns >= 1:
         methode = "naam+club"
-    elif ns == 3 and len(kandidaten) == 1:
+    elif ns == 3 and len(zelfde_naam) == 1:
         methode = "naam (andere club)"  # vaak een zomertransfer na de laatste update
+    elif ns == 2 and len(zelfde_naam) == 1 and getal(tm.get("last_season")) >= 2024:
+        methode = "naam deels (andere club), controleren"
     else:
         return None, "twijfel", kandidaten
     return tm, methode, kandidaten
