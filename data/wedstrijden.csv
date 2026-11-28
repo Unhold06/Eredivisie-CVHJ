@@ -1,0 +1,307 @@
+﻿wedstrijd_id;ronde;periode;aftrap;thuis;uit;thuis_goals;uit_goals;begonnen;afgelopen;definitief
+1;1;1;2026-08-07T18:00:00Z;SC Cambuur;Excelsior;0;4;True;True;True
+4;1;1;2026-08-08T14:30:00Z;N.E.C.;Telstar;1;2;True;True;True
+3;1;1;2026-08-08T16:45:00Z;Go Ahead Eagles;Willem II;4;1;True;True;True
+5;1;1;2026-08-08T18:00:00Z;PSV;Fortuna Sittard;2;2;True;True;True
+2;1;1;2026-08-08T19:00:00Z;AZ;ADO Den Haag;2;0;True;True;True
+8;1;1;2026-08-09T10:15:00Z;Sparta Rotterdam;Feyenoord;0;1;True;True;True
+6;1;1;2026-08-09T12:30:00Z;FC Groningen;FC Utrecht;2;1;True;True;True
+7;1;1;2026-08-09T12:30:00Z;PEC Zwolle;Ajax;0;2;True;True;True
+9;1;1;2026-08-09T14:45:00Z;sc Heerenveen;FC Twente;1;0;True;True;True
+10;2;1;2026-08-14T18:00:00Z;Telstar;Sparta Rotterdam;1;3;True;True;True
+14;2;1;2026-08-15T14:30:00Z;Willem II;N.E.C.;1;4;True;True;True
+12;2;1;2026-08-15T16:45:00Z;FC Utrecht;AZ;1;4;True;True;True
+11;2;1;2026-08-15T18:00:00Z;Excelsior;PSV;1;2;True;True;True
+13;2;1;2026-08-15T19:00:00Z;Fortuna Sittard;SC Cambuur;3;1;True;True;True
+15;2;1;2026-08-16T10:15:00Z;ADO Den Haag;FC Groningen;1;4;True;True;True
+17;2;1;2026-08-16T12:30:00Z;FC Twente;PEC Zwolle;3;1;True;True;True
+18;2;1;2026-08-16T12:30:00Z;Feyenoord;Go Ahead Eagles;2;2;True;True;True
+16;2;1;2026-08-16T14:45:00Z;Ajax;sc Heerenveen;2;2;True;True;True
+19;3;1;2026-08-22T14:30:00Z;Fortuna Sittard;AZ;0;2;True;True;True
+21;3;1;2026-08-22T16:45:00Z;Sparta Rotterdam;FC Utrecht;3;3;True;True;True
+22;3;1;2026-08-22T19:00:00Z;sc Heerenveen;PEC Zwolle;0;2;True;True;True
+23;3;1;2026-08-23T10:15:00Z;Go Ahead Eagles;ADO Den Haag;3;1;True;True;True
+24;3;1;2026-08-23T12:30:00Z;PSV;FC Groningen;5;1;True;True;True
+25;3;1;2026-08-23T14:45:00Z;SC Cambuur;Feyenoord;2;5;True;True;True
+26;4;1;2026-08-28T18:00:00Z;FC Groningen;Fortuna Sittard;2;3;True;True;True
+28;4;1;2026-08-29T14:30:00Z;Excelsior;Sparta Rotterdam;2;1;True;True;True
+27;4;1;2026-08-29T16:45:00Z;AZ;Go Ahead Eagles;5;2;True;True;True
+29;4;1;2026-08-29T19:00:00Z;PEC Zwolle;N.E.C.;1;3;True;True;True
+30;4;1;2026-08-30T10:15:00Z;FC Utrecht;PSV;1;6;True;True;True
+31;4;1;2026-08-30T12:30:00Z;Feyenoord;ADO Den Haag;2;2;True;True;True
+34;4;1;2026-08-30T12:30:00Z;Willem II;sc Heerenveen;2;2;True;True;True
+33;4;1;2026-08-30T14:45:00Z;Telstar;Ajax;0;4;True;True;True
+32;4;1;2026-08-30T18:00:00Z;SC Cambuur;FC Twente;1;4;True;True;True
+35;5;2;2026-09-04T18:00:00Z;Sparta Rotterdam;PEC Zwolle;2;2;True;True;True
+38;5;2;2026-09-05T14:30:00Z;N.E.C.;Feyenoord;1;3;True;True;True
+36;5;2;2026-09-05T18:00:00Z;Ajax;PSV;1;3;True;True;True
+39;5;2;2026-09-05T19:00:00Z;Willem II;Excelsior;0;3;True;True;True
+41;5;2;2026-09-06T10:15:00Z;FC Groningen;FC Twente;2;2;True;True;True
+43;5;2;2026-09-06T12:30:00Z;sc Heerenveen;AZ;2;3;True;True;True
+42;5;2;2026-09-06T12:30:00Z;Telstar;SC Cambuur;2;2;True;True;True
+40;5;2;2026-09-06T14:45:00Z;ADO Den Haag;Fortuna Sittard;2;3;True;True;True
+37;5;2;2026-09-08T12:00:00Z;FC Utrecht;Go Ahead Eagles;3;3;True;True;True
+20;5;2;2026-09-08T16:45:00Z;N.E.C.;Excelsior;2;2;True;True;True
+44;5;2;2026-09-09T16:45:00Z;FC Twente;Telstar;1;0;True;True;True
+45;6;2;2026-09-11T18:00:00Z;AZ;Willem II;1;1;True;True;True
+46;6;2;2026-09-12T14:30:00Z;FC Twente;ADO Den Haag;2;0;True;True;True
+48;6;2;2026-09-12T16:45:00Z;Go Ahead Eagles;FC Groningen;1;1;True;True;True
+47;6;2;2026-09-12T18:00:00Z;Fortuna Sittard;Ajax;1;5;True;True;True
+53;6;2;2026-09-12T19:00:00Z;SC Cambuur;N.E.C.;3;0;True;True;True
+50;6;2;2026-09-13T10:15:00Z;Excelsior;FC Utrecht;1;2;True;True;True
+49;6;2;2026-09-13T12:30:00Z;sc Heerenveen;Telstar;0;0;True;True;True
+51;6;2;2026-09-13T14:45:00Z;PEC Zwolle;Feyenoord;0;7;True;True;True
+52;6;2;2026-09-13T18:00:00Z;PSV;Sparta Rotterdam;4;1;True;True;True
+54;6;2;2026-09-15T18:00:00Z;Ajax;Willem II;5;1;True;True;True
+55;7;2;2026-09-18T18:00:00Z;FC Groningen;PEC Zwolle;3;0;True;True;True
+56;7;2;2026-09-19T14:30:00Z;ADO Den Haag;SC Cambuur;1;1;True;True;True
+58;7;2;2026-09-19T16:45:00Z;Sparta Rotterdam;sc Heerenveen;0;4;True;True;True
+57;7;2;2026-09-19T18:00:00Z;Ajax;Excelsior;2;2;True;True;True
+59;7;2;2026-09-19T19:00:00Z;Willem II;Fortuna Sittard;0;1;True;True;True
+62;7;2;2026-09-20T10:15:00Z;Feyenoord;FC Utrecht;5;0;True;True;True
+60;7;2;2026-09-20T12:30:00Z;AZ;Telstar;1;0;True;True;True
+61;7;2;2026-09-20T12:30:00Z;FC Twente;PSV;3;2;True;True;True
+63;7;2;2026-09-20T14:45:00Z;N.E.C.;Go Ahead Eagles;1;1;True;True;True
+68;8;2;2026-10-09T18:00:00Z;PSV;sc Heerenveen;2;0;True;True;True
+67;8;2;2026-10-10T14:30:00Z;Go Ahead Eagles;Sparta Rotterdam;3;3;True;True;True
+65;8;2;2026-10-10T16:45:00Z;Feyenoord;AZ;2;0;True;True;True
+66;8;2;2026-10-10T18:00:00Z;Fortuna Sittard;FC Twente;1;1;True;True;True
+64;8;2;2026-10-10T19:00:00Z;Ajax;N.E.C.;1;1;True;True;True
+70;8;2;2026-10-11T10:15:00Z;FC Utrecht;Willem II;3;1;True;True;True
+71;8;2;2026-10-11T12:30:00Z;PEC Zwolle;SC Cambuur;0;1;True;True;True
+72;8;2;2026-10-11T12:30:00Z;Telstar;ADO Den Haag;2;2;True;True;True
+69;8;2;2026-10-11T14:45:00Z;Excelsior;FC Groningen;1;5;True;True;True
+73;9;3;2026-10-16T18:00:00Z;sc Heerenveen;Excelsior;4;0;True;True;True
+74;9;3;2026-10-17T14:30:00Z;ADO Den Haag;PSV;2;1;True;True;True
+77;9;3;2026-10-17T18:00:00Z;Telstar;Feyenoord;3;4;True;True;True
+76;9;3;2026-10-17T19:00:00Z;Sparta Rotterdam;Willem II;3;2;True;True;True
+80;9;3;2026-10-18T10:15:00Z;PEC Zwolle;Go Ahead Eagles;4;1;True;True;True
+81;9;3;2026-10-18T12:30:00Z;SC Cambuur;AZ;2;2;True;True;True
+78;9;3;2026-10-18T14:45:00Z;FC Groningen;Ajax;2;5;True;True;True
+79;9;3;2026-10-18T18:00:00Z;FC Twente;FC Utrecht;1;2;True;True;True
+75;9;3;2026-10-18T18:00:00Z;N.E.C.;Fortuna Sittard;2;2;True;True;True
+82;10;3;2026-10-23T18:00:00Z;Go Ahead Eagles;Telstar;3;2;True;True;True
+84;10;3;2026-10-24T14:30:00Z;FC Utrecht;PEC Zwolle;1;1;True;True;True
+85;10;3;2026-10-24T16:45:00Z;Willem II;SC Cambuur;1;6;True;True;True
+83;10;3;2026-10-24T19:00:00Z;ADO Den Haag;sc Heerenveen;2;3;True;True;True
+87;10;3;2026-10-25T11:15:00Z;Fortuna Sittard;Excelsior;1;0;True;True;True
+88;10;3;2026-10-25T13:30:00Z;N.E.C.;FC Groningen;2;2;True;True;True
+89;10;3;2026-10-25T13:30:00Z;PSV;Feyenoord;1;1;True;True;True
+90;10;3;2026-10-25T15:45:00Z;Sparta Rotterdam;Ajax;1;2;True;True;True
+86;10;3;2026-10-25T19:00:00Z;AZ;FC Twente;0;2;True;True;True
+92;11;3;2026-10-31T15:30:00Z;Feyenoord;Fortuna Sittard;1;1;True;True;True
+93;11;3;2026-10-31T17:45:00Z;PSV;Willem II;7;0;True;True;True
+95;11;3;2026-10-31T17:45:00Z;sc Heerenveen;N.E.C.;1;0;True;True;True
+91;11;3;2026-10-31T20:00:00Z;Ajax;AZ;1;0;True;True;True
+94;11;3;2026-10-31T20:00:00Z;SC Cambuur;Go Ahead Eagles;4;0;True;True;True
+98;11;3;2026-11-01T11:15:00Z;PEC Zwolle;ADO Den Haag;1;0;True;True;True
+96;11;3;2026-11-01T13:30:00Z;Excelsior;FC Twente;0;9;True;True;True
+99;11;3;2026-11-01T13:30:00Z;Telstar;FC Utrecht;4;2;True;True;True
+97;11;3;2026-11-01T15:45:00Z;FC Groningen;Sparta Rotterdam;2;3;True;True;True
+100;12;3;2026-11-06T19:00:00Z;Willem II;PEC Zwolle;1;1;True;True;True
+103;12;3;2026-11-07T15:30:00Z;Fortuna Sittard;Telstar;2;2;True;True;True
+101;12;3;2026-11-07T17:45:00Z;ADO Den Haag;Sparta Rotterdam;3;1;True;True;True
+102;12;3;2026-11-07T20:00:00Z;Excelsior;Go Ahead Eagles;0;1;True;True;True
+108;12;3;2026-11-08T11:15:00Z;sc Heerenveen;Feyenoord;5;3;True;True;True
+106;12;3;2026-11-08T13:30:00Z;FC Twente;Ajax;2;2;True;True;True
+105;12;3;2026-11-08T15:45:00Z;AZ;FC Groningen;4;3;True;True;True
+104;12;3;2026-11-08T15:45:00Z;SC Cambuur;PSV;2;5;True;True;True
+107;12;3;2026-11-08T19:00:00Z;FC Utrecht;N.E.C.;2;3;True;True;True
+115;13;4;2026-11-21T15:30:00Z;N.E.C.;PSV;1;4;True;True;True
+112;13;4;2026-11-21T17:45:00Z;FC Utrecht;SC Cambuur;2;3;True;True;True
+113;13;4;2026-11-21T17:45:00Z;Feyenoord;Excelsior;2;3;True;True;True
+110;13;4;2026-11-21T20:00:00Z;FC Groningen;sc Heerenveen;1;3;True;True;True
+117;13;4;2026-11-21T20:00:00Z;Telstar;PEC Zwolle;1;3;True;True;True
+111;13;4;2026-11-22T11:15:00Z;FC Twente;Willem II;2;1;True;True;True
+109;13;4;2026-11-22T13:30:00Z;Ajax;ADO Den Haag;3;0;True;True;True
+116;13;4;2026-11-22T13:30:00Z;Sparta Rotterdam;AZ;1;5;True;True;True
+114;13;4;2026-11-22T15:45:00Z;Go Ahead Eagles;Fortuna Sittard;0;1;True;True;True
+120;14;4;2026-11-27T19:00:00Z;FC Groningen;Willem II;1;1;True;True;False
+119;14;4;2026-11-28T15:30:00Z;Excelsior;Telstar;;;False;False;False
+125;14;4;2026-11-28T17:45:00Z;PSV;Go Ahead Eagles;;;False;False;False
+126;14;4;2026-11-28T20:00:00Z;SC Cambuur;Sparta Rotterdam;;;False;False;False
+118;14;4;2026-11-29T11:15:00Z;ADO Den Haag;FC Utrecht;;;False;False;False
+121;14;4;2026-11-29T13:30:00Z;Feyenoord;Ajax;;;False;False;False
+122;14;4;2026-11-29T13:30:00Z;Fortuna Sittard;sc Heerenveen;;;False;False;False
+124;14;4;2026-11-29T15:45:00Z;PEC Zwolle;AZ;;;False;False;False
+123;14;4;2026-11-29T19:00:00Z;N.E.C.;FC Twente;;;False;False;False
+133;15;4;2026-12-04T19:00:00Z;Telstar;FC Groningen;;;False;False;False
+134;15;4;2026-12-05T15:30:00Z;Willem II;Feyenoord;;;False;False;False
+132;15;4;2026-12-05T17:45:00Z;Sparta Rotterdam;N.E.C.;;;False;False;False
+128;15;4;2026-12-05T19:00:00Z;AZ;PSV;;;False;False;False
+130;15;4;2026-12-05T20:00:00Z;Fortuna Sittard;PEC Zwolle;;;False;False;False
+135;15;4;2026-12-06T11:15:00Z;sc Heerenveen;SC Cambuur;;;False;False;False
+129;15;4;2026-12-06T13:30:00Z;Ajax;FC Utrecht;;;False;False;False
+131;15;4;2026-12-06T13:30:00Z;Go Ahead Eagles;FC Twente;;;False;False;False
+127;15;4;2026-12-06T15:45:00Z;ADO Den Haag;Excelsior;;;False;False;False
+140;16;4;2026-12-12T15:30:00Z;FC Utrecht;Fortuna Sittard;;;False;False;False
+144;16;4;2026-12-12T17:45:00Z;sc Heerenveen;Go Ahead Eagles;;;False;False;False
+141;16;4;2026-12-12T20:00:00Z;PEC Zwolle;Excelsior;;;False;False;False
+142;16;4;2026-12-13T11:15:00Z;PSV;Telstar;;;False;False;False
+138;16;4;2026-12-13T13:30:00Z;FC Groningen;Feyenoord;;;False;False;False
+143;16;4;2026-12-13T13:30:00Z;Willem II;ADO Den Haag;;;False;False;False
+136;16;4;2026-12-13T15:45:00Z;AZ;N.E.C.;;;False;False;False
+137;16;4;2026-12-13T19:00:00Z;Ajax;SC Cambuur;;;False;False;False
+153;17;4;2026-12-18T19:00:00Z;Telstar;Willem II;;;False;False;False
+145;17;4;2026-12-19T15:30:00Z;Excelsior;AZ;;;False;False;False
+148;17;4;2026-12-19T17:45:00Z;Fortuna Sittard;Sparta Rotterdam;;;False;False;False
+146;17;4;2026-12-19T20:00:00Z;FC Utrecht;sc Heerenveen;;;False;False;False
+150;17;4;2026-12-20T11:15:00Z;N.E.C.;ADO Den Haag;;;False;False;False
+147;17;4;2026-12-20T13:30:00Z;Feyenoord;FC Twente;;;False;False;False
+152;17;4;2026-12-20T13:30:00Z;SC Cambuur;FC Groningen;;;False;False;False
+149;17;4;2026-12-20T15:45:00Z;Go Ahead Eagles;Ajax;;;False;False;False
+151;17;4;2026-12-20T19:00:00Z;PSV;PEC Zwolle;;;False;False;False
+154;18;5;2027-01-08T19:00:00Z;FC Twente;Fortuna Sittard;;;False;False;False
+157;18;5;2027-01-09T15:30:00Z;Sparta Rotterdam;Excelsior;;;False;False;False
+156;18;5;2027-01-09T17:45:00Z;PEC Zwolle;FC Utrecht;;;False;False;False
+158;18;5;2027-01-09T19:00:00Z;Willem II;Ajax;;;False;False;False
+155;18;5;2027-01-09T20:00:00Z;AZ;sc Heerenveen;;;False;False;False
+162;18;5;2027-01-10T11:15:00Z;N.E.C.;SC Cambuur;;;False;False;False
+159;18;5;2027-01-10T13:30:00Z;ADO Den Haag;Telstar;;;False;False;False
+161;18;5;2027-01-10T13:30:00Z;Feyenoord;PSV;;;False;False;False
+160;18;5;2027-01-10T15:45:00Z;FC Groningen;Go Ahead Eagles;;;False;False;False
+171;19;5;2027-01-15T19:00:00Z;sc Heerenveen;Sparta Rotterdam;;;False;False;False
+170;19;5;2027-01-16T15:30:00Z;Telstar;N.E.C.;;;False;False;False
+165;19;5;2027-01-16T17:45:00Z;Excelsior;Feyenoord;;;False;False;False
+163;19;5;2027-01-16T19:00:00Z;ADO Den Haag;PEC Zwolle;;;False;False;False
+167;19;5;2027-01-16T20:00:00Z;Fortuna Sittard;PSV;;;False;False;False
+166;19;5;2027-01-17T11:15:00Z;FC Utrecht;FC Twente;;;False;False;False
+164;19;5;2027-01-17T13:30:00Z;Ajax;FC Groningen;;;False;False;False
+168;19;5;2027-01-17T13:30:00Z;Go Ahead Eagles;AZ;;;False;False;False
+169;19;5;2027-01-17T15:45:00Z;SC Cambuur;Willem II;;;False;False;False
+174;20;5;2027-01-22T19:00:00Z;Excelsior;Fortuna Sittard;;;False;False;False
+173;20;5;2027-01-23T15:30:00Z;Ajax;Telstar;;;False;False;False
+176;20;5;2027-01-23T17:45:00Z;Feyenoord;PEC Zwolle;;;False;False;False
+175;20;5;2027-01-23T19:00:00Z;FC Twente;sc Heerenveen;;;False;False;False
+179;20;5;2027-01-23T20:00:00Z;PSV;ADO Den Haag;;;False;False;False
+177;20;5;2027-01-24T11:15:00Z;Go Ahead Eagles;SC Cambuur;;;False;False;False
+178;20;5;2027-01-24T13:30:00Z;N.E.C.;Willem II;;;False;False;False
+180;20;5;2027-01-24T13:30:00Z;Sparta Rotterdam;FC Groningen;;;False;False;False
+172;20;5;2027-01-24T15:45:00Z;AZ;FC Utrecht;;;False;False;False
+185;21;5;2027-01-29T19:00:00Z;FC Utrecht;Excelsior;;;False;False;False
+187;21;5;2027-01-30T15:30:00Z;Sparta Rotterdam;Telstar;;;False;False;False
+181;21;5;2027-01-30T17:45:00Z;ADO Den Haag;Go Ahead Eagles;;;False;False;False
+188;21;5;2027-01-30T19:00:00Z;Willem II;PSV;;;False;False;False
+186;21;5;2027-01-30T20:00:00Z;PEC Zwolle;Fortuna Sittard;;;False;False;False
+189;21;5;2027-01-31T11:15:00Z;sc Heerenveen;Ajax;;;False;False;False
+182;21;5;2027-01-31T13:30:00Z;AZ;Feyenoord;;;False;False;False
+184;21;5;2027-01-31T13:30:00Z;FC Twente;SC Cambuur;;;False;False;False
+183;21;5;2027-01-31T15:45:00Z;FC Groningen;N.E.C.;;;False;False;False
+139;21;5;2027-02-06T00:00:00Z;FC Twente;Sparta Rotterdam;;;False;False;False
+190;22;6;2027-02-13T00:00:00Z;Excelsior;Ajax;;;False;False;False
+191;22;6;2027-02-13T00:00:00Z;FC Groningen;AZ;;;False;False;False
+192;22;6;2027-02-13T00:00:00Z;Feyenoord;N.E.C.;;;False;False;False
+193;22;6;2027-02-13T00:00:00Z;Fortuna Sittard;ADO Den Haag;;;False;False;False
+194;22;6;2027-02-13T00:00:00Z;Go Ahead Eagles;PEC Zwolle;;;False;False;False
+195;22;6;2027-02-13T00:00:00Z;PSV;FC Twente;;;False;False;False
+196;22;6;2027-02-13T00:00:00Z;SC Cambuur;FC Utrecht;;;False;False;False
+197;22;6;2027-02-13T00:00:00Z;Telstar;sc Heerenveen;;;False;False;False
+198;22;6;2027-02-13T00:00:00Z;Willem II;Sparta Rotterdam;;;False;False;False
+200;23;6;2027-02-20T00:00:00Z;Ajax;Go Ahead Eagles;;;False;False;False
+199;23;6;2027-02-20T00:00:00Z;AZ;Fortuna Sittard;;;False;False;False
+201;23;6;2027-02-20T00:00:00Z;FC Twente;Excelsior;;;False;False;False
+202;23;6;2027-02-20T00:00:00Z;FC Utrecht;ADO Den Haag;;;False;False;False
+203;23;6;2027-02-20T00:00:00Z;Feyenoord;Telstar;;;False;False;False
+204;23;6;2027-02-20T00:00:00Z;N.E.C.;Sparta Rotterdam;;;False;False;False
+205;23;6;2027-02-20T00:00:00Z;PEC Zwolle;FC Groningen;;;False;False;False
+206;23;6;2027-02-20T00:00:00Z;PSV;SC Cambuur;;;False;False;False
+207;23;6;2027-02-20T00:00:00Z;sc Heerenveen;Willem II;;;False;False;False
+208;24;6;2027-02-27T00:00:00Z;ADO Den Haag;FC Twente;;;False;False;False
+209;24;6;2027-02-27T00:00:00Z;Ajax;Feyenoord;;;False;False;False
+210;24;6;2027-02-27T00:00:00Z;Excelsior;sc Heerenveen;;;False;False;False
+211;24;6;2027-02-27T00:00:00Z;Fortuna Sittard;FC Utrecht;;;False;False;False
+212;24;6;2027-02-27T00:00:00Z;N.E.C.;AZ;;;False;False;False
+213;24;6;2027-02-27T00:00:00Z;SC Cambuur;PEC Zwolle;;;False;False;False
+214;24;6;2027-02-27T00:00:00Z;Sparta Rotterdam;PSV;;;False;False;False
+215;24;6;2027-02-27T00:00:00Z;Telstar;Go Ahead Eagles;;;False;False;False
+216;24;6;2027-02-27T00:00:00Z;Willem II;FC Groningen;;;False;False;False
+217;25;6;2027-03-06T00:00:00Z;ADO Den Haag;Ajax;;;False;False;False
+218;25;6;2027-03-06T00:00:00Z;FC Groningen;Telstar;;;False;False;False
+219;25;6;2027-03-06T00:00:00Z;FC Twente;AZ;;;False;False;False
+220;25;6;2027-03-06T00:00:00Z;Feyenoord;sc Heerenveen;;;False;False;False
+221;25;6;2027-03-06T00:00:00Z;Fortuna Sittard;N.E.C.;;;False;False;False
+222;25;6;2027-03-06T00:00:00Z;Go Ahead Eagles;Excelsior;;;False;False;False
+223;25;6;2027-03-06T00:00:00Z;PEC Zwolle;Willem II;;;False;False;False
+224;25;6;2027-03-06T00:00:00Z;PSV;FC Utrecht;;;False;False;False
+225;25;6;2027-03-06T00:00:00Z;Sparta Rotterdam;SC Cambuur;;;False;False;False
+227;26;7;2027-03-13T00:00:00Z;Ajax;PEC Zwolle;;;False;False;False
+226;26;7;2027-03-13T00:00:00Z;AZ;Sparta Rotterdam;;;False;False;False
+228;26;7;2027-03-13T00:00:00Z;Excelsior;N.E.C.;;;False;False;False
+229;26;7;2027-03-13T00:00:00Z;FC Utrecht;FC Groningen;;;False;False;False
+230;26;7;2027-03-13T00:00:00Z;Go Ahead Eagles;Feyenoord;;;False;False;False
+231;26;7;2027-03-13T00:00:00Z;SC Cambuur;ADO Den Haag;;;False;False;False
+234;26;7;2027-03-13T00:00:00Z;sc Heerenveen;Fortuna Sittard;;;False;False;False
+232;26;7;2027-03-13T00:00:00Z;Telstar;PSV;;;False;False;False
+233;26;7;2027-03-13T00:00:00Z;Willem II;FC Twente;;;False;False;False
+235;27;7;2027-03-20T00:00:00Z;ADO Den Haag;Willem II;;;False;False;False
+236;27;7;2027-03-20T00:00:00Z;AZ;Excelsior;;;False;False;False
+237;27;7;2027-03-20T00:00:00Z;FC Groningen;PSV;;;False;False;False
+238;27;7;2027-03-20T00:00:00Z;FC Twente;Go Ahead Eagles;;;False;False;False
+239;27;7;2027-03-20T00:00:00Z;FC Utrecht;Sparta Rotterdam;;;False;False;False
+240;27;7;2027-03-20T00:00:00Z;Feyenoord;SC Cambuur;;;False;False;False
+241;27;7;2027-03-20T00:00:00Z;N.E.C.;Ajax;;;False;False;False
+242;27;7;2027-03-20T00:00:00Z;PEC Zwolle;sc Heerenveen;;;False;False;False
+243;27;7;2027-03-20T00:00:00Z;Telstar;Fortuna Sittard;;;False;False;False
+244;28;7;2027-04-02T23:00:00Z;Ajax;FC Twente;;;False;False;False
+245;28;7;2027-04-02T23:00:00Z;Excelsior;PEC Zwolle;;;False;False;False
+246;28;7;2027-04-02T23:00:00Z;Fortuna Sittard;Feyenoord;;;False;False;False
+247;28;7;2027-04-02T23:00:00Z;Go Ahead Eagles;N.E.C.;;;False;False;False
+248;28;7;2027-04-02T23:00:00Z;PSV;AZ;;;False;False;False
+249;28;7;2027-04-02T23:00:00Z;SC Cambuur;Telstar;;;False;False;False
+252;28;7;2027-04-02T23:00:00Z;sc Heerenveen;FC Groningen;;;False;False;False
+250;28;7;2027-04-02T23:00:00Z;Sparta Rotterdam;ADO Den Haag;;;False;False;False
+251;28;7;2027-04-02T23:00:00Z;Willem II;FC Utrecht;;;False;False;False
+253;29;7;2027-04-09T23:00:00Z;ADO Den Haag;Feyenoord;;;False;False;False
+254;29;7;2027-04-09T23:00:00Z;FC Groningen;Excelsior;;;False;False;False
+255;29;7;2027-04-09T23:00:00Z;FC Utrecht;Ajax;;;False;False;False
+256;29;7;2027-04-09T23:00:00Z;N.E.C.;sc Heerenveen;;;False;False;False
+257;29;7;2027-04-09T23:00:00Z;PEC Zwolle;PSV;;;False;False;False
+258;29;7;2027-04-09T23:00:00Z;SC Cambuur;Fortuna Sittard;;;False;False;False
+259;29;7;2027-04-09T23:00:00Z;Sparta Rotterdam;Go Ahead Eagles;;;False;False;False
+260;29;7;2027-04-09T23:00:00Z;Telstar;FC Twente;;;False;False;False
+261;29;7;2027-04-09T23:00:00Z;Willem II;AZ;;;False;False;False
+262;30;8;2027-04-23T23:00:00Z;AZ;SC Cambuur;;;False;False;False
+263;30;8;2027-04-23T23:00:00Z;Excelsior;Willem II;;;False;False;False
+264;30;8;2027-04-23T23:00:00Z;FC Twente;N.E.C.;;;False;False;False
+265;30;8;2027-04-23T23:00:00Z;Feyenoord;Sparta Rotterdam;;;False;False;False
+266;30;8;2027-04-23T23:00:00Z;Fortuna Sittard;FC Groningen;;;False;False;False
+267;30;8;2027-04-23T23:00:00Z;Go Ahead Eagles;FC Utrecht;;;False;False;False
+268;30;8;2027-04-23T23:00:00Z;PEC Zwolle;Telstar;;;False;False;False
+269;30;8;2027-04-23T23:00:00Z;PSV;Ajax;;;False;False;False
+270;30;8;2027-04-23T23:00:00Z;sc Heerenveen;ADO Den Haag;;;False;False;False
+271;31;8;2027-04-30T23:00:00Z;Ajax;Fortuna Sittard;;;False;False;False
+272;31;8;2027-04-30T23:00:00Z;Excelsior;SC Cambuur;;;False;False;False
+273;31;8;2027-04-30T23:00:00Z;FC Groningen;ADO Den Haag;;;False;False;False
+274;31;8;2027-04-30T23:00:00Z;Feyenoord;Willem II;;;False;False;False
+275;31;8;2027-04-30T23:00:00Z;Go Ahead Eagles;PSV;;;False;False;False
+276;31;8;2027-04-30T23:00:00Z;N.E.C.;PEC Zwolle;;;False;False;False
+279;31;8;2027-04-30T23:00:00Z;sc Heerenveen;FC Utrecht;;;False;False;False
+277;31;8;2027-04-30T23:00:00Z;Sparta Rotterdam;FC Twente;;;False;False;False
+278;31;8;2027-04-30T23:00:00Z;Telstar;AZ;;;False;False;False
+280;32;8;2027-05-07T23:00:00Z;ADO Den Haag;N.E.C.;;;False;False;False
+281;32;8;2027-05-07T23:00:00Z;AZ;Ajax;;;False;False;False
+282;32;8;2027-05-07T23:00:00Z;FC Twente;FC Groningen;;;False;False;False
+283;32;8;2027-05-07T23:00:00Z;FC Utrecht;Feyenoord;;;False;False;False
+284;32;8;2027-05-07T23:00:00Z;Fortuna Sittard;Go Ahead Eagles;;;False;False;False
+285;32;8;2027-05-07T23:00:00Z;PEC Zwolle;Sparta Rotterdam;;;False;False;False
+286;32;8;2027-05-07T23:00:00Z;PSV;Excelsior;;;False;False;False
+287;32;8;2027-05-07T23:00:00Z;SC Cambuur;sc Heerenveen;;;False;False;False
+288;32;8;2027-05-07T23:00:00Z;Willem II;Telstar;;;False;False;False
+290;33;8;2027-05-16T12:30:00Z;Ajax;Sparta Rotterdam;;;False;False;False
+289;33;8;2027-05-16T12:30:00Z;AZ;PEC Zwolle;;;False;False;False
+291;33;8;2027-05-16T12:30:00Z;Excelsior;ADO Den Haag;;;False;False;False
+292;33;8;2027-05-16T12:30:00Z;FC Groningen;SC Cambuur;;;False;False;False
+293;33;8;2027-05-16T12:30:00Z;FC Twente;Feyenoord;;;False;False;False
+294;33;8;2027-05-16T12:30:00Z;FC Utrecht;Telstar;;;False;False;False
+295;33;8;2027-05-16T12:30:00Z;Fortuna Sittard;Willem II;;;False;False;False
+296;33;8;2027-05-16T12:30:00Z;Go Ahead Eagles;sc Heerenveen;;;False;False;False
+297;33;8;2027-05-16T12:30:00Z;PSV;N.E.C.;;;False;False;False
+298;34;8;2027-05-23T12:30:00Z;ADO Den Haag;AZ;;;False;False;False
+299;34;8;2027-05-23T12:30:00Z;Feyenoord;FC Groningen;;;False;False;False
+300;34;8;2027-05-23T12:30:00Z;N.E.C.;FC Utrecht;;;False;False;False
+301;34;8;2027-05-23T12:30:00Z;PEC Zwolle;FC Twente;;;False;False;False
+302;34;8;2027-05-23T12:30:00Z;SC Cambuur;Ajax;;;False;False;False
+306;34;8;2027-05-23T12:30:00Z;sc Heerenveen;PSV;;;False;False;False
+303;34;8;2027-05-23T12:30:00Z;Sparta Rotterdam;Fortuna Sittard;;;False;False;False
+304;34;8;2027-05-23T12:30:00Z;Telstar;Excelsior;;;False;False;False
+305;34;8;2027-05-23T12:30:00Z;Willem II;Go Ahead Eagles;;;False;False;False
