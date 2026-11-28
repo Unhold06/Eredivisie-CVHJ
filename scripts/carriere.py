@@ -151,8 +151,11 @@ def naam_score(speler, tm):
     if tm_vol in varianten:
         return 3
     tm_w = set(tm_vol.split())
-    for v in varianten:
+    voornaam = norm(speler["first_name"]).split()[:1]
+    for v in {vol, norm(speler.get("known_name"))} - {""}:
         w = set(v.split())
+        if voornaam and voornaam[0] not in tm_w:
+            continue  # deelmatch alleen met dezelfde voornaam ('Wiebe' is geen 'Arjen')
         if len(w) >= 2 and len(tm_w) >= 2 and (w <= tm_w or tm_w <= w):
             return 2
     achter = norm(speler["second_name"])

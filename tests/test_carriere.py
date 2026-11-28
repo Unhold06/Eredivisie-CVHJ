@@ -73,6 +73,16 @@ class TestCarriere(unittest.TestCase):
         g, methode, _ = C.koppel(speler("Marcos Leonardo", "Santos Almeida", "Marcos Leonardo"), "Ajax", idx, self.clubs)
         self.assertEqual(g["player_id"], "50")
 
+    def test_andere_voornaam_geen_deelmatch(self):
+        idx = tm_index([tm("60", "Arjen van der Heide", "Arjen", "van der Heide", "3")])
+        g, _, _ = C.koppel(speler("Wiebe", "van der Heide", "Van der Heide"), "SC Cambuur", idx, self.clubs)
+        self.assertIsNone(g)
+
+    def test_deelmatch_met_extra_voornaam(self):
+        idx = tm_index([tm("70", "Marc-André ter Stegen", "Marc-André", "ter Stegen", "3")])
+        g, methode, _ = C.koppel(speler("Marc", "ter Stegen", "Ter Stegen"), "Ajax", idx, self.clubs)
+        self.assertEqual(methode, "naam deels (andere club), controleren")
+
 
 if __name__ == "__main__":
     unittest.main()
