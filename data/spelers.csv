@@ -1,28 +1,28 @@
 ﻿speler_id;opta_id;naam;korte_naam;club;positie;positie_fantasy;status;kans_volgende_ronde;nieuws;minuten;goals;assists;geel;rood;reddingen;fantasy_startprijs;prijs;prijs_bron;cvhj_punten
 360;463414;Sven Mijnans;Mijnans;PSV;M;M;a;100;;684;9;4;1;1;0;11.0;3.75;ingevoerd;96
-348;231765;Guus Til;Til;PSV;M;M;a;100;;1008;7;4;2;0;0;12.0;3.5;geschat;91
+348;231765;Guus Til;Til;PSV;M;M;a;100;;1008;7;4;2;0;0;12.0;4.0;ingevoerd;91
 63;646065;Mateo Chávez;Chávez;AZ;V;V;a;;;989;3;5;1;0;0;5.0;2.0;ingevoerd;85
 347;577717;Ruben van Bommel;Van Bommel;PSV;M;M;a;100;;800;5;7;3;0;0;9.0;2.75;geschat;81
 129;597363;Thom van Bergen;Van Bergen;FC Groningen;A;A;a;;;1238;10;4;1;0;0;7.5;2.25;ingevoerd;79
-210;573121;Givairo Read;Read;Feyenoord;V;V;a;100;;1107;1;8;0;0;0;6.5;2.0;geschat;79
+210;573121;Givairo Read;Read;Feyenoord;V;V;a;100;;1107;1;8;0;0;0;6.5;2.75;ingevoerd;79
 509;177591;Julian Brandt;Brandt;Ajax;M;M;a;100;;745;6;2;1;0;0;9.5;2.75;ingevoerd;78
-224;581136;Anis Hadj Moussa;Hadj Moussa;Feyenoord;M;M;a;100;;974;7;2;2;0;0;11.0;3.25;geschat;78
 165;120202;Wout Weghorst;Weghorst;FC Twente;A;A;a;;;1096;9;2;2;0;0;8.5;2.75;ingevoerd;77
 71;550228;Ro-Zangelo Daal;Daal;AZ;M;M;a;100;;1048;6;3;3;0;0;7.0;2.25;geschat;74
 275;486465;Søren Tengstedt;Tengstedt;Go Ahead Eagles;A;M;a;;;1099;9;2;1;0;0;6.5;1.75;ingevoerd;72
-190;573060;Rafik El Arguioui;El Arguioui;SC Cambuur;M;M;a;100;;1126;6;4;2;0;0;4.5;1.5;geschat;72
-222;538779;Luciano Valente;Valente;Feyenoord;M;M;a;100;;1035;5;2;0;0;0;8.0;2.5;geschat;71
+190;573060;Rafik El Arguioui;El Arguioui;SC Cambuur;M;M;a;100;;1126;6;4;2;0;0;4.5;1.5;ingevoerd;72
+222;538779;Luciano Valente;Valente;Feyenoord;M;M;a;100;;1035;5;2;0;0;0;8.0;2.75;ingevoerd;71
 234;597036;Gjivai Zechiël;Zechiël;Feyenoord;M;M;a;;;1116;5;4;2;0;0;8.0;2.0;ingevoerd;71
-240;547218;Nacho Ferri;Ferri;Feyenoord;A;A;a;;;742;7;4;1;0;0;8.5;2.5;geschat;71
-340;250676;Sergiño Dest;Dest;PSV;V;V;a;100;;997;2;4;1;0;0;6.5;2.0;geschat;70
-406;490245;Ringo Meerveld;Meerveld;sc Heerenveen;M;M;a;;;722;5;2;0;0;0;7.0;2.25;geschat;70
-130;434030;Brynjólfur Willumsson;Willumsson;FC Groningen;A;A;a;;;1092;9;1;1;0;0;6.5;2.0;geschat;69
-401;515937;Jacob Trenskow;Trenskow;sc Heerenveen;A;M;a;;;1132;6;6;1;0;0;8.5;2.5;geschat;69
-502;488213;Tolu Arokodare;Tolu;Ajax;A;A;a;;;669;7;2;1;0;0;8.5;2.5;geschat;68
-38;109065;Davy Klaassen;Klaassen;Ajax;M;M;a;;;766;5;2;2;0;0;8.5;2.5;geschat;66
-83;563877;Mexx Meerdink;Meerdink;AZ;A;A;a;100;;1074;6;3;0;0;0;9.0;2.75;geschat;66
+240;547218;Nacho Ferri;Ferri;Feyenoord;A;A;a;;;742;7;4;1;0;0;8.5;2.5;ingevoerd;71
+340;250676;Sergiño Dest;Dest;PSV;V;V;a;100;;997;2;4;1;0;0;6.5;3.25;ingevoerd;70
+406;490245;Ringo Meerveld;Meerveld;sc Heerenveen;M;M;a;;;722;5;2;0;0;0;7.0;2.25;ingevoerd;70
+130;434030;Brynjólfur Willumsson;Willumsson;FC Groningen;A;A;a;;;1092;9;1;1;0;0;6.5;1.75;ingevoerd;69
+401;515937;Jacob Trenskow;Trenskow;sc Heerenveen;A;M;a;;;1132;6;6;1;0;0;8.5;2.25;ingevoerd;69
+502;488213;Tolu Arokodare;Tolu;Ajax;A;A;a;;;669;7;2;1;0;0;8.5;2.5;ingevoerd;68
+38;109065;Davy Klaassen;Klaassen;Ajax;M;M;a;;;766;5;2;2;0;0;8.5;2.75;ingevoerd;66
+83;563877;Mexx Meerdink;Meerdink;AZ;A;A;a;100;;1074;6;3;0;0;0;9.0;2.5;ingevoerd;66
 253;441301;Mohamed Ihattaren;Ihattaren;Fortuna Sittard;M;M;a;100;;851;4;4;1;0;0;7.5;2.0;ingevoerd;63
 341;429171;Mauro Júnior;Mauro Jr.;PSV;V;V;i;0;Liesblessure;1024;2;2;1;0;0;7.0;2.25;geschat;63
+224;581136;Anis Hadj Moussa;Hadj Moussa;Feyenoord;A;M;a;100;;974;7;2;2;0;0;11.0;3.0;ingevoerd;62
 27;650530;Jorthy Mokio;Mokio;Ajax;M;M;i;0;Kuitbeenblessure;923;4;2;2;0;0;6.0;2.0;geschat;60
 148;584447;Sondre Ørjasæter;Ørjasæter;FC Twente;M;M;a;100;;887;2;7;1;0;0;7.0;2.25;geschat;60
 382;545713;Ilyès Hamache;Hamache;SC Cambuur;A;M;a;;;1005;6;3;0;0;0;5.5;1.75;geschat;60

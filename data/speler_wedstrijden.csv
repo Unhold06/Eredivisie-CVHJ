@@ -221,7 +221,7 @@
 1;1;6;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;FC Groningen;False;28;0;0;0;0;0;0;0;0;0;0;
 1;1;6;193;500032;Ángel Alarcón;FC Utrecht;M;FC Groningen;False;83;0;0;2;0;0;0;0;0;0;0;
 1;1;8;205;233821;Anel Ahmedhodzic;Feyenoord;V;Sparta Rotterdam;False;0;0;0;0;0;0;0;0;0;0;0;
-1;1;8;224;581136;Anis Hadj Moussa;Feyenoord;M;Sparta Rotterdam;False;81;0;0;0;0;0;0;0;0;0;3;winst:3
+1;1;8;224;581136;Anis Hadj Moussa;Feyenoord;A;Sparta Rotterdam;False;81;0;0;0;0;0;0;0;0;0;3;winst:3
 1;1;8;237;451341;Ayase Ueda;Feyenoord;A;Sparta Rotterdam;False;70;0;0;0;0;0;0;0;0;0;3;winst:3
 1;1;8;229;633010;Ayoub Ouarghi;Feyenoord;M;Sparta Rotterdam;False;0;0;0;0;0;0;0;0;0;0;0;
 1;1;8;207;202072;Bart Nieuwkoop;Feyenoord;V;Sparta Rotterdam;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -759,7 +759,7 @@
 2;1;12;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
 2;1;12;193;500032;Ángel Alarcón;FC Utrecht;M;AZ;True;90;0;0;4;0;0;0;0;0;0;0;
 2;1;18;205;233821;Anel Ahmedhodzic;Feyenoord;V;Go Ahead Eagles;True;0;0;0;0;0;0;0;0;0;0;0;
-2;1;18;224;581136;Anis Hadj Moussa;Feyenoord;M;Go Ahead Eagles;True;90;0;1;2;0;0;0;0;0;0;4;gelijk:1 assist:3
+2;1;18;224;581136;Anis Hadj Moussa;Feyenoord;A;Go Ahead Eagles;True;90;0;1;2;0;0;0;0;0;0;3;gelijk:1 assist:2
 2;1;18;237;451341;Ayase Ueda;Feyenoord;A;Go Ahead Eagles;True;90;1;1;2;0;0;0;0;0;0;9;gelijk:1 goal:6 assist:2
 2;1;18;229;633010;Ayoub Ouarghi;Feyenoord;M;Go Ahead Eagles;True;0;0;0;0;0;0;0;0;0;0;0;
 2;1;18;207;202072;Bart Nieuwkoop;Feyenoord;V;Go Ahead Eagles;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -1205,7 +1205,7 @@
 3;1;21;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;Sparta Rotterdam;False;0;0;0;0;0;0;0;0;0;0;0;
 3;1;21;193;500032;Ángel Alarcón;FC Utrecht;M;Sparta Rotterdam;False;62;0;0;1;0;0;0;0;0;0;1;gelijk:1
 3;1;25;205;233821;Anel Ahmedhodzic;Feyenoord;V;SC Cambuur;False;0;0;0;0;0;0;0;0;0;0;0;
-3;1;25;224;581136;Anis Hadj Moussa;Feyenoord;M;SC Cambuur;False;83;0;0;2;0;1;0;0;0;0;0;geel:-3 winst:3
+3;1;25;224;581136;Anis Hadj Moussa;Feyenoord;A;SC Cambuur;False;83;0;0;2;0;1;0;0;0;0;0;geel:-3 winst:3
 3;1;25;237;451341;Ayase Ueda;Feyenoord;A;SC Cambuur;False;66;1;0;0;0;0;0;0;0;0;9;winst:3 goal:6
 3;1;25;229;633010;Ayoub Ouarghi;Feyenoord;M;SC Cambuur;False;0;0;0;0;0;0;0;0;0;0;0;
 3;1;25;207;202072;Bart Nieuwkoop;Feyenoord;V;SC Cambuur;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -1675,7 +1675,7 @@
 4;1;30;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;PSV;True;29;0;0;4;0;0;0;0;0;0;0;
 4;1;30;193;500032;Ángel Alarcón;FC Utrecht;M;PSV;True;60;0;0;2;0;0;0;0;0;0;0;
 4;1;31;205;233821;Anel Ahmedhodzic;Feyenoord;V;ADO Den Haag;True;0;0;0;0;0;0;0;0;0;0;0;
-4;1;31;224;581136;Anis Hadj Moussa;Feyenoord;M;ADO Den Haag;True;90;1;0;2;0;0;0;0;0;0;9;gelijk:1 goal:8
+4;1;31;224;581136;Anis Hadj Moussa;Feyenoord;A;ADO Den Haag;True;90;1;0;2;0;0;0;0;0;0;7;gelijk:1 goal:6
 4;1;31;237;451341;Ayase Ueda;Feyenoord;A;ADO Den Haag;True;79;1;0;2;0;0;0;0;0;0;7;gelijk:1 goal:6
 4;1;31;229;633010;Ayoub Ouarghi;Feyenoord;M;ADO Den Haag;True;0;0;0;0;0;0;0;0;0;0;0;
 4;1;31;207;202072;Bart Nieuwkoop;Feyenoord;V;ADO Den Haag;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -2330,7 +2330,7 @@
 5;2;37;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;Go Ahead Eagles;True;0;0;0;0;0;0;0;0;0;0;0;
 5;2;37;193;500032;Ángel Alarcón;FC Utrecht;M;Go Ahead Eagles;True;90;0;0;3;0;0;0;0;0;0;1;gelijk:1
 5;2;38;205;233821;Anel Ahmedhodzic;Feyenoord;V;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
-5;2;38;224;581136;Anis Hadj Moussa;Feyenoord;M;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+5;2;38;224;581136;Anis Hadj Moussa;Feyenoord;A;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
 5;2;38;237;451341;Ayase Ueda;Feyenoord;A;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
 5;2;38;229;633010;Ayoub Ouarghi;Feyenoord;M;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
 5;2;38;207;202072;Bart Nieuwkoop;Feyenoord;V;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -3036,7 +3036,7 @@
 6;2;50;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;Excelsior;False;0;0;0;0;0;0;0;0;0;0;0;
 6;2;50;193;500032;Ángel Alarcón;FC Utrecht;M;Excelsior;False;61;0;0;0;0;0;0;0;0;0;3;winst:3
 6;2;51;205;233821;Anel Ahmedhodzic;Feyenoord;V;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
-6;2;51;224;581136;Anis Hadj Moussa;Feyenoord;M;PEC Zwolle;False;90;2;0;0;0;0;0;0;0;0;19;winst:3 goal:16
+6;2;51;224;581136;Anis Hadj Moussa;Feyenoord;A;PEC Zwolle;False;90;2;0;0;0;0;0;0;0;0;15;winst:3 goal:12
 6;2;51;237;451341;Ayase Ueda;Feyenoord;A;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
 6;2;51;229;633010;Ayoub Ouarghi;Feyenoord;M;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
 6;2;51;207;202072;Bart Nieuwkoop;Feyenoord;V;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -3671,7 +3671,7 @@
 7;2;62;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
 7;2;62;193;500032;Ángel Alarcón;FC Utrecht;M;Feyenoord;False;45;0;0;3;0;0;0;0;0;0;0;
 7;2;62;205;233821;Anel Ahmedhodzic;Feyenoord;V;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
-7;2;62;224;581136;Anis Hadj Moussa;Feyenoord;M;FC Utrecht;True;90;2;0;0;0;0;0;0;0;0;19;winst:3 goal:16
+7;2;62;224;581136;Anis Hadj Moussa;Feyenoord;A;FC Utrecht;True;90;2;0;0;0;0;0;0;0;0;15;winst:3 goal:12
 7;2;62;237;451341;Ayase Ueda;Feyenoord;A;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
 7;2;62;229;633010;Ayoub Ouarghi;Feyenoord;M;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
 7;2;62;207;202072;Bart Nieuwkoop;Feyenoord;V;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -4273,7 +4273,7 @@
 8;2;70;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;Willem II;True;0;0;0;0;0;0;0;0;0;0;0;
 8;2;70;193;500032;Ángel Alarcón;FC Utrecht;M;Willem II;True;22;1;0;0;0;0;0;0;0;0;11;winst:3 goal:8
 8;2;65;205;233821;Anel Ahmedhodzic;Feyenoord;V;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
-8;2;65;224;581136;Anis Hadj Moussa;Feyenoord;M;AZ;True;90;0;0;0;0;0;0;0;0;0;3;winst:3
+8;2;65;224;581136;Anis Hadj Moussa;Feyenoord;A;AZ;True;90;0;0;0;0;0;0;0;0;0;3;winst:3
 8;2;65;237;451341;Ayase Ueda;Feyenoord;A;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
 8;2;65;229;633010;Ayoub Ouarghi;Feyenoord;M;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
 8;2;65;207;202072;Bart Nieuwkoop;Feyenoord;V;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -4876,7 +4876,7 @@
 9;3;79;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;FC Twente;False;0;0;0;0;0;0;0;0;0;0;0;
 9;3;79;193;500032;Ángel Alarcón;FC Utrecht;M;FC Twente;False;75;2;0;1;0;0;0;0;0;0;19;winst:3 goal:16
 9;3;77;205;233821;Anel Ahmedhodzic;Feyenoord;V;Telstar;False;0;0;0;0;0;0;0;0;0;0;0;
-9;3;77;224;581136;Anis Hadj Moussa;Feyenoord;M;Telstar;False;90;0;0;3;0;0;0;0;0;0;3;winst:3
+9;3;77;224;581136;Anis Hadj Moussa;Feyenoord;A;Telstar;False;90;0;0;3;0;0;0;0;0;0;3;winst:3
 9;3;77;237;451341;Ayase Ueda;Feyenoord;A;Telstar;False;0;0;0;0;0;0;0;0;0;0;0;
 9;3;77;229;633010;Ayoub Ouarghi;Feyenoord;M;Telstar;False;0;0;0;0;0;0;0;0;0;0;0;
 9;3;77;207;202072;Bart Nieuwkoop;Feyenoord;V;Telstar;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -5482,7 +5482,7 @@
 10;3;84;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;PEC Zwolle;True;0;0;0;0;0;0;0;0;0;0;0;
 10;3;84;193;500032;Ángel Alarcón;FC Utrecht;M;PEC Zwolle;True;73;0;0;1;0;0;0;0;0;0;1;gelijk:1
 10;3;89;205;233821;Anel Ahmedhodzic;Feyenoord;V;PSV;False;0;0;0;0;0;0;0;0;0;0;0;
-10;3;89;224;581136;Anis Hadj Moussa;Feyenoord;M;PSV;False;90;1;0;1;0;1;0;0;0;0;6;geel:-3 gelijk:1 goal:8
+10;3;89;224;581136;Anis Hadj Moussa;Feyenoord;A;PSV;False;90;1;0;1;0;1;0;0;0;0;4;geel:-3 gelijk:1 goal:6
 10;3;89;237;451341;Ayase Ueda;Feyenoord;A;PSV;False;0;0;0;0;0;0;0;0;0;0;0;
 10;3;89;229;633010;Ayoub Ouarghi;Feyenoord;M;PSV;False;0;0;0;0;0;0;0;0;0;0;0;
 10;3;89;207;202072;Bart Nieuwkoop;Feyenoord;V;PSV;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -6088,7 +6088,7 @@
 11;3;99;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;Telstar;False;0;0;0;0;0;0;0;0;0;0;0;
 11;3;99;193;500032;Ángel Alarcón;FC Utrecht;M;Telstar;False;53;1;0;2;0;0;0;0;0;0;8;goal:8
 11;3;92;205;233821;Anel Ahmedhodzic;Feyenoord;V;Fortuna Sittard;True;0;0;0;0;0;0;0;0;0;0;0;
-11;3;92;224;581136;Anis Hadj Moussa;Feyenoord;M;Fortuna Sittard;True;90;0;1;1;0;0;0;0;0;0;4;gelijk:1 assist:3
+11;3;92;224;581136;Anis Hadj Moussa;Feyenoord;A;Fortuna Sittard;True;90;0;1;1;0;0;0;0;0;0;3;gelijk:1 assist:2
 11;3;92;237;451341;Ayase Ueda;Feyenoord;A;Fortuna Sittard;True;0;0;0;0;0;0;0;0;0;0;0;
 11;3;92;229;633010;Ayoub Ouarghi;Feyenoord;M;Fortuna Sittard;True;0;0;0;0;0;0;0;0;0;0;0;
 11;3;92;207;202072;Bart Nieuwkoop;Feyenoord;V;Fortuna Sittard;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -6695,7 +6695,7 @@
 12;3;107;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;N.E.C.;True;0;0;0;0;0;0;0;0;0;0;0;
 12;3;107;193;500032;Ángel Alarcón;FC Utrecht;M;N.E.C.;True;58;0;1;3;0;0;0;0;0;0;3;assist:3
 12;3;108;205;233821;Anel Ahmedhodzic;Feyenoord;V;sc Heerenveen;False;0;0;0;0;0;0;0;0;0;0;0;
-12;3;108;224;581136;Anis Hadj Moussa;Feyenoord;M;sc Heerenveen;False;90;1;0;5;0;0;0;0;0;0;8;goal:8
+12;3;108;224;581136;Anis Hadj Moussa;Feyenoord;A;sc Heerenveen;False;90;1;0;5;0;0;0;0;0;0;6;goal:6
 12;3;108;237;451341;Ayase Ueda;Feyenoord;A;sc Heerenveen;False;0;0;0;0;0;0;0;0;0;0;0;
 12;3;108;229;633010;Ayoub Ouarghi;Feyenoord;M;sc Heerenveen;False;0;0;0;0;0;0;0;0;0;0;0;
 12;3;108;207;202072;Bart Nieuwkoop;Feyenoord;V;sc Heerenveen;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -7303,7 +7303,7 @@
 13;4;112;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;SC Cambuur;True;0;0;0;0;0;0;0;0;0;0;0;
 13;4;112;193;500032;Ángel Alarcón;FC Utrecht;M;SC Cambuur;True;0;0;0;0;0;0;0;0;0;0;0;
 13;4;113;205;233821;Anel Ahmedhodzic;Feyenoord;V;Excelsior;True;0;0;0;0;0;0;0;0;0;0;0;
-13;4;113;224;581136;Anis Hadj Moussa;Feyenoord;M;Excelsior;True;0;0;0;0;0;0;0;0;0;0;0;
+13;4;113;224;581136;Anis Hadj Moussa;Feyenoord;A;Excelsior;True;0;0;0;0;0;0;0;0;0;0;0;
 13;4;113;237;451341;Ayase Ueda;Feyenoord;A;Excelsior;True;0;0;0;0;0;0;0;0;0;0;0;
 13;4;113;229;633010;Ayoub Ouarghi;Feyenoord;M;Excelsior;True;0;0;0;0;0;0;0;0;0;0;0;
 13;4;113;207;202072;Bart Nieuwkoop;Feyenoord;V;Excelsior;True;0;0;0;0;0;0;0;0;0;0;0;
