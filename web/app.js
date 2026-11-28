@@ -25,7 +25,11 @@
     planTot: localStorage.getItem("plan-tot") || "",
     planVooruit: Number(localStorage.getItem("plan-vooruit") || 3),
     vergelijk: [],
+    bankKeuze: leesJson("mijn-bank", {}),   // per ronde per linie de speler die jij op de bank zet
+    planKeuzes: leesJson("plan-keuzes", {}), // per ronde je eigen transfers in de planner
   };
+  const bewaarBank = () => localStorage.setItem("mijn-bank", JSON.stringify(staat.bankKeuze));
+  const bewaarKeuzes = () => localStorage.setItem("plan-keuzes", JSON.stringify(staat.planKeuzes));
   function leesJson(sleutel, standaard) {
     try { const x = JSON.parse(localStorage.getItem(sleutel)); return x == null ? standaard : x; } catch (e) { return standaard; }
   }
@@ -774,6 +778,14 @@
       const lijn = spelers.filter(s => s.pos === pos)
         .map(s => ({ s, p: M.puntenRonde(s, ronde) }))
         .sort((a, b) => b.p - a.p);
+      // Zelf gekozen reserve: naar de bankplek van deze linie.
+      const eigen = (staat.bankKeuze[ronde] || {})[pos];
+      const j = lijn.findIndex(x => x.s.id === eigen);
+      if (j >= 0 && j < nodig[pos] && lijn.length >= nodig[pos]) {
+        const [x] = lijn.splice(j, 1);
+        x.eigenBank = true;
+        lijn.splice(basisN[pos], 0, x);
+      }
       const plekken = [];
       for (let i = 0; i < Math.max(nodig[pos], lijn.length); i++) plekken.push(lijn[i] || { s: null, pos });
       // Lege plek eerst naar de bank als er spelers ontbreken? Nee: basis eerst vullen.
@@ -784,6 +796,14 @@
         else { x.teVeel = true; teVeel.push(x); } // meer spelers dan de formatie toestaat
       });
     });
+
+    // Punten met jouw bankkeuze: basis telt volledig, reserve voor de helft.
+    const rf = D.spelregels.reserveFactor;
+    const metKeuze = ["K", "V", "M", "A"].reduce((t, p) => t + veld[p].reduce((a, x) => a + (x.s ? x.p : 0), 0), 0)
+      + bank.reduce((a, x) => a + (x.s ? rf * x.p : 0), 0);
+    const eigenBank = bank.some(x => x.eigenBank);
+    const bankKost = eigenBank ? rr.totaal - metKeuze : 0;
+    staat._indeling = { ronde, bank: bank.filter(x => x.s).map(x => ({ id: x.s.id, eigen: !!x.eigenBank })), basis: ["K", "V", "M", "A"].flatMap(p => veld[p]).filter(x => x.s).map(x => x.s.id) };
 
     const formatieKeuze = Object.keys(D.spelregels.formaties).map(f => `<option value="${f}"${f === formatie ? " selected" : ""}>${f}</option>`).join("");
     doos.innerHTML = `
@@ -807,17 +827,19 @@
       ${info.problemen.length ? `<div class="melding fout">${info.problemen.map(esc).join("<br>")}${advies ? `<br><b>Wat te doen:</b> ${esc(advies.tekst)}` : ""}</div>` : ""}
       ${info.inactief.length ? `<div class="melding">Inactief (vertrokken of niet meer in het spel): <b>${info.inactief.map(s => esc(s.kort)).join(", ")}</b>. Die mag je gratis vervangen; de transferplanner doet dat ook.</div>` : ""}
       <div class="totalen"><div class="kaartjes">
-        <div><b>${nl1(rr.totaal)}</b><small>verw. punten r${ronde}</small></div>
+        <div><b>${nl1(eigenBank ? metKeuze : rr.totaal)}</b><small>verw. punten r${ronde}</small></div>
         <div><b>${nl1(puntenH)}</b><small>verw. punten ${esc(korteHorizon(h))}</small></div>
         <div class="${overBudget ? "fout" : ""}"><b>€${nl2(info.prijs)}</b><small>mln, ${overBudget ? "boven" : "binnen"} €${budget}</small></div>
         <div class="${verschil < -0.05 ? "min" : "plus"}"><b>${verschil >= 0 ? "+" : ""}${nl1(verschil)}</b><small>t.o.v. beste opstelling (${nl1(beste.punten)})</small></div>
       </div></div>
-      <p class="uitleg-klein midden-tekst">Per linie speelt de speler met de meeste verwachte punten; de laagste zit op de bank (telt 50%). Tik op een speler om hem te vervangen.</p>
+      <p class="uitleg-klein midden-tekst">Per linie speelt de speler met de meeste verwachte punten voor deze ronde (met de tegenstander erin verwerkt); de laagste zit op de bank (telt 50%). Tik op een speler om hem zelf op de bank te zetten of te vervangen.</p>
       <div class="veld-wrap"><div class="pitch">
         <div class="lijnen"><span class="middencirkel"></span><span class="strafschop"></span></div>
         ${["A", "M", "V", "K"].map(p => `<div class="linie">${veld[p].map(x => mijnVeldSpeler(x, ronde)).join("")}</div>`).join("")}
       </div></div>
-      <h3 class="bank-kop">Reserves <small>(ronde ${ronde})</small></h3>
+      <h3 class="bank-kop">Reserves <small>(ronde ${ronde}${eigenBank ? ", eigen keuze" : ""})</small>
+        ${eigenBank ? `<button type="button" class="knop licht klein" data-actie="bank-auto" data-id="${ronde}">Automatisch kiezen</button>` : ""}</h3>
+      ${bankKost > 0.05 ? `<div class="melding">Jouw bankkeuze kost naar verwachting <b>${nl1(bankKost)} punten</b> in ronde ${ronde} t.o.v. de automatische keuze.</div>` : ""}
       <div class="bank">${bank.map(x => mijnVeldSpeler(x, ronde)).join("")}</div>
       ${teVeel.length ? `<h3 class="bank-kop fout-tekst">Te veel in je team <small>(passen niet in ${formatie})</small></h3>
         <div class="bank te-veel">${teVeel.map(x => mijnVeldSpeler(x, ronde)).join("")}</div>` : ""}
@@ -870,6 +892,18 @@
     setTimeout(() => el.remove(), 4300);
   }
 
+  /* Zelf kiezen wie er in een ronde op de bank zit */
+  function bankKnop(sp) {
+    const ind = staat._indeling;
+    if (!ind) return "";
+    const r = ind.ronde;
+    const opBank = ind.bank.find(x => x.id === sp.id);
+    if (opBank && opBank.eigen) return `<div class="knoppen"><button type="button" class="knop licht" data-actie="bank-auto" data-id="${r}">Bank in ronde ${r} weer automatisch</button></div>`;
+    if (opBank) return `<p class="uitleg-klein">${esc(sp.kort)} zit in ronde ${r} op de bank. Zet een andere ${LINIE_NAAM[sp.pos][0]} op de bank om hem te laten spelen.</p>`;
+    if (ind.basis.includes(sp.id)) return `<div class="knoppen"><button type="button" class="knop licht" data-actie="bank-zet" data-id="${sp.id}">Op de bank in ronde ${r}</button></div>`;
+    return "";
+  }
+
   /* Spelermenu in mijn team */
   function mijnSpelerMenu(id) {
     const sp = speler(id);
@@ -885,6 +919,7 @@
         return `<div><small>r${r}</small><b>${nl1(M.puntenRonde(sp, r))}</b><span>${ms.map(m => `${esc(afk(m.tegen))} ${m.thuis ? "t" : "u"}`).join(" + ") || "–"}</span></div>`;
       }).join("")}</div>
       <p class="uitleg-klein">Verwachte CVHJ-punten per ronde en de tegenstander.</p>
+      ${bankKnop(sp)}
       <div class="knoppen">
         <button type="button" class="knop" data-actie="vervang" data-id="${sp.id}">Vervangen (transfer)</button>
         <button type="button" class="knop licht" data-speler="${sp.id}">Statistieken</button>
@@ -994,7 +1029,10 @@
     }
     const van = gedaan ? r0 + 1 : r0;
     const tot = Number(staat.planTot);
-    const uit = M.planTransfers({ spelers, van, tot, vooruit: staat.planVooruit, budget: D.spelregels.budget });
+    // Oude eigen keuzes (rondes die voorbij zijn) opruimen.
+    Object.keys(staat.planKeuzes).forEach(r => { if (Number(r) < van) delete staat.planKeuzes[r]; });
+    bewaarKeuzes();
+    const uit = M.planTransfers({ spelers, van, tot, vooruit: staat.planVooruit, budget: D.spelregels.budget, keuzes: staat.planKeuzes });
     staat.plan = uit;
     const winst = uit.metPlan - uit.zonder;
     doos.innerHTML = kop + `
@@ -1004,6 +1042,7 @@
         <div class="plus"><b>+${nl1(winst)}</b><small>winst door transfers</small></div>
       </div>
       <div class="plan">${uit.plan.map((p, i) => planRonde(p, i === 0 && !gedaan)).join("")}</div>
+      ${Object.keys(staat.planKeuzes).length ? `<div class="knoppen"><button type="button" class="knop licht klein" data-actie="plan-herstel-alles">Alle eigen keuzes wissen</button></div>` : ""}
       <p class="uitleg-klein">Elke ronde mag 1 transfer, vóór de eerste ronde van een periode 3. Niet gebruikte transfers vervallen. Inactieve spelers vervangt de planner gratis.
       Per moment kiest de planner de transfer die over de komende ${staat.planVooruit} ronde${staat.planVooruit > 1 ? "s" : ""} de meeste punten oplevert, binnen €${D.spelregels.budget} mln en max 1 per club. Een transfer mag van positie wisselen als je formatie geldig blijft. Tik op <b>Waarom?</b> onder een transfer voor de redenen.</p>`;
     bindPlanner();
@@ -1081,19 +1120,76 @@
   function planRonde(p, doorvoerbaar) {
     const r = D.rondes.find(x => x.ronde === p.ronde);
     const dl = r && r.deadline ? " · deadline " + datum(r.deadline, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
-    const regels = p.transfers.length ? p.transfers.map(t => `
+    const regels = p.transfers.length ? p.transfers.map((t, i) => `
       <div class="transfer">
         <span class="t-uit">${shirt(t.uit.club)}<span><b>${esc(t.uit.kort)}</b><small>${t.uit.pos} · ${nl2(t.uit.prijs)}</small></span></span>
         <span class="pijl">→</span>
         <span class="t-in">${shirt(t.in.club)}<span><b>${esc(t.in.kort)}</b><small>${t.in.pos} · ${nl2(t.in.prijs)}</small></span></span>
-        <span class="t-winst">${t.gratis ? `<span class="label goed">gratis</span>` : ""} +${nl1(t.winst)}</span>
-      </div>${transferWaarom(t)}`).join("") : `<div class="geen-transfer">Geen transfer die punten oplevert. Laat je team staan.</div>`;
+        <span class="t-winst">${t.gratis ? `<span class="label goed">gratis</span>` : ""} ${t.winst >= 0 ? "+" : ""}${nl1(t.winst)}</span>
+      </div>
+      <div class="t-acties">${transferWaarom(t)}
+        <button type="button" class="link-knop" data-actie="plan-anders" data-id="${p.ronde}:${i}">Andere kiezen</button>
+        <button type="button" class="link-knop" data-actie="plan-negeer" data-id="${p.ronde}:${i}">Negeren</button>
+      </div>`).join("") : `<div class="geen-transfer">${p.eigen ? "Je doet in deze ronde geen transfer." : "Geen transfer die punten oplevert. Laat je team staan."}</div>`;
+    const betaald = p.transfers.filter(t => !t.gratis).length;
+    const extra = betaald < p.toegestaan ? `<button type="button" class="link-knop" data-actie="plan-anders" data-id="${p.ronde}:${p.transfers.length}">+ Zelf een transfer kiezen</button>` : "";
+    const ongeldig = p.ongeldig.length ? `<div class="melding">Je eigen keuze ${p.ongeldig.map(o => `${esc(o.uit ? o.uit.kort : "?")} → ${esc(o.in ? o.in.kort : "?")}`).join(", ")} kan niet meer (${p.ongeldig.map(o => esc(o.reden)).join(", ")}), door een eerdere transfer. Kies een andere.</div>` : "";
     return `<div class="plan-ronde">
       <div class="plan-kop"><b>Voor ronde ${p.ronde}</b> <small>periode ${p.periode} · ${p.toegestaan} transfer${p.toegestaan > 1 ? "s" : ""}${dl}</small>
         <span class="plan-ptn">${nl1(p.punten)} ptn</span></div>
-      ${regels}
+      ${p.eigen ? `<div class="eigen-keuze"><span class="label">eigen keuze</span> <button type="button" class="link-knop" data-actie="plan-herstel" data-id="${p.ronde}">Advies terugzetten</button></div>` : ""}
+      ${ongeldig}${regels}
+      <div class="t-acties">${extra}</div>
       ${doorvoerbaar && p.transfers.length ? `<div class="knoppen"><button type="button" class="knop" data-actie="doorvoeren">Doorvoeren in mijn team</button></div>` : ""}
     </div>`;
+  }
+
+  /* Eigen keuzes in de planner */
+  function planDeel(id) {
+    const [r, i] = id.split(":").map(Number);
+    const p = staat.plan && staat.plan.plan.find(x => x.ronde === r);
+    return { r, i, p };
+  }
+  const paren = p => p.transfers.map(t => [t.uit.id, t.in.id]);
+  function planNegeer(id) {
+    const { r, i, p } = planDeel(id);
+    if (!p) return;
+    const lijst = paren(p); lijst.splice(i, 1);
+    staat.planKeuzes[r] = lijst; bewaarKeuzes();
+    melding(`Transfer voor ronde ${r} genegeerd. De planner rekent de rondes daarna opnieuw uit.`);
+    tekenMijn();
+  }
+  function planAnders(id) {
+    const { r, i, p } = planDeel(id);
+    if (!p) return;
+    // Team op het moment van deze transfer: eerdere transfers van deze ronde al gedaan.
+    let team = p.voor.slice();
+    p.transfers.slice(0, i).forEach(t => (team = team.map(s => (s.id === t.uit.id ? t.in : s))));
+    const alt = M.besteTransfers({ spelers: team, rondes: p.venster, budget: D.spelregels.budget, alternatieven: 20 }).alternatieven
+      .filter(t => t.winst > 0.05);
+    const huidig = p.transfers[i];
+    const naamR = p.venster.length === 1 ? `ronde ${p.venster[0]}` : `rondes ${p.venster[0]}-${p.venster[p.venster.length - 1]}`;
+    openModal(`<h2>Transfer voor ronde ${r}</h2>
+      <p class="uitleg-klein">Transfers die je team punten opleveren over ${naamR}, de beste bovenaan.${huidig ? ` Nu gekozen: ${esc(huidig.uit.kort)} → ${esc(huidig.in.kort)} (+${nl1(huidig.winst)}).` : ""}</p>
+      ${alt.length ? `<div class="alt-lijst">${alt.map(t => `
+        <div class="transfer${huidig && huidig.uit.id === t.uit.id && huidig.in.id === t.in.id ? " gekozen" : ""}">
+          <span class="t-uit">${shirt(t.uit.club)}<span><b>${esc(t.uit.kort)}</b><small>${t.uit.pos} · ${nl2(t.uit.prijs)}</small></span></span>
+          <span class="pijl">→</span>
+          <span class="t-in">${shirt(t.in.club)}<span><b>${esc(t.in.kort)}</b><small>${t.in.pos} · ${nl2(t.in.prijs)}</small></span></span>
+          <span class="t-winst">+${nl1(t.winst)} <button type="button" class="knop klein" data-actie="plan-kies" data-id="${r}:${i}:${t.uit.id}:${t.in.id}">Kies</button></span>
+        </div>`).join("")}</div>` : `<p class="leeg">Geen transfer die punten oplevert.</p>`}
+      <p class="uitleg-klein">Binnen €${D.spelregels.budget} mln, max 1 per club en met een geldige formatie. Kies je een transfer, dan rekent de planner de rondes daarna opnieuw uit.</p>`, "wijd");
+  }
+  function planKies(id) {
+    const [r, i, uitId, inId] = id.split(":");
+    const p = planDeel(`${r}:${i}`).p;
+    if (!p) return;
+    const lijst = paren(p);
+    lijst.splice(Number(i), 1, [uitId, inId]);
+    staat.planKeuzes[r] = lijst; bewaarKeuzes();
+    sluitModal();
+    melding(`Gekozen voor ronde ${r}: ${speler(uitId).kort} → ${speler(inId).kort}.`);
+    tekenMijn();
   }
 
   function doorvoeren() {
@@ -1104,6 +1200,7 @@
     const sp = ids.map(speler).filter(Boolean);
     staat.mijn = { formatie: formatieUitSpelers(sp, staat.mijn.formatie), ids };
     if (p.transfers.some(t => !t.gratis)) localStorage.setItem("plan-gedaan", String(M.startRonde));
+    delete staat.planKeuzes[p.ronde]; bewaarKeuzes();
     bewaarMijn();
     melding(`Doorgevoerd: ${p.transfers.map(t => `${t.uit.kort} → ${t.in.kort}`).join(", ")}. Vergeet niet de transfer ook in Coach van het Jaar te doen.`);
   }
@@ -1265,6 +1362,17 @@
       } else zetGeladen({ formatie: t.formatie, ids, mist: 0 });
     },
     "mijn-speler": id => mijnSpelerMenu(id),
+    "bank-zet": id => {
+      const r = staat._indeling.ronde, sp = speler(id);
+      staat.bankKeuze[r] = Object.assign({}, staat.bankKeuze[r], { [sp.pos]: id });
+      bewaarBank(); sluitModal(); tekenMijn();
+    },
+    "bank-auto": r => { delete staat.bankKeuze[r]; bewaarBank(); sluitModal(); tekenMijn(); },
+    "plan-negeer": id => planNegeer(id),
+    "plan-anders": id => planAnders(id),
+    "plan-kies": id => planKies(id),
+    "plan-herstel-alles": () => { staat.planKeuzes = {}; bewaarKeuzes(); tekenMijn(); },
+    "plan-herstel": r => { delete staat.planKeuzes[r]; bewaarKeuzes(); tekenMijn(); },
     "mijn-leeg": pos => {
       if (staat.mijn.ids.length >= 15) {
         const a = teamAdvies(mijnSpelers(), staat.mijn.formatie);
@@ -1425,7 +1533,8 @@
 
       <h3>5. Mijn team</h3>
       <p>Op het tabblad <b>Mijn team</b> zet je je echte CVHJ-team neer: 15 spelers, 11 basisspelers in een formatie en 1 reserve per linie, maximaal 1 per club en samen maximaal €${D.spelregels.budget} mln. Je kunt beginnen met de beste opstelling en die aanpassen, of zelf spelers kiezen. Tik op een speler om hem te vervangen; de kiezer zet bovenaan de spelers die je team de meeste verwachte punten opleveren (het getal met + of −).</p>
-      <p>Volgens de spelregels mag je elke ronde onbeperkt schuiven tussen basis en bank. De app zet daarom per ronde in elke linie de speler met de meeste verwachte punten in de basis en de laagste op de bank (die telt voor de helft). Kies bij <b>Opstelling voor</b> de ronde die je wilt zien.</p>
+      <p>Volgens de spelregels mag je elke ronde onbeperkt schuiven tussen basis en bank. De app zet daarom per ronde in elke linie de speler met de meeste verwachte punten in de basis en de laagste op de bank (die telt voor de helft). Dat gaat op de verwachte punten voor die ene ronde, dus inclusief de wedstrijdvoorspelling: wie een zware tegenstander heeft, zakt eerder naar de bank. Kies bij <b>Opstelling voor</b> de ronde die je wilt zien.</p>
+      <p>Wil je zelf kiezen? Tik op een basisspeler en kies <b>Op de bank in ronde …</b>. Hij ruilt dan met de reserve van zijn linie. De app laat zien hoeveel punten jouw keuze naar verwachting kost; met <b>Automatisch kiezen</b> zet je het terug. Je keuze geldt per ronde en wordt in je browser bewaard.</p>
       <p><b>Opslaan zonder account.</b> Je team wordt alleen in je eigen browser bewaard (localStorage), niet op een server. Op een ander apparaat zet je het met <b>Deellink</b>: die link bevat je formatie en spelers als korte code. Open hem op je telefoon of computer, of plak hem bij <b>Code laden</b>. Wis je je browsergegevens, dan is het team weg, dus bewaar de link ergens. Wie de link heeft, ziet je team, maar kan er niets aan veranderen.</p>
       <p><b>Als de data verandert.</b> Je opgeslagen team verandert niet mee als een positie in de data wordt aangepast of een speler uit de bron verdwijnt. Bij het openen controleert de app je team daarom opnieuw. Verdwenen spelers haalt hij weg. Staat een linie te vol, dan kiest hij de formatie die het best past. Wat hij niet zelf kan beslissen, zoals welke speler eruit moet, meldt hij onder "Wat te doen": de spelers die te veel zijn krijgen een rode rand en tellen niet mee in de punten. Een team kan nooit meer dan 15 spelers krijgen.</p>
       <p>Het kaartje <b>t.o.v. beste opstelling</b> vergelijkt je team met de beste opstelling binnen €${D.spelregels.budget} mln over dezelfde horizon. Die beste opstelling zie je zelf via de knop <b>Beste opstelling</b> bovenaan.</p>
@@ -1437,6 +1546,7 @@
         <li>Inactieve spelers (vertrokken, verhuurd of niet meer in het spel) vervang je gratis. De planner doet dat eerst en telt het niet als transfer.</li>
         <li>Na elke transfer blijft het team geldig: €${D.spelregels.budget} mln, 1 per club, 2 keepers en een geldige formatie met 1 reserve per linie. Een verdediger voor een middenvelder ruilen mag dus als je formatie daarna nog bestaat.</li>
         <li>Onder elke transfer staat <b>Waarom?</b>: de verwachte punten van beide spelers per ronde met de tegenstander, en de belangrijkste redenen, zoals blessure of weinig speeltijd, speelkans, programma (winkans), waar het verschil in punten vandaan komt (goals, assists, clean sheets), vorm en prijsverschil. Het totaal voor je team kan iets afwijken van het verschil tussen de twee spelers, omdat de zwakste speler per linie reserve staat en half meetelt.</li>
+        <li>Ben je het niet eens met een advies? Kies <b>Negeren</b> om die transfer over te slaan, of <b>Andere kiezen</b> voor een lijst met andere transfers die punten opleveren, de beste bovenaan. Met <b>+ Zelf een transfer kiezen</b> vul je een ronde zonder advies. De planner rekent de rondes daarna opnieuw uit met jouw keuze. Met <b>Advies terugzetten</b> haal je een eigen keuze weg.</li>
       </ul>
       <p>Hoe het rekent: voor elke ronde probeert de planner alle combinaties van één speler eruit en één speler erin (de 60 beste per positie) en kiest de ruil die over de komende rondes (instelbaar, standaard 3) de meeste verwachte punten toevoegt, met per ronde de sterkste elf. Levert de beste ruil minder dan 0,5 punt op, dan raadt hij aan je team te laten staan. Een speler die het plan eerder verkoopt, koopt het later niet terug. Het is een stap-voor-stap plan, geen garantie op het allerbeste plan over alle rondes, maar het zit er in de praktijk dichtbij.</p>
       <p>Met <b>Doorvoeren in mijn team</b> neem je de transfer van de eerstvolgende ronde over. De app weet niet wat je in Coach van het Jaar zelf al hebt gedaan: heb je je transfer voor deze ronde al gebruikt, vink dan <b>Transfer al gedaan</b> aan, dan begint het plan een ronde later.</p>

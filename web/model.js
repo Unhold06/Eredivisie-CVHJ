@@ -527,7 +527,9 @@
 
   /* Beste transfers voor één moment.
    * opties: { spelers, rondes (waarover de winst telt), max (aantal transfers),
-   *           budget, uitgesloten (ids die je niet wilt), alleenInactief } */
+   *           budget, uitgesloten (ids die je niet wilt), alleenInactief,
+   *           vast: [[uitId, inId], ...] (zelf gekozen transfers in plaats van zoeken),
+   *           alternatieven: n (geef de n beste losse transfers terug) } */
   Model.prototype.besteTransfers = function (opties) {
     const self = this;
     const regels = this.data.spelregels;
@@ -562,7 +564,22 @@
     }
 
     const transfers = [];
-    function stap(gratis) {
+    // Is deze transfer toegestaan? Geeft de reden terug als dat niet zo is.
+    function controle(i, c, prijs) {
+      const uit = team[i];
+      if (team.some(s => s.id === c.s.id)) return "staat al in je team";
+      if (inactief(c.s)) return "is niet inzetbaar";
+      if (team.some((s, j) => j !== i && s.club === c.s.club)) return "club zit al in je team";
+      const n = { K: 0, V: 0, M: 0, A: 0 };
+      team.forEach((s, j) => { n[j === i ? c.s.pos : s.pos]++; });
+      const f = `${n.V - 1}-${n.M - 1}-${n.A - 1}`;
+      if (team.length === 15 && (n.K !== 2 || !regels.formaties[f])) return "formatie wordt ongeldig";
+      const nieuwPrijs = prijs - (uit.prijs || 0) + (c.s.prijs || 0);
+      if (nieuwPrijs > Math.max(budget, prijs) + 1e-9) return "past niet in het budget";
+      return null;
+    }
+
+    function stap(gratis, alle) {
       const huidig = team.map(s => ({ s, v: vector(s) }));
       const basis = score(huidig);
       const prijs = team.reduce((a, s) => a + (s.prijs || 0), 0);
@@ -584,6 +601,7 @@
             if (nieuwPrijs > Math.max(budget, prijs) + 1e-9) return;
             const lijst = huidig.slice(); lijst[i] = c;
             const winst = score(lijst) - basis;
+            if (alle) { alle.push({ uit: uit.s, in: c.s, winst, gratis: !!gratis && inactief(uit.s), rondes: rondes.slice() }); return; }
             if (!beste || winst > beste.winst + 1e-9 || (Math.abs(winst - beste.winst) < 1e-9 && c.s.prijs < beste.in.prijs)) {
               beste = { uit: uit.s, in: c.s, winst, gratis: !!gratis, rondes: rondes.slice() };
             }
@@ -591,6 +609,33 @@
         });
       });
       return beste;
+    }
+
+    if (opties.alternatieven) {
+      const lijst = [];
+      stap(false, lijst);
+      lijst.forEach(t => (t.gratis = inactief(t.uit)));
+      lijst.sort((a, b) => b.winst - a.winst || a.in.prijs - b.in.prijs);
+      return { alternatieven: lijst.slice(0, opties.alternatieven), team };
+    }
+    if (opties.vast) {
+      // Zelf gekozen transfers toepassen, in volgorde; ongeldige overslaan.
+      const ongeldig = [];
+      opties.vast.forEach(([uitId, inId]) => {
+        const i = team.findIndex(s => s.id === uitId);
+        const nieuw = self.data.spelers.find(s => s.id === inId);
+        if (i < 0 || !nieuw) { ongeldig.push({ uitId, inId, reden: i < 0 ? "speler zit niet meer in je team" : "speler niet gevonden" }); return; }
+        const prijs = team.reduce((a, s) => a + (s.prijs || 0), 0);
+        const c = { s: nieuw, v: vector(nieuw) };
+        const reden = controle(i, c, prijs);
+        if (reden) { ongeldig.push({ uitId, inId, uit: team[i], in: nieuw, reden }); return; }
+        const huidig = team.map(s => ({ s, v: vector(s) }));
+        const basis = score(huidig);
+        const lijst = huidig.slice(); lijst[i] = c;
+        transfers.push({ uit: team[i], in: nieuw, winst: score(lijst) - basis, gratis: inactief(team[i]), rondes: rondes.slice(), eigen: true });
+        team = team.map((s, j) => (j === i ? nieuw : s));
+      });
+      return { transfers, team, ongeldig };
     }
 
     // Eerst inactieve spelers gratis vervangen, daarna de gewone transfers.
@@ -624,10 +669,13 @@
     const verkocht = [];
     rondes.forEach(r => {
       const venster = range(r, Math.min(laatste, r + (opties.vooruit || 3) - 1));
+      const keuze = (opties.keuzes || {})[r];
+      const voor = team.slice();
       const uit = this.besteTransfers({
         spelers: team, rondes: venster, max: this.transfersVoor(r),
         budget: opties.budget, uitgesloten: (opties.uitgesloten || []).concat(verkocht),
         drempel: opties.drempel === undefined ? 0.5 : opties.drempel,
+        vast: keuze || null,
       });
       // Een verkochte speler later terugkopen is zelden zinvol: sluit hem uit.
       uit.transfers.forEach(t => verkocht.push(t.uit.id));
@@ -637,7 +685,8 @@
       metPlan += ronde.totaal;
       zonder += basisRonde.totaal;
       plan.push({ ronde: r, periode: this.periodeVan(r), toegestaan: this.transfersVoor(r),
-        transfers: uit.transfers, team: team.slice(), punten: ronde.totaal, puntenZonder: basisRonde.totaal });
+        transfers: uit.transfers, team: team.slice(), punten: ronde.totaal, puntenZonder: basisRonde.totaal,
+        voor, venster, eigen: !!keuze, ongeldig: uit.ongeldig || [] });
     });
     return { plan, metPlan, zonder };
   };
