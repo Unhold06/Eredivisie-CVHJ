@@ -304,7 +304,7 @@
 1;1;3;279;475357;Richonell Margaret;Go Ahead Eagles;M;Willem II;True;7;0;0;0;0;0;0;0;0;0;3;winst:3
 1;1;3;276;588737;Robbin Weijenberg;Go Ahead Eagles;M;Willem II;True;0;0;0;0;0;0;0;0;0;0;0;
 1;1;3;284;491792;Stefán Sigurdarson;Go Ahead Eagles;A;Willem II;True;61;0;0;1;0;0;0;0;0;0;3;winst:3
-1;1;3;275;486465;Søren Tengstedt;Go Ahead Eagles;M;Willem II;True;90;1;0;1;0;0;0;0;0;0;11;winst:3 goal:8
+1;1;3;275;486465;Søren Tengstedt;Go Ahead Eagles;A;Willem II;True;90;1;0;1;0;0;0;0;0;0;9;winst:3 goal:6
 1;1;3;283;248885;Thibo Baeten;Go Ahead Eagles;A;Willem II;True;15;0;0;0;0;0;0;0;0;0;3;winst:3
 1;1;3;271;533713;Tomas Galvez;Go Ahead Eagles;V;Willem II;True;0;0;0;0;0;0;0;0;0;0;0;
 1;1;3;281;477408;Victor Edvardsen;Go Ahead Eagles;A;Willem II;True;90;0;1;1;0;0;0;0;0;0;5;winst:3 assist:2
@@ -513,7 +513,7 @@
 1;1;9;298;441300;Dirk Proper;sc Heerenveen;M;FC Twente;True;90;0;0;0;0;1;0;0;0;0;0;geel:-3 winst:3
 1;1;9;410;222699;Dylan Vente;sc Heerenveen;A;FC Twente;True;90;0;0;0;0;0;0;0;0;0;3;winst:3
 1;1;9;391;535089;Hristiyan Petrov;sc Heerenveen;V;FC Twente;True;22;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
-1;1;9;401;515937;Jacob Trenskow;sc Heerenveen;M;FC Twente;True;82;0;1;0;0;0;0;0;0;0;6;winst:3 assist:3
+1;1;9;401;515937;Jacob Trenskow;sc Heerenveen;A;FC Twente;True;82;0;1;0;0;0;0;0;0;0;5;winst:3 assist:2
 1;1;9;408;591233;Jermaine Rijssel;sc Heerenveen;M;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
 1;1;9;403;690499;Kai Jansen;sc Heerenveen;M;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
 1;1;9;505;696404;Lanroy Machine;sc Heerenveen;A;FC Twente;True;45;0;0;0;0;0;0;0;0;0;3;winst:3
@@ -844,7 +844,7 @@
 2;1;18;279;475357;Richonell Margaret;Go Ahead Eagles;M;Feyenoord;False;10;0;0;0;0;0;0;0;0;0;1;gelijk:1
 2;1;18;276;588737;Robbin Weijenberg;Go Ahead Eagles;M;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
 2;1;18;284;491792;Stefán Sigurdarson;Go Ahead Eagles;A;Feyenoord;False;10;1;0;0;0;0;0;0;0;0;7;gelijk:1 goal:6
-2;1;18;275;486465;Søren Tengstedt;Go Ahead Eagles;M;Feyenoord;False;79;1;0;2;0;0;0;0;0;0;9;gelijk:1 goal:8
+2;1;18;275;486465;Søren Tengstedt;Go Ahead Eagles;A;Feyenoord;False;79;1;0;2;0;0;0;0;0;0;7;gelijk:1 goal:6
 2;1;18;283;248885;Thibo Baeten;Go Ahead Eagles;A;Feyenoord;False;22;0;0;0;0;0;0;0;0;0;1;gelijk:1
 2;1;18;271;533713;Tomas Galvez;Go Ahead Eagles;V;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
 2;1;18;281;477408;Victor Edvardsen;Go Ahead Eagles;A;Feyenoord;False;90;0;0;2;0;0;0;0;0;0;1;gelijk:1
@@ -1059,7 +1059,7 @@
 2;1;16;298;441300;Dirk Proper;sc Heerenveen;M;Ajax;False;90;0;0;2;0;0;0;0;0;0;1;gelijk:1
 2;1;16;410;222699;Dylan Vente;sc Heerenveen;A;Ajax;False;90;0;0;2;0;0;0;0;0;0;1;gelijk:1
 2;1;16;391;535089;Hristiyan Petrov;sc Heerenveen;V;Ajax;False;3;0;0;0;0;0;0;0;0;0;4;gelijk:1 clean_sheet:3
-2;1;16;401;515937;Jacob Trenskow;sc Heerenveen;M;Ajax;False;90;1;0;2;0;1;0;0;0;0;6;geel:-3 gelijk:1 goal:8
+2;1;16;401;515937;Jacob Trenskow;sc Heerenveen;A;Ajax;False;90;1;0;2;0;1;0;0;0;0;4;geel:-3 gelijk:1 goal:6
 2;1;16;408;591233;Jermaine Rijssel;sc Heerenveen;M;Ajax;False;0;0;0;0;0;0;0;0;0;0;0;
 2;1;16;403;690499;Kai Jansen;sc Heerenveen;M;Ajax;False;0;0;0;0;0;0;0;0;0;0;0;
 2;1;16;505;696404;Lanroy Machine;sc Heerenveen;A;Ajax;False;17;0;0;0;0;0;0;0;0;0;1;gelijk:1
@@ -1290,7 +1290,7 @@
 3;1;23;279;475357;Richonell Margaret;Go Ahead Eagles;M;ADO Den Haag;True;0;0;0;0;0;0;0;0;0;0;0;
 3;1;23;276;588737;Robbin Weijenberg;Go Ahead Eagles;M;ADO Den Haag;True;0;0;0;0;0;0;0;0;0;0;0;
 3;1;23;284;491792;Stefán Sigurdarson;Go Ahead Eagles;A;ADO Den Haag;True;14;1;0;1;0;0;0;0;0;0;9;winst:3 goal:6
-3;1;23;275;486465;Søren Tengstedt;Go Ahead Eagles;M;ADO Den Haag;True;88;1;1;1;0;0;0;0;0;0;14;winst:3 goal:8 assist:3
+3;1;23;275;486465;Søren Tengstedt;Go Ahead Eagles;A;ADO Den Haag;True;88;1;1;1;0;0;0;0;0;0;11;winst:3 goal:6 assist:2
 3;1;23;283;248885;Thibo Baeten;Go Ahead Eagles;A;ADO Den Haag;True;1;0;0;0;0;0;0;0;0;0;3;winst:3
 3;1;23;271;533713;Tomas Galvez;Go Ahead Eagles;V;ADO Den Haag;True;0;0;0;0;0;0;0;0;0;0;0;
 3;1;23;281;477408;Victor Edvardsen;Go Ahead Eagles;A;ADO Den Haag;True;75;1;0;0;0;0;0;0;0;0;9;winst:3 goal:6
@@ -1416,7 +1416,7 @@
 3;1;22;298;441300;Dirk Proper;sc Heerenveen;M;PEC Zwolle;True;65;0;0;2;0;0;0;0;0;0;0;
 3;1;22;410;222699;Dylan Vente;sc Heerenveen;A;PEC Zwolle;True;90;0;0;2;0;0;0;0;0;0;0;
 3;1;22;391;535089;Hristiyan Petrov;sc Heerenveen;V;PEC Zwolle;True;24;0;0;0;0;0;0;0;0;0;3;clean_sheet:3
-3;1;22;401;515937;Jacob Trenskow;sc Heerenveen;M;PEC Zwolle;True;90;0;0;2;0;0;0;0;0;0;0;
+3;1;22;401;515937;Jacob Trenskow;sc Heerenveen;A;PEC Zwolle;True;90;0;0;2;0;0;0;0;0;0;0;
 3;1;22;408;591233;Jermaine Rijssel;sc Heerenveen;M;PEC Zwolle;True;0;0;0;0;0;0;0;0;0;0;0;
 3;1;22;403;690499;Kai Jansen;sc Heerenveen;M;PEC Zwolle;True;0;0;0;0;0;0;0;0;0;0;0;
 3;1;22;505;696404;Lanroy Machine;sc Heerenveen;A;PEC Zwolle;True;24;0;0;0;0;0;0;0;0;0;0;
@@ -1762,7 +1762,7 @@
 4;1;27;279;475357;Richonell Margaret;Go Ahead Eagles;M;AZ;False;31;0;0;2;0;0;0;0;0;0;0;
 4;1;27;276;588737;Robbin Weijenberg;Go Ahead Eagles;M;AZ;False;0;0;0;0;0;0;0;0;0;0;0;
 4;1;27;284;491792;Stefán Sigurdarson;Go Ahead Eagles;A;AZ;False;45;0;0;3;0;0;0;0;0;0;0;
-4;1;27;275;486465;Søren Tengstedt;Go Ahead Eagles;M;AZ;False;68;0;0;4;0;0;0;0;0;0;0;
+4;1;27;275;486465;Søren Tengstedt;Go Ahead Eagles;A;AZ;False;68;0;0;4;0;0;0;0;0;0;0;
 4;1;27;283;248885;Thibo Baeten;Go Ahead Eagles;A;AZ;False;21;0;0;1;0;0;0;0;0;0;0;
 4;1;27;562;643167;Tino Jukic;Go Ahead Eagles;V;AZ;False;0;0;0;0;0;0;0;0;0;0;0;
 4;1;27;271;533713;Tomas Galvez;Go Ahead Eagles;V;AZ;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -1996,7 +1996,7 @@
 4;1;34;298;441300;Dirk Proper;sc Heerenveen;M;Willem II;False;90;0;0;2;0;0;0;0;0;0;1;gelijk:1
 4;1;34;410;222699;Dylan Vente;sc Heerenveen;A;Willem II;False;90;0;1;2;0;0;0;0;0;0;3;gelijk:1 assist:2
 4;1;34;391;535089;Hristiyan Petrov;sc Heerenveen;V;Willem II;False;0;0;0;0;0;0;0;0;0;0;0;
-4;1;34;401;515937;Jacob Trenskow;sc Heerenveen;M;Willem II;False;90;1;0;2;0;0;0;0;0;0;9;gelijk:1 goal:8
+4;1;34;401;515937;Jacob Trenskow;sc Heerenveen;A;Willem II;False;90;1;0;2;0;0;0;0;0;0;7;gelijk:1 goal:6
 4;1;34;408;591233;Jermaine Rijssel;sc Heerenveen;M;Willem II;False;0;0;0;0;0;0;0;0;0;0;0;
 4;1;34;403;690499;Kai Jansen;sc Heerenveen;M;Willem II;False;0;0;0;0;0;0;0;0;0;0;0;
 4;1;34;505;696404;Lanroy Machine;sc Heerenveen;A;Willem II;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -2421,7 +2421,7 @@
 5;2;37;279;475357;Richonell Margaret;Go Ahead Eagles;M;FC Utrecht;False;0;0;0;0;0;0;0;0;0;0;0;
 5;2;37;276;588737;Robbin Weijenberg;Go Ahead Eagles;M;FC Utrecht;False;0;0;0;0;0;0;0;0;0;0;0;
 5;2;37;284;491792;Stefán Sigurdarson;Go Ahead Eagles;A;FC Utrecht;False;84;0;0;2;0;0;0;0;0;0;1;gelijk:1
-5;2;37;275;486465;Søren Tengstedt;Go Ahead Eagles;M;FC Utrecht;False;90;1;1;3;0;0;0;0;0;0;12;gelijk:1 goal:8 assist:3
+5;2;37;275;486465;Søren Tengstedt;Go Ahead Eagles;A;FC Utrecht;False;90;1;1;3;0;0;0;0;0;0;9;gelijk:1 goal:6 assist:2
 5;2;37;283;248885;Thibo Baeten;Go Ahead Eagles;A;FC Utrecht;False;5;0;0;1;0;0;0;0;0;0;1;gelijk:1
 5;2;37;593;730497;Thomas Hulleman;Go Ahead Eagles;K;FC Utrecht;False;0;0;0;0;0;0;0;0;0;0;0;
 5;2;37;562;643167;Tino Jukic;Go Ahead Eagles;V;FC Utrecht;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -2723,7 +2723,7 @@
 5;2;43;298;441300;Dirk Proper;sc Heerenveen;M;AZ;True;73;0;1;2;0;0;0;0;0;0;3;assist:3
 5;2;43;410;222699;Dylan Vente;sc Heerenveen;A;AZ;True;67;0;1;1;0;0;0;0;0;0;2;assist:2
 5;2;43;391;535089;Hristiyan Petrov;sc Heerenveen;V;AZ;True;2;0;0;0;0;0;0;0;0;0;3;clean_sheet:3
-5;2;43;401;515937;Jacob Trenskow;sc Heerenveen;M;AZ;True;90;0;0;3;0;0;0;0;0;0;0;
+5;2;43;401;515937;Jacob Trenskow;sc Heerenveen;A;AZ;True;90;0;0;3;0;0;0;0;0;0;0;
 5;2;43;408;591233;Jermaine Rijssel;sc Heerenveen;M;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
 5;2;43;595;748353;Jimte Scholten;sc Heerenveen;V;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
 5;2;43;403;690499;Kai Jansen;sc Heerenveen;M;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -3127,7 +3127,7 @@
 6;2;48;279;475357;Richonell Margaret;Go Ahead Eagles;M;FC Groningen;True;0;0;0;0;0;0;0;0;0;0;0;
 6;2;48;276;588737;Robbin Weijenberg;Go Ahead Eagles;M;FC Groningen;True;0;0;0;0;0;0;0;0;0;0;0;
 6;2;48;284;491792;Stefán Sigurdarson;Go Ahead Eagles;A;FC Groningen;True;90;0;1;1;0;0;0;0;0;0;3;gelijk:1 assist:2
-6;2;48;275;486465;Søren Tengstedt;Go Ahead Eagles;M;FC Groningen;True;90;1;0;1;0;0;0;0;0;0;9;gelijk:1 goal:8
+6;2;48;275;486465;Søren Tengstedt;Go Ahead Eagles;A;FC Groningen;True;90;1;0;1;0;0;0;0;0;0;7;gelijk:1 goal:6
 6;2;48;283;248885;Thibo Baeten;Go Ahead Eagles;A;FC Groningen;True;30;0;0;0;0;0;0;0;0;0;1;gelijk:1
 6;2;48;593;730497;Thomas Hulleman;Go Ahead Eagles;K;FC Groningen;True;0;0;0;0;0;0;0;0;0;0;0;
 6;2;48;562;643167;Tino Jukic;Go Ahead Eagles;V;FC Groningen;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -3399,7 +3399,7 @@
 6;2;49;298;441300;Dirk Proper;sc Heerenveen;M;Telstar;True;0;0;0;0;0;0;0;0;0;0;0;
 6;2;49;410;222699;Dylan Vente;sc Heerenveen;A;Telstar;True;90;0;0;0;0;0;0;0;0;0;1;gelijk:1
 6;2;49;391;535089;Hristiyan Petrov;sc Heerenveen;V;Telstar;True;37;0;0;0;0;0;0;0;0;0;4;gelijk:1 clean_sheet:3
-6;2;49;401;515937;Jacob Trenskow;sc Heerenveen;M;Telstar;True;81;0;0;0;0;0;0;0;0;0;1;gelijk:1
+6;2;49;401;515937;Jacob Trenskow;sc Heerenveen;A;Telstar;True;81;0;0;0;0;0;0;0;0;0;1;gelijk:1
 6;2;49;408;591233;Jermaine Rijssel;sc Heerenveen;M;Telstar;True;0;0;0;0;0;0;0;0;0;0;0;
 6;2;49;595;748353;Jimte Scholten;sc Heerenveen;V;Telstar;True;0;0;0;0;0;0;0;0;0;0;0;
 6;2;49;403;690499;Kai Jansen;sc Heerenveen;M;Telstar;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -3762,7 +3762,7 @@
 7;2;63;279;475357;Richonell Margaret;Go Ahead Eagles;M;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
 7;2;63;276;588737;Robbin Weijenberg;Go Ahead Eagles;M;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
 7;2;63;284;491792;Stefán Sigurdarson;Go Ahead Eagles;A;N.E.C.;False;90;1;0;1;0;0;0;0;0;0;7;gelijk:1 goal:6
-7;2;63;275;486465;Søren Tengstedt;Go Ahead Eagles;M;N.E.C.;False;82;0;0;1;0;1;0;0;0;0;-2;geel:-3 gelijk:1
+7;2;63;275;486465;Søren Tengstedt;Go Ahead Eagles;A;N.E.C.;False;82;0;0;1;0;1;0;0;0;0;-2;geel:-3 gelijk:1
 7;2;63;283;248885;Thibo Baeten;Go Ahead Eagles;A;N.E.C.;False;21;0;0;0;0;1;0;0;0;0;-2;geel:-3 gelijk:1
 7;2;63;593;730497;Thomas Hulleman;Go Ahead Eagles;K;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
 7;2;63;562;643167;Tino Jukic;Go Ahead Eagles;V;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -4000,7 +4000,7 @@
 7;2;58;298;441300;Dirk Proper;sc Heerenveen;M;Sparta Rotterdam;False;0;0;0;0;0;0;0;0;0;0;0;
 7;2;58;410;222699;Dylan Vente;sc Heerenveen;A;Sparta Rotterdam;False;79;0;0;0;0;0;0;0;0;0;3;winst:3
 7;2;58;391;535089;Hristiyan Petrov;sc Heerenveen;V;Sparta Rotterdam;False;0;0;0;0;0;0;0;0;0;0;0;
-7;2;58;401;515937;Jacob Trenskow;sc Heerenveen;M;Sparta Rotterdam;False;72;1;0;0;0;0;0;0;0;0;11;winst:3 goal:8
+7;2;58;401;515937;Jacob Trenskow;sc Heerenveen;A;Sparta Rotterdam;False;72;1;0;0;0;0;0;0;0;0;9;winst:3 goal:6
 7;2;58;408;591233;Jermaine Rijssel;sc Heerenveen;M;Sparta Rotterdam;False;0;0;0;0;0;0;0;0;0;0;0;
 7;2;58;595;748353;Jimte Scholten;sc Heerenveen;V;Sparta Rotterdam;False;0;0;0;0;0;0;0;0;0;0;0;
 7;2;58;403;690499;Kai Jansen;sc Heerenveen;M;Sparta Rotterdam;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -4365,7 +4365,7 @@
 8;2;67;279;475357;Richonell Margaret;Go Ahead Eagles;M;Sparta Rotterdam;True;0;0;0;0;0;0;0;0;0;0;0;
 8;2;67;276;588737;Robbin Weijenberg;Go Ahead Eagles;M;Sparta Rotterdam;True;0;0;0;0;0;0;0;0;0;0;0;
 8;2;67;284;491792;Stefán Sigurdarson;Go Ahead Eagles;A;Sparta Rotterdam;True;73;0;0;2;0;0;0;0;0;0;1;gelijk:1
-8;2;67;275;486465;Søren Tengstedt;Go Ahead Eagles;M;Sparta Rotterdam;True;84;1;0;3;0;0;0;0;0;0;9;gelijk:1 goal:8
+8;2;67;275;486465;Søren Tengstedt;Go Ahead Eagles;A;Sparta Rotterdam;True;84;1;0;3;0;0;0;0;0;0;7;gelijk:1 goal:6
 8;2;67;283;248885;Thibo Baeten;Go Ahead Eagles;A;Sparta Rotterdam;True;33;0;1;2;0;0;0;0;0;0;3;gelijk:1 assist:2
 8;2;67;593;730497;Thomas Hulleman;Go Ahead Eagles;K;Sparta Rotterdam;True;0;0;0;0;0;0;0;0;0;0;0;
 8;2;67;562;643167;Tino Jukic;Go Ahead Eagles;V;Sparta Rotterdam;True;17;0;0;1;0;0;0;0;0;0;1;gelijk:1
@@ -4603,7 +4603,7 @@
 8;2;68;298;441300;Dirk Proper;sc Heerenveen;M;PSV;False;0;0;0;0;0;0;0;0;0;0;0;
 8;2;68;410;222699;Dylan Vente;sc Heerenveen;A;PSV;False;74;0;0;2;0;0;0;0;0;0;0;
 8;2;68;391;535089;Hristiyan Petrov;sc Heerenveen;V;PSV;False;0;0;0;0;0;0;0;0;0;0;0;
-8;2;68;401;515937;Jacob Trenskow;sc Heerenveen;M;PSV;False;90;0;0;2;0;0;0;0;0;0;0;
+8;2;68;401;515937;Jacob Trenskow;sc Heerenveen;A;PSV;False;90;0;0;2;0;0;0;0;0;0;0;
 8;2;68;408;591233;Jermaine Rijssel;sc Heerenveen;M;PSV;False;0;0;0;0;0;0;0;0;0;0;0;
 8;2;68;595;748353;Jimte Scholten;sc Heerenveen;V;PSV;False;0;0;0;0;0;0;0;0;0;0;0;
 8;2;68;403;690499;Kai Jansen;sc Heerenveen;M;PSV;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -4969,7 +4969,7 @@
 9;3;80;279;475357;Richonell Margaret;Go Ahead Eagles;M;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
 9;3;80;276;588737;Robbin Weijenberg;Go Ahead Eagles;M;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
 9;3;80;284;491792;Stefán Sigurdarson;Go Ahead Eagles;A;PEC Zwolle;False;90;1;0;4;0;0;0;0;0;0;6;goal:6
-9;3;80;275;486465;Søren Tengstedt;Go Ahead Eagles;M;PEC Zwolle;False;90;0;0;4;0;0;0;0;0;0;0;
+9;3;80;275;486465;Søren Tengstedt;Go Ahead Eagles;A;PEC Zwolle;False;90;0;0;4;0;0;0;0;0;0;0;
 9;3;80;283;248885;Thibo Baeten;Go Ahead Eagles;A;PEC Zwolle;False;25;0;0;2;0;0;0;0;0;0;0;
 9;3;80;593;730497;Thomas Hulleman;Go Ahead Eagles;K;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
 9;3;80;562;643167;Tino Jukic;Go Ahead Eagles;V;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -5208,7 +5208,7 @@
 9;3;73;298;441300;Dirk Proper;sc Heerenveen;M;Excelsior;True;0;0;0;0;0;0;0;0;0;0;0;
 9;3;73;410;222699;Dylan Vente;sc Heerenveen;A;Excelsior;True;81;1;0;0;0;0;0;0;0;0;9;winst:3 goal:6
 9;3;73;391;535089;Hristiyan Petrov;sc Heerenveen;V;Excelsior;True;4;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
-9;3;73;401;515937;Jacob Trenskow;sc Heerenveen;M;Excelsior;True;90;1;1;0;0;0;0;0;0;0;14;winst:3 goal:8 assist:3
+9;3;73;401;515937;Jacob Trenskow;sc Heerenveen;A;Excelsior;True;90;1;1;0;0;0;0;0;0;0;11;winst:3 goal:6 assist:2
 9;3;73;408;591233;Jermaine Rijssel;sc Heerenveen;M;Excelsior;True;0;0;0;0;0;0;0;0;0;0;0;
 9;3;73;595;748353;Jimte Scholten;sc Heerenveen;V;Excelsior;True;0;0;0;0;0;0;0;0;0;0;0;
 9;3;73;403;690499;Kai Jansen;sc Heerenveen;M;Excelsior;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -5575,7 +5575,7 @@
 10;3;82;279;475357;Richonell Margaret;Go Ahead Eagles;M;Telstar;True;0;0;0;0;0;0;0;0;0;0;0;
 10;3;82;276;588737;Robbin Weijenberg;Go Ahead Eagles;M;Telstar;True;6;0;0;1;0;0;0;0;0;0;3;winst:3
 10;3;82;284;491792;Stefán Sigurdarson;Go Ahead Eagles;A;Telstar;True;14;0;0;1;0;0;0;0;0;0;3;winst:3
-10;3;82;275;486465;Søren Tengstedt;Go Ahead Eagles;M;Telstar;True;83;2;0;1;0;0;0;0;0;0;19;winst:3 goal:16
+10;3;82;275;486465;Søren Tengstedt;Go Ahead Eagles;A;Telstar;True;83;2;0;1;0;0;0;0;0;0;15;winst:3 goal:12
 10;3;82;283;248885;Thibo Baeten;Go Ahead Eagles;A;Telstar;True;28;0;0;1;0;0;0;0;0;0;3;winst:3
 10;3;82;593;730497;Thomas Hulleman;Go Ahead Eagles;K;Telstar;True;0;0;0;0;0;0;0;0;0;0;0;
 10;3;82;562;643167;Tino Jukic;Go Ahead Eagles;V;Telstar;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -5814,7 +5814,7 @@
 10;3;83;298;441300;Dirk Proper;sc Heerenveen;M;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
 10;3;83;410;222699;Dylan Vente;sc Heerenveen;A;ADO Den Haag;False;72;0;0;2;0;0;0;0;0;0;3;winst:3
 10;3;83;391;535089;Hristiyan Petrov;sc Heerenveen;V;ADO Den Haag;False;1;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
-10;3;83;401;515937;Jacob Trenskow;sc Heerenveen;M;ADO Den Haag;False;89;2;0;2;0;0;0;0;0;0;19;winst:3 goal:16
+10;3;83;401;515937;Jacob Trenskow;sc Heerenveen;A;ADO Den Haag;False;89;2;0;2;0;0;0;0;0;0;15;winst:3 goal:12
 10;3;83;408;591233;Jermaine Rijssel;sc Heerenveen;M;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
 10;3;83;595;748353;Jimte Scholten;sc Heerenveen;V;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
 10;3;83;403;690499;Kai Jansen;sc Heerenveen;M;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -6181,7 +6181,7 @@
 11;3;94;279;475357;Richonell Margaret;Go Ahead Eagles;M;SC Cambuur;False;15;0;0;1;0;0;0;0;0;0;0;
 11;3;94;276;588737;Robbin Weijenberg;Go Ahead Eagles;M;SC Cambuur;False;0;0;0;0;0;0;0;0;0;0;0;
 11;3;94;284;491792;Stefán Sigurdarson;Go Ahead Eagles;A;SC Cambuur;False;45;0;0;1;0;0;0;0;0;0;0;
-11;3;94;275;486465;Søren Tengstedt;Go Ahead Eagles;M;SC Cambuur;False;90;0;0;4;0;0;0;0;0;0;0;
+11;3;94;275;486465;Søren Tengstedt;Go Ahead Eagles;A;SC Cambuur;False;90;0;0;4;0;0;0;0;0;0;0;
 11;3;94;283;248885;Thibo Baeten;Go Ahead Eagles;A;SC Cambuur;False;45;0;0;1;0;1;0;0;0;0;-3;geel:-3
 11;3;94;593;730497;Thomas Hulleman;Go Ahead Eagles;K;SC Cambuur;False;0;0;0;0;0;0;0;0;0;0;0;
 11;3;94;562;643167;Tino Jukic;Go Ahead Eagles;V;SC Cambuur;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -6421,7 +6421,7 @@
 11;3;95;298;441300;Dirk Proper;sc Heerenveen;M;N.E.C.;True;12;0;0;0;0;0;0;0;0;0;3;winst:3
 11;3;95;410;222699;Dylan Vente;sc Heerenveen;A;N.E.C.;True;90;1;0;0;0;0;0;0;0;0;9;winst:3 goal:6
 11;3;95;391;535089;Hristiyan Petrov;sc Heerenveen;V;N.E.C.;True;0;0;0;0;0;0;0;0;0;0;0;
-11;3;95;401;515937;Jacob Trenskow;sc Heerenveen;M;N.E.C.;True;90;0;0;0;0;0;0;0;0;0;3;winst:3
+11;3;95;401;515937;Jacob Trenskow;sc Heerenveen;A;N.E.C.;True;90;0;0;0;0;0;0;0;0;0;3;winst:3
 11;3;95;408;591233;Jermaine Rijssel;sc Heerenveen;M;N.E.C.;True;0;0;0;0;0;0;0;0;0;0;0;
 11;3;95;595;748353;Jimte Scholten;sc Heerenveen;V;N.E.C.;True;0;0;0;0;0;0;0;0;0;0;0;
 11;3;95;403;690499;Kai Jansen;sc Heerenveen;M;N.E.C.;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -6789,7 +6789,7 @@
 12;3;102;279;475357;Richonell Margaret;Go Ahead Eagles;M;Excelsior;False;0;0;0;0;0;0;0;0;0;0;0;
 12;3;102;276;588737;Robbin Weijenberg;Go Ahead Eagles;M;Excelsior;False;0;0;0;0;0;0;0;0;0;0;0;
 12;3;102;284;491792;Stefán Sigurdarson;Go Ahead Eagles;A;Excelsior;False;59;0;0;0;0;0;0;0;0;0;3;winst:3
-12;3;102;275;486465;Søren Tengstedt;Go Ahead Eagles;M;Excelsior;False;75;1;0;0;0;0;0;0;0;0;11;winst:3 goal:8
+12;3;102;275;486465;Søren Tengstedt;Go Ahead Eagles;A;Excelsior;False;75;1;0;0;0;0;0;0;0;0;9;winst:3 goal:6
 12;3;102;283;248885;Thibo Baeten;Go Ahead Eagles;A;Excelsior;False;59;0;0;0;0;0;0;0;0;0;3;winst:3
 12;3;102;593;730497;Thomas Hulleman;Go Ahead Eagles;K;Excelsior;False;0;0;0;0;0;0;0;0;0;0;0;
 12;3;102;562;643167;Tino Jukic;Go Ahead Eagles;V;Excelsior;False;6;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
@@ -7029,7 +7029,7 @@
 12;3;108;298;441300;Dirk Proper;sc Heerenveen;M;Feyenoord;True;0;0;0;0;0;0;0;0;0;0;0;
 12;3;108;410;222699;Dylan Vente;sc Heerenveen;A;Feyenoord;True;90;0;0;3;0;0;0;0;0;0;3;winst:3
 12;3;108;391;535089;Hristiyan Petrov;sc Heerenveen;V;Feyenoord;True;0;0;0;0;0;0;0;0;0;0;0;
-12;3;108;401;515937;Jacob Trenskow;sc Heerenveen;M;Feyenoord;True;90;0;3;3;0;0;0;0;0;0;12;winst:3 assist:9
+12;3;108;401;515937;Jacob Trenskow;sc Heerenveen;A;Feyenoord;True;90;0;3;3;0;0;0;0;0;0;9;winst:3 assist:6
 12;3;108;408;591233;Jermaine Rijssel;sc Heerenveen;M;Feyenoord;True;0;0;0;0;0;0;0;0;0;0;0;
 12;3;108;595;748353;Jimte Scholten;sc Heerenveen;V;Feyenoord;True;0;0;0;0;0;0;0;0;0;0;0;
 12;3;108;403;690499;Kai Jansen;sc Heerenveen;M;Feyenoord;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -7397,7 +7397,7 @@
 13;4;114;279;475357;Richonell Margaret;Go Ahead Eagles;M;Fortuna Sittard;True;0;0;0;0;0;0;0;0;0;0;0;
 13;4;114;276;588737;Robbin Weijenberg;Go Ahead Eagles;M;Fortuna Sittard;True;13;0;0;0;0;0;0;0;0;0;0;
 13;4;114;284;491792;Stefán Sigurdarson;Go Ahead Eagles;A;Fortuna Sittard;True;77;0;0;1;0;0;0;0;0;0;0;
-13;4;114;275;486465;Søren Tengstedt;Go Ahead Eagles;M;Fortuna Sittard;True;90;0;0;1;0;0;0;0;0;0;0;
+13;4;114;275;486465;Søren Tengstedt;Go Ahead Eagles;A;Fortuna Sittard;True;90;0;0;1;0;0;0;0;0;0;0;
 13;4;114;283;248885;Thibo Baeten;Go Ahead Eagles;A;Fortuna Sittard;True;76;0;0;1;0;0;0;0;0;0;0;
 13;4;114;593;730497;Thomas Hulleman;Go Ahead Eagles;K;Fortuna Sittard;True;0;0;0;0;0;0;0;0;0;0;0;
 13;4;114;562;643167;Tino Jukic;Go Ahead Eagles;V;Fortuna Sittard;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -7638,7 +7638,7 @@
 13;4;110;298;441300;Dirk Proper;sc Heerenveen;M;FC Groningen;False;22;1;0;0;0;0;0;0;0;0;11;winst:3 goal:8
 13;4;110;410;222699;Dylan Vente;sc Heerenveen;A;FC Groningen;False;88;2;0;1;0;1;0;0;0;0;12;geel:-3 winst:3 goal:12
 13;4;110;391;535089;Hristiyan Petrov;sc Heerenveen;V;FC Groningen;False;0;0;0;0;0;0;0;0;0;0;0;
-13;4;110;401;515937;Jacob Trenskow;sc Heerenveen;M;FC Groningen;False;88;0;1;1;0;0;0;0;0;0;6;winst:3 assist:3
+13;4;110;401;515937;Jacob Trenskow;sc Heerenveen;A;FC Groningen;False;88;0;1;1;0;0;0;0;0;0;5;winst:3 assist:2
 13;4;110;408;591233;Jermaine Rijssel;sc Heerenveen;M;FC Groningen;False;0;0;0;0;0;0;0;0;0;0;0;
 13;4;110;595;748353;Jimte Scholten;sc Heerenveen;V;FC Groningen;False;0;0;0;0;0;0;0;0;0;0;0;
 13;4;110;403;690499;Kai Jansen;sc Heerenveen;M;FC Groningen;False;0;0;0;0;0;0;0;0;0;0;0;

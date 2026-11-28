@@ -14,6 +14,7 @@ Resultaat in de map data/:
     spelers.csv             spelers met status, blessurenieuws, kans om te spelen en CVHJ-prijs
                             (prijs_bron: 'ingevoerd' uit prijzen.csv of 'geschat')
     speler_wedstrijden.csv  per speler per wedstrijd de statistieken en CVHJ-punten
+    posities.csv            CVHJ-posities die afwijken van de bron (vul je zelf in)
     prijzen.csv             CVHJ-prijzen (vul je zelf in; nieuwe spelers worden toegevoegd)
 De ruwe JSON komt in data/ruw/ (niet in git).
 
@@ -80,6 +81,23 @@ def lees_prijs(tekst):
         return float(tekst)
     except ValueError:
         return None
+
+
+def lees_posities():
+    """Handmatige CVHJ-posities uit data/posities.csv; die gaan voor op de bron."""
+    pad = DATA / "posities.csv"
+    if not pad.exists():
+        schrijf_csv(pad, [], ["opta_id", "naam", "positie"])
+        return {}
+    uit = {}
+    with open(pad, newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f, delimiter=SCHEIDING):
+            pos = (r.get("positie") or "").strip().upper()[:1]
+            if pos not in R.POSITIE_NAAM:
+                print(f"  let op: onbekende positie '{r.get('positie')}' voor {r.get('naam')}, overgeslagen")
+                continue
+            uit[str(r["opta_id"]).strip()] = pos
+    return uit
 
 
 def naam_van(e):
@@ -168,15 +186,18 @@ def main():
     schrijf_csv(DATA / "wedstrijden.csv", wedstrijden, list(wedstrijden[0]))
 
     # Spelers
+    posities = lees_posities()
     spelers = []
     for e in boot["elements"]:
+        bron_pos = R.POSITIES[e["element_type"]]
         spelers.append({
             "speler_id": e["id"],
             "opta_id": e["code"],
             "naam": naam_van(e),
             "korte_naam": e["web_name"],
             "club": clubs[e["team"]]["name"],
-            "positie": R.POSITIES[e["element_type"]],
+            "positie": posities.get(str(e["code"]), bron_pos),
+            "positie_fantasy": bron_pos,
             "status": e["status"],
             "kans_volgende_ronde": e["chance_of_playing_next_round"],
             "nieuws": (e.get("news") or "").replace("\n", " "),
