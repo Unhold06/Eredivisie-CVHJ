@@ -44,6 +44,15 @@ Fantasy-startprijs: *0,14 + 0,29 × startprijs*, afgerond op €0,25M. In
 `geschat` is. De schatting kan er tot €0,50M naast zitten, dus voer de prijzen
 in van spelers die je echt overweegt.
 
+### Wanneer zie je het in de webapp?
+
+Sla je een wijziging in `data/prijzen.csv` of `data/posities.csv` op in GitHub
+(op `main`), dan start *Data ophalen* vanzelf: data ophalen, verwachtingen en
+voorspellingen opnieuw berekenen en daarna de webapp opnieuw publiceren. Dat
+duurt samen ongeveer 3 tot 5 minuten. Volg het onder *Actions*. Ververs daarna
+de webapp; helpt dat niet, ververs dan nog eens zonder cache (Ctrl+F5, of op
+de telefoon de pagina sluiten en opnieuw openen).
+
 ## Posities aanpassen
 
 De bron (Eredivisie Fantasy) geeft spelers soms een andere positie dan CVHJ.
