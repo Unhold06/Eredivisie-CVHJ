@@ -16,6 +16,7 @@ vervanger (zie voorspel_poisson).
 import csv
 import json
 import math
+import re
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -31,6 +32,12 @@ from cvhj import verwachte_punten as VP  # noqa: E402
 
 DATA = ROOT / "data"
 UIT = ROOT / "web" / "data.js"
+
+
+def veilige_url(u):
+    """Alleen https-adressen doorgeven aan de webapp (geen javascript: of data:)."""
+    u = (u or "").strip()
+    return u if re.match(r"^https://[^\s\"'<>]+$", u) else None
 
 # --- Parameters vervangend uitslagenmodel ---
 # Denkbeeldige wedstrijden op het competitiegemiddelde (regressie).
@@ -410,7 +417,7 @@ def carriere(speler_ids):
                 "mw": int(getal(r.get("marktwaarde_eur"))) or None,
                 "mwMax": int(getal(r.get("hoogste_marktwaarde_eur"))) or None,
                 "mwDatum": (r.get("marktwaarde_datum") or "").strip() or None,
-                "url": r.get("tm_url") or None,
+                "url": veilige_url(r.get("tm_url")),
                 "zeker": not ("controleren" in (r.get("methode") or "")),
             }
     info = {

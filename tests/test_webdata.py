@@ -8,6 +8,12 @@ import webdata  # noqa: E402
 
 
 class TestWebdata(unittest.TestCase):
+    def test_alleen_https_links(self):
+        self.assertEqual(webdata.veilige_url(" https://www.transfermarkt.nl/a/profil/spieler/1 "),
+                         "https://www.transfermarkt.nl/a/profil/spieler/1")
+        for slecht in ["javascript:alert(1)", "data:text/html,x", "http://x.nl", "https://a.nl/\"><script>", "", None]:
+            self.assertIsNone(webdata.veilige_url(slecht))
+
     def test_kansen_tellen_op_tot_een(self):
         w, g, v, score, p = webdata.kansen(1.6, 1.1)
         self.assertAlmostEqual(w + g + v, 1.0, places=3)
