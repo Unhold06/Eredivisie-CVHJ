@@ -24,6 +24,7 @@ Dit vervangt het oude PowerShell-script. De bestanden komen in `data/`
 | `speler_wedstrijden.csv` | Per speler per wedstrijd: minuten, goals, assists, reddingen, kaarten en CVHJ-punten met opbouw |
 | `posities.csv` | CVHJ-posities die afwijken van de bron, door jou in te vullen |
 | `prijzen.csv` | CVHJ-prijzen, door jou in te vullen |
+| `verwachting.csv` | Eigen verwachte goals en assists per speler (zie hieronder) |
 
 GitHub Actions haalt de data twee keer per dag automatisch op en zet die in de
 repository (`.github/workflows/ophalen.yml`). Handmatig starten kan via
@@ -76,6 +77,41 @@ De bron levert niet alles wat CVHJ gebruikt. Zie `cvhj/spelregels.py`:
 
 Vergelijk een paar spelers met de punten in de CVHJ-app om deze aannames te
 controleren.
+
+## Verwachte goals en assists
+
+```
+python scripts/verwachting.py           # schrijft data/verwachting.csv
+python scripts/verwachting.py --toets   # hoe goed voorspelt het model?
+```
+
+Echte xG heeft schotcoördinaten nodig en die zijn niet gratis. Dit is een
+eenvoudiger eigen versie: het geschatte onderliggende tempo van goals en
+assists per 90 minuten, uit goals, assists en minuten.
+
+- **Recente vorm weegt zwaarder:** een wedstrijd van 10 rondes geleden telt half.
+- **Vorige seizoenen tellen mee** als `data/carriere/carriere_seizoenen.csv` er
+  is: vorig seizoen volledig, twee seizoenen terug half, drie terug een kwart.
+  Alleen nationale competities, gecorrigeerd voor competitiesterkte.
+- **Regressie naar het positiegemiddelde:** elke speler krijgt 1500 (goals) en
+  2500 (assists) extra minuten op het gemiddelde van zijn positie. Eén goal in
+  een invalbeurt maakt van een verdediger dus geen spits.
+
+Kolommen in `verwachting.csv`:
+
+| Kolom | Betekenis |
+|---|---|
+| `goals_per_90`, `assists_per_90` | Ruw cijfer dit seizoen, ter vergelijking |
+| `xg90`, `xa90` | Verwachte goals en assists per 90 minuten |
+| `zekerheid` | 0 = alleen positiegemiddelde, richting 1 = vooral eigen data |
+| `verwachte_minuten` | Gewogen gemiddelde van de laatste 5 rondes |
+| `basis_laatste` | Hoe vaak 60+ minuten in de laatste 5 rondes |
+| `xg_wedstrijd`, `xa_wedstrijd` | Verwacht voor de volgende wedstrijd, met speelkans |
+| `verwachte_aanvalspunten` | CVHJ-punten uit goals en assists in de volgende wedstrijd |
+
+Nog niet meegenomen: de tegenstander (komt met het uitslagenmodel),
+penalty's apart, en de Eerste Divisie voor gepromoveerde spelers.
+Alle parameters staan bovenin `cvhj/verwachting.py`.
 
 ## Tests
 
