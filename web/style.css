@@ -345,3 +345,9 @@ table.carriere tr.beker td { color: var(--zacht); }
 table.carriere tr.nu td { font-weight: 700; background: #eef7f1; }
 table.carriere td.links { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
 .knop.klein { padding: 5px 10px; font-size: .85rem; margin: 6px 0; }
+
+/* Team klopt niet meer met de data */
+.bank.te-veel { background: #fdecea; }
+.vs.te-veel .shirt { outline: 3px solid var(--rood); outline-offset: 2px; border-radius: 8px; }
+.fout-tekst { color: var(--rood); }
+#k-pos { margin: 4px 0 2px; flex-wrap: wrap; }
