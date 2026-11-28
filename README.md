@@ -137,6 +137,29 @@ Een uitgebreide uitleg in gewone taal staat in
 In deze bestanden staan kansen met een decimale punt (voor de webapp); in
 `verwachte_punten*.csv` met een komma, zoals in de andere spelersbestanden.
 
+## Webapp
+
+De webapp staat in `web/` en draait gratis op GitHub Pages:
+**https://unhold06.github.io/Eredivisie-CVHJ/**
+
+Vier tabbladen: wedstrijden (voorspeld en echt, filter op ploeg), opstelling
+(beste CVHJ-selectie per formatie, max 1 per club, optioneel €32 mln, zelf
+bewerken), spelers (rating en opbouw) en uitleg.
+
+- `scripts/webdata.py` zet de CSV's om naar `web/data.json`.
+- `web/model.js` rekent rating, status en de optimalisatie van de opstelling.
+- `.github/workflows/webapp.yml` publiceert de app na elke push naar `main` en
+  na elke data-update.
+
+Lokaal bekijken:
+
+```
+python scripts/webdata.py
+cd web && python -m http.server 8000   # open http://localhost:8000
+```
+
+Eenmalig nodig: *Settings → Pages → Source: GitHub Actions*.
+
 ## Tests
 
 ```

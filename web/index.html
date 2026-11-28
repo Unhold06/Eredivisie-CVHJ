@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f5132">
+  <title>CVHJ Voorspeller</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kop">
+    <div class="kop-binnen">
+      <div class="merk">
+        <span class="merk-bal">⚽</span>
+        <div>
+          <h1>CVHJ Voorspeller</h1>
+          <div class="sub" id="bijgewerkt">Data laden…</div>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Tabbladen">
+        <a href="#wedstrijden" data-tab="wedstrijden"><span class="ico">📅</span><span>Wedstrijden</span></a>
+        <a href="#opstelling" data-tab="opstelling"><span class="ico">🧩</span><span>Opstelling</span></a>
+        <a href="#spelers" data-tab="spelers"><span class="ico">📊</span><span>Spelers</span></a>
+        <a href="#uitleg" data-tab="uitleg"><span class="ico">ℹ️</span><span>Uitleg</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhoud">
+    <!-- Tab 1: wedstrijden -->
+    <section class="tab" id="tab-wedstrijden" hidden>
+      <div class="balk">
+        <label class="veld">Ploeg
+          <select id="w-club"><option value="">Alle ploegen</option></select>
+        </label>
+        <label class="veld">Wedstrijden
+          <select id="w-filter">
+            <option value="komend">Nog te spelen</option>
+            <option value="gespeeld">Gespeeld</option>
+            <option value="alles">Alles</option>
+          </select>
+        </label>
+      </div>
+      <div id="w-samenvatting" class="samenvatting"></div>
+      <div id="w-lijst"></div>
+    </section>
+
+    <!-- Tab 2: opstelling -->
+    <section class="tab" id="tab-opstelling" hidden>
+      <div class="balk">
+        <label class="veld">Formatie
+          <select id="o-formatie"></select>
+        </label>
+        <label class="veld">Horizon
+          <select class="horizon"></select>
+        </label>
+        <label class="vink"><input type="checkbox" id="o-budget"> Max €32 mln</label>
+        <label class="vink"><input type="checkbox" id="o-bewerk"> Opstelling bewerken</label>
+      </div>
+      <div class="totalen" id="o-totalen"></div>
+      <div id="o-bewerkbalk" class="bewerkbalk" hidden>
+        <span>Tik op een speler om hem te vervangen. Gekozen spelers zitten vast (🔒); de rest wordt geoptimaliseerd.</span>
+        <button type="button" id="o-vrij" class="knop">Alles vrijgeven</button>
+      </div>
+      <div class="veld-wrap">
+        <div class="pitch" id="o-veld"></div>
+      </div>
+      <h3 class="bank-kop">Reserves <small>(tellen voor de helft als ze niet invallen)</small></h3>
+      <div class="bank" id="o-bank"></div>
+    </section>
+
+    <!-- Tab 3: spelers -->
+    <section class="tab" id="tab-spelers" hidden>
+      <div class="balk">
+        <label class="veld zoek">Zoeken
+          <input type="search" id="s-zoek" placeholder="Naam of club">
+        </label>
+        <label class="veld">Positie
+          <select id="s-pos">
+            <option value="">Alle</option>
+            <option value="K">Keepers</option>
+            <option value="V">Verdedigers</option>
+            <option value="M">Middenvelders</option>
+            <option value="A">Aanvallers</option>
+          </select>
+        </label>
+        <label class="veld">Ploeg
+          <select id="s-club"><option value="">Alle ploegen</option></select>
+        </label>
+        <label class="veld">Horizon
+          <select class="horizon"></select>
+        </label>
+        <label class="vink"><input type="checkbox" id="s-fit" checked> Alleen beschikbaar</label>
+      </div>
+      <div class="tabel-wrap">
+        <table class="spelers" id="s-tabel">
+          <thead>
+            <tr>
+              <th class="nr">#</th>
+              <th data-sort="naam" class="links">Speler</th>
+              <th data-sort="prijs">Prijs</th>
+              <th data-sort="rating" class="actief">Rating</th>
+              <th data-sort="ep">Verw. ptn</th>
+              <th data-sort="pts" class="breed">Punten</th>
+              <th data-sort="min" class="breed">Min</th>
+              <th data-sort="g" class="breed">G</th>
+              <th data-sort="a" class="breed">A</th>
+              <th data-sort="geel" class="breed">🟨</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="meer" id="s-meer"></div>
+    </section>
+
+    <!-- Tab 4: uitleg -->
+    <section class="tab uitleg" id="tab-uitleg" hidden></section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-achter" data-sluit></div>
+    <div class="modal-doos" role="dialog" aria-modal="true">
+      <button class="sluit" type="button" data-sluit aria-label="Sluiten">✕</button>
+      <div id="modal-inhoud"></div>
+    </div>
+  </div>
+
+  <svg id="shirt-defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
