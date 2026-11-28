@@ -5,9 +5,6 @@ on:
     # Elke maandag 04:30 UTC. De Transfermarkt-dump verandert zelden.
     - cron: "30 4 * * 1"
   workflow_dispatch: {}
-  push:
-    branches: [claude/project-thread-aj7giu]
-    paths: [scripts/carriere.py, .github/workflows/carriere.yml]
 
 permissions:
   contents: write
