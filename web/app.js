@@ -621,11 +621,82 @@
 
   const mijnSpelers = () => (staat.mijn ? staat.mijn.ids.map(speler).filter(Boolean) : []);
   function bewaarMijn() {
-    if (staat.mijn) localStorage.setItem("mijnTeam", JSON.stringify(staat.mijn));
+    if (staat.mijn) {
+      staat.mijn.pos = {};
+      staat.mijn.ids.forEach(id => { const sp = speler(id); if (sp) staat.mijn.pos[id] = sp.pos; });
+      localStorage.setItem("mijnTeam", JSON.stringify(staat.mijn));
+    }
     else localStorage.removeItem("mijnTeam");
     tekenMijn();
     tekenSchema();
   }
+  /* Opgeslagen team controleren tegen de huidige data. De data verandert
+   * (positie aangepast, speler weg uit de bron), het opgeslagen team niet.
+   * Wat veilig kan, herstellen we; de rest melden we met wat je moet doen. */
+  const LINIE_NAAM = { K: ["keeper", "keepers"], V: ["verdediger", "verdedigers"], M: ["middenvelder", "middenvelders"], A: ["aanvaller", "aanvallers"] };
+  function linieTekst(pos, n) { return `${n} ${LINIE_NAAM[pos][n === 1 ? 0 : 1]}`; }
+  function aantallen(spelers) {
+    const n = { K: 0, V: 0, M: 0, A: 0 };
+    spelers.forEach(s => n[s.pos]++);
+    return n;
+  }
+  // Hoeveel spelers erbij of eraf moeten om in deze formatie te passen.
+  function afstand(n, formatie) {
+    const nodig = nodigPerLinie(formatie);
+    return ["K", "V", "M", "A"].reduce((t, p) => t + Math.abs(n[p] - nodig[p]), 0);
+  }
+  function herstelMijn() {
+    const m = staat.mijn;
+    if (!m || staat._hersteld === m) return;
+    const meld = [];
+    let gewijzigd = false;
+    // Dubbele en onbekende spelers
+    const uniek = [...new Set(m.ids)];
+    const bekend = uniek.filter(id => speler(id));
+    if (bekend.length < uniek.length) meld.push(`${uniek.length - bekend.length} speler(s) staan niet meer in de data en zijn uit je team gehaald.`);
+    if (bekend.length !== m.ids.length) { m.ids = bekend; gewijzigd = true; }
+    // Posities die in de data zijn veranderd
+    const oud = m.pos || {};
+    const anders = bekend.map(speler).filter(sp => oud[sp.id] && oud[sp.id] !== sp.pos);
+    if (anders.length) meld.push(`Positie veranderd in de data: ${anders.map(sp => `${sp.kort} (${oud[sp.id]} → ${sp.pos})`).join(", ")}.`);
+    // Formatie: als een linie te vol is, kies de formatie die het best past.
+    if (!D.spelregels.formaties[m.formatie]) { m.formatie = "4-3-3"; gewijzigd = true; }
+    const n = aantallen(bekend.map(speler));
+    const nodig = nodigPerLinie(m.formatie);
+    if (["V", "M", "A"].some(p => n[p] > nodig[p])) {
+      const beste = Object.keys(D.spelregels.formaties).reduce((b, f) => (afstand(n, f) < afstand(n, b) ? f : b), m.formatie);
+      if (beste !== m.formatie) {
+        meld.push(`Formatie aangepast van ${m.formatie} naar ${beste}, die past het best bij je spelers.`);
+        m.formatie = beste;
+        gewijzigd = true;
+      }
+    }
+    staat.herstelMeldingen = meld;
+    staat._hersteld = m;
+    if (gewijzigd || anders.length || !m.pos) {
+      m.pos = {};
+      m.ids.forEach(id => (m.pos[id] = speler(id).pos));
+      localStorage.setItem("mijnTeam", JSON.stringify(m));
+    }
+  }
+
+  // Wat er per linie te veel of te weinig is, met een concrete opdracht.
+  function teamAdvies(spelers, formatie) {
+    const n = aantallen(spelers);
+    const nodig = nodigPerLinie(formatie);
+    const teVeel = [], teWeinig = [];
+    ["K", "V", "M", "A"].forEach(p => {
+      if (n[p] > nodig[p]) teVeel.push({ p, x: n[p] - nodig[p] });
+      if (n[p] < nodig[p]) teWeinig.push({ p, x: nodig[p] - n[p] });
+    });
+    if (!teVeel.length) return null;
+    const veel = teVeel.map(t => `${linieTekst(t.p, n[t.p])} (${nodig[t.p]} nodig)`).join(" en ");
+    let tekst = `Je team past niet in ${formatie}: je hebt ${veel}. De spelers met een rode rand zijn te veel.`;
+    if (teWeinig.length) tekst += ` Tik op zo'n speler en vervang hem door een ${teWeinig.map(t => LINIE_NAAM[t.p][0]).join(" of ")}.`;
+    else tekst += ` Tik op zo'n speler en haal hem uit je team.`;
+    return { tekst, teVeel, teWeinig };
+  }
+
   function nodigPerLinie(formatie) {
     const [v, m, a] = D.spelregels.formaties[formatie];
     return { K: 2, V: v + 1, M: m + 1, A: a + 1 };
@@ -667,9 +738,11 @@
         </div></div>`;
       return;
     }
+    herstelMijn();
     const spelers = mijnSpelers();
     const info = M.selectieInfo(spelers);
     if (info.formatie && info.formatie !== staat.mijn.formatie) staat.mijn.formatie = info.formatie;
+    const advies = teamAdvies(spelers, staat.mijn.formatie);
     const formatie = staat.mijn.formatie;
     const h = horizon();
     const r0 = M.startRonde;
@@ -678,8 +751,13 @@
     for (let r = r0; r <= Math.min(laatste, r0 + 4); r++) rondeOpties.push(r);
     if (!rondeOpties.includes(staat.teamRonde)) staat.teamRonde = r0;
     const ronde = staat.teamRonde;
-    const rr = M.selectieRonde(spelers, ronde);
-    const puntenH = M.selectieTotaal(spelers, h.rondes);
+    // Punten alleen over de spelers die in de formatie passen (niet de "te veel").
+    const nodigF = nodigPerLinie(staat.mijn.formatie);
+    const telt = [];
+    ["K", "V", "M", "A"].forEach(pos => spelers.filter(x => x.pos === pos)
+      .sort((x, y) => M.puntenRonde(y, ronde) - M.puntenRonde(x, ronde)).slice(0, nodigF[pos]).forEach(x => telt.push(x)));
+    const rr = M.selectieRonde(telt, ronde);
+    const puntenH = M.selectieTotaal(telt, h.rondes);
     const beste = besteVoorMijn();
     const verschil = puntenH - beste.punten;
     const budget = D.spelregels.budget;
@@ -688,7 +766,7 @@
     // Indeling voor de gekozen ronde: per linie de sterkste spelen, de zwakste is reserve.
     const nodig = nodigPerLinie(formatie);
     const basisN = { K: 1, V: nodig.V - 1, M: nodig.M - 1, A: nodig.A - 1 };
-    const veld = { K: [], V: [], M: [], A: [] }, bank = [];
+    const veld = { K: [], V: [], M: [], A: [] }, bank = [], teVeel = [];
     ["K", "V", "M", "A"].forEach(pos => {
       const lijn = spelers.filter(s => s.pos === pos)
         .map(s => ({ s, p: M.puntenRonde(s, ronde) }))
@@ -698,7 +776,9 @@
       // Lege plek eerst naar de bank als er spelers ontbreken? Nee: basis eerst vullen.
       plekken.forEach((x, i) => {
         x.pos = pos;
-        if (i < basisN[pos]) veld[pos].push(x); else bank.push(x);
+        if (i < basisN[pos]) veld[pos].push(x);
+        else if (i < nodig[pos]) bank.push(x);
+        else { x.teVeel = true; teVeel.push(x); } // meer spelers dan de formatie toestaat
       });
     });
 
@@ -720,7 +800,8 @@
           <button type="button" class="knop licht" data-actie="team-wissen">Wissen</button>
         </div>
       </div>
-      ${info.problemen.length ? `<div class="melding fout">${info.problemen.map(esc).join("<br>")}</div>` : ""}
+      ${(staat.herstelMeldingen || []).length ? `<div class="melding">${staat.herstelMeldingen.map(esc).join("<br>")}</div>` : ""}
+      ${info.problemen.length ? `<div class="melding fout">${info.problemen.map(esc).join("<br>")}${advies ? `<br><b>Wat te doen:</b> ${esc(advies.tekst)}` : ""}</div>` : ""}
       ${info.inactief.length ? `<div class="melding">Inactief (vertrokken of niet meer in het spel): <b>${info.inactief.map(s => esc(s.kort)).join(", ")}</b>. Die mag je gratis vervangen; de transferplanner doet dat ook.</div>` : ""}
       <div class="totalen"><div class="kaartjes">
         <div><b>${nl1(rr.totaal)}</b><small>verw. punten r${ronde}</small></div>
@@ -735,6 +816,8 @@
       </div></div>
       <h3 class="bank-kop">Reserves <small>(ronde ${ronde})</small></h3>
       <div class="bank">${bank.map(x => mijnVeldSpeler(x, ronde)).join("")}</div>
+      ${teVeel.length ? `<h3 class="bank-kop fout-tekst">Te veel in je team <small>(passen niet in ${formatie})</small></h3>
+        <div class="bank te-veel">${teVeel.map(x => mijnVeldSpeler(x, ronde)).join("")}</div>` : ""}
       <div id="m-planner"></div>`;
     $("#m-formatie").addEventListener("change", e => wijzigFormatie(e.target.value));
     $("#m-ronde").addEventListener("change", e => { staat.teamRonde = Number(e.target.value); tekenMijn(); });
@@ -754,7 +837,7 @@
     if (!x.s) return `<div class="vs leeg" data-actie="mijn-leeg" data-id="${x.pos}"><span class="shirt leeg">+</span><span class="naam">${POS_NAAM[x.pos]}</span></div>`;
     const sp = x.s;
     const inact = C.inactief(sp);
-    return `<div class="vs${inact ? " inactief" : ""}" data-actie="mijn-speler" data-id="${sp.id}">
+    return `<div class="vs${inact ? " inactief" : ""}${x.teVeel ? " te-veel" : ""}" data-actie="mijn-speler" data-id="${sp.id}">
       <div class="vs-shirt">${shirt(sp.club)}${bolletje(sp, "op-shirt")}</div>
       <span class="naam">${esc(sp.kort)}</span>
       <span class="info">${nl2(sp.prijs)} · ${nl1(x.p)} ptn</span>
@@ -809,15 +892,27 @@
   /* Kiezer voor een lege plek of een transfer, gesorteerd op winst voor je team. */
   let mijnKiezer = null;
   function openMijnKiezer(pos, uitId) {
+    // Vervang je een speler die te veel is, begin dan bij de linie die tekortkomt.
+    if (uitId) {
+      const a = teamAdvies(mijnSpelers(), staat.mijn.formatie);
+      if (a && a.teVeel.some(t => t.p === pos) && a.teWeinig.length) pos = a.teWeinig[0].p;
+    }
     mijnKiezer = { pos, uit: uitId || null };
     const uit = uitId ? speler(uitId) : null;
     openModal(`<h2>${uit ? `${esc(uit.kort)} vervangen` : `${POS_NAAM[pos]} toevoegen`}</h2>
       <p class="uitleg-klein">Gesorteerd op hoeveel verwachte punten je team erbij krijgt over ${esc(horizon().naam.toLowerCase())}, met de juiste reserve per linie.
       Spelers van een club die al in je team staat zijn grijs (max 1 per club).</p>
+      ${uitId ? `<div class="schakel" id="k-pos">${["K", "V", "M", "A"].map(p => `<button type="button" data-kpos="${p}" class="${p === pos ? "actief" : ""}">${POS_MEERV[p]}</button>`).join("")}</div>` : ""}
       <input type="search" id="k-zoek" placeholder="Zoek op naam of club" autocomplete="off">
       <div id="k-lijst" class="kiezer"></div>`, "wijd");
     const inp = $("#k-zoek");
     inp.addEventListener("input", tekenMijnKiezer);
+    $$("#k-pos button").forEach(b => b.addEventListener("click", e => {
+      e.stopPropagation();
+      mijnKiezer.pos = b.dataset.kpos;
+      $$("#k-pos button").forEach(x => x.classList.toggle("actief", x === b));
+      tekenMijnKiezer();
+    }));
     tekenMijnKiezer();
     if (window.matchMedia("(pointer: fine)").matches) inp.focus();
   }
@@ -852,6 +947,7 @@
 
   function mijnKies(id) {
     const { uit } = mijnKiezer;
+    if (!uit && staat.mijn.ids.length >= 15) { sluitModal(); melding("Je team heeft al 15 spelers."); return; }
     let ids = staat.mijn.ids.slice();
     if (uit) ids = ids.map(x => (x === uit ? id : x)); else ids.push(id);
     const sp = ids.map(speler).filter(Boolean);
@@ -982,7 +1078,7 @@
     return { formatie: t.formatie, ids: gevonden, mist: t.ids.length - gevonden.length };
   }
   function zetGeladen(t) {
-    staat.mijn = { formatie: t.formatie, ids: t.ids };
+    staat.mijn = { formatie: t.formatie, ids: t.ids.slice(0, 15) };
     staat.tWeergave = "mijn";
     sluitModal();
     bewaarMijn();
@@ -1104,7 +1200,17 @@
       } else zetGeladen({ formatie: t.formatie, ids, mist: 0 });
     },
     "mijn-speler": id => mijnSpelerMenu(id),
-    "mijn-leeg": pos => openMijnKiezer(pos, null),
+    "mijn-leeg": pos => {
+      if (staat.mijn.ids.length >= 15) {
+        const a = teamAdvies(mijnSpelers(), staat.mijn.formatie);
+        openModal(`<h2>Je team is al vol</h2><p>Je hebt al 15 spelers, dus je kunt geen ${LINIE_NAAM[pos][0]} toevoegen.
+          Vervang een speler die te veel is (rode rand) of een andere speler door een ${LINIE_NAAM[pos][0]}.</p>
+          ${a ? `<p class="uitleg-klein">${esc(a.tekst)}</p>` : ""}
+          <div class="knoppen"><button type="button" class="knop" data-sluit>Oké</button></div>`, "smal");
+        return;
+      }
+      openMijnKiezer(pos, null);
+    },
     "vervang": id => openMijnKiezer(speler(id).pos, id),
     "verwijder": id => { staat.mijn.ids = staat.mijn.ids.filter(x => x !== id); sluitModal(); bewaarMijn(); },
     "mijn-kies": id => mijnKies(id),
@@ -1240,6 +1346,7 @@
       <p>Op het tabblad <b>Mijn team</b> zet je je echte CVHJ-team neer: 15 spelers, 11 basisspelers in een formatie en 1 reserve per linie, maximaal 1 per club en samen maximaal €${D.spelregels.budget} mln. Je kunt beginnen met de beste opstelling en die aanpassen, of zelf spelers kiezen. Tik op een speler om hem te vervangen; de kiezer zet bovenaan de spelers die je team de meeste verwachte punten opleveren (het getal met + of −).</p>
       <p>Volgens de spelregels mag je elke ronde onbeperkt schuiven tussen basis en bank. De app zet daarom per ronde in elke linie de speler met de meeste verwachte punten in de basis en de laagste op de bank (die telt voor de helft). Kies bij <b>Opstelling voor</b> de ronde die je wilt zien.</p>
       <p><b>Opslaan zonder account.</b> Je team wordt alleen in je eigen browser bewaard (localStorage), niet op een server. Op een ander apparaat zet je het met <b>Deellink</b>: die link bevat je formatie en spelers als korte code. Open hem op je telefoon of computer, of plak hem bij <b>Code laden</b>. Wis je je browsergegevens, dan is het team weg, dus bewaar de link ergens. Wie de link heeft, ziet je team, maar kan er niets aan veranderen.</p>
+      <p><b>Als de data verandert.</b> Je opgeslagen team verandert niet mee als een positie in de data wordt aangepast of een speler uit de bron verdwijnt. Bij het openen controleert de app je team daarom opnieuw. Verdwenen spelers haalt hij weg. Staat een linie te vol, dan kiest hij de formatie die het best past. Wat hij niet zelf kan beslissen, zoals welke speler eruit moet, meldt hij onder "Wat te doen": de spelers die te veel zijn krijgen een rode rand en tellen niet mee in de punten. Een team kan nooit meer dan 15 spelers krijgen.</p>
       <p>Het kaartje <b>t.o.v. beste opstelling</b> vergelijkt je team met de beste opstelling binnen €${D.spelregels.budget} mln over dezelfde horizon. Die beste opstelling zie je zelf via de knop <b>Beste opstelling</b> bovenaan.</p>
 
       <h3>6. Transferplanner</h3>
