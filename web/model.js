@@ -1,0 +1,493 @@
+/* Rekenmodel van de webapp: verwachte CVHJ-punten, rating, status en
+ * de optimalisatie van de opstelling. Geen afhankelijkheden; werkt in de
+ * browser en in Node (voor tests). */
+(function (root) {
+  "use strict";
+
+  // --- Parameters (aannames; uitgelegd op het tabblad Uitleg) ---
+  const PARAM = {
+    // Speelkans voor spelers zonder recente rondes bij de club.
+    speelkansOnbekend: 0.3,
+    // Hoe snel een twijfelachtige of geblesseerde speler terugkeert:
+    // per ronde verder weg schuift de beschikbaarheid zoveel richting 100%.
+    herstelPerRonde: 0.25,
+    // Gele kaarten waarbij we waarschuwen voor een schorsing (aanname).
+    geelWaarschuwing: 4,
+  };
+
+  function poissonPmf(k, lam) {
+    let p = Math.exp(-lam);
+    for (let i = 1; i <= k; i++) p *= lam / i;
+    return p;
+  }
+
+  // Verwacht aantal keer "5 reddingen" bij gemiddeld lam reddingen: E[floor(S/5)].
+  function verwachtePer5(lam) {
+    if (lam <= 0) return 0;
+    let e = 0, cum = 0;
+    for (let k = 0; k < 40; k++) {
+      const p = poissonPmf(k, lam);
+      cum += p;
+      e += Math.floor(k / 5) * p;
+      if (cum > 0.99999) break;
+    }
+    return e;
+  }
+
+  // Beschikbaarheid (0-1) voor de ronde die k rondes vooruit ligt (k = 0: eerstvolgende).
+  function beschikbaar(sp, k) {
+    let a;
+    if (sp.kans !== null && sp.kans !== undefined) a = sp.kans / 100;
+    else a = ["i", "s", "u", "n"].includes(sp.status) ? 0 : 1;
+    if (sp.status === "u" || sp.status === "n") return a; // weg of verhuurd
+    if (sp.status === "s") return k === 0 ? a : 1;        // schorsing: één wedstrijd
+    return Math.min(1, a + (1 - a) * Math.min(1, k * PARAM.herstelPerRonde));
+  }
+
+  function speelkans(sp) {
+    return sp.rondesGeteld > 0 ? sp.pSpeel : PARAM.speelkansOnbekend;
+  }
+
+  function minutenAlsSpeelt(sp) {
+    if (sp.minSpeel > 0) return sp.minSpeel;
+    return 30; // onbekend: invalbeurt
+  }
+
+  /* Model rond de data: wedstrijden per club, horizon en per-speler verwachting. */
+  function Model(data) {
+    this.data = data;
+    this.P = data.spelregels.punten;
+    this.clubAfk = {};
+    data.clubs.forEach(c => (this.clubAfk[c.naam] = c.afk));
+    // Gemiddeld verwacht aantal goals per club over het hele seizoen: voor de
+    // correctie op de tegenstander (xG90 bevat al de eigen teamsterkte).
+    const som = {}, n = {};
+    data.wedstrijden.forEach(w => {
+      if (!w.v) return;
+      som[w.thuis] = (som[w.thuis] || 0) + w.v.lt; n[w.thuis] = (n[w.thuis] || 0) + 1;
+      som[w.uit] = (som[w.uit] || 0) + w.v.lu; n[w.uit] = (n[w.uit] || 0) + 1;
+    });
+    this.clubGem = {};
+    Object.keys(som).forEach(c => (this.clubGem[c] = som[c] / n[c]));
+    const volgende = data.rondes.find(r => r.volgende) ||
+      data.rondes.find(r => !r.afgelopen && !r.huidig) || data.rondes[data.rondes.length - 1];
+    this.startRonde = volgende.ronde;
+    this.cache = {};
+  }
+
+  Model.prototype.horizonOpties = function () {
+    const r0 = this.startRonde;
+    const per = this.data.rondes.find(r => r.ronde === r0).periode;
+    const eind = this.data.spelregels.periodes[per][1];
+    const max = Math.max(...this.data.rondes.map(r => r.ronde));
+    const tot = x => Math.min(max, x);
+    return [
+      { id: "periode", naam: `Rest van periode ${per} (r${r0}-${eind})`, rondes: range(r0, eind) },
+      { id: "1", naam: `Volgende ronde (r${r0})`, rondes: [r0] },
+      { id: "3", naam: `Volgende 3 rondes (r${r0}-${tot(r0 + 2)})`, rondes: range(r0, tot(r0 + 2)) },
+      { id: "5", naam: `Volgende 5 rondes (r${r0}-${tot(r0 + 4)})`, rondes: range(r0, tot(r0 + 4)) },
+    ];
+  };
+
+  function range(a, b) {
+    const r = [];
+    for (let i = a; i <= b; i++) r.push(i);
+    return r;
+  }
+
+  // Wedstrijden van een club in de gegeven rondes (nog niet begonnen).
+  Model.prototype.programma = function (club, rondes) {
+    return this.data.wedstrijden
+      .filter(w => rondes.includes(w.ronde) && !w.begonnen && w.v && (w.thuis === club || w.uit === club))
+      .sort((a, b) => a.aftrap.localeCompare(b.aftrap))
+      .map(w => {
+        const thuis = w.thuis === club;
+        return {
+          w, ronde: w.ronde, thuis,
+          tegen: thuis ? w.uit : w.thuis,
+          voor: thuis ? w.v.lt : w.v.lu,
+          tegenGoals: thuis ? w.v.lu : w.v.lt,
+          pWin: thuis ? w.v.pt : w.v.pu,
+          pGelijk: w.v.pg,
+          pCs: thuis ? w.v.cst : w.v.csu,
+        };
+      });
+  };
+
+  /* Verwachte CVHJ-punten van een speler in één wedstrijd, met opbouw. */
+  Model.prototype.wedstrijdPunten = function (sp, m, k) {
+    const P = this.P, pos = sp.pos;
+    const besch = beschikbaar(sp, k);
+    const pSpeel = besch * speelkans(sp);
+    const min = minutenAlsSpeelt(sp);
+    const f = min / 90;
+    const gem = this.clubGem[sp.club] || m.voor;
+    const aanvalFactor = gem > 0 ? m.voor / gem : 1;
+    const xg = sp.xg90 * aanvalFactor * f;
+    const xa = sp.xa90 * aanvalFactor * f;
+    const pCs = Math.exp(-m.tegenGoals * f);
+    const onderdelen = {
+      resultaat: P.winst[pos] * m.pWin + P.gelijk[pos] * m.pGelijk,
+      goals: xg * P.goal[pos],
+      assists: xa * P.assist[pos],
+      cleanSheet: pCs * P.clean_sheet[pos],
+      reddingen: pos === "K" ? verwachtePer5(sp.red90 * f) * P.per_5_reddingen[pos] : 0,
+      kaarten: (sp.geel90 * P.geel[pos] + sp.rood90 * P.rood[pos]) * f,
+    };
+    let totaal = 0;
+    Object.keys(onderdelen).forEach(key => {
+      onderdelen[key] *= pSpeel;
+      totaal += onderdelen[key];
+    });
+    return { m, k, besch, pSpeel, min, xg, xa, pCs, onderdelen, totaal };
+  };
+
+  /* Verwachting over de horizon: totaal, per wedstrijd en rating. */
+  Model.prototype.verwachting = function (sp, horizon) {
+    const sleutel = sp.id + "|" + horizon.id;
+    if (this.cache[sleutel]) return this.cache[sleutel];
+    let per;
+    if (sp.vp) {
+      // Verwachte punten per wedstrijd uit het uitslagenmodel (Python).
+      per = sp.vp.filter(x => horizon.rondes.includes(x[0])).map(vanModel);
+    } else {
+      const prog = this.programma(sp.club, horizon.rondes);
+      const r0 = horizon.rondes[0];
+      per = prog.map(m => this.wedstrijdPunten(sp, m, m.ronde - r0));
+    }
+    const totaal = per.reduce((s, x) => s + x.totaal, 0);
+    const n = horizon.rondes.length;
+    const gemPerRonde = n ? totaal / n : 0;
+    const uit = { per, totaal, gemPerRonde, rating: Math.round(gemPerRonde * 100) };
+    this.cache[sleutel] = uit;
+    return uit;
+  };
+
+  // Regel uit verwachte_punten_wedstrijden.csv (zie scripts/webdata.py) naar
+  // dezelfde vorm als wedstrijdPunten.
+  function vanModel(x) {
+    const [ronde, wid, thuis, tegen, min, speelkans, xg, xa, kw, kg, kcs, ep, pr, pgl, pa, pcs, pred, pk] = x;
+    return {
+      m: { ronde, thuis: !!thuis, tegen, pWin: kw, pGelijk: kg, pCs: kcs, wid },
+      pSpeel: speelkans, min, xg, xa, pCs: kcs, besch: null,
+      onderdelen: { resultaat: pr, goals: pgl, assists: pa, cleanSheet: pcs, reddingen: pred, kaarten: pk },
+      totaal: ep,
+    };
+  }
+
+  /* Status: rood/geel/groen met redenen. */
+  Model.prototype.status = function (sp, horizon) {
+    const redenen = [];
+    const add = (niveau, tekst) => redenen.push({ niveau, tekst });
+    const kans = sp.kans;
+    const nieuws = sp.nieuws ? `: ${sp.nieuws}` : "";
+    if (sp.status === "i") add("rood", `Geblesseerd${nieuws}`);
+    else if (sp.status === "s") add("rood", `Geschorst${nieuws}`);
+    else if (sp.status === "u" || sp.status === "n") add("rood", `Niet beschikbaar (vertrokken, verhuurd of buiten de selectie)${nieuws}`);
+    else if (sp.status === "d") add("geel", `Twijfelachtig${nieuws}`);
+    if (kans !== null && kans !== undefined && kans < 100 && sp.status !== "u") {
+      add(kans <= 25 ? "rood" : "geel", `Kans om te spelen volgende ronde: ${kans}%`);
+    }
+    const n = sp.rondesGeteld;
+    const gespeeld = Math.round(sp.pSpeel * n);
+    if (n === 0) add("geel", "Nog geen wedstrijden voor deze club in de laatste rondes (weinig data)");
+    else if (gespeeld === 0) add("rood", `Speelde geen minuut in de laatste ${n} rondes`);
+    else if (gespeeld <= Math.floor(n / 2)) add("geel", `Speelde maar ${gespeeld} van de laatste ${n} rondes`);
+    if (gespeeld > 0 && sp.basis <= 1 && sp.minSpeel < 60) add("geel", `Meestal invaller (gemiddeld ${Math.round(sp.minSpeel)} min als hij speelt)`);
+    if (sp.geel >= PARAM.geelWaarschuwing) add("geel", `Al ${sp.geel} gele kaarten: let op een schorsing`);
+    else if (sp.min >= 450 && sp.geel90 >= 0.3) add("geel", `Pakt relatief veel kaarten (${sp.geel} geel, ${sp.rood} rood)`);
+    if (sp.rood >= 2) add("geel", `Al ${sp.rood}× rood dit seizoen`);
+
+    if (horizon) {
+      const prog = this.programma(sp.club, horizon.rondes);
+      if (prog.length) {
+        const win = prog.reduce((s, m) => s + m.pWin, 0) / prog.length;
+        const tegen = prog.map(m => `${this.clubAfk[m.tegen] || m.tegen} (${m.thuis ? "t" : "u"})`).join(", ");
+        if (win < 0.3) add("geel", `Zwaar programma: gemiddeld ${pct(win)} winkans tegen ${tegen}`);
+        else if (win > 0.55) add("groen", `Gunstig programma: gemiddeld ${pct(win)} winkans tegen ${tegen}`);
+      } else {
+        add("rood", "Club speelt niet in deze rondes");
+      }
+    }
+    const heeftProbleem = redenen.some(r => r.niveau !== "groen");
+    if (!heeftProbleem) {
+      if (n > 0 && sp.basis >= Math.min(4, n)) add("groen", `Fit en vaste basisspeler (${sp.basis} van de laatste ${n} rondes 60+ min)`);
+      else add("groen", "Fit en speelt regelmatig");
+    }
+    const vorm = sp.vorm.slice(-3).reduce((s, x) => s + x[1], 0);
+    if (vorm >= 30) add("groen", `In vorm: ${vorm} CVHJ-punten in de laatste 3 rondes`);
+    const info = [];
+    if (sp.prijsBron === "geschat") info.push("Prijs is geschat (kan €0,50 mln afwijken). Vul de echte prijs in data/prijzen.csv in.");
+    if (sp.posF && sp.posF !== sp.pos) info.push(`Positie aangepast naar ${sp.pos} (Fantasy: ${sp.posF}).`);
+    const kleur = redenen.some(r => r.niveau === "rood") ? "rood"
+      : redenen.some(r => r.niveau === "geel") ? "geel" : "groen";
+    return { kleur, redenen, info };
+  };
+
+  function pct(x) { return Math.round(x * 100) + "%"; }
+
+  /* ---------- Optimalisatie ---------- */
+
+  // Hongaarse methode: wijst rijen (n) toe aan kolommen (m >= n) met minimale kosten.
+  function hongaars(kosten) {
+    const n = kosten.length, m = kosten[0].length;
+    const INF = 1e18;
+    const u = new Array(n + 1).fill(0), v = new Array(m + 1).fill(0);
+    const p = new Array(m + 1).fill(0), way = new Array(m + 1).fill(0);
+    for (let i = 1; i <= n; i++) {
+      p[0] = i;
+      let j0 = 0;
+      const minv = new Array(m + 1).fill(INF);
+      const used = new Array(m + 1).fill(false);
+      do {
+        used[j0] = true;
+        const i0 = p[j0];
+        let delta = INF, j1 = 0;
+        for (let j = 1; j <= m; j++) {
+          if (used[j]) continue;
+          const cur = kosten[i0 - 1][j - 1] - u[i0] - v[j];
+          if (cur < minv[j]) { minv[j] = cur; way[j] = j0; }
+          if (minv[j] < delta) { delta = minv[j]; j1 = j; }
+        }
+        for (let j = 0; j <= m; j++) {
+          if (used[j]) { u[p[j]] += delta; v[j] -= delta; }
+          else minv[j] -= delta;
+        }
+        j0 = j1;
+      } while (p[j0] !== 0);
+      do { const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while (j0);
+    }
+    const toewijzing = new Array(n).fill(-1);
+    for (let j = 1; j <= m; j++) if (p[j]) toewijzing[p[j] - 1] = j - 1;
+    return toewijzing;
+  }
+
+  // Posities in het veld voor een formatie: 11 basis + 4 reserves (1 per linie).
+  function plekken(formatie, formaties) {
+    const [v, m, a] = formaties[formatie];
+    const uit = [{ sleutel: "K1", pos: "K", basis: true }];
+    for (let i = 1; i <= v; i++) uit.push({ sleutel: "V" + i, pos: "V", basis: true });
+    for (let i = 1; i <= m; i++) uit.push({ sleutel: "M" + i, pos: "M", basis: true });
+    for (let i = 1; i <= a; i++) uit.push({ sleutel: "A" + i, pos: "A", basis: true });
+    ["K", "V", "M", "A"].forEach(p => uit.push({ sleutel: "R" + p, pos: p, basis: false }));
+    return uit;
+  }
+
+  /* Beste selectie: max 1 speler per club, optioneel binnen budget.
+   * opties: { formatie, horizon, budget (getal of null), vast: {sleutel: spelerId} } */
+  Model.prototype.optimaliseer = function (opties) {
+    const self = this;
+    const data = this.data;
+    const factorReserve = data.spelregels.reserveFactor;
+    const alle = plekken(opties.formatie, data.spelregels.formaties);
+    const spelersById = {};
+    data.spelers.forEach(s => (spelersById[s.id] = s));
+    const score = s => self.verwachting(s, opties.horizon).totaal;
+    const waarde = (plek, s) => (plek.basis ? 1 : factorReserve) * score(s);
+
+    // Vastgezette spelers
+    const team = {};
+    const gebruikteClubs = new Set();
+    let vastPrijs = 0;
+    Object.entries(opties.vast || {}).forEach(([sleutel, id]) => {
+      const plek = alle.find(p => p.sleutel === sleutel);
+      const s = spelersById[id];
+      if (!plek || !s || s.pos !== plek.pos || gebruikteClubs.has(s.club)) return;
+      team[sleutel] = s;
+      gebruikteClubs.add(s.club);
+      vastPrijs += s.prijs || 0;
+    });
+    const vrij = alle.filter(p => !team[p.sleutel]);
+    const clubs = data.clubs.map(c => c.naam).filter(c => !gebruikteClubs.has(c));
+    // Kandidaten per club per positie
+    const kand = {};
+    clubs.forEach(c => (kand[c] = { K: [], V: [], M: [], A: [] }));
+    data.spelers.forEach(s => { if (kand[s.club] && kand[s.club][s.pos]) kand[s.club][s.pos].push(s); });
+
+    const budget = opties.budget ? opties.budget - vastPrijs : null;
+
+    function oplossen(lambda) {
+      // Beste speler per club en positie bij strafprijs lambda.
+      const beste = {};
+      clubs.forEach(c => {
+        beste[c] = {};
+        ["K", "V", "M", "A"].forEach(pos => {
+          let b = null, bw = -Infinity;
+          kand[c][pos].forEach(s => {
+            const w = score(s) - lambda * (s.prijs || 0);
+            if (w > bw) { bw = w; b = s; }
+          });
+          beste[c][pos] = b;
+        });
+      });
+      if (vrij.length === 0) return {};
+      if (clubs.length < vrij.length) return null;
+      const kosten = vrij.map(plek => clubs.map(c => {
+        const s = beste[c][plek.pos];
+        if (!s) return 1e9;
+        const f = plek.basis ? 1 : factorReserve;
+        return -(f * score(s) - lambda * (s.prijs || 0));
+      }));
+      const tw = hongaars(kosten);
+      const uit = {};
+      vrij.forEach((plek, i) => { uit[plek.sleutel] = beste[clubs[tw[i]]][plek.pos]; });
+      return uit;
+    }
+
+    const prijsVan = sel => Object.values(sel).reduce((s, x) => s + (x ? x.prijs || 0 : 0), 0);
+    const waardeVan = sel => vrij.reduce((s, p) => s + (sel[p.sleutel] ? waarde(p, sel[p.sleutel]) : 0), 0);
+
+    let onhaalbaar = false;
+    let gekozen = oplossen(0);
+    if (gekozen && budget !== null && prijsVan(gekozen) > budget + 1e-9) {
+      // Lagrange: verhoog de strafprijs tot de selectie binnen budget valt,
+      // en verbeter daarna met losse wissels.
+      let lo = 0, hi = 0.5;
+      let haalbaar = null;
+      for (let i = 0; i < 20 && !haalbaar; i++) {
+        const s = oplossen(hi);
+        if (s && prijsVan(s) <= budget + 1e-9) haalbaar = s; else { lo = hi; hi *= 2; }
+      }
+      if (!haalbaar) {
+        // Budget niet haalbaar: neem de goedkoopste geldige selectie.
+        gekozen = oplossen(1e6);
+        onhaalbaar = true;
+      } else {
+        const kandidaten = [];
+        for (let i = 0; i < 25; i++) {
+          const mid = (lo + hi) / 2;
+          const s = oplossen(mid);
+          if (s && prijsVan(s) <= budget + 1e-9) { hi = mid; kandidaten.push(s); } else lo = mid;
+        }
+        kandidaten.push(haalbaar);
+        let beste = null, bw = -Infinity;
+        kandidaten.slice(-6).forEach(s => {
+          const verbeterd = verbeter(Object.assign({}, s));
+          const w = waardeVan(verbeterd);
+          if (w > bw) { bw = w; beste = verbeterd; }
+        });
+        gekozen = beste;
+      }
+    } else if (gekozen && budget !== null) {
+      gekozen = verbeter(gekozen);
+    }
+
+    // Lokale verbetering: vervang steeds één speler door de beste die past.
+    function verbeter(sel) {
+      for (let ronde = 0; ronde < 30; ronde++) {
+        let verbeterd = false;
+        vrij.forEach(plek => {
+          const prijs = prijsVan(sel);
+          const huidig = sel[plek.sleutel];
+          const andereClubs = new Set(Object.entries(sel).filter(([k]) => k !== plek.sleutel).map(([, s]) => s.club));
+          let beste = huidig, bw = huidig ? waarde(plek, huidig) : -Infinity;
+          clubs.forEach(c => {
+            if (andereClubs.has(c)) return;
+            kand[c][plek.pos].forEach(s => {
+              const nieuwPrijs = prijs - (huidig ? huidig.prijs : 0) + s.prijs;
+              if (budget !== null && nieuwPrijs > budget + 1e-9) return;
+              const w = waarde(plek, s);
+              if (w > bw + 1e-9) { bw = w; beste = s; }
+            });
+          });
+          if (beste !== huidig) { sel[plek.sleutel] = beste; verbeterd = true; }
+        });
+        // Ruil van twee plekken van dezelfde positie tussen basis en reserve
+        vrij.forEach(p1 => vrij.forEach(p2 => {
+          if (p1.pos !== p2.pos || !p1.basis || p2.basis) return;
+          const a = sel[p1.sleutel], b = sel[p2.sleutel];
+          if (a && b && score(b) > score(a)) { sel[p1.sleutel] = b; sel[p2.sleutel] = a; verbeterd = true; }
+        }));
+        if (!verbeterd) break;
+      }
+      return sel;
+    }
+
+    Object.assign(team, gekozen || {});
+    const uit = this.teamSamenvatting(opties.formatie, opties.horizon, team, opties.vast || {});
+    uit.onhaalbaar = onhaalbaar || (opties.budget && uit.prijs > opties.budget + 1e-9);
+    return uit;
+  };
+
+  Model.prototype.teamSamenvatting = function (formatie, horizon, team, vast) {
+    const alle = plekken(formatie, this.data.spelregels.formaties);
+    const f = this.data.spelregels.reserveFactor;
+    let punten = 0, prijs = 0, rating = 0;
+    const regels = alle.map(plek => {
+      const s = team[plek.sleutel] || null;
+      if (s) {
+        const v = this.verwachting(s, horizon);
+        const factor = plek.basis ? 1 : f;
+        punten += factor * v.totaal;
+        rating += factor * v.rating;
+        prijs += s.prijs || 0;
+      }
+      return Object.assign({}, plek, { speler: s, vast: !!(vast && vast[plek.sleutel]) });
+    });
+    return { formatie, regels, punten, prijs, rating: Math.round(rating) };
+  };
+
+  /* ---------- Shirtjes in clubkleuren (geen officiële logo's) ---------- */
+  const SHIRTS = {
+    AJA: { type: "band", k: ["#ffffff", "#d2122e"] },
+    AZ: { type: "mouwen", k: ["#d6001c", "#ffffff"] },
+    GRO: { type: "mouwen", k: ["#00843d", "#ffffff"] },
+    TWE: { type: "effen", k: ["#c8102e", "#ffffff"] },
+    UTR: { type: "sjerp", k: ["#d50f25", "#ffffff"] },
+    FEY: { type: "helften", k: ["#e30613", "#ffffff"] },
+    FOR: { type: "mouwen", k: ["#ffd200", "#00843d"] },
+    GAE: { type: "helften", k: ["#e2001a", "#ffd200"] },
+    NEC: { type: "strepen", k: ["#d0021b", "#008a3e"], n: 5 },
+    PEC: { type: "mouwen", k: ["#0058a3", "#ffffff"] },
+    PSV: { type: "strepen", k: ["#ed1c24", "#ffffff"], n: 7 },
+    HEE: { type: "strepen", k: ["#0067b1", "#ffffff"], n: 7 },
+    SPA: { type: "strepen", k: ["#e30613", "#ffffff"], n: 3 },
+    TEL: { type: "mouwen", k: ["#ffffff", "#0055a4"] },
+    EXC: { type: "strepen", k: ["#e30613", "#111111"], n: 5 },
+    ADO: { type: "helften", k: ["#ffdd00", "#00843d"] },
+    CAM: { type: "mouwen", k: ["#ffd400", "#0057a8"] },
+    WIL: { type: "strepen", k: ["#d0021b", "#ffffff", "#1d3c8f"], n: 6 },
+  };
+  const SHIRT_PAD = "M32 8 L41 4 Q50 12 59 4 L68 8 L95 23 L86 41 L76 36 L76 96 L24 96 L24 36 L14 41 L5 23 Z";
+
+  function shirtDefs() {
+    let s = `<defs><clipPath id="shirt-clip"><path d="${SHIRT_PAD}"/></clipPath>`;
+    Object.entries(SHIRTS).forEach(([afk, d]) => {
+      const [c1, c2, c3] = d.k;
+      let vulling = `<rect width="100" height="100" fill="${c1}"/>`;
+      if (d.type === "band") vulling += `<rect x="38" y="0" width="24" height="100" fill="${c2}"/>`;
+      if (d.type === "mouwen") vulling += `<path d="M0 0 L26 0 L26 100 L0 100 Z M74 0 L100 0 L100 100 L74 100 Z" fill="${c2}"/>`;
+      if (d.type === "helften") vulling += `<rect x="50" y="0" width="50" height="100" fill="${c2}"/>`;
+      if (d.type === "sjerp") vulling += `<path d="M18 30 L34 14 L90 92 L74 104 Z" fill="${c2}"/>`;
+      if (d.type === "strepen") {
+        const kleuren = c3 ? [c1, c2, c3] : [c1, c2];
+        const n = d.n || 5;
+        const breed = 52 / n;
+        vulling = `<rect width="100" height="100" fill="${c1}"/>`;
+        for (let i = 0; i < n; i++) {
+          vulling += `<rect x="${24 + i * breed}" y="0" width="${breed + 0.2}" height="100" fill="${kleuren[i % kleuren.length]}"/>`;
+        }
+        // mouwen in de eerste kleur
+      }
+      s += `<symbol id="shirt-${afk}" viewBox="0 0 100 100"><g clip-path="url(#shirt-clip)">${vulling}</g>` +
+        `<path d="${SHIRT_PAD}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2.5"/>` +
+        `<path d="M41 4 Q50 12 59 4" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2.5"/></symbol>`;
+    });
+    s += `<symbol id="shirt-ONB" viewBox="0 0 100 100"><path d="${SHIRT_PAD}" fill="#ccc" stroke="rgba(0,0,0,.35)" stroke-width="2.5"/></symbol>`;
+    return s + "</defs>";
+  }
+
+  // Tekstkleur die leesbaar is op de hoofdkleur van het shirt
+  function shirtTekst(afk) {
+    const d = SHIRTS[afk];
+    if (!d) return "#111";
+    let c = d.type === "band" || d.type === "strepen" ? d.k[0] : d.k[0];
+    if (d.type === "helften") c = d.k[0];
+    const r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#111" : "#fff";
+  }
+
+  const api = { Model, PARAM, hongaars, plekken, beschikbaar, verwachtePer5, shirtDefs, shirtTekst, SHIRTS, poissonPmf };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.CVHJ = api;
+})(typeof window !== "undefined" ? window : globalThis);
