@@ -22,6 +22,8 @@ jobs:
         run: python -m unittest -v
       - name: Data ophalen
         run: python scripts/ophalen.py
+      - name: Verwachte goals en assists
+        run: python scripts/verwachting.py
       - name: Wijzigingen opslaan
         run: |
           git config user.name "github-actions[bot]"
