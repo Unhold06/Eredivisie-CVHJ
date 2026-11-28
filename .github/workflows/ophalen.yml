@@ -24,6 +24,8 @@ jobs:
         run: python scripts/ophalen.py
       - name: Verwachte goals en assists
         run: python scripts/verwachting.py
+      - name: Uitslagen voorspellen en verwachte CVHJ-punten
+        run: python scripts/voorspellen.py
       - name: Wijzigingen opslaan
         run: |
           git config user.name "github-actions[bot]"
