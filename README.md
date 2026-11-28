@@ -22,6 +22,7 @@ Dit vervangt het oude PowerShell-script. De bestanden komen in `data/`
 | `wedstrijden.csv` | Programma en uitslagen |
 | `spelers.csv` | Spelers met status, blessurenieuws, kans om te spelen, CVHJ-prijs en CVHJ-punten |
 | `speler_wedstrijden.csv` | Per speler per wedstrijd: minuten, goals, assists, reddingen, kaarten en CVHJ-punten met opbouw |
+| `posities.csv` | CVHJ-posities die afwijken van de bron, door jou in te vullen |
 | `prijzen.csv` | CVHJ-prijzen, door jou in te vullen |
 
 GitHub Actions haalt de data twee keer per dag automatisch op en zet die in de
@@ -41,6 +42,20 @@ Fantasy-startprijs: *0,14 + 0,29 × startprijs*, afgerond op €0,25M. In
 `spelers.csv` geeft de kolom `prijs_bron` aan of de prijs `ingevoerd` of
 `geschat` is. De schatting kan er tot €0,50M naast zitten, dus voer de prijzen
 in van spelers die je echt overweegt.
+
+## Posities aanpassen
+
+De bron (Eredivisie Fantasy) geeft spelers soms een andere positie dan CVHJ.
+Zet de CVHJ-positie in `data/posities.csv`, met één regel per speler:
+
+```
+opta_id;naam;positie
+515937;Jacob Trenskow;A
+```
+
+Gebruik `K`, `V`, `M` of `A`. Het `opta_id` vind je in `spelers.csv`. Deze
+positie gaat voor op de bron en wordt gebruikt voor de puntenberekening. In
+`spelers.csv` zie je beide posities: `positie` (CVHJ) en `positie_fantasy`.
 
 ## Bron
 
