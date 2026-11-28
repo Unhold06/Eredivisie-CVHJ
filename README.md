@@ -53,7 +53,13 @@ positie in `prijzen.csv` en `posities.csv`:
 
 ```
 python scripts/cvhj_import.py invoer/
+python scripts/cvhj_import.py export.zip
 ```
+
+Een ZIP van de opgeslagen pagina's werkt ook direct. Het script ijkt daarbij
+ook onze telling op de officiële punten: hoeveel van de assists uit de bron
+CVHJ meetelt (`data/cvhj_ijking.json`, nu ongeveer 75%). De verwachte assists
+gebruiken die factor. Na een import rekent GitHub alles vanzelf opnieuw door.
 
 De pagina's zelf horen niet in de (openbare) repository: zet ze in de map
 `invoer/`, die git negeert. Het overzicht `data/cvhj_import.csv` toont wat

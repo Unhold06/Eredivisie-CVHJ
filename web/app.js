@@ -95,7 +95,8 @@
     $("#o-formatie").addEventListener("change", e => { staat.formatie = e.target.value; localStorage.setItem("formatie", staat.formatie); tekenOpstelling(); });
     $("#o-vrij").addEventListener("click", () => { delete staat.vast[actieveFormatie()]; bewaarVast(); tekenOpstelling(); });
 
-    ["#s-zoek", "#s-pos", "#s-club", "#s-fit"].forEach(id => $(id).addEventListener("input", () => { staat.zichtbaar = 100; tekenSpelers(); }));
+    $("#s-verrassing-label").hidden = !D.cvhjLijst;
+    ["#s-zoek", "#s-pos", "#s-club", "#s-fit", "#s-verrassing"].forEach(id => $(id).addEventListener("input", () => { staat.zichtbaar = 100; tekenSpelers(); }));
     $$("#s-tabel th[data-sort]").forEach(th => th.addEventListener("click", () => {
       const v = th.dataset.sort;
       if (staat.sorteer.veld === v) staat.sorteer.op = !staat.sorteer.op;
@@ -1249,8 +1250,13 @@
       .filter(s => !q || s.naam.toLowerCase().includes(q) || s.club.toLowerCase().includes(q))
       .filter(s => !fit || !C.inactief(s))
       .map(s => ({ s, v: M.verwachting(s, h) }));
+    // Verrassingen: weinig gekozen (< 10% coaches) en bij de beste 15% op rating per positie.
+    if ($("#s-verrassing").checked && D.cvhjLijst) {
+      const grens = verrassingsGrens(h);
+      lijst = lijst.filter(x => x.s.pctCoaches !== undefined && x.s.pctCoaches < 10 && x.v.rating >= grens[x.s.pos]);
+    }
     const { veld, op } = staat.sorteer;
-    const waarde = x => veld === "rating" ? x.v.rating : veld === "ep" ? x.v.totaal : veld === "pm" ? perMiljoen(x) : veld === "naam" ? x.s.naam : x.s[veld];
+    const waarde = x => veld === "rating" ? x.v.rating : veld === "ep" ? x.v.totaal : veld === "pm" ? perMiljoen(x) : veld === "naam" ? x.s.naam : veld === "pct" ? (x.s.pctCoaches ?? -1) : x.s[veld];
     lijst.sort((a, b) => {
       const va = waarde(a), vb = waarde(b);
       const c = typeof va === "string" ? va.localeCompare(vb, "nl") : va - vb;
@@ -1267,6 +1273,7 @@
         <td class="rating">${v.rating}</td>
         <td>${nl1(v.totaal)}</td>
         <td>${s.prijs ? nl2(perMiljoen({ s, v })) : "-"}</td>
+        <td class="breed">${s.pctCoaches !== undefined ? nl1(s.pctCoaches) + "%" : "-"}</td>
         <td class="breed">${s.pts}</td>
         <td class="breed">${s.min}</td>
         <td class="breed">${s.g}</td>
@@ -1277,6 +1284,16 @@
     $("#s-meer").innerHTML = (totaal > lijst.length ? `<button type="button" class="knop" data-meer="1">Toon meer (${totaal - lijst.length} over)</button>` : "") +
       `<p class="uitleg-klein">${totaal} spelers. Prijs in € mln, * = geschatte prijs. Ptn/€M = verwachte punten per miljoen. Tik op een speler voor de opbouw van de rating, of vink 2 of 3 spelers aan om ze te vergelijken.</p>`;
     tekenVergelijkbalk();
+  }
+
+  // Rating-grens per positie: de beste 15% van de kiesbare spelers.
+  function verrassingsGrens(h) {
+    const grens = {};
+    ["K", "V", "M", "A"].forEach(p => {
+      const r = D.spelers.filter(s => s.pos === p && !C.inactief(s)).map(s => M.verwachting(s, h).rating).sort((a, b) => b - a);
+      grens[p] = r.length ? r[Math.floor(r.length * 0.15)] : 0;
+    });
+    return grens;
   }
 
   /* ---------------- Tab 4: uitleg ---------------- */
@@ -1373,16 +1390,21 @@
       <p>Bij <b>Wedstrijden</b> schakel je tussen de lijst en het <b>Programma</b>: per club de tegenstanders per ronde, gekleurd van makkelijk (groen) tot zwaar (rood). Kies waarvoor je kijkt: <b>winst</b> (winkans, telt voor iedereen), <b>goals maken</b> (verwachte goals van de club, belangrijk voor aanvallers en middenvelders) of <b>clean sheet</b> (kans dat de tegenstander niet scoort, voor keepers en verdedigers).
       De kolom Totaal telt dat op over de gekozen rondes, dus een club met twee wedstrijden in een ronde scoort hoger en een club die een ronde niet speelt lager. Clubs met een ★ heb je in je team.</p>
 
-      <h3>9. Waarde per miljoen en vergelijken</h3>
+      <h3>9. Officiële CVHJ-gegevens</h3>
+      <p>Prijzen, posities, officiële punten en het percentage coaches komen uit de spelerslijst van Coach van het Jaar zelf (een export die regelmatig wordt ingelezen). Spelers die daar niet in staan, kun je niet kiezen; de app slaat ze over.</p>
+      <p><b>IJking.</b> Onze eigen puntentelling is vergeleken met de officiële punten. Daaruit bleek dat CVHJ de clean sheet geeft voor de hele wedstrijd van de ploeg, ook aan invallers. En dat CVHJ minder assists telt dan onze bron: ongeveer ${pct(D.assistFactor || 1)}. De verwachte assists worden daarom met die factor vermenigvuldigd. De factor wordt bij elke nieuwe export opnieuw bepaald.</p>
+      <p><b>Verrassingen.</b> Met het vinkje <b>Verrassingen</b> in de spelerslijst zie je spelers die minder dan 10% van de coaches heeft, maar die bij de beste 15% van hun positie horen op rating. Scoort zo'n speler, dan win je punten op bijna iedereen; daarmee stijg je in de klassementen. De kolom <b>% coaches</b> kun je ook sorteren.</p>
+
+      <h3>10. Waarde per miljoen en vergelijken</h3>
       <p>In de spelerslijst staat <b>Ptn/€M</b>: verwachte punten over de horizon gedeeld door de prijs. Sorteer erop om goedkope uitblinkers te vinden, handig als je budget krap is. Vink 2 of 3 spelers aan en tik op <b>Vergelijk</b> om ze naast elkaar te zien, met de beste waarde per regel vetgedrukt en hun komende wedstrijden.</p>
 
-      <h3>10. Statusbolletjes</h3>
+      <h3>11. Statusbolletjes</h3>
       <p><span class="bol rood stil"></span> <b>Rood</b>: geblesseerd, geschorst, vertrokken, kans om te spelen 25% of minder, of geen minuut gespeeld in de laatste rondes.<br>
       <span class="bol geel stil"></span> <b>Geel</b>: twijfelachtig, kans om te spelen 50-75%, speelde maar de helft of minder van de laatste rondes, meestal invaller, al ${C.PARAM.geelWaarschuwing} of meer gele kaarten (schorsingsgevaar), veel kaarten per 90 minuten, weinig data, of een zwaar programma (gemiddeld minder dan 30% winkans).<br>
       <span class="bol groen stil"></span> <b>Groen</b>: geen van die punten. Een gunstig programma of goede vorm staat er als pluspunt bij.</p>
       <p>Tik op een bolletje om de redenen te zien.</p>
 
-      <h3>11. Prijzen en posities</h3>
+      <h3>12. Prijzen en posities</h3>
       <p>CVHJ-prijzen staan niet in de bron. Ingevoerde prijzen komen uit <code>data/prijzen.csv</code>; voor de rest schat de app een prijs uit de Eredivisie Fantasy-startprijs (0,14 + 0,29 × startprijs, afgerond op €0,25 mln). Die schatting kan €0,50 mln afwijken. CVHJ-posities die afwijken van de bron zet je in <code>data/posities.csv</code>.</p>
 
       <h3>Puntentabel CVHJ</h3>
