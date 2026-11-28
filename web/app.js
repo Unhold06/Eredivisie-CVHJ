@@ -43,6 +43,11 @@
   const pct = x => Math.round(x * 100) + "%";
   const horizon = () => H.find(h => h.id === staat.horizon) || H[0];
   const afk = club => M.clubAfk[club] || "ONB";
+  // Zoeken zonder accenten en hoofdletters: "cha" vindt Chávez, "odegaard" vindt Ødegaard.
+  const EXTRA_TEKENS = { "ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "đ": "d", "ð": "d", "ł": "l", "ı": "i", "þ": "th" };
+  const zoekVorm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[øæœßđðłıþ]/g, c => EXTRA_TEKENS[c]);
+  const zoekPast = (sp, q) => !q || zoekVorm(sp.naam).includes(q) || zoekVorm(sp.kort).includes(q) || zoekVorm(sp.club).includes(q);
 
   function shirt(club, klasse) {
     const a = afk(club);
@@ -645,12 +650,12 @@
 
   function tekenKiezer() {
     const r = staat.team.regels.find(x => x.sleutel === kiezerPlek);
-    const q = ($("#k-zoek").value || "").toLowerCase();
+    const q = zoekVorm(($("#k-zoek").value || "").trim());
     const andereClubs = new Set(staat.team.regels.filter(x => x.sleutel !== kiezerPlek && x.speler).map(x => x.speler.club));
     const h = horizon();
     const prijsNu = staat.team.prijs - (r.speler ? r.speler.prijs : 0);
     const lijst = D.spelers.filter(s => s.pos === r.pos)
-      .filter(s => !q || s.naam.toLowerCase().includes(q) || s.club.toLowerCase().includes(q))
+      .filter(s => zoekPast(s, q))
       .map(s => ({ s, v: M.verwachting(s, h) }))
       .sort((a, b) => b.v.totaal - a.v.totaal)
       .slice(0, 80);
@@ -1057,20 +1062,57 @@
   }
 
   /* Spelermenu in mijn team */
+  /* Hoe zwaar zijn de komende wedstrijden voor deze speler?
+   * Keepers en verdedigers: kans op een clean sheet. Middenvelders en aanvallers:
+   * verwachte goals van zijn club. Beide vergeleken met alle wedstrijden in
+   * dezelfde rondes: beste derde groen, middelste geel, slechtste derde rood. */
+  function moeilijkheid(sp, rondes) {
+    const maat = m => (sp.pos === "K" || sp.pos === "V") ? m.pCs : m.voor;
+    const sleutel = rondes.join(",") + (sp.pos === "K" || sp.pos === "V" ? "cs" : "g");
+    staat._moeilijk = staat._moeilijk || {};
+    if (!staat._moeilijk[sleutel]) {
+      const alle = [];
+      D.clubs.forEach(c => M.programma(c.naam, rondes).forEach(m => alle.push(maat(m))));
+      alle.sort((a, b) => a - b);
+      const q = f => alle.length ? alle[Math.min(alle.length - 1, Math.floor(f * alle.length))] : 0;
+      staat._moeilijk[sleutel] = { laag: q(1 / 3), hoog: q(2 / 3) };
+    }
+    const g = staat._moeilijk[sleutel];
+    return m => {
+      const x = maat(m);
+      return { kleur: x >= g.hoog ? "groen" : x >= g.laag ? "geel" : "rood", tekst: (sp.pos === "K" || sp.pos === "V") ? `cs ${pct(x)}` : `xG ${nl1(x)}` };
+    };
+  }
+  // Rondes voor het programma in het spelermenu: de Horizon, minimaal 3 en maximaal 6.
+  function menuRondes() {
+    const h = horizon();
+    const r0 = h.rondes[0] || M.startRonde;
+    const n = Math.max(3, Math.min(6, h.rondes.length));
+    const rondes = [];
+    for (let r = r0; r <= Math.min(M.laatsteRonde(), r0 + n - 1); r++) rondes.push(r);
+    return rondes;
+  }
+
   function mijnSpelerMenu(id) {
     const sp = speler(id);
-    const r0 = M.startRonde;
-    const rondes = [];
-    for (let r = r0; r <= Math.min(M.laatsteRonde(), r0 + 4); r++) rondes.push(r);
+    const rondes = menuRondes();
     const prog = M.programma(sp.club, rondes);
+    const moeilijk = moeilijkheid(sp, rondes);
+    const tel = { groen: 0, geel: 0, rood: 0 };
+    prog.forEach(m => tel[moeilijk(m).kleur]++);
+    const oordeel = !prog.length ? "" : tel.groen > tel.rood + 1 ? "makkelijk" : tel.rood > tel.groen + 1 ? "zwaar" : "gemiddeld";
     openModal(`
       <div class="modal-kop">${shirt(sp.club, "groot")}<div><h2>${esc(sp.naam)} ${bolletje(sp)}</h2>
         <div class="sub">${esc(sp.club)} · ${POS_NAAM[sp.pos]} · ${geld(sp.prijs)}</div></div></div>
+      <h3 class="prog-kop">Programma komende ${rondes.length} rondes${oordeel ? `: <span class="oordeel ${oordeel}">${oordeel}</span>` : ""}</h3>
       <div class="mini-prog">${rondes.map(r => {
         const ms = prog.filter(m => m.ronde === r);
-        return `<div><small>r${r}</small><b>${nl1(M.puntenRonde(sp, r))}</b><span>${ms.map(m => `${esc(afk(m.tegen))} ${m.thuis ? "t" : "u"}`).join(" + ") || "–"}</span></div>`;
+        return `<div><small>r${r}</small><b>${nl1(M.puntenRonde(sp, r))}</b>${ms.map(m => {
+          const x = moeilijk(m);
+          return `<span class="tegen" title="${m.thuis ? "Thuis" : "Uit"} tegen ${esc(m.tegen)}: winkans ${pct(m.pWin)}, verwachte goals ${nl1(m.voor)}, clean sheet ${pct(m.pCs)}"><span class="bol ${x.kleur} stil"></span>${esc(afk(m.tegen))} ${m.thuis ? "t" : "u"}</span><span class="maat">${x.tekst}</span>`;
+        }).join("") || "<span>–</span>"}</div>`;
       }).join("")}</div>
-      <p class="uitleg-klein">Verwachte CVHJ-punten per ronde en de tegenstander.</p>
+      <p class="uitleg-klein">Groot getal = verwachte CVHJ-punten in die ronde. Bolletje = hoe makkelijk de wedstrijd is voor een ${POS_NAAM[sp.pos].toLowerCase()}: ${sp.pos === "K" || sp.pos === "V" ? "kans op een clean sheet (cs)" : "verwachte goals van zijn club (xG)"}, vergeleken met alle wedstrijden in deze rondes. Groen = beste derde, geel = middelste, rood = zwaarste derde. t = thuis, u = uit. Het aantal rondes volgt je <b>Horizon</b> (minimaal 3, maximaal 6).</p>
       ${bankKnop(sp)}
       <div class="knoppen">
         <button type="button" class="knop" data-actie="vervang" data-id="${sp.id}">Vervangen (transfer)</button>
@@ -1110,7 +1152,7 @@
   function tekenMijnKiezer() {
     const { pos, uit } = mijnKiezer;
     const h = horizon();
-    const q = ($("#k-zoek").value || "").toLowerCase();
+    const q = zoekVorm(($("#k-zoek").value || "").trim());
     const team = mijnSpelers();
     const zonder = team.filter(s => s.id !== uit);
     const clubs = new Set(zonder.map(s => s.club));
@@ -1118,7 +1160,7 @@
     const prijsZonder = zonder.reduce((a, s) => a + (s.prijs || 0), 0);
     const ids = new Set(team.map(s => s.id));
     const lijst = D.spelers.filter(s => s.pos === pos && !ids.has(s.id) && !C.inactief(s))
-      .filter(s => !q || s.naam.toLowerCase().includes(q) || s.club.toLowerCase().includes(q))
+      .filter(s => zoekPast(s, q))
       .map(s => ({ s, winst: M.selectieTotaal(zonder.concat([s]), h.rondes) - basis }))
       .sort((a, b) => b.winst - a.winst)
       .slice(0, 80);
@@ -1561,14 +1603,14 @@
   /* ---------------- Tab 3: spelers ---------------- */
   function tekenSpelers() {
     const h = horizon();
-    const q = $("#s-zoek").value.trim().toLowerCase();
+    const q = zoekVorm($("#s-zoek").value.trim());
     const pos = $("#s-pos").value;
     const club = $("#s-club").value;
     const fit = $("#s-fit").checked;
     let lijst = D.spelers
       .filter(s => !pos || s.pos === pos)
       .filter(s => !club || s.club === club)
-      .filter(s => !q || s.naam.toLowerCase().includes(q) || s.club.toLowerCase().includes(q))
+      .filter(s => zoekPast(s, q))
       .filter(s => !fit || !C.inactief(s))
       .map(s => ({ s, v: M.verwachting(s, h) }));
     // Verrassingen: weinig gekozen (< 10% coaches) en bij de beste 15% op rating per positie.
@@ -1688,6 +1730,8 @@
       <h3>5. Mijn team</h3>
       <p>Op het tabblad <b>Mijn team</b> zet je je echte CVHJ-team neer: 15 spelers, 11 basisspelers in een formatie en 1 reserve per linie, maximaal 1 per club en samen maximaal €${D.spelregels.budget} mln. Je kunt beginnen met de beste opstelling en die aanpassen, of zelf spelers kiezen. Tik op een speler om hem te vervangen; de kiezer zet bovenaan de spelers die je team de meeste verwachte punten opleveren (het getal met + of −).</p>
       <p>Volgens de spelregels mag je elke ronde onbeperkt schuiven tussen basis en bank. De app kiest daarom per ronde in elke linie de reserve die je de meeste verwachte punten oplevert. Daarbij telt de <b>invalregel</b>: speelt een basisspeler niet, dan valt de reserve van zijn linie automatisch in en telt hij voor 100%; alleen als alle basisspelers van de linie spelen, telt de reserve voor de helft. Een reserve met een goede kans om te spelen is dus meer waard dan de helft van zijn punten, zeker als er in de basis van die linie twijfelgevallen staan. Meestal komt de speler met de minste verwachte punten op de bank. Dat gaat op de verwachte punten voor die ene ronde, dus inclusief de wedstrijdvoorspelling: wie een zware tegenstander heeft, zakt eerder naar de bank. Kies bij <b>Opstelling voor</b> de ronde die je wilt zien.</p>
+      <p><b>Drie instellingen, drie vragen.</b> <b>Opstelling voor</b> = welke ronde je op het veld ziet (wie speelt en wie op de bank zit; dat verschilt per ronde). <b>Horizon</b> = over hoeveel rondes de app punten optelt: de totalen, de ratings, de kiezer bij een transfer en het programma als je op een speler tikt (daar minimaal 3 en maximaal 6 rondes). <b>Elke transfer kijkt vooruit</b> (in de transferplanner) = hoe ver de planner per transfer vooruitkijkt; de planner rekent ronde voor ronde, dus daar hoort een eigen, korte termijn bij.</p>
+      <p>Tik je in Mijn team op een speler, dan zie je zijn programma met gekleurde bolletjes: hoe makkelijk elke wedstrijd is voor zijn positie. Voor keepers en verdedigers telt de kans op een clean sheet, voor middenvelders en aanvallers de verwachte goals van zijn club, vergeleken met alle wedstrijden in die rondes (groen = beste derde, rood = zwaarste derde).</p>
       <p>Wil je zelf kiezen? Tik op een basisspeler en kies <b>Op de bank in ronde …</b>. Hij ruilt dan met de reserve van zijn linie. De app laat zien hoeveel punten jouw keuze naar verwachting kost; met <b>Automatisch kiezen</b> zet je het terug. Je keuze geldt per ronde en wordt in je browser bewaard.</p>
       <p><b>Opslaan zonder account.</b> Je team wordt alleen in je eigen browser bewaard (localStorage), niet op een server. Op een ander apparaat zet je het met <b>Deellink</b>: die link bevat je formatie en spelers als korte code. Open hem op je telefoon of computer, of plak hem bij <b>Code laden</b>. Wis je je browsergegevens, dan is het team weg, dus bewaar de link ergens. Wie de link heeft, ziet je team, maar kan er niets aan veranderen.</p>
       <p><b>Als de data verandert.</b> Je opgeslagen team verandert niet mee als een positie in de data wordt aangepast of een speler uit de bron verdwijnt. Bij het openen controleert de app je team daarom opnieuw. Verdwenen spelers haalt hij weg. Staat een linie te vol, dan kiest hij de formatie die het best past. Wat hij niet zelf kan beslissen, zoals welke speler eruit moet, meldt hij onder "Wat te doen": de spelers die te veel zijn krijgen een rode rand en tellen niet mee in de punten. Een team kan nooit meer dan 15 spelers krijgen.</p>
