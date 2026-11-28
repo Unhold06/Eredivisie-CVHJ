@@ -1,0 +1,610 @@
+﻿speler_id;opta_id;naam;korte_naam;club;positie;status;kans_volgende_ronde;nieuws;minuten;goals;assists;geel;rood;reddingen;prijs;cvhj_punten
+360;463414;Sven Mijnans;Mijnans;PSV;M;a;100;;684;9;4;1;1;0;;96
+275;486465;Søren Tengstedt;Tengstedt;Go Ahead Eagles;M;a;;;1099;9;2;1;0;0;;92
+348;231765;Guus Til;Til;PSV;M;a;100;;1008;7;4;2;0;0;;91
+401;515937;Jacob Trenskow;Trenskow;sc Heerenveen;M;a;;;1132;6;6;1;0;0;;87
+63;646065;Mateo Chávez;Chávez;AZ;V;a;;;989;3;5;1;0;0;;85
+347;577717;Ruben van Bommel;Van Bommel;PSV;M;a;100;;800;5;7;3;0;0;;81
+129;597363;Thom van Bergen;Van Bergen;FC Groningen;A;a;;;1238;10;4;1;0;0;;79
+210;573121;Givairo Read;Read;Feyenoord;V;a;100;;1107;1;8;0;0;0;;79
+509;177591;Julian Brandt;Brandt;Ajax;M;a;100;;745;6;2;1;0;0;;78
+224;581136;Anis Hadj Moussa;Hadj Moussa;Feyenoord;M;a;100;;974;7;2;2;0;0;;78
+165;120202;Wout Weghorst;Weghorst;FC Twente;A;a;;;1096;9;2;2;0;0;;77
+382;545713;Ilyès Hamache;Hamache;SC Cambuur;M;a;;;1005;6;3;0;0;0;;75
+71;550228;Ro-Zangelo Daal;Daal;AZ;M;a;100;;1048;6;3;3;0;0;;74
+190;573060;Rafik El Arguioui;El Arguioui;SC Cambuur;M;a;100;;1126;6;4;2;0;0;;72
+222;538779;Luciano Valente;Valente;Feyenoord;M;a;100;;1035;5;2;0;0;0;;71
+234;597036;Gjivai Zechiël;Zechiël;Feyenoord;M;a;;;1116;5;4;2;0;0;;71
+240;547218;Nacho Ferri;Ferri;Feyenoord;A;a;;;742;7;4;1;0;0;;71
+340;250676;Sergiño Dest;Dest;PSV;V;a;100;;997;2;4;1;0;0;;70
+406;490245;Ringo Meerveld;Meerveld;sc Heerenveen;M;a;;;722;5;2;0;0;0;;70
+130;434030;Brynjólfur Willumsson;Willumsson;FC Groningen;A;a;;;1092;9;1;1;0;0;;69
+502;488213;Tolu Arokodare;Tolu;Ajax;A;a;;;669;7;2;1;0;0;;68
+38;109065;Davy Klaassen;Klaassen;Ajax;M;a;;;766;5;2;2;0;0;;66
+83;563877;Mexx Meerdink;Meerdink;AZ;A;a;100;;1074;6;3;0;0;0;;66
+253;441301;Mohamed Ihattaren;Ihattaren;Fortuna Sittard;M;a;100;;851;4;4;1;0;0;;63
+341;429171;Mauro Júnior;Mauro Jr.;PSV;V;i;0;Liesblessure;1024;2;2;1;0;0;;63
+27;650530;Jorthy Mokio;Mokio;Ajax;M;i;0;Kuitbeenblessure;923;4;2;2;0;0;;60
+148;584447;Sondre Ørjasæter;Ørjasæter;FC Twente;M;a;100;;887;2;7;1;0;0;;60
+433;546601;Milan Zonneveld;Zonneveld;Sparta Rotterdam;A;a;;;911;7;3;1;0;0;;57
+494;499036;Anthony Descotte;Descotte;Fortuna Sittard;A;a;100;;790;6;0;0;0;0;;56
+98;582592;Irakli Yegoian;Yegoian;Excelsior;M;a;;;1126;4;5;2;0;0;;55
+325;470845;Dylan Mbayo;Mbayo;PEC Zwolle;M;a;;;940;3;5;0;0;0;;54
+392;554837;Oliver Braude;Braude;sc Heerenveen;V;a;100;;1035;2;1;1;0;0;;54
+384;513579;Nicolas Binder;Binder;SC Cambuur;A;a;100;;638;6;2;1;0;0;;54
+143;109236;Robin Pröpper;Pröpper;FC Twente;V;a;;;1034;2;0;2;0;0;;53
+277;422185;Mathis Suray;Suray;Go Ahead Eagles;M;a;100;;1077;3;4;0;0;0;;53
+385;578503;Bernt Klaverboer;Klaverboer;sc Heerenveen;K;a;;;1170;0;0;0;0;35;;53
+446;510779;Tyrone Owusu;Owusu;Telstar;M;a;;;1108;5;2;1;0;0;;53
+157;546604;Younes Taha;Taha;FC Twente;M;a;;;854;2;5;1;0;0;;52
+37;549458;Oscar Gloukh;Gloukh;Ajax;M;a;;;813;1;7;2;0;0;;51
+218;235628;Calvin Stengs;Stengs;AZ;M;a;100;;601;2;3;0;0;0;;51
+150;102228;Marko Pjaca;Pjaca;FC Twente;M;a;;;531;3;0;0;0;0;;51
+160;511167;Daan Rots;D. Rots;FC Twente;M;a;;;807;3;2;1;0;0;;51
+361;439742;Ricardo Pepi;Pepi;PSV;A;a;100;;502;4;1;0;0;0;;51
+299;55882;Tjaronn Chery;Chery;N.E.C.;M;a;;;930;4;2;0;0;0;;50
+149;550822;Daouda Weidmann;Weidmann;FC Twente;M;a;100;;881;3;4;1;1;0;;49
+214;465677;Mika Mármol;Mármol;Feyenoord;V;a;;;1140;0;3;0;0;0;;49
+389;546517;Maas Willemsen;Willemsen;sc Heerenveen;V;a;;;1165;1;0;0;0;0;;49
+410;222699;Dylan Vente;Vente;sc Heerenveen;A;a;100;;1091;4;2;1;0;0;;49
+485;513429;Tjark Ernst;Ernst;Feyenoord;K;a;;;1170;0;0;0;0;36;;48
+352;549127;Esmir Bajraktarevic;Bajraktarevic;PSV;M;a;;;401;1;6;0;0;0;;48
+193;500032;Ángel Alarcón;Alarcón;FC Utrecht;M;i;0;Blessure;772;4;1;0;0;0;;47
+351;45034;Ivan Perisic;Perisic;PSV;M;d;50;Blessure;720;3;1;2;0;0;;47
+367;578361;Ismaël Baouf;Baouf;SC Cambuur;V;a;;;1121;2;0;1;0;0;;47
+144;636868;Ruud Nijstad;Nijstad;FC Twente;V;a;;;1035;1;0;1;0;0;;46
+404;501599;Maxence Rivera;Rivera;sc Heerenveen;M;a;100;;733;2;3;0;0;0;;46
+449;501776;Patrick Brouwer;Brouwer;Telstar;M;a;100;;1036;3;5;0;0;0;;46
+79;550227;Dave Kwakman;Kwakman;AZ;M;a;;;929;2;1;0;0;0;;45
+293;223203;Perr Schuurs;Schuurs;N.E.C.;V;i;0;Hamstringblessure;306;2;2;0;0;0;;45
+64;577122;Billy Van Duijl;Van Duijl;SC Cambuur;V;a;100;;874;1;2;1;0;0;;45
+516;77318;Marc ter Stegen;Ter Stegen;Ajax;K;a;;;990;0;0;0;0;34;;44
+184;511356;Yoann Cathline;Cathline;FC Utrecht;M;a;;;903;4;2;2;0;0;;44
+225;576736;Aymen Sliti;Sliti;Excelsior;M;a;100;;776;3;2;0;0;0;;44
+58;565905;Seiya Maikuma;Maikuma;AZ;V;a;;;52;1;0;0;0;0;;43
+139;463005;Bart van Rooij;Van Rooij;FC Twente;V;a;100;;1079;0;1;1;0;0;;43
+233;488355;Ramiz Zerrouki;Zerrouki;FC Twente;M;a;;;1156;2;2;2;0;0;;43
+281;477408;Victor Edvardsen;Edvardsen;Go Ahead Eagles;A;a;;;1045;3;4;0;0;0;;43
+284;491792;Stefán Sigurdarson;Sigurdarson;Go Ahead Eagles;A;a;;;752;4;1;0;0;0;;43
+335;446189;Matej Kovar;Kovar;PSV;K;a;;;1170;0;0;0;0;39;;43
+409;492976;Luca Oyen;Oyen;sc Heerenveen;M;a;100;;225;2;2;1;0;0;;43
+434;132100;Ronald Koeman Jr.;Koeman Jr.;Telstar;K;a;;;1170;2;0;2;0;51;;43
+444;607727;Abdelnour Soualhia;Soualhia;Telstar;V;a;;;1170;3;2;3;0;0;;42
+372;675342;Morgan Costarelli;Costarelli;SC Cambuur;V;a;;;926;1;2;2;0;0;;42
+24;498040;Youri Baas;Baas;Ajax;V;a;;;990;1;0;2;0;0;;41
+55;420687;Jari De Busser;De Busser;AZ;K;a;;;1170;0;0;0;0;23;;41
+72;637895;Ayoub Oufkir;Oufkir;AZ;M;a;100;;424;3;1;4;0;0;;41
+241;93687;Mattijs Branderhorst;Branderhorst;Fortuna Sittard;K;d;50;Blessure;1080;0;0;0;0;52;;41
+296;568331;Kodai Sano;Sano;PSV;M;a;100;;1002;2;1;2;0;0;;41
+546;247955;Lutsharel Geertruida;Geertruida;PSV;V;a;100;;702;1;2;1;0;0;;40
+388;233375;Sam Kersten;Kersten;sc Heerenveen;V;a;;;1097;0;1;1;0;0;;40
+91;508546;Casper Widell;Widell;Excelsior;V;a;;;1095;2;0;0;0;0;;40
+62;576739;Elijah Dijkstra;Dijkstra;AZ;V;a;100;;1059;0;1;1;0;0;;39
+114;428920;Marco Rente;Rente;FC Groningen;V;a;100;;560;2;1;1;0;0;;38
+221;460855;Sem Steijn;Steijn;Feyenoord;M;a;;;258;3;1;0;0;0;;38
+543;434384;Rodrigo Guth;Guth;Fortuna Sittard;V;a;100;;754;1;1;2;0;0;;38
+339;510162;Ryan Flamingo;Flamingo;PSV;V;a;;;526;1;0;0;0;0;;38
+31;624879;Aaron Bouwman;Bouwman;Ajax;V;a;100;;731;1;0;2;0;0;;37
+183;533719;Adrian Blake;Blake;FC Utrecht;M;a;;;379;2;3;0;0;0;;37
+227;648777;Gaoussou Diarra;Diarra;Feyenoord;M;a;100;;422;2;1;1;0;0;;37
+318;565814;Damian van der Haar;Van der Haar;PEC Zwolle;V;a;;;717;0;1;0;0;0;;37
+330;247958;Thijs Oosting;Oosting;PEC Zwolle;M;a;;;741;2;2;0;0;0;;37
+398;546816;Levi Smans;Smans;sc Heerenveen;M;a;100;;589;1;5;1;0;0;;37
+413;609883;Marvin Young;Young;Sparta Rotterdam;V;a;;;1151;2;2;1;0;0;;37
+16;450074;Nigel Thomas;Thomas;ADO Den Haag;M;a;100;;501;4;1;1;0;0;;37
+146;588756;Aske Adelgaard;Adelgaard;FC Twente;V;a;100;;808;0;1;0;0;0;;36
+196;593232;Artem Stepanov;Stepanov;FC Utrecht;A;a;100;;627;6;0;2;0;0;;36
+251;546518;Philip Brittijn;Brittijn;Fortuna Sittard;M;a;;;1149;2;0;1;0;0;;36
+407;560108;Nolhan Courtens;Courtens;sc Heerenveen;M;a;;;851;2;0;1;0;0;;36
+159;462095;Thomas van den Belt;Van den Belt;FC Twente;M;i;0;Blessure;318;1;1;0;0;0;;35
+337;194122;Joël Drommel;Drommel;FC Twente;K;a;;;630;0;2;0;0;13;;35
+246;475560;Jasper Dahlhaus;Dahlhaus;Fortuna Sittard;V;a;100;;816;0;2;1;0;0;;35
+363;494964;Thijs Jansen;Jansen;SC Cambuur;K;a;;;1170;0;0;1;0;42;;35
+338;240244;Armando Obispo;Obispo;PSV;V;a;;;1128;0;2;3;0;0;;34
+15;510620;Evan Rottier;Rottier;ADO Den Haag;M;a;;;1062;2;5;2;0;0;;34
+56;550226;Wouter Goes;Goes;AZ;V;a;100;;977;0;1;2;0;0;;33
+119;601181;Jorg Schreuders;Schreuders;FC Groningen;M;a;;;1195;1;4;1;0;0;;33
+202;458185;Tsuyoshi Watanabe;Watanabe;Feyenoord;V;a;100;;866;0;2;1;0;0;;33
+247;52980;Ivo Pinto;Pinto;Fortuna Sittard;V;a;;;1058;0;1;1;0;0;;33
+486;546734;Nick de Groot;De Groot;Fortuna Sittard;V;a;;;210;0;0;0;0;0;;33
+280;246074;Melle Meulensteen;Meulensteen;Go Ahead Eagles;M;a;100;;1042;1;3;0;0;0;;33
+86;175948;Stijn van Gassel;Van Gassel;Excelsior;K;a;;;1170;0;1;0;0;42;;33
+579;488357;Jason Çeka;Ceka;SC Cambuur;M;a;100;;459;2;2;1;0;0;;33
+47;650628;Abdellah Ouazane;Ouazane;Ajax;M;a;;;437;2;1;4;0;0;;32
+121;659908;David van der Werff;Van der Werff;FC Groningen;M;a;100;;944;2;3;3;0;0;;32
+127;576754;Tygo Land;Land;FC Groningen;M;a;;;630;2;1;1;0;0;;32
+172;492979;Matisse Didden;Didden;FC Utrecht;V;a;100;;923;2;0;0;0;0;;32
+206;202911;Jeremiah St. Juste;St. Juste;Feyenoord;V;i;0;Scheenblessure;663;0;0;0;0;0;;32
+391;535089;Hristiyan Petrov;Petrov;sc Heerenveen;V;d;50;Blessure;93;0;0;0;0;0;;32
+108;554203;David Garden;Garden;Excelsior;A;a;;;695;3;0;0;0;0;;32
+28;222702;Owen Wijndal;Wijndal;Ajax;V;a;;;583;0;1;1;0;0;;31
+66;219262;Peer Koopmeiners;Koopmeiners;AZ;M;a;;;1164;1;1;2;0;0;;31
+321;59836;Nick Viergever;Viergever;PEC Zwolle;V;a;;;1170;1;0;0;0;0;;31
+426;630312;Ayoni Santos;Santos;PSV;M;a;100;;390;1;1;0;0;0;;30
+517;104215;Filip Kostić;Kostić;PSV;V;a;100;;417;1;1;3;0;0;;30
+393;487709;Vasilios Zagaritis;Zagaritis;sc Heerenveen;V;a;;;1160;0;0;3;0;0;;30
+50;209914;Kasper Dolberg;Dolberg;Ajax;A;i;0;Knieblessure;326;2;3;0;0;0;;29
+219;574369;Shiloh 't Zand;'t Zand;Fortuna Sittard;M;a;;;936;2;1;4;0;0;;29
+245;441297;Syb van Ottele;Van Ottele;Fortuna Sittard;V;a;;;813;0;0;1;0;0;;29
+249;493349;Édouard Michut;Michut;Fortuna Sittard;M;i;0;Blessure;784;1;2;1;0;0;;29
+258;537472;Lequincio Zeefuik;Zeefuik;Fortuna Sittard;A;i;0;Blessure;691;3;2;3;0;0;;29
+313;219250;Jasper Schendelaar;Schendelaar;PEC Zwolle;K;a;;;1170;0;0;0;0;56;;29
+94;463214;Simon Janssen;Janssen;Excelsior;V;a;100;;669;0;3;1;0;0;;29
+537;506214;Jacob Ondrejka;Ondrejka;FC Groningen;M;a;;;561;2;1;1;0;0;;28
+237;451341;Ayase Ueda;Ueda;Feyenoord;A;u;0;Vertrokken naar Lille;305;3;1;0;0;0;;28
+540;484406;Javi López;López;Feyenoord;V;a;;;516;1;0;2;0;0;;28
+501;62399;Dusan Tadić;Tadić;N.E.C.;M;a;100;;796;2;1;1;0;0;;28
+319;492630;Tijs Velthuis;Velthuis;PEC Zwolle;V;a;;;199;0;0;0;0;0;;28
+356;546410;Paul Wanner;Wanner;PSV;M;d;50;Blessure;400;0;4;0;0;0;;28
+418;166377;Bas Kuipers;Kuipers;Sparta Rotterdam;V;a;;;1146;1;3;2;0;0;;28
+41;88935;Steven Berghuis;Berghuis;Ajax;M;a;100;;436;1;2;2;0;0;;27
+113;538777;Thijmen Blokzijl;Blokzijl;FC Groningen;V;a;;;1260;0;2;0;0;0;;27
+186;204651;Dani de Wit;D. De Wit;FC Utrecht;M;a;100;;1134;3;1;4;0;0;;27
+301;552034;Noé Lebreton;Lebreton;N.E.C.;M;a;;;967;2;1;2;0;0;;27
+425;79901;Jens Toornstra;Toornstra;Sparta Rotterdam;M;a;;;475;2;1;1;0;0;;27
+89;511268;Rick Meissen;Meissen;Excelsior;V;a;;;1170;1;0;1;0;0;;27
+380;632961;Iwan Henstra;Henstra;SC Cambuur;M;a;;;436;2;0;1;0;0;;27
+472;533633;Devin Haen;Haen;Willem II;A;a;;;1245;4;1;1;0;0;;27
+26;477625;Lucas Rosa;Rosa;Ajax;V;a;100;;763;0;2;4;0;0;;26
+487;478011;Marcos Leonardo Santos Almeida;M. Leonardo;Ajax;A;a;;;252;1;1;0;0;0;;26
+61;431637;Mees de Wit;M. De Wit;AZ;V;a;100;;174;0;1;1;0;0;;26
+244;504750;Justin Hubner;Hubner;Fortuna Sittard;V;a;;;1170;0;0;2;0;0;;26
+308;664261;Adam Tahaui;Tahaui;N.E.C.;M;a;;;395;2;0;0;0;0;;26
+539;589895;Jan Bürger;Bürger;PEC Zwolle;V;a;100;;162;0;0;0;0;0;;26
+564;459655;Sydney van Hooijdonk;Van Hooijdonk;PEC Zwolle;A;a;;;558;2;1;0;0;0;;26
+574;201057;Thilo Kehrer;Kehrer;Ajax;V;a;100;;442;1;1;0;0;0;;25
+67;85654;Jordy Clasie;Clasie;AZ;M;a;100;;395;1;0;0;0;0;;25
+274;449414;Evert Linthorst;Linthorst;Go Ahead Eagles;M;a;100;;839;1;1;0;0;0;;25
+419;630606;Nick Verschuren;Verschuren;Sparta Rotterdam;V;a;100;;708;1;0;0;0;0;;25
+35;230971;Caio Henrique Oliveira Silva;C. Henrique;Ajax;V;d;50;Fysieke klachten;486;0;1;1;0;0;;24
+68;568188;Kees Smit;Smit;AZ;M;i;0;Blessure;369;0;2;0;0;0;;24
+133;84164;Lars Unnerstall;Unnerstall;FC Twente;K;i;0;Rugblessure;540;0;0;0;0;16;;24
+163;647148;Lucas Vennegoor of Hesselink;Vennegoor of Hesselink;FC Twente;A;a;;;157;1;0;0;0;0;;24
+270;228653;Alfons Sampsted;Sampsted;Go Ahead Eagles;V;a;;;1016;0;1;0;0;0;;24
+302;458683;Darko Nejasmic;Nejašmić;N.E.C.;M;a;100;;899;1;2;0;0;0;;24
+303;623206;Kevin Kers;Kers;N.E.C.;M;a;;;534;2;0;0;0;0;;24
+317;446023;Simon Graves;Graves;PEC Zwolle;V;a;100;;1080;0;1;0;0;0;;24
+344;554683;Yarek Gasiorowski;Gasiorowski;PSV;V;a;;;123;0;0;0;0;0;;24
+357;651260;Noah Fernandez;Fernandez;PSV;M;a;100;;422;1;0;2;0;0;;24
+584;538157;Isaac Babadi;Babadi;Sparta Rotterdam;M;a;;;601;2;3;3;0;0;;24
+109;216139;Etienne Vaessen;Vaessen;FC Groningen;K;a;100;;1167;0;1;1;1;43;;23
+85;548721;Sem van Duijn;Van Duijn;FC Utrecht;A;a;;;171;2;0;0;0;0;;23
+476;554214;Siebe Wylin;Wylin;Fortuna Sittard;V;a;100;;284;0;0;0;0;0;;23
+496;544005;Ibrahim Cissoko;Cissoko;PEC Zwolle;M;a;100;;428;2;1;3;0;0;;23
+414;498217;Teo Quintero;Quintero;Sparta Rotterdam;V;i;0;Bovenbeenblessure;248;0;0;0;0;0;;23
+450;704343;Noach Shenkman;Shenkman;Telstar;M;a;;;312;1;2;0;0;0;;23
+551;194282;Viktor Tsygankov;Tsygankov;Ajax;M;d;50;Blessure;248;1;1;0;0;0;;22
+80;560374;Lewis Schouten;Schouten;AZ;M;i;0;Hamstringblessure;984;1;0;2;0;0;;22
+112;633744;Wouter Prins;Prins;FC Groningen;V;a;100;;682;0;0;0;0;0;;22
+128;209604;Pelle Clement;Clement;FC Groningen;M;a;;;1194;0;3;1;0;0;;22
+171;226957;Niklas Vesterlund;Vesterlund;FC Utrecht;V;a;100;;893;0;2;0;0;0;;22
+266;492770;Julius Dirksen;Dirksen;Go Ahead Eagles;V;a;100;;820;1;0;3;0;0;;22
+332;240795;Elias Sørensen;Sørensen;PEC Zwolle;M;a;100;;421;2;0;0;0;0;;22
+101;494959;Noah Naujoks;Naujoks;Excelsior;M;a;100;;377;2;0;0;0;0;;22
+6;448159;Sékou Sylla;Sylla;ADO Den Haag;V;a;;;572;1;0;3;0;0;;22
+11;554438;Juho Kilo;Kilo;ADO Den Haag;M;a;;;1170;2;1;2;0;0;;22
+488;587537;Yannick Eduardo;Eduardo;ADO Den Haag;A;a;100;;864;3;2;2;0;0;;22
+468;680672;Uriël van Aalst;Van Aalst;Willem II;M;i;0;Blessure;1109;2;2;1;0;0;;22
+499;492980;Mats Lemmens;Lemmens;Willem II;V;a;;;495;0;0;0;0;0;;22
+506;184508;Hidde ter Avest;Ter Avest;Willem II;V;a;100;;1042;1;2;1;0;0;;22
+74;560551;Weslley Pinto Batista;Patati;AZ;M;i;0;Blessure;521;1;0;2;0;0;;21
+220;482257;Oussama Targhalline;Targhalline;Feyenoord;M;a;100;;702;0;1;2;0;0;;21
+333;233378;Koen Kostons;Kostons;PEC Zwolle;A;a;;;670;4;0;3;0;0;;21
+549;494962;Sem Valk;Valk;Telstar;V;a;;;990;1;1;1;0;0;;21
+556;568423;Valdemar Byskov;Byskov;AZ;M;a;;;325;0;2;0;0;0;;20
+140;521064;Max Bruns;Bruns;FC Twente;V;i;0;Blessure;455;0;1;1;0;0;;20
+358;633740;Jordy Bawuah;Bawuah;FC Twente;M;a;;;60;1;1;0;0;0;;20
+422;672642;Lushendry Martes;Martes;Sparta Rotterdam;V;a;;;1151;2;0;4;0;0;;20
+438;179350;Jeff Hardeveld;Hardeveld;Telstar;V;a;;;574;0;0;0;0;0;;20
+439;611885;Rojendro Oudsten;Oudsten;Telstar;V;d;50;Blessure;178;0;0;0;0;0;;20
+17;103189;Daryl van Mieghem;Van Mieghem;ADO Den Haag;M;a;;;612;1;1;0;0;0;;20
+378;429439;Nicky Souren;Souren;SC Cambuur;M;a;;;1157;1;1;3;0;0;;20
+84;441441;Jizz Hornkamp;Hornkamp;AZ;A;i;0;Blessure;76;2;0;0;0;0;;19
+120;538778;Tika de Jonge;De Jonge;FC Groningen;M;a;;;1218;0;2;1;0;0;;19
+235;453106;Charles Vanhoutte;Vanhoutte;Feyenoord;M;a;;;932;0;1;3;0;0;;19
+265;491278;Dean James;James;Go Ahead Eagles;V;i;0;Lichte klachten;802;0;2;1;0;0;;19
+269;538072;Giovanni van Zwam;Van Zwam;Go Ahead Eagles;V;a;100;;318;0;0;0;0;0;;19
+278;505422;Oskar Sivertsen;Sivertsen;Go Ahead Eagles;M;a;;;258;0;2;0;0;0;;19
+292;568125;Deveron Fonville;Fonville;N.E.C.;V;a;100;;561;0;1;0;0;0;;19
+311;240860;Kaj Sierhuis;Sierhuis;N.E.C.;A;a;100;;328;2;1;0;0;0;;19
+513;650593;Amir Bouhamdi;Bouhamdi;PSV;M;a;;;197;0;2;0;0;0;;19
+298;441300;Dirk Proper;Proper;sc Heerenveen;M;a;100;;442;1;1;1;0;0;;19
+508;703696;Robin van Cruijsen;Van Cruijsen;Sparta Rotterdam;M;a;100;;484;1;0;0;0;0;;19
+273;514353;Calvin Twigt;Twigt;Willem II;M;a;100;;985;1;1;0;0;0;;19
+557;172912;Sofyan Amrabat;S. Amrabat;Ajax;M;a;100;;563;0;0;0;0;0;;18
+187;464744;Davy van den Berg;Van den Berg;FC Utrecht;M;a;;;514;0;4;2;0;0;;18
+285;554831;Erik Flataker;Flataker;Go Ahead Eagles;A;a;;;282;1;0;0;0;0;;18
+316;512115;Olivier Aertssen;Aertssen;PEC Zwolle;V;a;;;1040;0;0;2;0;0;;18
+565;549738;Marko Farji;Farji;sc Heerenveen;M;a;;;73;1;0;1;0;0;;18
+432;482550;Nökkvi Thórisson;Thórisson;Telstar;A;a;100;;717;2;3;1;1;0;;18
+366;512129;Jamal Amofa;Amofa;SC Cambuur;V;i;0;Blessure;463;0;1;0;0;0;;18
+519;624906;Sami Bouhoudane;Bouhoudane;SC Cambuur;A;a;;;482;0;3;1;0;0;;18
+458;219064;Alessandro Ciranni;Ciranni;Willem II;V;a;;;247;1;0;0;0;0;;18
+132;644574;Nils Eggens;Eggens;FC Groningen;A;a;;;78;1;0;0;0;0;;17
+271;533713;Tomas Galvez;Galvez;Go Ahead Eagles;V;a;100;;208;0;1;1;0;0;;17
+294;565011;Tobias Storm;Storm;N.E.C.;V;a;100;;858;0;0;2;0;0;;17
+305;422078;Willum Willumsson;Willumsson;N.E.C.;M;a;;;179;1;1;1;0;0;;17
+495;635361;Clement Bischoff;Bischoff;N.E.C.;M;a;100;;678;1;1;2;0;0;;17
+423;468815;Shunsuke Mito;Mito;Sparta Rotterdam;M;a;100;;571;0;3;0;0;0;;17
+484;579076;Ilano Silva Timas;Silva Timas;Excelsior;M;a;100;;233;0;1;0;0;0;;17
+554;569014;Eric da Silva Moreira;Da Silva Moreira;Excelsior;V;a;;;499;0;0;1;0;0;;17
+2;492165;Kilian Nikièma;Nikièma;ADO Den Haag;K;a;100;;1170;0;0;0;0;62;;17
+369;491412;Rik Mulders;Mulders;SC Cambuur;V;a;;;190;0;0;1;0;0;;17
+542;437878;Devid Eugene Bouah;Bouah;SC Cambuur;V;a;100;;653;0;1;2;1;0;;17
+23;615379;Dies Janse;Janse;Ajax;V;a;100;;373;0;0;1;0;0;;16
+538;485123;Márk Csinger;Csinger;FC Groningen;V;a;;;883;0;0;2;0;0;;16
+530;597008;Filip Thorvaldsen;Thorvaldsen;FC Twente;M;i;0;Blessure;176;0;0;0;0;0;;16
+569;429905;Jakov Medic;Medić;FC Utrecht;V;a;;;52;0;0;0;0;0;;16
+250;109014;Kristoffer Peterson;Peterson;Fortuna Sittard;M;a;100;;285;0;1;0;0;0;;16
+310;55543;Bryan Linssen;Linssen;N.E.C.;A;a;100;;904;2;0;3;0;0;;16
+399;644623;Marcus Linday;Linday;sc Heerenveen;M;a;100;;889;0;1;3;0;0;;16
+582;492765;Ar'Jany Martha;Martha;Telstar;M;a;;;454;1;1;0;0;0;;16
+102;543294;Lennard Hartjes;Hartjes;Excelsior;M;a;;;1147;1;0;2;0;0;;16
+374;692988;Fabian Kvam;Kvam;SC Cambuur;M;a;;;343;1;0;0;0;0;;16
+42;560116;Rayane Bounida;Bounida;Ajax;M;a;100;;108;1;0;0;0;0;;15
+475;437726;Arthur Zagré;Zagré;FC Utrecht;V;a;;;910;0;3;3;0;0;;15
+217;582587;Thijs Kraaijeveld;Kraaijeveld;Feyenoord;M;a;;;293;0;0;0;0;0;;15
+603;167432;Daley Sinkgraven;Sinkgraven;Fortuna Sittard;V;i;0;Fitheid;59;0;0;0;0;0;;15
+262;198242;Kjetil Haug;Haug;Go Ahead Eagles;K;a;;;900;0;0;0;0;27;;15
+515;650596;Shuryjano Cornecion;Cornecion;PSV;M;a;;;55;1;0;0;0;0;;15
+394;629311;Mats Egbring;Egbring;sc Heerenveen;V;a;100;;91;0;0;0;0;0;;15
+532;621217;Othniël Raterink;Raterink;ADO Den Haag;V;a;;;617;0;0;1;0;0;;15
+231;650641;Jivayno Zinhagel;Zinhagel;Feyenoord;M;i;0;Hamstringblessure;44;1;0;0;0;0;;14
+238;615392;Shaqueel van Persie;Van Persie;Feyenoord;A;a;100;;136;0;0;0;0;0;;14
+585;687190;Jerayno Schaken;Schaken;Feyenoord;M;a;;;119;1;1;0;0;0;;14
+264;208365;Joris Kramer;Kramer;Go Ahead Eagles;V;a;;;1170;0;0;2;0;0;;14
+291;76623;Bram Nuytinck;Nuytinck;N.E.C.;V;i;0;Blessure;249;0;0;0;0;0;;14
+602;247957;Mitchel Bakker;Bakker;N.E.C.;V;a;;;258;0;1;1;0;0;;14
+497;550225;Prince Aning;Aning;Telstar;V;a;;;110;0;0;0;0;0;;14
+95;625950;Kasey Bos;K. Bos;Excelsior;V;a;100;;502;0;0;1;0;0;;14
+203;634249;Jan Plug;Plug;Excelsior;V;a;;;1170;0;0;2;0;0;;14
+547;543467;Ágúst Thorsteinsson;Thorsteinsson;Excelsior;M;a;;;675;0;3;2;0;0;;14
+18;577017;Jesse Bal;Bal;ADO Den Haag;A;a;100;;392;1;0;0;0;0;;14
+553;492656;Jonas Jensen-Abbew;Jensen-Abbew;ADO Den Haag;V;a;;;551;0;0;0;0;0;;14
+32;58877;Daley Blind;Blind;Ajax;V;a;100;;29;0;0;0;0;0;;13
+598;227127;Yves Bissouma;Bissouma;Ajax;M;a;100;;216;0;0;0;0;0;;13
+117;649808;Elvis van der Laan;Van der Laan;FC Groningen;V;a;100;;171;0;0;0;0;0;;13
+153;511786;Kristian Hlynsson;Hlynsson;FC Twente;M;a;100;;165;0;1;0;0;0;;13
+230;648689;Tobias van den Elshout;Van den Elshout;Feyenoord;M;a;;;69;0;0;0;0;0;;13
+283;248885;Thibo Baeten;Baeten;Go Ahead Eagles;A;a;;;381;0;1;2;0;0;;13
+331;202127;Younes Namli;Namli;PEC Zwolle;M;a;100;;223;0;2;0;0;0;;13
+346;501441;Kiliann Sildillia;Sildillia;PSV;V;a;100;;71;0;0;0;0;0;;13
+75;568281;Matej Sín;Sín;ADO Den Haag;M;a;100;;363;1;0;0;0;0;;13
+60;498481;Denso Kasius;Kasius;AZ;V;a;100;;55;0;0;0;0;0;;12
+561;167075;Wesley Hoedt;Hoedt;AZ;V;a;;;287;0;0;0;0;0;;12
+580;554192;Michal Rosiak;Rosiak;FC Twente;V;a;;;62;0;0;0;0;0;;12
+212;208748;Mats Deijl;Deijl;Feyenoord;V;a;;;25;0;0;0;0;0;;12
+286;490731;Gonzalo Crettaz;Crettaz;N.E.C.;K;a;100;;945;0;0;0;0;18;;12
+323;173827;Ryan Thomas;Thomas;PEC Zwolle;M;a;100;;955;0;0;1;0;0;;12
+137;511168;Mees Hilgers;Hilgers;sc Heerenveen;V;a;100;;25;0;0;0;0;0;;12
+576;219177;Roberts Uldrikis;Uldrikis;sc Heerenveen;A;a;;;86;0;1;0;0;0;;12
+167;120043;Michael Brouwer;Brouwer;Sparta Rotterdam;K;i;0;Enkelblessure;797;0;0;0;0;38;;12
+443;593017;Gerald Alders;Alders;Telstar;V;a;100;;624;0;0;2;0;0;;12
+20;229595;Maarten Paes;Paes;Ajax;K;a;;;180;0;0;0;0;4;;11
+44;493014;Oliver Edvardsen;Edvardsen;Ajax;M;a;100;;134;0;0;0;0;0;;11
+211;229707;Jordan Lotomba;Lotomba;Feyenoord;V;u;0;Vertrokken naar Celtic;34;0;1;0;0;0;;11
+248;244287;Iván Márquez;Márquez;Fortuna Sittard;V;a;100;;132;0;0;1;0;0;;11
+254;476616;Yassin Oukili;Oukili;Fortuna Sittard;M;d;50;Blessure;245;0;0;0;0;0;;11
+480;217119;Jamiro Monteiro;Monteiro;N.E.C.;M;a;100;;607;0;0;1;0;0;;11
+424;220600;Mitchell van Bergen;Van Bergen;Sparta Rotterdam;M;a;100;;602;0;1;1;0;0;;11
+430;492260;Casper Terho;Terho;Sparta Rotterdam;M;a;;;439;1;0;1;0;0;;11
+481;546398;Rui Jorge Monteiro Mendes;Rui Mendes;Telstar;M;a;100;;559;1;0;1;0;0;;11
+520;498047;Gabi Caschili;Caschili;Telstar;V;a;;;346;0;1;0;0;0;;11
+381;625192;Wiebe Kooistra;Kooistra;SC Cambuur;M;a;100;;197;0;2;1;0;0;;11
+25;565013;Anton Gaaei;Gaaei;Ajax;V;a;100;;388;0;0;2;0;0;;10
+493;658130;Nikolas Brandis;Brandis;FC Groningen;V;a;100;;46;0;0;0;0;0;;10
+405;167720;Joris van Overeem;Van Overeem;FC Utrecht;M;d;50;Ziek;698;0;2;2;0;0;;10
+272;699925;Yassir Salah Rahmouni;Salah Rahmouni;Go Ahead Eagles;M;a;;;364;0;0;1;0;0;;10
+544;652959;Andrej Kostic;Kostić;Sparta Rotterdam;A;a;100;;139;1;1;1;0;0;;10
+559;646066;Cedric Hatenboer;Hatenboer;Sparta Rotterdam;M;a;;;776;1;0;2;0;0;;10
+447;564251;Nils Rossen;Rossen;Telstar;M;a;100;;1106;0;0;0;0;0;;10
+383;576753;Skye Vink;Vink;SC Cambuur;A;d;50;Blessure;259;0;0;0;0;0;;10
+142;499139;Guilherme Peixoto;Peixoto;FC Twente;V;u;0;Verhuurd aan Roda JC;26;0;0;0;0;0;;9
+166;166227;Vasilios Barkas;Barkas;FC Utrecht;K;a;100;;810;0;0;1;0;38;;9
+242;88276;Luuk Koopmans;Koopmans;Fortuna Sittard;K;a;;;90;0;0;0;0;8;;9
+491;220046;Emre Mor;Mor;N.E.C.;M;u;0;Profcarrière onderbroken;73;0;1;0;0;0;;9
+534;503593;Gabriel Brás;Gabriel;N.E.C.;V;a;;;451;0;0;1;0;0;;9
+329;513594;Tobias Sommer;Sommer;PEC Zwolle;M;a;;;1063;0;1;2;0;0;;9
+105;554179;Daniël van Vianen;Van Vianen;Excelsior;M;a;;;412;0;0;0;0;0;;9
+529;577318;Mario Domínguez;Domínguez;Excelsior;A;a;100;;282;1;1;1;0;0;;9
+9;444853;Jalen Hawkins;Hawkins;ADO Den Haag;M;a;100;;560;0;1;1;0;0;;9
+478;515429;Lasse Wilhelm;Wilhelm;ADO Den Haag;V;a;;;183;0;0;0;0;0;;9
+548;177890;Mathieu Maertens;Maertens;SC Cambuur;M;a;;;550;0;0;3;0;0;;9
+467;641712;Anass Zarrouk;Zarrouk;Willem II;M;a;100;;279;1;0;0;0;0;;9
+131;192382;Oskar Zawada;Zawada;FC Groningen;A;a;100;;96;0;1;0;0;0;;8
+477;443609;Ole Romeny;Romeny;Fortuna Sittard;A;i;0;Enkelblessure;356;1;0;0;1;0;;8
+605;72162;Jasper Cillessen;Cillessen;Go Ahead Eagles;K;a;;;270;0;0;0;0;6;;8
+355;235905;Dennis Man;Man;PSV;M;a;100;;109;0;0;1;0;0;;8
+188;547098;Emirhan Demircan;Demircan;Telstar;M;a;;;288;0;0;0;0;0;;8
+479;420922;Jan Zamburek;Zamburek;ADO Den Haag;M;a;;;241;0;0;0;0;0;;8
+483;437370;Donát Bárány;Bárány;ADO Den Haag;A;a;100;;75;1;0;0;0;0;;8
+552;111285;Tonny Vilhena;Vilhena;Willem II;M;a;100;;637;1;0;1;0;0;;8
+147;616386;Krzysztof Kurowski;Kurowski;FC Twente;V;i;0;Blessure;13;0;1;0;0;0;;7
+191;550451;Oualid Agougil;Agougil;FC Utrecht;M;a;100;;350;0;1;1;0;0;;7
+545;544947;Marius Broholm;Broholm;FC Utrecht;M;a;100;;370;0;1;1;0;0;;7
+252;703215;Moussa Gbemou;Gbemou;Fortuna Sittard;M;a;;;9;0;0;0;0;0;;7
+256;571329;Sven Simons;Simons;Fortuna Sittard;M;a;100;;179;0;1;2;0;0;;7
+562;643167;Tino Jukic;Jukic;Go Ahead Eagles;V;a;;;23;0;0;0;0;0;;7
+289;230428;Philippe Sandler;Sandler;N.E.C.;V;i;0;Blessure;141;0;0;1;0;0;;7
+505;696404;Lanroy Machine;Machine;sc Heerenveen;A;a;;;102;0;0;0;0;0;;7
+445;134408;Marvin Peersman;Peersman;Telstar;V;a;100;;1093;0;0;2;0;0;;7
+8;675896;Illaijh de Ruijter;De Ruijter;ADO Den Haag;V;a;;;268;0;0;0;0;0;;7
+368;512318;Jorn Berkhout;Berkhout;SC Cambuur;V;d;50;Blessure;107;0;0;0;0;0;;7
+375;669397;Ethan Apkakou;Apkakou;SC Cambuur;M;a;;;161;0;0;0;0;0;;7
+570;465548;Maxime Delanghe;Delanghe;Willem II;K;a;;;900;0;0;0;0;42;;7
+39;568465;Mika Godts;Godts;Ajax;M;u;0;Vertrokken naar Paris Saint-Germain;29;0;1;0;0;0;;6
+541;669937;Jofre Torrents;Torrents;Ajax;V;a;;;8;0;0;0;0;0;;6
+65;622188;Rion Ichihara;Ichihara;AZ;V;a;;;10;0;0;0;0;0;;6
+77;647853;Wassim Bouziane;Bouziane;AZ;M;a;;;10;0;1;0;0;0;;6
+126;727095;Ryan Metu;Metu;FC Groningen;M;a;100;;31;0;0;0;0;0;;6
+589;742188;Jesper Mosselaar;Mosselaar;FC Groningen;V;a;;;1;0;0;0;0;0;;6
+141;521880;Stav Lemkin;Lemkin;FC Twente;V;a;100;;3;0;0;0;0;0;;6
+170;179515;Siebe Horemans;Horemans;FC Utrecht;V;a;;;929;0;0;2;0;0;;6
+526;669858;Tijme Wessels;Wessels;Feyenoord;V;i;0;Knieblessure;18;0;0;0;0;0;;6
+263;211559;Gerrit Nauber;Nauber;Go Ahead Eagles;V;a;100;;11;0;0;1;0;0;;6
+36;497857;Ahmetcan Kaplan;Kaplan;N.E.C.;V;a;100;;433;0;0;1;0;0;;6
+288;469265;Brayann Pereira;Pereira;N.E.C.;V;u;0;Vertrokken naar West Bromwich Albion FC;190;0;0;1;0;0;;6
+558;218358;Dennis Geiger;Geiger;N.E.C.;M;a;100;;266;0;1;0;0;0;;6
+390;538834;Nikolai Hopland;Hopland;sc Heerenveen;V;u;0;Vertrokken naar Randers FC;7;0;0;0;0;0;;6
+396;609641;Darling Bladi;Bladi;sc Heerenveen;V;a;;;7;0;0;0;0;0;;6
+421;643481;Giannino Vianello;Vianello;Sparta Rotterdam;V;a;;;26;0;0;0;0;0;;6
+92;513535;Nolan Martens;Martens;Excelsior;V;u;0;Vertrokken naar De Graafschap;119;0;0;0;0;0;;6
+93;664268;Guilliano Cairo;Cairo;Excelsior;V;a;;;13;0;0;0;0;0;;6
+104;550219;Gyan de Regt;De Regt;Excelsior;M;u;0;Vertrokken naar Holstein Kiel;84;0;1;0;0;0;;6
+504;648444;Osman Turay;Turay;Excelsior;V;a;;;78;0;0;0;0;0;;6
+14;491598;Cameron Peupion;Peupion;ADO Den Haag;M;a;100;;88;0;1;0;0;0;;6
+473;174454;Thomas Verheydt;Verheydt;Willem II;A;a;100;;146;1;0;1;0;0;;6
+81;672422;Bendegúz Kovács;Kovács;AZ;A;a;;;71;0;0;0;0;0;;5
+82;447235;Troy Parrott;Parrott;AZ;A;u;0;Vertrokken naar Real Betis;33;0;1;0;0;0;;5
+124;592436;Travis Hernes;Hernes;FC Groningen;M;i;0;Knieblessure;49;0;0;1;0;0;;5
+578;456307;Nikolas Panagiotou;Panagiotou;FC Utrecht;V;a;;;776;0;0;2;0;0;;5
+412;107645;Filip Bednarek;Bednarek;Sparta Rotterdam;K;a;;;462;0;0;0;0;14;;5
+107;584686;Nesto Groen;Groen;Excelsior;A;a;100;;163;1;0;1;1;0;;5
+528;165210;Alireza Jahanbakhsh;Jahanbakhsh;Excelsior;M;a;;;139;0;0;1;0;0;;5
+459;492954;Amine Et-Taïbi;Et-Taïbi;Willem II;V;a;;;85;0;0;0;0;0;;5
+471;550456;Jaden Slory;Slory;Willem II;M;a;100;;827;1;0;2;0;0;;5
+599;170135;Hans Hateboer;Hateboer;FC Groningen;V;a;100;;545;0;1;1;1;0;;4
+177;468746;Kevin Paredes;Paredes;FC Utrecht;V;i;0;Enkelblessure;67;0;0;0;0;0;;4
+490;625589;Per Kloosterboer;Kloosterboer;FC Utrecht;V;a;;;247;0;0;1;0;0;;4
+566;44604;Nordin Amrabat;N. Amrabat;FC Utrecht;M;a;;;94;0;1;1;0;0;;4
+597;57133;Sergio Padt;Padt;FC Utrecht;K;a;;;270;0;0;0;0;11;;4
+228;465634;Gonçalo Borges;Borges;Feyenoord;M;a;100;;52;0;1;0;0;0;;4
+279;475357;Richonell Margaret;Margaret;Go Ahead Eagles;M;i;0;Blessure;63;0;0;0;0;0;;4
+322;204650;Odysseus Velanas;Velanas;PEC Zwolle;M;a;;;108;0;0;0;0;0;;4
+324;625317;Nick Fichtinger;Fichtinger;PEC Zwolle;M;a;;;242;0;0;0;0;0;;4
+429;489856;Alwande Roaldsøy;Roaldsøy;Sparta Rotterdam;M;a;;;89;0;0;1;0;0;;4
+431;511784;Joel Ideho;Ideho;Sparta Rotterdam;M;a;;;104;0;1;0;0;0;;4
+452;680600;Jelani Seedorf;Seedorf;Telstar;A;d;50;Blessure;503;0;0;1;0;0;;4
+460;223841;Justin Hoogma;Hoogma;Willem II;V;i;0;Knieblessure;225;0;0;0;0;0;;4
+522;682039;Hessel de Wit;H. De Wit;AZ;M;a;;;18;0;0;0;0;0;;3
+116;639577;Tyrique Mercera;Mercera;FC Groningen;V;a;100;;46;0;0;0;0;0;;3
+518;673549;Alvin Nordin;Nordin;FC Groningen;M;a;100;;13;0;0;0;0;0;;3
+572;200641;Reiss Nelson;Nelson;Feyenoord;M;a;100;;75;0;0;0;0;0;;3
+276;588737;Robbin Weijenberg;Weijenberg;Go Ahead Eagles;M;a;100;;19;0;0;0;0;0;;3
+531;488025;Nikolas Polster;Polster;N.E.C.;K;a;;;225;0;0;0;0;9;;3
+535;569009;Almugera Kabar;Kabar;N.E.C.;V;a;100;;221;0;0;2;0;0;;3
+164;215145;Sam Lammers;Lammers;PSV;A;a;100;;21;0;0;0;0;0;;3
+350;231653;Joey Veerman;Veerman;PSV;M;u;0;Vertrokken naar Borussia Dortmund;90;0;0;0;0;0;;3
+362;108168;Alassane Pléa;Pléa;PSV;A;i;0;Blessure;22;0;1;0;0;0;;3
+453;590863;Soufiane Hetli;Hetli;Telstar;A;u;0;Vertrokken naar Wydad Casablanca;152;0;0;0;0;0;;3
+498;550458;Fabiano Rust;Rust;Telstar;M;a;;;38;0;0;0;0;0;;3
+555;622034;Fofin Turay;Turay;Telstar;M;a;;;13;0;0;0;0;0;;3
+503;513209;Valentin Sulzbacher;Sulzbacher;Excelsior;M;a;;;115;1;0;2;0;0;;3
+5;557881;Pascal Mulder;Mulder;ADO Den Haag;V;a;100;;1080;0;0;3;0;0;;3
+376;694232;Daan Visser;Visser;SC Cambuur;M;a;100;;45;0;0;1;0;0;;3
+581;549945;Wout Asselman;Asselman;SC Cambuur;M;a;100;;9;0;0;0;0;0;;3
+402;638558;Eser Gürbüz;Gürbüz;Willem II;M;a;;;438;0;0;0;0;0;;3
+594;722747;Gilles van der Wal;Van der Wal;PEC Zwolle;M;d;50;Blessure;330;0;0;2;0;0;;2
+427;510170;Julian Baas;Baas;Sparta Rotterdam;M;a;100;;548;0;1;2;0;0;;2
+400;664539;Isaiah Ahmed;Ahmed;Telstar;M;a;;;310;0;0;2;0;0;;2
+4;574370;Milan Hokke;Hokke;ADO Den Haag;V;a;100;;915;0;1;0;1;0;;2
+306;179412;Vito van Crooij;Van Crooij;Willem II;M;a;100;;516;0;3;3;0;0;;2
+455;682041;Karst de Leeuw;De Leeuw;Willem II;K;a;;;180;0;0;0;0;9;;2
+40;492629;Youri Regeer;Regeer;Ajax;M;u;0;Verhuurd aan Werder Bremen;150;0;0;1;0;0;;1
+571;535818;Simon Adingra;Adingra;Ajax;M;i;0;Blessure;30;0;0;0;0;0;;1
+176;599622;Neville Ogidi Nwankwo;Ogidi Nwankwo;FC Utrecht;V;a;100;;171;0;0;0;0;0;;1
+197;472094;David Min;Min;FC Utrecht;A;u;0;Verhuurd aan Arminia Bielefeld;78;0;0;0;0;0;;1
+216;243505;Jakub Moder;Moder;Feyenoord;M;d;50;Knieblessure;1;0;0;0;0;0;;1
+255;740019;Ganni Buyukhan;Buyukhan;Fortuna Sittard;M;a;;;3;0;0;0;0;0;;1
+327;660647;Gabriel Reiziger;Reiziger;PEC Zwolle;M;a;;;148;0;0;2;0;0;;1
+575;685552;Mikkel Hansen;Bro Hansen;PSV;A;a;100;;64;0;0;0;0;0;;1
+397;208749;Luuk Brouwers;Brouwers;sc Heerenveen;M;u;0;Vertrokken naar Omonia Nicosia;31;0;0;0;0;0;;1
+10;498049;Mylian Jiménez;Jiménez;ADO Den Haag;M;a;100;;262;0;0;1;0;0;;1
+600;234548;Álex Pozo;Pozo;ADO Den Haag;M;a;100;;74;0;0;1;0;0;;1
+371;624929;Lucas Jetten;Jetten;SC Cambuur;V;a;;;348;0;0;1;0;0;;1
+454;165457;Thomas Didillon-Hödl;Didillon-Hödl;Willem II;K;i;0;Fitheid;157;0;0;0;0;8;;1
+457;540409;Finn Stam;Stam;Willem II;V;a;;;1164;0;0;2;0;0;;1
+466;184511;Jari Schuurman;Schuurman;Willem II;M;a;100;;44;0;0;0;0;0;;1
+21;596599;Joeri Heerkens;Heerkens;Ajax;K;a;;;0;0;0;0;0;0;;0
+22;593028;Paul Reverson;Reverson;Ajax;K;u;0;Verhuurd aan De Graafschap;0;0;0;0;0;0;;0
+29;210906;Ko Itakura;Itakura;Ajax;V;u;0;Vertrokken naar Borussia Mönchengladbach;0;0;0;0;0;0;;0
+30;240992;Josip Sutalo;Sutalo;Ajax;V;u;0;Vertrokken naar Lazio;0;0;0;0;0;0;;0
+33;648146;Jinairo Johnson;Johnson;Ajax;V;a;;;0;0;0;0;0;0;;0
+34;550224;Tristan Gooijer;Gooijer;Ajax;V;u;0;Vertrokken naar Lommel SK;0;0;0;0;0;0;;0
+43;492771;Kian Fitz-Jim;Fitz-Jim;Ajax;M;u;0;Vertrokken naar Torino FC;0;0;0;0;0;0;;0
+45;641213;Maher Carrizo;Carrizo;Ajax;M;u;0;Verhuurd aan FC Kopenhagen;0;0;0;0;0;0;;0
+46;650561;Pharell Nash;Nash;Ajax;M;a;;;0;0;0;0;0;0;;0
+48;505199;Amourricho van Axel Dongen;Van Axel Dongen;Ajax;M;u;0;Contract ontbonden;0;0;0;0;0;0;;0
+49;567732;Jan Faberski;Faberski;Ajax;M;a;100;;0;0;0;0;0;0;;0
+51;593012;Don-Angelo Konadu;Konadu;Ajax;A;u;0;Verhuurd aan Lommel SK;0;0;0;0;0;0;;0
+492;650643;Mohamed Abdalla;Abdalla;Ajax;M;a;;;0;0;0;0;0;0;;0
+52;563876;Rome-Jayden Owusu-Oduro;Owusu-Oduro;AZ;K;a;100;;0;0;0;0;0;0;;0
+53;86912;Hobie Verhulst;Verhulst;AZ;K;a;100;;0;0;0;0;0;0;;0
+54;59108;Jeroen Zoet;Zoet;AZ;K;a;100;;0;0;0;0;0;0;;0
+57;465987;Alexandre Penetra;Penetra;AZ;V;u;0;Verhuurd aan Çorum FK;0;0;0;0;0;0;;0
+69;438251;Ibrahim Sadiq;Sadiq;AZ;M;u;0;Vertrokken naar Colorado Rapids;0;0;0;0;0;0;;0
+70;509478;Mayckel Lahdo;Lahdo;AZ;M;u;0;Vertrokken naar Malmö FF;0;0;0;0;0;0;;0
+73;513456;Isak Jensen;Jensen;AZ;M;u;0;Verhuurd aan FC Lorient;0;0;0;0;0;0;;0
+78;647873;Rio Robbemond;Robbemond;AZ;M;a;;;0;0;0;0;0;0;;0
+118;520262;Stije Resink;Resink;AZ;M;i;0;Knieblessure;0;0;0;0;0;0;;0
+500;568471;Sam de Grand;De Grand;AZ;V;u;0;Verhuurd aan Lommel SK;0;0;0;0;0;0;;0
+510;631118;Andrea Natali;Natali;AZ;V;a;100;;0;0;0;0;0;0;;0
+587;634626;Ismail Ka;Ka;AZ;K;a;;;0;0;0;0;0;0;;0
+110;581593;Lovro Stubljar;Stubljar;FC Groningen;K;a;;;91;0;0;0;0;2;;0
+111;497264;Rijk Janse;Janse;FC Groningen;K;i;0;Knieblessure;0;0;0;0;0;0;;0
+115;646652;Sven Bouland;Bouland;FC Groningen;V;u;0;Vertrokken naar MVV;0;0;0;0;0;0;;0
+122;490132;Noam Emeran;Emeran;FC Groningen;M;u;0;Contract ontbonden;0;0;0;0;0;0;;0
+123;703860;Mark Hoekstra;Hoekstra;FC Groningen;M;a;;;0;0;0;0;0;0;;0
+125;703855;Jismerai Dillema;Dillema;FC Groningen;M;a;;;7;0;0;0;0;0;;0
+507;616925;Malcolm Jeng;Jeng;FC Groningen;V;i;0;Achillespeesblessure;0;0;0;0;0;0;;0
+583;232566;Pelle Boevink;Boevink;FC Groningen;K;a;;;0;0;0;0;0;0;;0
+588;742190;Jahelille Hall;Hall;FC Groningen;M;a;;;0;0;0;0;0;0;;0
+134;436493;Issam El Maach;El Maach;FC Twente;K;u;0;Contract ontbonden;0;0;0;0;0;0;;0
+135;668057;Yannick Gerritsen;Gerritsen;FC Twente;K;a;;;0;0;0;0;0;0;;0
+136;38989;Remko Pasveer;Pasveer;FC Twente;K;a;;;0;0;0;0;0;0;;0
+138;576740;Juliën Mesbahi;Mesbahi;FC Twente;V;a;;;0;0;0;0;0;0;;0
+145;721209;Bjorn Titulaer;Titulaer;FC Twente;V;a;;;0;0;0;0;0;0;;0
+151;450043;Mathias Kjølø;Kjølø;FC Twente;M;u;0;Vertrokken naar Rosenborg BK;22;0;0;0;0;0;;0
+152;223345;Taylor Booth;Booth;FC Twente;M;u;0;Verhuurd aan Real Salt Lake City;0;0;0;0;0;0;;0
+155;178974;Arno Verschueren;Verschueren;FC Twente;M;u;0;Vertrokken naar SK Beveren;0;0;0;0;0;0;;0
+156;613579;Gijs Besselink;Besselink;FC Twente;M;a;;;0;0;0;0;0;0;;0
+158;655383;Nigel Groenewald;Groenewald;FC Twente;M;a;;;0;0;0;0;0;0;;0
+161;581797;Sayfallah Ltaief;Ltaief;FC Twente;M;u;0;Vertrokken naar KS Cracovia SA;0;0;0;0;0;0;;0
+162;465996;Naci Ünüvar;Ünüvar;FC Twente;M;a;;;0;0;0;0;0;0;;0
+606;655369;Jip Meilink;Meilink;FC Twente;V;a;;;0;0;0;0;0;0;;0
+168;530183;Kevin Gadellaa;Gadellaa;FC Utrecht;K;a;;;0;0;0;0;0;0;;0
+169;613318;Mees Eppink;Eppink;FC Utrecht;K;a;;;0;0;0;0;0;0;;0
+173;451735;Mike Eerdhuijzen;Eerdhuijzen;FC Utrecht;V;u;0;Vertrokken naar KV Mechelen;135;0;0;0;0;0;;0
+174;610439;Emeka Adiele;Adiele;FC Utrecht;V;u;0;Verhuurd aan Burton Albion FC;0;0;0;0;0;0;;0
+179;589007;Jamie Schuldes;Schuldes;FC Utrecht;V;a;;;0;0;0;0;0;0;;0
+180;425617;Victor Jensen;Jensen;FC Utrecht;M;i;0;Knieblessure;0;0;0;0;0;0;;0
+181;461548;Zidane Aamar Iqbal;Iqbal;FC Utrecht;M;u;0;Vertrokken naar Dundee United;57;0;0;0;0;0;;0
+182;543668;Alonzo Engwanda;Engwanda;FC Utrecht;M;i;0;Hamstringblessure;0;0;0;0;0;0;;0
+185;494932;Miguel Rodríguez;Rodríguez;FC Utrecht;M;u;0;Vertrokken naar Deportivo Alavés;0;0;0;0;0;0;;0
+189;636869;Jaygo van Ommeren;Van Ommeren;FC Utrecht;M;a;100;;0;0;0;0;0;0;;0
+192;684169;Björn Menzo;Menzo;FC Utrecht;M;a;;;0;0;0;0;0;0;;0
+194;627583;Emmanuel Chigozie Owen;Chigozie Owen;FC Utrecht;M;a;;;6;0;0;0;0;0;;0
+195;577636;Miliano Jonathans;Jonathans;FC Utrecht;M;i;0;Knieblessure;0;0;0;0;0;0;;0
+198;432717;Noah Ohio;Ohio;FC Utrecht;A;i;0;Knieblessure;0;0;0;0;0;0;;0
+199;585931;Mannou Berger;Berger;Feyenoord;K;a;;;0;0;0;0;0;0;;0
+200;145175;Timon Wellenreuther;Wellenreuther;Feyenoord;K;u;0;Vertrokken naar VfL Wolfsburg;0;0;0;0;0;0;;0
+201;212583;Liam Bossin;Bossin;Feyenoord;K;a;;;0;0;0;0;0;0;;0
+204;465797;Jordan Bos;J. Bos;Feyenoord;V;i;0;Knieblessure;0;0;0;0;0;0;;0
+205;233821;Anel Ahmedhodzic;Ahmedhodzic;Feyenoord;V;u;0;Vertrokken naar Burnley FC;0;0;0;0;0;0;;0
+207;202072;Bart Nieuwkoop;Nieuwkoop;Feyenoord;V;i;0;Blessure;0;0;0;0;0;0;;0
+208;547590;Thomas Beelen;Beelen;Feyenoord;V;i;0;Beenblessure;0;0;0;0;0;0;;0
+209;231652;Gijs Smal;Smal;Feyenoord;V;a;100;;0;0;0;0;0;0;;0
+213;441273;Neraysho Kasanwirjo;Kasanwirjo;Feyenoord;V;u;0;Vertrokken naar SK Brann;0;0;0;0;0;0;;0
+215;455605;In-Beom Hwang;Hwang;Feyenoord;M;u;0;Vertrokken naar FC Porto;0;0;0;0;0;0;;0
+223;218378;Luka Ivanusec;Ivanusec;Feyenoord;M;u;0;Contract ontbonden;0;0;0;0;0;0;;0
+226;556187;Leo Sauer;Sauer;Feyenoord;M;u;0;Vertrokken naar VfB Stuttgart;0;0;0;0;0;0;;0
+229;633010;Ayoub Ouarghi;Ouarghi;Feyenoord;M;u;0;Verhuurd aan FC Dordrecht;0;0;0;0;0;0;;0
+232;689727;Ilai Grootfaam;Grootfaam;Feyenoord;M;a;;;0;0;0;0;0;0;;0
+236;560653;Stephano Carrillo;Carrillo;Feyenoord;A;a;;;0;0;0;0;0;0;;0
+239;477682;Casper Tengstedt;Tengstedt;Feyenoord;A;u;0;Vertrokken naar Toulouse FC;0;0;0;0;0;0;;0
+567;241270;Florian Kastenmeier;Kastenmeier;Feyenoord;K;a;;;0;0;0;0;0;0;;0
+608;655494;Theodoros Delianidis;Delianidis;Feyenoord;A;a;;;0;0;0;0;0;0;;0
+243;656329;Ramazan Bayram;Bayram;Fortuna Sittard;K;i;0;Knieblessure;0;0;0;0;0;0;;0
+257;640351;Owen Johnson;Johnson;Fortuna Sittard;A;a;;;0;0;0;0;0;0;;0
+259;713163;Amin Laoukili;Laoukili;Fortuna Sittard;M;a;;;0;0;0;0;0;0;;0
+533;620072;Kaylen Reitmaier;Reitmaier;Fortuna Sittard;K;a;;;0;0;0;0;0;0;;0
+590;750137;David Stockbrink;Stockbrink;Fortuna Sittard;M;a;;;0;0;0;0;0;0;;0
+591;748279;Kevin van Burgsteden;Van Burgsteden;Fortuna Sittard;V;a;;;1;0;0;0;0;0;;0
+260;566401;Nando Verdoni;Verdoni;Go Ahead Eagles;K;a;;;0;0;0;0;0;0;;0
+261;86822;Nick Marsman;Marsman;Go Ahead Eagles;K;i;0;Blessure;0;0;0;0;0;0;;0
+267;588736;Pim Saathof;Saathof;Go Ahead Eagles;V;i;0;Knieblessure;0;0;0;0;0;0;;0
+268;615380;Eus Waayers;Waayers;Go Ahead Eagles;V;a;100;;31;0;0;0;0;0;;0
+282;689065;Ofosu Boakye;Boakye;Go Ahead Eagles;A;a;;;0;0;0;0;0;0;;0
+592;722367;Dani Tijman;Tijman;Go Ahead Eagles;V;a;;;0;0;0;0;0;0;;0
+593;730497;Thomas Hulleman;Hulleman;Go Ahead Eagles;K;a;;;0;0;0;0;0;0;;0
+287;593016;Freek Entius;Entius;N.E.C.;K;a;;;0;0;0;0;0;0;;0
+290;218127;Thomas Ouwejan;Ouwejan;N.E.C.;V;u;0;Vertrokken naar FC Machida Zelvia;0;0;0;0;0;0;;0
+295;685672;Yousri Sbai;Sbai;N.E.C.;V;u;0;Verhuurd aan Jong FC Utrecht;0;0;0;0;0;0;;0
+300;703749;Sam de Laat;De Laat;N.E.C.;M;a;;;0;0;0;0;0;0;;0
+307;711438;Merijn van de Wiel;Van de Wiel;N.E.C.;M;a;;;0;0;0;0;0;0;;0
+309;223707;Koki Ogawa;Ogawa;N.E.C.;A;u;0;Vertrokken naar FC Machida Zelvia;0;0;0;0;0;0;;0
+511;624891;Joep Geneste;Geneste;N.E.C.;K;a;;;0;0;0;0;0;0;;0
+512;705927;Yassin Moslih;Moslih;N.E.C.;V;a;100;;0;0;0;0;0;0;;0
+312;551220;Tom De Graaff;De Graaff;PEC Zwolle;K;a;;;0;0;0;0;0;0;;0
+314;543310;Duke Verduin;Verduin;PEC Zwolle;K;a;;;0;0;0;0;0;0;;0
+320;646060;Dylan Ruward;Ruward;PEC Zwolle;V;a;;;0;0;0;0;0;0;;0
+326;681499;Jadiel Pereira da Gama;Pereira da Gama;PEC Zwolle;M;a;;;0;0;0;0;0;0;;0
+328;636862;Givaro Rahajaän;Rahajaän;PEC Zwolle;M;i;0;Schouderblessure;0;0;0;0;0;0;;0
+573;455784;Filip Krastev;Krastev;PEC Zwolle;M;i;0;Achillespeesblessure;0;0;0;0;0;0;;0
+297;588352;Sami Ouaissa;Ouaissa;PSV;M;i;0;Blessure;78;0;0;0;0;0;;0
+334;167073;Nick Olij;Olij;PSV;K;a;;;0;0;0;0;0;0;;0
+336;583584;Tijn Smolenaars;Smolenaars;PSV;K;a;;;0;0;0;0;0;0;;0
+342;615389;Wessel Kuhn;Kuhn;PSV;V;i;0;Knieblessure;0;0;0;0;0;0;;0
+343;534223;Adamo Nagalo;Nagalo;PSV;V;i;0;Blessure;0;0;0;0;0;0;;0
+345;636864;Fabian Merién;Merién;PSV;V;a;;;0;0;0;0;0;0;;0
+349;230152;Jerdy Schouten;Schouten;PSV;M;i;0;Knieblessure;0;0;0;0;0;0;;0
+353;510657;Couhaib Driouech;Driouech;PSV;M;u;0;Vertrokken naar Celta de Vigo;0;0;0;0;0;0;;0
+354;624896;Joel van den Berg;Van den Berg;PSV;M;u;0;Vertrokken naar Celtic;0;0;0;0;0;0;;0
+359;624893;Jim Koller;Koller;PSV;M;a;;;0;0;0;0;0;0;;0
+514;576738;Essien Bassey;Bassey;PSV;V;u;0;Vertrokken naar Viking FK;0;0;0;0;0;0;;0
+550;664246;Khadim Ngom;Ngom;PSV;K;a;;;0;0;0;0;0;0;;0
+386;165388;Andries Noppert;Noppert;sc Heerenveen;K;a;100;;0;0;0;0;0;0;;0
+387;703186;Timo Schreuder;Schreuder;sc Heerenveen;K;a;;;0;0;0;0;0;0;;0
+395;681898;Robin Bouw;Bouw;sc Heerenveen;V;a;;;0;0;0;0;0;0;;0
+403;690499;Kai Jansen;Jansen;sc Heerenveen;M;a;;;0;0;0;0;0;0;;0
+408;591233;Jermaine Rijssel;Rijssel;sc Heerenveen;M;a;;;0;0;0;0;0;0;;0
+595;748353;Jimte Scholten;Scholten;sc Heerenveen;V;a;;;0;0;0;0;0;0;;0
+596;722005;Kirayno Schaken;Schaken;sc Heerenveen;M;a;;;0;0;0;0;0;0;;0
+601;550223;Sten Kremers;Kremers;sc Heerenveen;K;a;;;0;0;0;0;0;0;;0
+604;669179;Anass Bouziane;Bouziane;sc Heerenveen;M;a;;;0;0;0;0;0;0;;0
+411;515847;Pascal Kuiper;Kuiper;Sparta Rotterdam;K;a;;;0;0;0;0;0;0;;0
+415;550453;Mike Kleijn;Kleijn;Sparta Rotterdam;V;u;0;Verhuurd aan FC Volendam;0;0;0;0;0;0;;0
+416;222693;Boyd Reith;Reith;Sparta Rotterdam;V;a;;;18;0;0;0;0;0;;0
+420;587115;Max de Ligt;De Ligt;Sparta Rotterdam;V;a;100;;0;0;0;0;0;0;;0
+428;643483;Younes Jaber el Meftahi;el Meftahi;Sparta Rotterdam;M;u;0;Verhuurd aan FC Volendam;0;0;0;0;0;0;;0
+525;728234;Duncan Lindhout;Lindhout;Sparta Rotterdam;K;a;;;0;0;0;0;0;0;;0
+527;666742;Rik Suur;Suur;Sparta Rotterdam;K;a;;;0;0;0;0;0;0;;0
+609;634247;Djomar Giersthove;Giersthove;Sparta Rotterdam;V;a;;;10;0;0;0;0;0;;0
+154;626619;Harrie Kuster;Kuster;Telstar;M;a;;;74;0;0;1;0;0;;0
+435;650550;Finn Mulder;Mulder;Telstar;K;a;;;0;0;0;0;0;0;;0
+436;465180;Daan Reiziger;Reiziger;Telstar;K;a;;;0;0;0;0;0;0;;0
+437;664274;Abdelrafie Benzzine;Benzzine;Telstar;V;a;;;0;0;0;0;0;0;;0
+440;611882;Mano Olfers;Olfers;Telstar;V;a;;;0;0;0;0;0;0;;0
+441;582400;Tyrese Noslin;Noslin;Telstar;V;u;0;Vertrokken naar Barnsley FC;0;0;0;0;0;0;;0
+442;466381;Nigel Ogidi Nwankwo;Ogidi Nwankwo;Telstar;V;a;;;0;0;0;0;0;0;;0
+448;698792;Rayyan Koubini;Koubini;Telstar;M;a;;;0;0;0;0;0;0;;0
+451;231655;Kay Tejan;Tejan;Telstar;A;u;0;Vertrokken naar Selangor FC;0;0;0;0;0;0;;0
+87;441276;Calvin Raatsie;Raatsie;Excelsior;K;u;0;Vertrokken naar FC Dordrecht;0;0;0;0;0;0;;0
+88;678524;Tijmen Holla;Holla;Excelsior;K;a;;;0;0;0;0;0;0;;0
+90;546834;Stan Henderikx;Henderikx;Excelsior;V;u;0;Verhuurd aan FC Dordrecht;0;0;0;0;0;0;;0
+96;702226;Marlon van de Wetering;Van de Wetering;Excelsior;V;a;100;;0;0;0;0;0;0;;0
+97;531036;Adam Carlén;Carlén;Excelsior;M;u;0;Vertrokken naar SK Artis Brno;0;0;0;0;0;0;;0
+99;717603;Noa El Hamdaoui;El Hamdaoui;Excelsior;M;u;0;Verhuurd aan MVV;0;0;0;0;0;0;;0
+100;465550;Mathijs Tielemans;Tielemans;Excelsior;M;u;0;Vertrokken naar Aalborg BK;0;0;0;0;0;0;;0
+103;510171;Derensili Sanches Fernandes;Sanches Fernandes;Excelsior;M;u;0;Vertrokken naar Huddersfield Town;0;0;0;0;0;0;;0
+106;649943;Yacqub Finey;Finey;Excelsior;M;a;;;21;0;0;0;0;0;;0
+489;437615;Celton Biai;Biai;Excelsior;K;a;;;0;0;0;0;0;0;;0
+1;703872;Caleb Kramer;Kramer;ADO Den Haag;K;a;;;0;0;0;0;0;0;;0
+3;707136;Sanyika Bergtop;Bergtop;ADO Den Haag;V;a;;;0;0;0;0;0;0;;0
+12;645067;Finn de Bruin;De Bruin;ADO Den Haag;M;a;;;175;0;1;1;0;0;;0
+13;724917;Dani van Loenen;Van Loenen;ADO Den Haag;M;a;;;0;0;0;0;0;0;;0
+19;492915;Luka Reischl;Reischl;ADO Den Haag;A;i;0;Liesblessure;57;0;0;0;0;0;;0
+482;452589;Niclas Thiede;Thiede;ADO Den Haag;K;a;;;0;0;0;0;0;0;;0
+586;644573;Sem Eekhout;Eekhout;ADO Den Haag;K;a;;;0;0;0;0;0;0;;0
+364;700278;Matthijs Kalisvaart;Kalisvaart;SC Cambuur;K;a;;;0;0;0;0;0;0;;0
+365;554604;Jasper Meijster;Meijster;SC Cambuur;K;i;0;Handblessure;0;0;0;0;0;0;;0
+370;669176;Jelte Priem;Priem;SC Cambuur;V;a;;;0;0;0;0;0;0;;0
+373;671098;Ryan van de Pavert;Van de Pavert;SC Cambuur;M;u;0;Teruggekeerd naar Jong Ajax;45;0;0;0;0;0;;0
+377;724919;Danyello Look;Look;SC Cambuur;M;a;;;0;0;0;0;0;0;;0
+379;703219;Wiebe van der Heide;Van der Heide;SC Cambuur;M;a;;;0;0;0;0;0;0;;0
+521;738028;Wessel van der Goot;Van der Goot;SC Cambuur;M;a;;;17;0;0;0;0;0;;0
+568;247708;Luca Plogmann;Plogmann;SC Cambuur;K;a;;;0;0;0;0;0;0;;0
+607;748139;Damian Westerhof;Westerhof;SC Cambuur;M;i;0;Schouderblessure;0;0;0;0;0;0;;0
+59;538037;Maxim Dekker;Dekker;Willem II;V;a;;;890;0;0;1;0;0;;0
+456;90092;Wouter van der Steen;Van der Steen;Willem II;K;a;100;;22;0;0;0;0;3;;0
+461;664432;Jens Mathijsen;Mathijsen;Willem II;V;a;;;0;0;0;0;0;0;;0
+462;730412;Kayen Scheepens;Scheepens;Willem II;V;a;;;0;0;0;0;0;0;;0
+463;489651;Nathan Tjoe-A-On;Tjoe-A-On;Willem II;V;s;0;Geschorst t/m speelronde 14 (27 nov.);1063;0;2;2;1;0;;0
+464;664435;Per van Loon;Van Loon;Willem II;V;a;100;;400;0;0;1;0;0;;0
+465;599149;Amine Lachkar;Lachkar;Willem II;M;i;0;Liesblessure;0;0;0;0;0;0;;0
+469;614294;Lasse Abildgaard;Abildgaard;Willem II;M;u;0;Verhuurd aan FC Eindhoven;0;0;0;0;0;0;;0
+470;649758;Armin Culum;Culum;Willem II;M;a;100;;45;0;0;0;0;0;;0
+474;703876;Siegert Baartmans;Baartmans;Willem II;A;u;0;Verhuurd aan FC Eindhoven;0;0;0;0;0;0;;0
+523;736839;Julian van Esdonk;Van Esdonk;Willem II;M;a;;;1;0;0;0;0;0;;0
+536;748271;Divano Iglesias;Iglesias;Willem II;M;a;;;1;0;0;0;0;0;;0
+560;662216;Thijs Muller;Muller;Willem II;M;a;100;;0;0;0;0;0;0;;0
+175;510660;Guus Offerhaus;Offerhaus;FC Utrecht;V;a;;;273;0;0;2;0;0;;-1
+563;638556;Ayodele Thomas;Thomas;N.E.C.;M;d;50;Disciplinaire maatregelen;195;0;0;1;0;0;;-1
+304;489855;Isak Hansen-Aarøen;Hansen-Aarøen;N.E.C.;M;a;;;152;0;0;1;0;0;;-2
+76;647866;Kasper Boogaard;Boogaard;Willem II;M;a;100;;582;0;0;2;0;0;;-2
+178;593263;Ferdinand Pohl;Pohl;FC Utrecht;V;a;100;;122;0;0;1;0;0;;-3
+524;748274;Ismael Mouhoul;Mouhoul;Willem II;M;a;;;1;0;0;1;0;0;;-3
+577;596047;Chido Obi;Obi;Willem II;A;a;;;62;0;0;1;0;0;;-3
+417;85352;Bruno Martins Indi;Martins Indi;Sparta Rotterdam;V;s;0;Geschorst t/m speelronde 14 (28 nov.);971;0;0;2;1;0;;-5
+7;513426;Matteo Waem;Waem;ADO Den Haag;V;s;0;Geschorst t/m speelronde 14 (29 nov.);835;0;0;3;1;0;;-5
+315;204641;Sherel Floranus;Floranus;PEC Zwolle;V;a;100;;419;0;0;3;1;0;;-13
