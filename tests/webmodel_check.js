@@ -46,4 +46,20 @@ if (weg) {
   const uit = M.besteTransfers({ spelers: metWeg, rondes: [M.startRonde], max: 1, budget: 99 });
   assert.ok(uit.transfers[0].gratis && uit.transfers[0].uit.id === weg.id);
 }
+// Eigen keuzes in de planner: alternatieven, zelf kiezen, negeren
+const r1 = M.startRonde;
+const alt = M.besteTransfers({ spelers: team, rondes: [r1, r1 + 1, r1 + 2], budget: D.spelregels.budget, alternatieven: 10 }).alternatieven;
+for (let i = 1; i < alt.length; i++) assert.ok(alt[i - 1].winst >= alt[i].winst - 1e-9, "alternatieven gesorteerd");
+if (alt.length) {
+  const k = alt[alt.length - 1];
+  const eigen = M.planTransfers({ spelers: team, tot: r1 + 2, vooruit: 3, budget: D.spelregels.budget, keuzes: { [r1]: [[k.uit.id, k.in.id]] } });
+  assert.ok(eigen.plan[0].eigen && eigen.plan[0].transfers[0].in.id === k.in.id, "eigen keuze toegepast");
+  assert.ok(Math.abs(eigen.plan[0].transfers[0].winst - k.winst) < 1e-6, "zelfde winst als in de lijst");
+}
+const leeg = M.planTransfers({ spelers: team, tot: r1, vooruit: 3, budget: D.spelregels.budget, keuzes: { [r1]: [] } });
+assert.strictEqual(leeg.plan[0].transfers.length, 0, "genegeerde transfer");
+// Ongeldige keuze (speler al in team) wordt overgeslagen met reden
+const fout = M.planTransfers({ spelers: team, tot: r1, vooruit: 3, budget: D.spelregels.budget, keuzes: { [r1]: [[team[0].id, team[1].id]] } });
+assert.strictEqual(fout.plan[0].transfers.length, 0);
+assert.strictEqual(fout.plan[0].ongeldig.length, 1);
 console.log("webmodel ok");

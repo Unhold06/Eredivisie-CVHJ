@@ -366,3 +366,17 @@ table.waarom-tabel small { color: var(--zacht); font-size: .7rem; }
 table.waarom-tabel td.plus { color: var(--groenstatus); font-weight: 700; }
 table.waarom-tabel td.min { color: var(--rood); font-weight: 700; }
 table.waarom-tabel tr.tot td { font-weight: 700; border-bottom: 0; }
+
+/* Planner: eigen keuzes */
+.t-acties { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.t-acties:empty { display: none; }
+.t-acties .t-waarom { margin: 0; }
+.t-acties .t-waarom[open] { flex-basis: 100%; order: 10; margin-bottom: 6px; }
+.link-knop { background: none; border: 0; padding: 2px 0; font: inherit; font-size: .8rem; font-weight: 600; color: var(--zacht); cursor: pointer; text-decoration: underline; }
+.link-knop:hover { color: var(--groen2); }
+.eigen-keuze { font-size: .8rem; margin-bottom: 4px; }
+.eigen-keuze .label { background: #b26b00; margin-left: 0; }
+.alt-lijst .transfer.gekozen { background: #eef7f1; }
+.alt-lijst .t-winst { display: flex; align-items: center; gap: 8px; }
+.alt-lijst .knop.klein { margin: 0; }
+.bank-kop .knop.klein { margin: 0 0 0 8px; vertical-align: middle; }
