@@ -44,6 +44,23 @@ Fantasy-startprijs: *0,14 + 0,29 × startprijs*, afgerond op €0,25M. In
 `geschat` is. De schatting kan er tot €0,50M naast zitten, dus voer de prijzen
 in van spelers die je echt overweegt.
 
+### Prijzen en posities overnemen uit de CVHJ-site
+
+Op de site van Coach van het Jaar kun je de spelerslijst opslaan als
+HTML-pagina's (20 spelers per pagina). `scripts/cvhj_import.py` leest die
+pagina's, koppelt elke speler op club en naam aan onze spelers en zet prijs en
+positie in `prijzen.csv` en `posities.csv`:
+
+```
+python scripts/cvhj_import.py invoer/
+```
+
+De pagina's zelf horen niet in de (openbare) repository: zet ze in de map
+`invoer/`, die git negeert. Het overzicht `data/cvhj_import.csv` toont wat
+gekoppeld is, wat niet, en het verschil tussen de officiële punten en onze
+eigen berekening. Staat je eigen team op de pagina, dan geeft het script ook
+een deellink om dat team in de webapp te openen.
+
 ### Wanneer zie je het in de webapp?
 
 Sla je een wijziging in `data/prijzen.csv` of `data/posities.csv` op in GitHub

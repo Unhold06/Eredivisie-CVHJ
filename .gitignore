@@ -2,3 +2,6 @@ data/ruw/
 __pycache__/
 *.pyc
 .venv/
+
+# HTML-exports van de CVHJ-site (niet publiceren)
+invoer/

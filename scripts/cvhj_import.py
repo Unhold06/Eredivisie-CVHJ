@@ -1,0 +1,285 @@
+"""CVHJ-posities en -prijzen overnemen uit een HTML-export van de officiële
+Coach van het Jaar-site (de spelerslijst, 20 spelers per pagina).
+
+Gebruik:
+    python scripts/cvhj_import.py pagina1.htm pagina2.htm ...
+    python scripts/cvhj_import.py map/met/htm-bestanden
+
+Wat het doet:
+- Leest per speler club, naam, positie, prijs en CVHJ-punten uit de tabel.
+- Koppelt elke speler aan onze spelers (data/spelers.csv) op club + naam.
+- Zet de prijs in data/prijzen.csv en, als de CVHJ-positie afwijkt van de
+  bron, de positie in data/posities.csv.
+- Schrijft een overzicht naar data/cvhj_import.csv (alleen afgeleide waarden),
+  inclusief spelers die niet gekoppeld konden worden en het verschil tussen
+  de officiële punten en onze eigen berekening.
+
+De HTML-bestanden zelf horen NIET in de repository: zet ze buiten de repo
+of in de map invoer/ (die negeert git).
+"""
+
+import csv
+import html
+import re
+import sys
+import unicodedata
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+SCHEIDING = ";"
+POSITIES = {"K", "V", "M", "A"}
+
+
+class SpelerTabel(HTMLParser):
+    """Haalt de rijen van de spelerstabel eruit: per <tr> de tekst per <td>,
+    plus de alt-tekst van het clublogo (volledige clubnaam)."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rijen = []
+        self._rij = None
+        self._cel = None
+        self._diepte = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self._diepte += 1
+        if tag == "tr":
+            self._rij = {"cellen": [], "alt": []}
+        elif tag == "td" and self._rij is not None:
+            self._cel = []
+        elif tag == "img" and self._rij is not None:
+            alt = dict(attrs).get("alt")
+            if alt:
+                self._rij["alt"].append(alt)
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self._diepte = max(0, self._diepte - 1)
+        if tag == "td" and self._rij is not None and self._cel is not None:
+            self._rij["cellen"].append(self._cel)
+            self._cel = None
+        elif tag == "tr" and self._rij is not None:
+            self.rijen.append(self._rij)
+            self._rij = None
+
+    def handle_data(self, data):
+        if self._diepte or self._cel is None:
+            return
+        t = data.strip()
+        if t:
+            self._cel.append(t)
+
+
+def prijs_getal(tekst):
+    m = re.fullmatch(r"€\s*([\d.,]+)\s*M", tekst.strip())
+    return float(m.group(1).replace(",", ".")) if m else None
+
+
+def lees_pagina(pad):
+    """Spelers uit één HTML-pagina: dicts met afk, club, naam, pos, prijs, punten."""
+    p = SpelerTabel()
+    p.feed(Path(pad).read_text(encoding="utf-8", errors="replace"))
+    uit = []
+    for r in p.rijen:
+        c = r["cellen"]
+        if len(c) < 3 or len(c[0]) < 3:
+            continue
+        afk, naam, pos = c[0][0], c[0][1], c[0][2]
+        prijs = prijs_getal(c[1][0]) if c[1] else None
+        if pos not in POSITIES or prijs is None:
+            continue
+        punten = int(c[2][0]) if c[2] and re.fullmatch(r"-?\d+", c[2][0]) else None
+        uit.append({"afk": afk, "club": r["alt"][0] if r["alt"] else "", "naam": naam,
+                    "pos": pos, "prijs": prijs, "punten": punten})
+    return uit
+
+
+def lees_eigen_team(pad):
+    """Het eigen team staat ook op de pagina (blok "Wedstrijden" met per
+    wedstrijd club, positie en naam van je spelers) plus de formatie."""
+    tekst = Path(pad).read_text(encoding="utf-8", errors="replace")
+    tekst = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", tekst, flags=re.S)
+    regels = [x.strip() for x in re.sub(r"<[^>]+>", "\n", tekst).split("\n") if x.strip()]
+    regels = [html.unescape(x) for x in regels]
+    formatie = next((x for x in regels if re.fullmatch(r"[345]-[345]-[123]", x)), None)
+    try:
+        a, b = regels.index("Wedstrijden"), regels.index("Eregalerij")
+    except ValueError:
+        return formatie, []
+    deel = regels[a:b]
+    team = []
+    for i in range(len(deel) - 2):
+        if deel[i + 1] in POSITIES and not re.match(r"\d", deel[i]) and deel[i] not in POSITIES:
+            team.append({"club": deel[i], "pos": deel[i + 1], "naam": deel[i + 2]})
+    return formatie, team
+
+
+def team_code(ids, formatie):
+    def b36(n):
+        n, t = int(n), ""
+        while True:
+            n, r = divmod(n, 36)
+            t = "0123456789abcdefghijklmnopqrstuvwxyz"[r] + t
+            if n == 0:
+                return t
+    return ".".join(["1", formatie.replace("-", "")] + [b36(i) for i in ids])
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ")).strip()
+
+
+def lees_csv(pad):
+    if not pad.exists():
+        return []
+    with open(pad, newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f, delimiter=SCHEIDING))
+
+
+def schrijf_csv(pad, rijen, kolommen):
+    with open(pad, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=kolommen, delimiter=SCHEIDING, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rijen)
+
+
+def koppel(cvhj, spelers, afk_naar_club):
+    """Zoek onze speler bij een CVHJ-regel. Geeft (speler, methode) of (None, reden)."""
+    club = afk_naar_club.get(cvhj["afk"]) or cvhj["club"]
+    kandidaten = [s for s in spelers if s["club"] == club]
+    if not kandidaten:
+        return None, f"club onbekend ({cvhj['afk']})"
+    n = norm(cvhj["naam"])
+    stappen = [
+        ("korte naam", lambda s: norm(s["korte_naam"]) == n),
+        ("volledige naam", lambda s: norm(s["naam"]) == n),
+        ("achternaam", lambda s: norm(s["naam"]).endswith(" " + n)),
+        ("deel van naam", lambda s: n and (n in norm(s["naam"]) or norm(s["korte_naam"]) in n)),
+    ]
+    for methode, f in stappen:
+        gevonden = [s for s in kandidaten if f(s)]
+        if len(gevonden) == 1:
+            return gevonden[0], methode
+        if len(gevonden) > 1:
+            # Meerdere: kies op positie als dat er één overlaat.
+            op_pos = [s for s in gevonden if cvhj["pos"] in (s["positie"], s["positie_fantasy"])]
+            if len(op_pos) == 1:
+                return op_pos[0], methode + " + positie"
+            return None, "meerdere spelers met deze naam: " + ", ".join(s["naam"] for s in gevonden)
+    return None, "niet gevonden bij " + club
+
+
+def bestanden(args):
+    uit = []
+    for a in args:
+        p = Path(a)
+        if p.is_dir():
+            uit += sorted(x for x in p.iterdir() if x.suffix.lower() in (".htm", ".html"))
+        else:
+            uit.append(p)
+    return uit
+
+
+def main(args):
+    paden = bestanden(args)
+    if not paden:
+        print(__doc__)
+        return 1
+    clubs = lees_csv(DATA / "clubs.csv")
+    afk_naar_club = {c["afkorting"]: c["naam"] for c in clubs}
+    spelers = lees_csv(DATA / "spelers.csv")
+
+    gelezen = {}
+    for pad in paden:
+        rijen = lees_pagina(pad)
+        print(f"{pad.name}: {len(rijen)} spelers")
+        for r in rijen:
+            gelezen[(r["afk"], r["naam"])] = r  # dubbele pagina's tellen één keer
+
+    prijzen = lees_csv(DATA / "prijzen.csv")
+    prijs_rij = {r["opta_id"]: r for r in prijzen}
+    posities = lees_csv(DATA / "posities.csv")
+    pos_rij = {r["opta_id"]: r for r in posities}
+
+    rapport, n_prijs, n_pos, gebruikt = [], 0, 0, {}
+    for r in gelezen.values():
+        sp, methode = koppel(r, spelers, afk_naar_club)
+        regel = {"cvhj_club": r["afk"], "cvhj_naam": r["naam"], "cvhj_positie": r["pos"],
+                 "cvhj_prijs": f"{r['prijs']:.2f}", "cvhj_punten": "" if r["punten"] is None else r["punten"]}
+        if sp is None:
+            regel.update({"status": "niet gekoppeld", "toelichting": methode})
+            rapport.append(regel)
+            continue
+        sid = sp["opta_id"]
+        if sid in gebruikt:
+            regel.update({"status": "niet gekoppeld", "toelichting": f"{sp['naam']} al gekoppeld aan {gebruikt[sid]}"})
+            rapport.append(regel)
+            continue
+        gebruikt[sid] = r["naam"]
+        regel.update({"status": "gekoppeld", "toelichting": methode, "opta_id": sid, "naam": sp["naam"],
+                      "eigen_punten": sp.get("cvhj_punten", ""),
+                      "verschil_punten": "" if r["punten"] is None or not sp.get("cvhj_punten")
+                      else r["punten"] - int(float(sp["cvhj_punten"]))})
+        # Prijs
+        pr = prijs_rij.get(sid)
+        if pr is None:
+            pr = {"opta_id": sid, "naam": sp["naam"], "club": sp["club"], "positie": sp["positie"], "prijs": ""}
+            prijzen.append(pr)
+            prijs_rij[sid] = pr
+        oud_prijs = (pr.get("prijs") or "").strip().replace(",", ".")
+        if not oud_prijs or abs(float(oud_prijs) - r["prijs"]) > 1e-9:
+            n_prijs += 1
+        pr["prijs"] = f"{r['prijs']:.2f}"
+        # Positie: alleen vastleggen als CVHJ afwijkt van de bron (Fantasy)
+        if r["pos"] != sp["positie_fantasy"]:
+            if pos_rij.get(sid, {}).get("positie") != r["pos"]:
+                n_pos += 1
+            pos_rij[sid] = {"opta_id": sid, "naam": sp["naam"], "positie": r["pos"]}
+        elif sid in pos_rij:
+            del pos_rij[sid]  # handmatige afwijking klopt niet meer met CVHJ
+            n_pos += 1
+        regel["positie_aangepast"] = "ja" if r["pos"] != sp["positie_fantasy"] else ""
+        rapport.append(regel)
+
+    schrijf_csv(DATA / "prijzen.csv", prijzen, ["opta_id", "naam", "club", "positie", "prijs"])
+    schrijf_csv(DATA / "posities.csv", sorted(pos_rij.values(), key=lambda r: r["naam"]), ["opta_id", "naam", "positie"])
+    # Overzicht samenvoegen met eerdere imports (andere pagina's blijven staan)
+    oud = {(r["cvhj_club"], r["cvhj_naam"]): r for r in lees_csv(DATA / "cvhj_import.csv")}
+    for r in rapport:
+        oud[(r["cvhj_club"], r["cvhj_naam"])] = r
+    kol = ["status", "cvhj_club", "cvhj_naam", "cvhj_positie", "cvhj_prijs", "cvhj_punten", "opta_id", "naam",
+           "positie_aangepast", "eigen_punten", "verschil_punten", "toelichting"]
+    schrijf_csv(DATA / "cvhj_import.csv", sorted(oud.values(), key=lambda r: (r["status"] != "niet gekoppeld", r["cvhj_club"], r["cvhj_naam"])), kol)
+
+    # Eigen team (uit de eerste pagina waarop het staat) als deellink
+    naam_club = {c["naam"]: c["afkorting"] for c in clubs}
+    for pad in paden:
+        formatie, team = lees_eigen_team(pad)
+        if formatie and len(team) == 15:
+            ids = []
+            for t in team:
+                sp, _ = koppel({"afk": naam_club.get(t["club"], ""), "club": t["club"], "naam": t["naam"], "pos": t["pos"]},
+                               spelers, afk_naar_club)
+                if sp:
+                    ids.append(sp["opta_id"])
+                else:
+                    print(f"  eigen team: {t['naam']} ({t['club']}) niet gekoppeld")
+            print(f"Eigen team ({formatie}, {len(ids)} spelers), open in de webapp:")
+            print(f"  https://unhold06.github.io/Eredivisie-CVHJ/#team={team_code(ids, formatie)}")
+            break
+
+    niet = [r for r in rapport if r["status"] != "gekoppeld"]
+    print(f"Gekoppeld: {len(rapport) - len(niet)} van {len(rapport)}. Prijzen gewijzigd: {n_prijs}. Posities gewijzigd: {n_pos}.")
+    for r in niet:
+        print(f"  niet gekoppeld: {r['cvhj_club']} {r['cvhj_naam']} ({r['toelichting']})")
+    print("Overzicht: data/cvhj_import.csv")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

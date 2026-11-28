@@ -63,7 +63,7 @@
 560551;Weslley Pinto Batista;AZ;M;
 672422;Bendegúz Kovács;AZ;A;
 441441;Jizz Hornkamp;AZ;A;
-563877;Mexx Meerdink;AZ;A;
+563877;Mexx Meerdink;AZ;A;2.50
 447235;Troy Parrott;AZ;A;
 596599;Joeri Heerkens;Ajax;K;
 229595;Maarten Paes;Ajax;K;
@@ -85,7 +85,7 @@
 498040;Youri Baas;Ajax;V;
 650628;Abdellah Ouazane;Ajax;M;
 505199;Amourricho van Axel Dongen;Ajax;M;
-109065;Davy Klaassen;Ajax;M;
+109065;Davy Klaassen;Ajax;M;2.75
 567732;Jan Faberski;Ajax;M;
 650530;Jorthy Mokio;Ajax;M;
 177591;Julian Brandt;Ajax;M;2.75
@@ -106,7 +106,7 @@
 593012;Don-Angelo Konadu;Ajax;A;
 209914;Kasper Dolberg;Ajax;A;
 478011;Marcos Leonardo Santos Almeida;Ajax;A;
-488213;Tolu Arokodare;Ajax;A;
+488213;Tolu Arokodare;Ajax;A;2.50
 441276;Calvin Raatsie;Excelsior;K;
 437615;Celton Biai;Excelsior;K;
 175948;Stijn van Gassel;Excelsior;K;
@@ -168,7 +168,7 @@
 538778;Tika de Jonge;FC Groningen;M;
 592436;Travis Hernes;FC Groningen;M;
 576754;Tygo Land;FC Groningen;M;
-434030;Brynjólfur Willumsson;FC Groningen;A;
+434030;Brynjólfur Willumsson;FC Groningen;A;1.75
 644574;Nils Eggens;FC Groningen;A;
 192382;Oskar Zawada;FC Groningen;A;
 597363;Thom van Bergen;FC Groningen;A;2.25
@@ -255,7 +255,7 @@
 233821;Anel Ahmedhodzic;Feyenoord;V;
 202072;Bart Nieuwkoop;Feyenoord;V;
 231652;Gijs Smal;Feyenoord;V;
-573121;Givairo Read;Feyenoord;V;
+573121;Givairo Read;Feyenoord;V;2.75
 484406;Javi López;Feyenoord;V;
 202911;Jeremiah St. Juste;Feyenoord;V;
 465797;Jordan Bos;Feyenoord;V;
@@ -266,7 +266,7 @@
 547590;Thomas Beelen;Feyenoord;V;
 669858;Tijme Wessels;Feyenoord;V;
 458185;Tsuyoshi Watanabe;Feyenoord;V;
-581136;Anis Hadj Moussa;Feyenoord;M;
+581136;Anis Hadj Moussa;Feyenoord;M;3.00
 633010;Ayoub Ouarghi;Feyenoord;M;
 453106;Charles Vanhoutte;Feyenoord;M;
 648777;Gaoussou Diarra;Feyenoord;M;
@@ -278,7 +278,7 @@
 687190;Jerayno Schaken;Feyenoord;M;
 650641;Jivayno Zinhagel;Feyenoord;M;
 556187;Leo Sauer;Feyenoord;M;
-538779;Luciano Valente;Feyenoord;M;
+538779;Luciano Valente;Feyenoord;M;2.75
 218378;Luka Ivanusec;Feyenoord;M;
 482257;Oussama Targhalline;Feyenoord;M;
 200641;Reiss Nelson;Feyenoord;M;
@@ -287,7 +287,7 @@
 648689;Tobias van den Elshout;Feyenoord;M;
 451341;Ayase Ueda;Feyenoord;A;
 477682;Casper Tengstedt;Feyenoord;A;
-547218;Nacho Ferri;Feyenoord;A;
+547218;Nacho Ferri;Feyenoord;A;2.50
 615392;Shaqueel van Persie;Feyenoord;A;
 560653;Stephano Carrillo;Feyenoord;A;
 655494;Theodoros Delianidis;Feyenoord;A;
@@ -424,7 +424,7 @@
 247955;Lutsharel Geertruida;PSV;V;
 429171;Mauro Júnior;PSV;V;
 510162;Ryan Flamingo;PSV;V;
-250676;Sergiño Dest;PSV;V;
+250676;Sergiño Dest;PSV;V;3.25
 615389;Wessel Kuhn;PSV;V;
 554683;Yarek Gasiorowski;PSV;V;
 650593;Amir Bouhamdi;PSV;M;
@@ -432,7 +432,7 @@
 510657;Couhaib Driouech;PSV;M;
 235905;Dennis Man;PSV;M;
 549127;Esmir Bajraktarevic;PSV;M;
-231765;Guus Til;PSV;M;
+231765;Guus Til;PSV;M;4.00
 45034;Ivan Perisic;PSV;M;
 230152;Jerdy Schouten;PSV;M;
 624893;Jim Koller;PSV;M;
@@ -471,7 +471,7 @@
 488357;Jason Çeka;SC Cambuur;M;
 177890;Mathieu Maertens;SC Cambuur;M;
 429439;Nicky Souren;SC Cambuur;M;
-573060;Rafik El Arguioui;SC Cambuur;M;
+573060;Rafik El Arguioui;SC Cambuur;M;1.50
 671098;Ryan van de Pavert;SC Cambuur;M;
 738028;Wessel van der Goot;SC Cambuur;M;
 625192;Wiebe Kooistra;SC Cambuur;M;
@@ -603,8 +603,8 @@
 549738;Marko Farji;sc Heerenveen;M;
 501599;Maxence Rivera;sc Heerenveen;M;
 560108;Nolhan Courtens;sc Heerenveen;M;
-490245;Ringo Meerveld;sc Heerenveen;M;
+490245;Ringo Meerveld;sc Heerenveen;M;2.25
 222699;Dylan Vente;sc Heerenveen;A;
-515937;Jacob Trenskow;sc Heerenveen;A;
+515937;Jacob Trenskow;sc Heerenveen;A;2.25
 696404;Lanroy Machine;sc Heerenveen;A;
 219177;Roberts Uldrikis;sc Heerenveen;A;
