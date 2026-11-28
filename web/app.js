@@ -916,7 +916,21 @@
     ["K", "V", "M", "A"].forEach(pos => spelers.filter(x => x.pos === pos)
       .sort((x, y) => M.puntenRonde(y, ronde) - M.puntenRonde(x, ronde)).slice(0, nodigF[pos]).forEach(x => telt.push(x)));
     const rr = M.selectieRonde(telt, ronde);
-    const puntenH = M.selectieTotaal(telt, h.rondes);
+    // Punten per ronde mét je eigen bankkeuzes (zelfde berekening voor beide kaartjes).
+    const puntenRondeMijn = r => {
+      const keuze = staat.bankKeuze[r] || {};
+      const auto = M.selectieRonde(telt, r);
+      if (!Object.keys(keuze).length) return auto.totaal;
+      const bankIds = ["K", "V", "M", "A"].map(pos => {
+        const lijn = telt.filter(x => x.pos === pos);
+        if (lijn.length < 2) return null;
+        if (lijn.some(x => x.id === keuze[pos])) return keuze[pos];
+        const a = lijn.find(x => auto.reserves.includes(x.id));
+        return a ? a.id : null;
+      }).filter(Boolean);
+      return M.indelingScore(telt, bankIds, r);
+    };
+    const puntenH = h.rondes.reduce((t, r) => t + puntenRondeMijn(r), 0);
     const beste = besteVoorMijn();
     const verschil = puntenH - beste.punten;
     const budget = D.spelregels.budget;
@@ -956,8 +970,7 @@
 
     // Punten met jouw bankkeuze: basis telt volledig; de reserve valt in als
     // een basisspeler van zijn linie niet speelt, en telt anders voor de helft.
-    const metKeuze = M.indelingScore(["K", "V", "M", "A"].flatMap(p => veld[p]).concat(bank).filter(x => x.s).map(x => x.s),
-      bank.filter(x => x.s).map(x => x.s.id), ronde);
+    const metKeuze = puntenRondeMijn(ronde);
     const eigenBank = bank.some(x => x.eigenBank);
     const bankKost = eigenBank ? rr.totaal - metKeuze : 0;
     staat._indeling = { ronde, bank: bank.filter(x => x.s).map(x => ({ id: x.s.id, eigen: !!x.eigenBank })), basis: ["K", "V", "M", "A"].flatMap(p => veld[p]).filter(x => x.s).map(x => x.s.id) };
@@ -984,8 +997,8 @@
       ${info.problemen.length ? `<div class="melding fout">${info.problemen.map(esc).join("<br>")}${advies ? `<br><b>Wat te doen:</b> ${esc(advies.tekst)}` : ""}</div>` : ""}
       ${info.inactief.length ? `<div class="melding">Inactief (vertrokken of niet meer in het spel): <b>${info.inactief.map(s => esc(s.kort)).join(", ")}</b>. Die mag je gratis vervangen; de transferplanner doet dat ook.</div>` : ""}
       <div class="totalen"><div class="kaartjes">
-        <div><b>${nl1(eigenBank ? metKeuze : rr.totaal)}</b><small>verw. punten r${ronde}</small></div>
-        <div><b>${nl1(puntenH)}</b><small>verw. punten ${esc(korteHorizon(h))}</small></div>
+        <div><b>${nl1(metKeuze)}</b><small>verw. punten opstelling r${ronde}</small></div>
+        ${h.rondes.length === 1 && h.rondes[0] === ronde ? "" : `<div><b>${nl1(puntenH)}</b><small>verw. punten horizon ${esc(korteHorizon(h))}</small></div>`}
         <div class="${overBudget ? "fout" : ""}"><b>€${nl2(info.prijs)}</b><small>mln, ${overBudget ? "boven" : "binnen"} €${budget}</small></div>
         <div class="${verschil < -0.05 ? "min" : "plus"}"><b>${verschil >= 0 ? "+" : ""}${nl1(verschil)}</b><small>t.o.v. beste opstelling (${nl1(beste.punten)})</small></div>
       </div></div>
