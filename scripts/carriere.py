@@ -258,6 +258,22 @@ def main():
                             "tm_url": tm.get("url", "")})
     print(f"{len(koppelingen)} gekoppeld, {len(niet)} niet gekoppeld")
 
+    # Peildatum van de marktwaarde: de laatste waardering in de dump. Die loopt
+    # achter op de website van Transfermarkt; zo is zichtbaar hoe oud hij is.
+    gekoppeld = {k["tm_speler_id"] for k in koppelingen}
+    peil = {}
+    nieuwste = ""
+    try:
+        for v in tm_tabel("player_valuations"):
+            pid, d = v.get("player_id"), (v.get("date") or "")[:10]
+            nieuwste = max(nieuwste, d)
+            if pid in gekoppeld and d > peil.get(pid, ""):
+                peil[pid] = d
+    except Exception as e:  # zonder waarderingen werkt de rest gewoon
+        print(f"Marktwaarde-datums niet gelezen: {e}")
+    for k in koppelingen:
+        k["marktwaarde_datum"] = peil.get(k["tm_speler_id"], "")
+
     per_tm = {k["tm_speler_id"]: k for k in koppelingen}
     totaal = defaultdict(lambda: defaultdict(int))
     for a in tm_tabel("appearances"):
@@ -287,7 +303,7 @@ def main():
 
     schrijf(UIT / "koppeling.csv", ["opta_id", "naam", "club", "positie", "tm_speler_id", "tm_naam",
                                     "tm_club", "methode", "geboortedatum", "tm_positie", "tm_subpositie",
-                                    "marktwaarde_eur", "hoogste_marktwaarde_eur", "tm_url"],
+                                    "marktwaarde_eur", "hoogste_marktwaarde_eur", "marktwaarde_datum", "tm_url"],
             sorted(koppelingen, key=lambda r: (r["club"], r["naam"])))
     schrijf(UIT / "niet_gekoppeld.csv", ["opta_id", "naam", "club", "positie", "reden", "kandidaten"],
             sorted(niet, key=lambda r: (r["club"], r["naam"])))
@@ -299,6 +315,7 @@ def main():
     (UIT / "bron.txt").write_text(
         f"Opgehaald: {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC\n"
         f"Laatste seizoen in Transfermarkt-dump: {laatste}\n"
+        f"Nieuwste marktwaarde in dump: {nieuwste or '?'}\n"
         f"Gekoppeld: {len(koppelingen)} van {len(spelers)} spelers\n", encoding="utf-8")
     print(f"{len(rijen)} seizoensregels geschreven naar {UIT}")
 

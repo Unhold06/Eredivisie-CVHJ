@@ -225,6 +225,18 @@ def model_uitleg(voorspellingen, ratings, historie):
     return uit
 
 
+def bron_peildatum():
+    """Nieuwste marktwaarde in de Transfermarkt-dump (uit data/carriere/bron.txt)."""
+    pad = DATA / "carriere" / "bron.txt"
+    if not pad.exists():
+        return None
+    for regel in pad.read_text(encoding="utf-8").splitlines():
+        if regel.startswith("Nieuwste marktwaarde in dump:"):
+            d = regel.split(":", 1)[1].strip()
+            return d if d and d != "?" else None
+    return None
+
+
 # --- Spelers ---
 
 def spelers_info(spelers, speler_wedstrijden, verwachting):
@@ -397,12 +409,14 @@ def carriere(speler_ids):
                 "geb": r.get("geboortedatum") or None,
                 "mw": int(getal(r.get("marktwaarde_eur"))) or None,
                 "mwMax": int(getal(r.get("hoogste_marktwaarde_eur"))) or None,
+                "mwDatum": (r.get("marktwaarde_datum") or "").strip() or None,
                 "url": r.get("tm_url") or None,
                 "zeker": not ("controleren" in (r.get("methode") or "")),
             }
     info = {
         "competities": comps, "clubs": clubs,
         "huidigSeizoen": V.HUIDIG_SEIZOEN, "gewichten": V.SEIZOEN_GEWICHT,
+        "peildatum": bron_peildatum(),
         "maxMinuten": V.MAX_CARRIERE_MINUTEN,
     }
     uit = {sid: {"s": per.get(sid, []), "k": koppeling.get(sid)} for sid in speler_ids
