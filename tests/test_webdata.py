@@ -27,6 +27,22 @@ class TestWebdata(unittest.TestCase):
         # Tweede wedstrijd: A heeft met 5-0 gewonnen, dus favoriet
         self.assertGreater(v["2"]["pt"], v["2"]["pu"])
 
+    def test_model_uitleg_haalt_gemiddelde_en_thuisvoordeel_terug(self):
+        mu, H = 1.5, 1.2
+        ratings = [{"club": "A", "aanval": "1.2", "verdediging": "0.9", "elo": "1550"},
+                   {"club": "B", "aanval": "0.8", "verdediging": "1.1", "elo": "1450"}]
+        v = [
+            {"thuis": "A", "uit": "B", "gespeeld": "0", "ronde": "5",
+             "verw_goals_thuis": str(mu * H * 1.2 * 1.1), "verw_goals_uit": str(mu * 0.8 * 0.9)},
+            {"thuis": "B", "uit": "A", "gespeeld": "0", "ronde": "6",
+             "verw_goals_thuis": str(mu * H * 0.8 * 0.9), "verw_goals_uit": str(mu * 1.2 * 1.1)},
+        ]
+        hist = [{"ronde": "4", "club": "A", "elo": "1540", "aanval": "1.1", "verdediging": "1.0"}]
+        u = webdata.model_uitleg(v, ratings, hist)
+        self.assertAlmostEqual(u["nu"]["mu"], mu, places=2)
+        self.assertAlmostEqual(u["nu"]["H"], H, places=2)
+        self.assertEqual(u["historie"]["A"], [[4, 1540, 1.1, 1.0]])
+
     def test_maak(self):
         data = webdata.maak()
         self.assertTrue(data["spelers"])
