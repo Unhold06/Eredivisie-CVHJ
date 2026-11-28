@@ -156,7 +156,7 @@
 1;1;9;146;588756;Aske Adelgaard;FC Twente;V;sc Heerenveen;False;76;0;0;1;0;0;0;0;0;0;0;
 1;1;9;139;463005;Bart van Rooij;FC Twente;V;sc Heerenveen;False;90;0;0;1;0;0;0;0;0;0;0;
 1;1;9;145;721209;Bjorn Titulaer;FC Twente;V;sc Heerenveen;False;0;0;0;0;0;0;0;0;0;0;0;
-1;1;9;160;511167;Daan Rots;FC Twente;M;sc Heerenveen;False;90;0;0;1;0;1;0;0;0;0;-3;geel:-3
+1;1;9;160;511167;Daan Rots;FC Twente;A;sc Heerenveen;False;90;0;0;1;0;1;0;0;0;0;-3;geel:-3
 1;1;9;149;550822;Daouda Weidmann;FC Twente;M;sc Heerenveen;False;0;0;0;0;0;0;0;0;0;0;0;
 1;1;9;530;597008;Filip Thorvaldsen;FC Twente;M;sc Heerenveen;False;0;0;0;0;0;0;0;0;0;0;0;
 1;1;9;156;613579;Gijs Besselink;FC Twente;M;sc Heerenveen;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -403,7 +403,7 @@
 1;1;1;377;724919;Danyello Look;SC Cambuur;M;Excelsior;True;0;0;0;0;0;0;0;0;0;0;0;
 1;1;1;375;669397;Ethan Apkakou;SC Cambuur;M;Excelsior;True;25;0;0;1;0;0;0;0;0;0;0;
 1;1;1;374;692988;Fabian Kvam;SC Cambuur;M;Excelsior;True;0;0;0;0;0;0;0;0;0;0;0;
-1;1;1;382;545713;Ilyès Hamache;SC Cambuur;M;Excelsior;True;90;0;0;4;0;0;0;0;0;0;0;
+1;1;1;382;545713;Ilyès Hamache;SC Cambuur;A;Excelsior;True;90;0;0;4;0;0;0;0;0;0;0;
 1;1;1;367;578361;Ismaël Baouf;SC Cambuur;V;Excelsior;True;90;0;0;4;0;0;0;0;0;0;0;
 1;1;1;380;632961;Iwan Henstra;SC Cambuur;M;Excelsior;True;90;0;0;4;0;0;0;0;0;0;0;
 1;1;1;366;512129;Jamal Amofa;SC Cambuur;V;Excelsior;True;90;0;0;4;0;0;0;0;0;0;0;
@@ -693,7 +693,7 @@
 2;1;17;146;588756;Aske Adelgaard;FC Twente;V;PEC Zwolle;True;90;0;0;1;0;0;0;0;0;0;3;winst:3
 2;1;17;139;463005;Bart van Rooij;FC Twente;V;PEC Zwolle;True;68;0;0;1;0;0;0;0;0;0;3;winst:3
 2;1;17;145;721209;Bjorn Titulaer;FC Twente;V;PEC Zwolle;True;0;0;0;0;0;0;0;0;0;0;0;
-2;1;17;160;511167;Daan Rots;FC Twente;M;PEC Zwolle;True;90;1;1;1;0;0;0;0;0;0;14;winst:3 goal:8 assist:3
+2;1;17;160;511167;Daan Rots;FC Twente;A;PEC Zwolle;True;90;1;1;1;0;0;0;0;0;0;11;winst:3 goal:6 assist:2
 2;1;17;149;550822;Daouda Weidmann;FC Twente;M;PEC Zwolle;True;79;1;0;1;0;0;0;0;0;0;11;winst:3 goal:8
 2;1;17;530;597008;Filip Thorvaldsen;FC Twente;M;PEC Zwolle;True;10;0;0;0;0;0;0;0;0;0;3;winst:3
 2;1;17;156;613579;Gijs Besselink;FC Twente;M;PEC Zwolle;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -947,7 +947,7 @@
 2;1;13;542;437878;Devid Eugene Bouah;SC Cambuur;V;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
 2;1;13;375;669397;Ethan Apkakou;SC Cambuur;M;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
 2;1;13;374;692988;Fabian Kvam;SC Cambuur;M;Fortuna Sittard;False;14;0;0;1;0;0;0;0;0;0;0;
-2;1;13;382;545713;Ilyès Hamache;SC Cambuur;M;Fortuna Sittard;False;87;0;0;2;0;0;0;0;0;0;0;
+2;1;13;382;545713;Ilyès Hamache;SC Cambuur;A;Fortuna Sittard;False;87;0;0;2;0;0;0;0;0;0;0;
 2;1;13;367;578361;Ismaël Baouf;SC Cambuur;V;Fortuna Sittard;False;90;0;0;3;0;0;0;0;0;0;0;
 2;1;13;380;632961;Iwan Henstra;SC Cambuur;M;Fortuna Sittard;False;75;0;0;2;0;0;0;0;0;0;0;
 2;1;13;366;512129;Jamal Amofa;SC Cambuur;V;Fortuna Sittard;False;81;0;0;2;0;0;0;0;0;0;0;
@@ -1360,7 +1360,7 @@
 3;1;25;542;437878;Devid Eugene Bouah;SC Cambuur;V;Feyenoord;True;6;0;0;0;0;0;0;0;0;0;3;clean_sheet:3
 3;1;25;375;669397;Ethan Apkakou;SC Cambuur;M;Feyenoord;True;45;0;0;1;0;0;0;0;0;0;0;
 3;1;25;374;692988;Fabian Kvam;SC Cambuur;M;Feyenoord;True;28;0;0;1;0;0;0;0;0;0;0;
-3;1;25;382;545713;Ilyès Hamache;SC Cambuur;M;Feyenoord;True;45;0;0;4;0;0;0;0;0;0;0;
+3;1;25;382;545713;Ilyès Hamache;SC Cambuur;A;Feyenoord;True;45;0;0;4;0;0;0;0;0;0;0;
 3;1;25;367;578361;Ismaël Baouf;SC Cambuur;V;Feyenoord;True;90;0;0;5;0;0;0;0;0;0;0;
 3;1;25;380;632961;Iwan Henstra;SC Cambuur;M;Feyenoord;True;83;0;0;5;0;0;0;0;0;0;0;
 3;1;25;366;512129;Jamal Amofa;SC Cambuur;V;Feyenoord;True;90;0;0;5;0;0;0;0;0;0;0;
@@ -1605,7 +1605,7 @@
 4;1;32;146;588756;Aske Adelgaard;FC Twente;V;SC Cambuur;False;84;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
 4;1;32;139;463005;Bart van Rooij;FC Twente;V;SC Cambuur;False;84;0;1;0;0;0;0;0;0;0;10;winst:3 assist:4 clean_sheet:3
 4;1;32;145;721209;Bjorn Titulaer;FC Twente;V;SC Cambuur;False;0;0;0;0;0;0;0;0;0;0;0;
-4;1;32;160;511167;Daan Rots;FC Twente;M;SC Cambuur;False;0;0;0;0;0;0;0;0;0;0;0;
+4;1;32;160;511167;Daan Rots;FC Twente;A;SC Cambuur;False;0;0;0;0;0;0;0;0;0;0;0;
 4;1;32;149;550822;Daouda Weidmann;FC Twente;M;SC Cambuur;False;59;0;0;0;0;0;0;0;0;0;3;winst:3
 4;1;32;530;597008;Filip Thorvaldsen;FC Twente;M;SC Cambuur;False;30;0;0;1;0;0;0;0;0;0;3;winst:3
 4;1;32;156;613579;Gijs Besselink;FC Twente;M;SC Cambuur;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -1872,7 +1872,7 @@
 4;1;32;542;437878;Devid Eugene Bouah;SC Cambuur;V;FC Twente;True;25;0;0;1;0;0;0;0;0;0;0;
 4;1;32;375;669397;Ethan Apkakou;SC Cambuur;M;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
 4;1;32;374;692988;Fabian Kvam;SC Cambuur;M;FC Twente;True;45;0;0;2;0;0;0;0;0;0;0;
-4;1;32;382;545713;Ilyès Hamache;SC Cambuur;M;FC Twente;True;5;1;0;0;0;0;0;0;0;0;8;goal:8
+4;1;32;382;545713;Ilyès Hamache;SC Cambuur;A;FC Twente;True;5;1;0;0;0;0;0;0;0;0;6;goal:6
 4;1;32;367;578361;Ismaël Baouf;SC Cambuur;V;FC Twente;True;90;0;0;4;0;0;0;0;0;0;0;
 4;1;32;380;632961;Iwan Henstra;SC Cambuur;M;FC Twente;True;84;0;0;4;0;0;0;0;0;0;0;
 4;1;32;366;512129;Jamal Amofa;SC Cambuur;V;FC Twente;True;64;0;0;3;0;0;0;0;0;0;0;
@@ -2229,8 +2229,8 @@
 5;2;44;139;463005;Bart van Rooij;FC Twente;V;Telstar;True;90;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
 5;2;41;145;721209;Bjorn Titulaer;FC Twente;V;FC Groningen;False;0;0;0;0;0;0;0;0;0;0;0;
 5;2;44;145;721209;Bjorn Titulaer;FC Twente;V;Telstar;True;0;0;0;0;0;0;0;0;0;0;0;
-5;2;41;160;511167;Daan Rots;FC Twente;M;FC Groningen;False;29;0;0;0;0;0;0;0;0;0;1;gelijk:1
-5;2;44;160;511167;Daan Rots;FC Twente;M;Telstar;True;61;0;0;0;0;0;0;0;0;0;3;winst:3
+5;2;41;160;511167;Daan Rots;FC Twente;A;FC Groningen;False;29;0;0;0;0;0;0;0;0;0;1;gelijk:1
+5;2;44;160;511167;Daan Rots;FC Twente;A;Telstar;True;61;0;0;0;0;0;0;0;0;0;3;winst:3
 5;2;41;149;550822;Daouda Weidmann;FC Twente;M;FC Groningen;False;74;0;0;2;0;0;0;0;0;0;1;gelijk:1
 5;2;44;149;550822;Daouda Weidmann;FC Twente;M;Telstar;True;90;0;0;0;0;0;0;0;0;0;3;winst:3
 5;2;41;530;597008;Filip Thorvaldsen;FC Twente;M;FC Groningen;False;15;0;0;0;0;0;0;0;0;0;1;gelijk:1
@@ -2567,7 +2567,7 @@
 5;2;42;542;437878;Devid Eugene Bouah;SC Cambuur;V;Telstar;False;71;0;0;1;0;0;0;0;0;0;1;gelijk:1
 5;2;42;375;669397;Ethan Apkakou;SC Cambuur;M;Telstar;False;0;0;0;0;0;0;0;0;0;0;0;
 5;2;42;374;692988;Fabian Kvam;SC Cambuur;M;Telstar;False;67;0;0;1;0;0;0;0;0;0;1;gelijk:1
-5;2;42;382;545713;Ilyès Hamache;SC Cambuur;M;Telstar;False;90;0;1;2;0;0;0;0;0;0;4;gelijk:1 assist:3
+5;2;42;382;545713;Ilyès Hamache;SC Cambuur;A;Telstar;False;90;0;1;2;0;0;0;0;0;0;3;gelijk:1 assist:2
 5;2;42;367;578361;Ismaël Baouf;SC Cambuur;V;Telstar;False;41;0;0;0;0;1;0;0;0;0;1;geel:-3 gelijk:1 clean_sheet:3
 5;2;42;380;632961;Iwan Henstra;SC Cambuur;M;Telstar;False;0;0;0;0;0;0;0;0;0;0;0;
 5;2;42;366;512129;Jamal Amofa;SC Cambuur;V;Telstar;False;90;0;0;2;0;0;0;0;0;0;1;gelijk:1
@@ -2965,7 +2965,7 @@
 6;2;46;146;588756;Aske Adelgaard;FC Twente;V;ADO Den Haag;True;0;0;0;0;0;0;0;0;0;0;0;
 6;2;46;139;463005;Bart van Rooij;FC Twente;V;ADO Den Haag;True;90;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
 6;2;46;145;721209;Bjorn Titulaer;FC Twente;V;ADO Den Haag;True;0;0;0;0;0;0;0;0;0;0;0;
-6;2;46;160;511167;Daan Rots;FC Twente;M;ADO Den Haag;True;21;0;0;0;0;0;0;0;0;0;3;winst:3
+6;2;46;160;511167;Daan Rots;FC Twente;A;ADO Den Haag;True;21;0;0;0;0;0;0;0;0;0;3;winst:3
 6;2;46;149;550822;Daouda Weidmann;FC Twente;M;ADO Den Haag;True;75;0;2;0;0;0;0;0;0;0;9;winst:3 assist:6
 6;2;46;530;597008;Filip Thorvaldsen;FC Twente;M;ADO Den Haag;True;36;0;0;0;0;0;0;0;0;0;3;winst:3
 6;2;46;156;613579;Gijs Besselink;FC Twente;M;ADO Den Haag;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -3239,7 +3239,7 @@
 6;2;53;542;437878;Devid Eugene Bouah;SC Cambuur;V;N.E.C.;True;83;0;0;0;0;1;0;0;0;0;3;geel:-3 winst:3 clean_sheet:3
 6;2;53;375;669397;Ethan Apkakou;SC Cambuur;M;N.E.C.;True;0;0;0;0;0;0;0;0;0;0;0;
 6;2;53;374;692988;Fabian Kvam;SC Cambuur;M;N.E.C.;True;71;0;0;0;0;0;0;0;0;0;3;winst:3
-6;2;53;382;545713;Ilyès Hamache;SC Cambuur;M;N.E.C.;True;83;2;0;0;0;0;0;0;0;0;19;winst:3 goal:16
+6;2;53;382;545713;Ilyès Hamache;SC Cambuur;A;N.E.C.;True;83;2;0;0;0;0;0;0;0;0;15;winst:3 goal:12
 6;2;53;367;578361;Ismaël Baouf;SC Cambuur;V;N.E.C.;True;90;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
 6;2;53;380;632961;Iwan Henstra;SC Cambuur;M;N.E.C.;True;18;1;0;0;0;1;0;0;0;0;8;geel:-3 winst:3 goal:8
 6;2;53;366;512129;Jamal Amofa;SC Cambuur;V;N.E.C.;True;26;0;1;0;0;0;0;0;0;0;10;winst:3 assist:4 clean_sheet:3
@@ -3600,7 +3600,7 @@
 7;2;61;146;588756;Aske Adelgaard;FC Twente;V;PSV;True;0;0;0;0;0;0;0;0;0;0;0;
 7;2;61;139;463005;Bart van Rooij;FC Twente;V;PSV;True;90;0;0;2;0;0;0;0;0;0;3;winst:3
 7;2;61;145;721209;Bjorn Titulaer;FC Twente;V;PSV;True;0;0;0;0;0;0;0;0;0;0;0;
-7;2;61;160;511167;Daan Rots;FC Twente;M;PSV;True;32;0;1;0;0;0;0;0;0;0;6;winst:3 assist:3
+7;2;61;160;511167;Daan Rots;FC Twente;A;PSV;True;32;0;1;0;0;0;0;0;0;0;5;winst:3 assist:2
 7;2;61;149;550822;Daouda Weidmann;FC Twente;M;PSV;True;90;1;1;2;0;0;0;0;0;0;14;winst:3 goal:8 assist:3
 7;2;61;530;597008;Filip Thorvaldsen;FC Twente;M;PSV;True;57;0;0;2;0;0;0;0;0;0;3;winst:3
 7;2;61;156;613579;Gijs Besselink;FC Twente;M;PSV;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -3875,7 +3875,7 @@
 7;2;56;542;437878;Devid Eugene Bouah;SC Cambuur;V;ADO Den Haag;False;82;0;0;1;0;0;0;0;0;0;1;gelijk:1
 7;2;56;375;669397;Ethan Apkakou;SC Cambuur;M;ADO Den Haag;False;7;0;0;0;0;0;0;0;0;0;1;gelijk:1
 7;2;56;374;692988;Fabian Kvam;SC Cambuur;M;ADO Den Haag;False;72;1;0;0;0;0;0;0;0;0;9;gelijk:1 goal:8
-7;2;56;382;545713;Ilyès Hamache;SC Cambuur;M;ADO Den Haag;False;72;0;0;0;0;0;0;0;0;0;1;gelijk:1
+7;2;56;382;545713;Ilyès Hamache;SC Cambuur;A;ADO Den Haag;False;72;0;0;0;0;0;0;0;0;0;1;gelijk:1
 7;2;56;367;578361;Ismaël Baouf;SC Cambuur;V;ADO Den Haag;False;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
 7;2;56;380;632961;Iwan Henstra;SC Cambuur;M;ADO Den Haag;False;17;0;0;1;0;0;0;0;0;0;1;gelijk:1
 7;2;56;366;512129;Jamal Amofa;SC Cambuur;V;ADO Den Haag;False;17;0;0;1;0;0;0;0;0;0;1;gelijk:1
@@ -4202,7 +4202,7 @@
 8;2;66;146;588756;Aske Adelgaard;FC Twente;V;Fortuna Sittard;False;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
 8;2;66;139;463005;Bart van Rooij;FC Twente;V;Fortuna Sittard;False;90;0;0;1;0;1;0;0;0;0;-2;geel:-3 gelijk:1
 8;2;66;145;721209;Bjorn Titulaer;FC Twente;V;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
-8;2;66;160;511167;Daan Rots;FC Twente;M;Fortuna Sittard;False;80;0;0;1;0;0;0;0;0;0;1;gelijk:1
+8;2;66;160;511167;Daan Rots;FC Twente;A;Fortuna Sittard;False;80;0;0;1;0;0;0;0;0;0;1;gelijk:1
 8;2;66;149;550822;Daouda Weidmann;FC Twente;M;Fortuna Sittard;False;66;0;0;1;0;0;0;0;0;0;1;gelijk:1
 8;2;66;530;597008;Filip Thorvaldsen;FC Twente;M;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
 8;2;66;156;613579;Gijs Besselink;FC Twente;M;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -4478,7 +4478,7 @@
 8;2;71;542;437878;Devid Eugene Bouah;SC Cambuur;V;PEC Zwolle;False;73;0;0;0;0;1;0;0;0;0;3;geel:-3 winst:3 clean_sheet:3
 8;2;71;375;669397;Ethan Apkakou;SC Cambuur;M;PEC Zwolle;False;45;0;0;0;0;0;0;0;0;0;3;winst:3
 8;2;71;374;692988;Fabian Kvam;SC Cambuur;M;PEC Zwolle;False;45;0;0;0;0;0;0;0;0;0;3;winst:3
-8;2;71;382;545713;Ilyès Hamache;SC Cambuur;M;PEC Zwolle;False;90;0;0;0;0;0;0;0;0;0;3;winst:3
+8;2;71;382;545713;Ilyès Hamache;SC Cambuur;A;PEC Zwolle;False;90;0;0;0;0;0;0;0;0;0;3;winst:3
 8;2;71;367;578361;Ismaël Baouf;SC Cambuur;V;PEC Zwolle;False;90;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
 8;2;71;380;632961;Iwan Henstra;SC Cambuur;M;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
 8;2;71;366;512129;Jamal Amofa;SC Cambuur;V;PEC Zwolle;False;5;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
@@ -4805,7 +4805,7 @@
 9;3;79;146;588756;Aske Adelgaard;FC Twente;V;FC Utrecht;True;75;0;1;2;0;0;0;0;0;0;4;assist:4
 9;3;79;139;463005;Bart van Rooij;FC Twente;V;FC Utrecht;True;90;0;0;2;0;0;0;0;0;0;0;
 9;3;79;145;721209;Bjorn Titulaer;FC Twente;V;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
-9;3;79;160;511167;Daan Rots;FC Twente;M;FC Utrecht;True;45;0;0;0;0;0;0;0;0;0;0;
+9;3;79;160;511167;Daan Rots;FC Twente;A;FC Utrecht;True;45;0;0;0;0;0;0;0;0;0;0;
 9;3;79;149;550822;Daouda Weidmann;FC Twente;M;FC Utrecht;True;90;1;0;2;0;0;0;0;0;0;8;goal:8
 9;3;79;530;597008;Filip Thorvaldsen;FC Twente;M;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
 9;3;79;156;613579;Gijs Besselink;FC Twente;M;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -5082,7 +5082,7 @@
 9;3;81;542;437878;Devid Eugene Bouah;SC Cambuur;V;AZ;True;52;0;0;2;0;0;1;0;0;0;-7;rood:-8 gelijk:1
 9;3;81;375;669397;Ethan Apkakou;SC Cambuur;M;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
 9;3;81;374;692988;Fabian Kvam;SC Cambuur;M;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
-9;3;81;382;545713;Ilyès Hamache;SC Cambuur;M;AZ;True;83;1;0;2;0;0;0;0;0;0;9;gelijk:1 goal:8
+9;3;81;382;545713;Ilyès Hamache;SC Cambuur;A;AZ;True;83;1;0;2;0;0;0;0;0;0;7;gelijk:1 goal:6
 9;3;81;367;578361;Ismaël Baouf;SC Cambuur;V;AZ;True;90;0;0;2;0;0;0;0;0;0;1;gelijk:1
 9;3;81;380;632961;Iwan Henstra;SC Cambuur;M;AZ;True;6;0;0;0;0;0;0;0;0;0;1;gelijk:1
 9;3;81;366;512129;Jamal Amofa;SC Cambuur;V;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -5410,7 +5410,7 @@
 10;3;86;146;588756;Aske Adelgaard;FC Twente;V;AZ;False;90;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
 10;3;86;139;463005;Bart van Rooij;FC Twente;V;AZ;False;72;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
 10;3;86;145;721209;Bjorn Titulaer;FC Twente;V;AZ;False;0;0;0;0;0;0;0;0;0;0;0;
-10;3;86;160;511167;Daan Rots;FC Twente;M;AZ;False;89;0;0;0;0;0;0;0;0;0;3;winst:3
+10;3;86;160;511167;Daan Rots;FC Twente;A;AZ;False;89;0;0;0;0;0;0;0;0;0;3;winst:3
 10;3;86;149;550822;Daouda Weidmann;FC Twente;M;AZ;False;87;0;0;0;0;0;1;0;0;0;-5;rood:-8 winst:3
 10;3;86;530;597008;Filip Thorvaldsen;FC Twente;M;AZ;False;0;0;0;0;0;0;0;0;0;0;0;
 10;3;86;156;613579;Gijs Besselink;FC Twente;M;AZ;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -5688,7 +5688,7 @@
 10;3;85;542;437878;Devid Eugene Bouah;SC Cambuur;V;Willem II;False;0;0;0;0;0;0;0;0;0;0;0;
 10;3;85;375;669397;Ethan Apkakou;SC Cambuur;M;Willem II;False;0;0;0;0;0;0;0;0;0;0;0;
 10;3;85;374;692988;Fabian Kvam;SC Cambuur;M;Willem II;False;0;0;0;0;0;0;0;0;0;0;0;
-10;3;85;382;545713;Ilyès Hamache;SC Cambuur;M;Willem II;False;90;1;1;1;0;0;0;0;0;0;14;winst:3 goal:8 assist:3
+10;3;85;382;545713;Ilyès Hamache;SC Cambuur;A;Willem II;False;90;1;1;1;0;0;0;0;0;0;11;winst:3 goal:6 assist:2
 10;3;85;367;578361;Ismaël Baouf;SC Cambuur;V;Willem II;False;90;1;0;1;0;0;0;0;0;0;13;winst:3 goal:10
 10;3;85;380;632961;Iwan Henstra;SC Cambuur;M;Willem II;False;25;0;0;1;0;0;0;0;0;0;3;winst:3
 10;3;85;366;512129;Jamal Amofa;SC Cambuur;V;Willem II;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -6016,7 +6016,7 @@
 11;3;96;146;588756;Aske Adelgaard;FC Twente;V;Excelsior;False;90;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
 11;3;96;139;463005;Bart van Rooij;FC Twente;V;Excelsior;False;45;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
 11;3;96;145;721209;Bjorn Titulaer;FC Twente;V;Excelsior;False;0;0;0;0;0;0;0;0;0;0;0;
-11;3;96;160;511167;Daan Rots;FC Twente;M;Excelsior;False;90;2;0;0;0;0;0;0;0;0;19;winst:3 goal:16
+11;3;96;160;511167;Daan Rots;FC Twente;A;Excelsior;False;90;2;0;0;0;0;0;0;0;0;15;winst:3 goal:12
 11;3;96;149;550822;Daouda Weidmann;FC Twente;M;Excelsior;False;0;0;0;0;0;0;0;0;0;0;0;
 11;3;96;530;597008;Filip Thorvaldsen;FC Twente;M;Excelsior;False;0;0;0;0;0;0;0;0;0;0;0;
 11;3;96;156;613579;Gijs Besselink;FC Twente;M;Excelsior;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -6295,7 +6295,7 @@
 11;3;94;542;437878;Devid Eugene Bouah;SC Cambuur;V;Go Ahead Eagles;True;90;0;1;0;0;0;0;0;0;0;10;winst:3 assist:4 clean_sheet:3
 11;3;94;375;669397;Ethan Apkakou;SC Cambuur;M;Go Ahead Eagles;True;22;0;0;0;0;0;0;0;0;0;3;winst:3
 11;3;94;374;692988;Fabian Kvam;SC Cambuur;M;Go Ahead Eagles;True;0;0;0;0;0;0;0;0;0;0;0;
-11;3;94;382;545713;Ilyès Hamache;SC Cambuur;M;Go Ahead Eagles;True;90;0;1;0;0;0;0;0;0;0;6;winst:3 assist:3
+11;3;94;382;545713;Ilyès Hamache;SC Cambuur;A;Go Ahead Eagles;True;90;0;1;0;0;0;0;0;0;0;5;winst:3 assist:2
 11;3;94;367;578361;Ismaël Baouf;SC Cambuur;V;Go Ahead Eagles;True;90;1;0;0;0;0;0;0;0;0;16;winst:3 goal:10 clean_sheet:3
 11;3;94;380;632961;Iwan Henstra;SC Cambuur;M;Go Ahead Eagles;True;12;0;0;0;0;0;0;0;0;0;3;winst:3
 11;3;94;366;512129;Jamal Amofa;SC Cambuur;V;Go Ahead Eagles;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -6623,7 +6623,7 @@
 12;3;106;146;588756;Aske Adelgaard;FC Twente;V;Ajax;True;81;0;0;2;0;0;0;0;0;0;1;gelijk:1
 12;3;106;139;463005;Bart van Rooij;FC Twente;V;Ajax;True;90;0;0;2;0;0;0;0;0;0;1;gelijk:1
 12;3;106;145;721209;Bjorn Titulaer;FC Twente;V;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
-12;3;106;160;511167;Daan Rots;FC Twente;M;Ajax;True;90;0;0;2;0;0;0;0;0;0;1;gelijk:1
+12;3;106;160;511167;Daan Rots;FC Twente;A;Ajax;True;90;0;0;2;0;0;0;0;0;0;1;gelijk:1
 12;3;106;149;550822;Daouda Weidmann;FC Twente;M;Ajax;True;81;0;0;2;0;1;0;0;0;0;-2;geel:-3 gelijk:1
 12;3;106;530;597008;Filip Thorvaldsen;FC Twente;M;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
 12;3;106;156;613579;Gijs Besselink;FC Twente;M;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -6903,7 +6903,7 @@
 12;3;104;542;437878;Devid Eugene Bouah;SC Cambuur;V;PSV;True;90;0;0;5;0;0;0;0;0;0;0;
 12;3;104;375;669397;Ethan Apkakou;SC Cambuur;M;PSV;True;17;0;0;2;0;0;0;0;0;0;0;
 12;3;104;374;692988;Fabian Kvam;SC Cambuur;M;PSV;True;1;0;0;1;0;0;0;0;0;0;0;
-12;3;104;382;545713;Ilyès Hamache;SC Cambuur;M;PSV;True;90;0;0;5;0;0;0;0;0;0;0;
+12;3;104;382;545713;Ilyès Hamache;SC Cambuur;A;PSV;True;90;0;0;5;0;0;0;0;0;0;0;
 12;3;104;367;578361;Ismaël Baouf;SC Cambuur;V;PSV;True;90;0;0;5;0;0;0;0;0;0;0;
 12;3;104;380;632961;Iwan Henstra;SC Cambuur;M;PSV;True;17;1;0;2;0;0;0;0;0;0;8;goal:8
 12;3;104;366;512129;Jamal Amofa;SC Cambuur;V;PSV;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -7231,7 +7231,7 @@
 13;4;111;146;588756;Aske Adelgaard;FC Twente;V;Willem II;True;59;0;0;1;0;0;0;0;0;0;3;winst:3
 13;4;111;139;463005;Bart van Rooij;FC Twente;V;Willem II;True;90;0;0;1;0;0;0;0;0;0;3;winst:3
 13;4;111;145;721209;Bjorn Titulaer;FC Twente;V;Willem II;True;0;0;0;0;0;0;0;0;0;0;0;
-13;4;111;160;511167;Daan Rots;FC Twente;M;Willem II;True;90;0;0;1;0;0;0;0;0;0;3;winst:3
+13;4;111;160;511167;Daan Rots;FC Twente;A;Willem II;True;90;0;0;1;0;0;0;0;0;0;3;winst:3
 13;4;111;149;550822;Daouda Weidmann;FC Twente;M;Willem II;True;90;0;1;1;0;0;0;0;0;0;6;winst:3 assist:3
 13;4;111;530;597008;Filip Thorvaldsen;FC Twente;M;Willem II;True;0;0;0;0;0;0;0;0;0;0;0;
 13;4;111;156;613579;Gijs Besselink;FC Twente;M;Willem II;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -7511,7 +7511,7 @@
 13;4;112;542;437878;Devid Eugene Bouah;SC Cambuur;V;FC Utrecht;False;81;0;0;2;0;0;0;0;0;0;3;winst:3
 13;4;112;375;669397;Ethan Apkakou;SC Cambuur;M;FC Utrecht;False;0;0;0;0;0;0;0;0;0;0;0;
 13;4;112;374;692988;Fabian Kvam;SC Cambuur;M;FC Utrecht;False;0;0;0;0;0;0;0;0;0;0;0;
-13;4;112;382;545713;Ilyès Hamache;SC Cambuur;M;FC Utrecht;False;90;1;0;2;0;0;0;0;0;0;11;winst:3 goal:8
+13;4;112;382;545713;Ilyès Hamache;SC Cambuur;A;FC Utrecht;False;90;1;0;2;0;0;0;0;0;0;9;winst:3 goal:6
 13;4;112;367;578361;Ismaël Baouf;SC Cambuur;V;FC Utrecht;False;90;0;0;2;0;0;0;0;0;0;3;winst:3
 13;4;112;380;632961;Iwan Henstra;SC Cambuur;M;FC Utrecht;False;9;0;0;0;0;0;0;0;0;0;3;winst:3
 13;4;112;366;512129;Jamal Amofa;SC Cambuur;V;FC Utrecht;False;0;0;0;0;0;0;0;0;0;0;0;

@@ -8,7 +8,6 @@
 509;177591;Julian Brandt;Brandt;Ajax;M;M;a;100;;745;6;2;1;0;0;9.5;2.75;ingevoerd;78
 224;581136;Anis Hadj Moussa;Hadj Moussa;Feyenoord;M;M;a;100;;974;7;2;2;0;0;11.0;3.25;geschat;78
 165;120202;Wout Weghorst;Weghorst;FC Twente;A;A;a;;;1096;9;2;2;0;0;8.5;2.75;ingevoerd;77
-382;545713;Ilyès Hamache;Hamache;SC Cambuur;M;M;a;;;1005;6;3;0;0;0;5.5;1.75;geschat;75
 71;550228;Ro-Zangelo Daal;Daal;AZ;M;M;a;100;;1048;6;3;3;0;0;7.0;2.25;geschat;74
 275;486465;Søren Tengstedt;Tengstedt;Go Ahead Eagles;A;M;a;;;1099;9;2;1;0;0;6.5;1.75;ingevoerd;72
 190;573060;Rafik El Arguioui;El Arguioui;SC Cambuur;M;M;a;100;;1126;6;4;2;0;0;4.5;1.5;geschat;72
@@ -26,6 +25,7 @@
 341;429171;Mauro Júnior;Mauro Jr.;PSV;V;V;i;0;Liesblessure;1024;2;2;1;0;0;7.0;2.25;geschat;63
 27;650530;Jorthy Mokio;Mokio;Ajax;M;M;i;0;Kuitbeenblessure;923;4;2;2;0;0;6.0;2.0;geschat;60
 148;584447;Sondre Ørjasæter;Ørjasæter;FC Twente;M;M;a;100;;887;2;7;1;0;0;7.0;2.25;geschat;60
+382;545713;Ilyès Hamache;Hamache;SC Cambuur;A;M;a;;;1005;6;3;0;0;0;5.5;1.75;geschat;60
 433;546601;Milan Zonneveld;Zonneveld;Sparta Rotterdam;A;A;a;;;911;7;3;1;0;0;6.0;2.0;geschat;57
 494;499036;Anthony Descotte;Descotte;Fortuna Sittard;A;A;a;100;;790;6;0;0;0;0;6.0;2.0;geschat;56
 98;582592;Irakli Yegoian;Yegoian;Excelsior;M;M;a;;;1126;4;5;2;0;0;6.0;2.0;geschat;55
@@ -40,7 +40,6 @@
 37;549458;Oscar Gloukh;Gloukh;Ajax;M;M;a;;;813;1;7;2;0;0;9.5;3.0;geschat;51
 218;235628;Calvin Stengs;Stengs;AZ;M;M;a;100;;601;2;3;0;0;0;6.0;2.0;geschat;51
 150;102228;Marko Pjaca;Pjaca;FC Twente;M;M;a;;;531;3;0;0;0;0;6.5;2.0;geschat;51
-160;511167;Daan Rots;D. Rots;FC Twente;M;M;a;;;807;3;2;1;0;0;7.5;2.25;geschat;51
 361;439742;Ricardo Pepi;Pepi;PSV;A;A;a;100;;502;4;1;0;0;0;11.5;3.5;geschat;51
 299;55882;Tjaronn Chery;Chery;N.E.C.;M;M;a;;;930;4;2;0;0;0;8.0;2.5;geschat;50
 149;550822;Daouda Weidmann;Weidmann;FC Twente;M;M;a;100;;881;3;4;1;1;0;5.0;1.5;geschat;49
@@ -63,6 +62,7 @@
 225;576736;Aymen Sliti;Sliti;Excelsior;M;M;a;100;;776;3;2;0;0;0;5.0;1.5;geschat;44
 58;565905;Seiya Maikuma;Maikuma;AZ;V;V;a;;;52;1;0;0;0;0;5.5;1.75;geschat;43
 139;463005;Bart van Rooij;Van Rooij;FC Twente;V;V;a;100;;1079;0;1;1;0;0;6.5;2.0;geschat;43
+160;511167;Daan Rots;D. Rots;FC Twente;A;M;a;;;807;3;2;1;0;0;7.5;2.25;geschat;43
 233;488355;Ramiz Zerrouki;Zerrouki;FC Twente;M;M;a;;;1156;2;2;2;0;0;7.0;2.25;geschat;43
 281;477408;Victor Edvardsen;Edvardsen;Go Ahead Eagles;A;A;a;;;1045;3;4;0;0;0;7.0;2.25;geschat;43
 284;491792;Stefán Sigurdarson;Sigurdarson;Go Ahead Eagles;A;A;a;;;752;4;1;0;0;0;6.0;2.0;geschat;43
