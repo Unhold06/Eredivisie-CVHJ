@@ -48,6 +48,28 @@ class TestVerwachting(unittest.TestCase):
         met = V.bereken(data, carriere)["x"]["xg90"]
         self.assertGreater(met, zonder + 0.2)
 
+    def test_carriere_telt_minder_bij_meer_minuten(self):
+        carriere = {"x": [seizoen("2025/26", 2700, 20)], "y": [seizoen("2025/26", 2700, 20)]}
+        data = (self.basis + [wedstrijd("x", 10, 90)]
+                + [wedstrijd("y", r, 90) for r in range(1, 11)])
+        uit = V.bereken(data, carriere)
+        # Meer minuten dit seizoen: lagere carrièrefactor en kleiner aandeel.
+        self.assertLess(uit["y"]["carriere_factor"], uit["x"]["carriere_factor"])
+        self.assertAlmostEqual(uit["x"]["carriere_factor"], V.carriere_afname(90), places=3)
+        self.assertLess(uit["y"]["aandeel_vorig"], uit["x"]["aandeel_vorig"])
+        # Zonder afname weegt de carrière zwaarder.
+        zonder_afname = V.bereken(data, carriere, afname_minuten=0)["y"]
+        self.assertGreater(zonder_afname["xg90"], uit["y"]["xg90"])
+
+    def test_aandelen_en_cijfer_zonder_carriere(self):
+        data = self.basis + [wedstrijd("x", r, 90, goals=1) for r in range(1, 6)]
+        kaal = V.bereken(data)["x"]
+        met = V.bereken(data, {"x": [seizoen("2025/26", 2700, 0)]})["x"]
+        self.assertEqual(kaal["aandeel_vorig"], 0)
+        self.assertAlmostEqual(met["xg90_zonder_carriere"], kaal["xg90"], places=3)
+        self.assertLess(met["xg90"], met["xg90_zonder_carriere"])
+        self.assertLessEqual(met["aandeel_vorig"] + met["aandeel_dit_seizoen"], 1.0)
+
     def test_carriere_bekers_en_huidig_seizoen_tellen_niet(self):
         rijen = [seizoen("2025/26", 900, 5, "NLP", "domestic_cup"), seizoen("2026/27", 900, 5)]
         self.assertEqual(V.carriere_bijdrage(rijen), (0.0, 0.0, 0.0))

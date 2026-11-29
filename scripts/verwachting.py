@@ -29,7 +29,8 @@ SCHEIDING = ";"
 KOLOMMEN = [
     "opta_id", "naam", "club", "positie", "minuten", "goals", "assists",
     "goals_per_90", "assists_per_90", "carriere_minuten", "xg90", "xa90",
-    "zekerheid", "verwachte_minuten", "basis_laatste", "kans_volgende_ronde",
+    "zekerheid", "aandeel_vorig", "aandeel_dit_seizoen", "carriere_factor",
+    "xg90_zonder_carriere", "xa90_zonder_carriere", "verwachte_minuten", "basis_laatste", "kans_volgende_ronde",
     "xg_wedstrijd", "xa_wedstrijd", "verwachte_aanvalspunten",
 ]
 
@@ -130,6 +131,7 @@ def toets(tot_ronde, eind_ronde):
     ]
     if carriere:
         varianten.append(("Model met carrièredata", model(carriere=carriere)))
+        varianten.append(("Carrière zonder afname", model(carriere=carriere, afname_minuten=0)))
     print(f"{'':36} {'goals':>8} {'assists':>8}")
     for naam, f in varianten:
         print(f"{naam:36} {toets_score(wedstrijden, f('goals'), tot_ronde, eind_ronde, 'goals'):8.4f}"

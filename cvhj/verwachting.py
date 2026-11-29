@@ -12,7 +12,8 @@ Hoe het werkt, per speler:
 2. Vorige seizoenen (als data/carriere/carriere_seizoenen.csv er is): alleen
    nationale competities, met een lager gewicht per seizoen terug in de tijd
    (SEIZOEN_GEWICHT) en gecorrigeerd voor de sterkte van de competitie
-   (COMPETITIE_FACTOR).
+   (COMPETITIE_FACTOR). Hoe meer minuten een speler dit seizoen maakt, hoe
+   minder vorige seizoenen meetellen (CARRIERE_AFNAME_MINUTEN).
 3. Regressie naar het gemiddelde van de positie: we tellen PRIOR_MINUTEN
    "denkbeeldige" minuten op het positiegemiddelde erbij. Wie weinig speelt,
    blijft dicht bij het gemiddelde; wie veel speelt, krijgt vooral zijn eigen
@@ -51,6 +52,12 @@ SEIZOEN_GEWICHT = [1.0, 0.5, 0.25]
 # Maximaal aantal (gewogen) minuten dat vorige seizoenen mogen inbrengen, zodat
 # een oud topseizoen het lopende seizoen niet overstemt.
 MAX_CARRIERE_MINUTEN = 3000
+
+# Vorige seizoenen tellen minder mee naarmate een speler dit seizoen meer
+# minuten maakt: factor = K / (K + minuten dit seizoen). Na K minuten (zo'n 20
+# volle wedstrijden) telt de carrière nog half. Terugtoets 29 nov 2026 (rondes
+# 6-14): even goed als zonder afname, en in de tweede seizoenshelft logischer.
+CARRIERE_AFNAME_MINUTEN = 1800
 
 # Competitiesterkte: een goal per 90 in deze competitie is ongeveer zoveel
 # waard in de Eredivisie. Ruwe schatting (aanname), gebaseerd op de
@@ -112,7 +119,15 @@ def positie_gemiddelden(wedstrijden):
     return uit
 
 
-def carriere_bijdrage(seizoenen, huidig_seizoen=HUIDIG_SEIZOEN, gewichten=None):
+def carriere_afname(minuten_dit_seizoen, k=None):
+    """Factor (0-1) waarmee de carrière meetelt bij zoveel minuten dit seizoen."""
+    k = CARRIERE_AFNAME_MINUTEN if k is None else k
+    if k is None or k <= 0:
+        return 1.0
+    return k / (k + max(0.0, minuten_dit_seizoen))
+
+
+def carriere_bijdrage(seizoenen, huidig_seizoen=HUIDIG_SEIZOEN, gewichten=None, max_minuten=None):
     """Gewogen (goals, assists, minuten) uit vorige seizoenen van één speler.
 
     seizoenen: rijen uit carriere_seizoenen.csv voor deze speler.
@@ -134,9 +149,10 @@ def carriere_bijdrage(seizoenen, huidig_seizoen=HUIDIG_SEIZOEN, gewichten=None):
         g += w * f * _getal(r["goals"])
         a += w * f * _getal(r["assists"])
         m += w * _getal(r["minuten"])
-    if m > MAX_CARRIERE_MINUTEN:
-        schaal = MAX_CARRIERE_MINUTEN / m
-        g, a, m = g * schaal, a * schaal, MAX_CARRIERE_MINUTEN
+    grens = MAX_CARRIERE_MINUTEN if max_minuten is None else max_minuten
+    if m > grens:
+        schaal = grens / m
+        g, a, m = g * schaal, a * schaal, grens
     return g, a, m
 
 
@@ -149,7 +165,7 @@ def _seizoen_index(seizoen, huidig_seizoen):
 
 
 def bereken(wedstrijden, carriere=None, tot_ronde=None, huidig_seizoen=HUIDIG_SEIZOEN,
-            halfwaarde=None, prior_minuten=None, seizoen_gewicht=None):
+            halfwaarde=None, prior_minuten=None, seizoen_gewicht=None, afname_minuten=None):
     """Berekent per speler xG90 en xA90.
 
     wedstrijden: rijen uit speler_wedstrijden.csv.
@@ -186,13 +202,23 @@ def bereken(wedstrijden, carriere=None, tot_ronde=None, huidig_seizoen=HUIDIG_SE
             a_ruw += _getal(w["assists"])
             m_ruw += mm
         cg = ca = cm = 0.0
+        car_factor = 0.0  # gewicht van een carrièreminuut (cap × afname)
         if carriere and opta in carriere:
             cg, ca, cm = carriere_bijdrage(carriere[opta], huidig_seizoen, seizoen_gewicht)
+            _, _, cm_vol = carriere_bijdrage(carriere[opta], huidig_seizoen, seizoen_gewicht,
+                                             max_minuten=float("inf"))
+            f = carriere_afname(m_ruw, afname_minuten)
+            cg, ca, cm = cg * f, ca * f, cm * f
+            car_factor = cm / cm_vol if cm_vol else 0.0
         pg = gem.get(pos, {"goals": 0, "assists": 0})
         kg, ka = prior_minuten["goals"], prior_minuten["assists"]
         tot_m = m + cm
         xg90 = 90 * (g + cg + pg["goals"] * kg / 90) / (tot_m + kg)
         xa90 = 90 * (a + ca + pg["assists"] * ka / 90) / (tot_m + ka)
+        # Hetzelfde zonder vorige seizoenen, om in de app te laten zien wat de
+        # carrière doet.
+        xg90_kaal = 90 * (g + pg["goals"] * kg / 90) / (m + kg)
+        xa90_kaal = 90 * (a + pg["assists"] * ka / 90) / (m + ka)
 
         verw_min, basis = verwachte_minuten(rijen, laatste)
         uit[opta] = {
@@ -210,6 +236,13 @@ def bereken(wedstrijden, carriere=None, tot_ronde=None, huidig_seizoen=HUIDIG_SE
             "xa90": round(xa90, 3),
             # Hoeveel van het cijfer uit eigen data komt (0 = alleen positiegemiddelde).
             "zekerheid": round(tot_m / (tot_m + kg), 2),
+            # Waar het goalcijfer op steunt (samen 1): vorige seizoenen, dit
+            # seizoen en het positiegemiddelde.
+            "aandeel_vorig": round(cm / (tot_m + kg), 2),
+            "aandeel_dit_seizoen": round(m / (tot_m + kg), 2),
+            "carriere_factor": round(car_factor, 3),
+            "xg90_zonder_carriere": round(xg90_kaal, 3),
+            "xa90_zonder_carriere": round(xa90_kaal, 3),
             "verwachte_minuten": round(verw_min),
             "basis_laatste": basis,
         }
