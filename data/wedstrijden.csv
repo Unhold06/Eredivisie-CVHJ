@@ -117,9 +117,9 @@
 116;13;4;2026-11-22T13:30:00Z;Sparta Rotterdam;AZ;1;5;True;True;True
 114;13;4;2026-11-22T15:45:00Z;Go Ahead Eagles;Fortuna Sittard;0;1;True;True;True
 120;14;4;2026-11-27T19:00:00Z;FC Groningen;Willem II;1;1;True;True;False
-119;14;4;2026-11-28T15:30:00Z;Excelsior;Telstar;;;False;False;False
-125;14;4;2026-11-28T17:45:00Z;PSV;Go Ahead Eagles;;;False;False;False
-126;14;4;2026-11-28T20:00:00Z;SC Cambuur;Sparta Rotterdam;;;False;False;False
+119;14;4;2026-11-28T15:30:00Z;Excelsior;Telstar;1;0;True;True;False
+125;14;4;2026-11-28T17:45:00Z;PSV;Go Ahead Eagles;4;0;True;True;False
+126;14;4;2026-11-28T20:00:00Z;SC Cambuur;Sparta Rotterdam;2;2;True;True;False
 118;14;4;2026-11-29T11:15:00Z;ADO Den Haag;FC Utrecht;;;False;False;False
 121;14;4;2026-11-29T13:30:00Z;Feyenoord;Ajax;;;False;False;False
 122;14;4;2026-11-29T13:30:00Z;Fortuna Sittard;sc Heerenveen;;;False;False;False
