@@ -133,7 +133,9 @@ assists per 90 minuten, uit goals, assists en minuten.
 - **Recente vorm weegt zwaarder:** een wedstrijd van 10 rondes geleden telt half.
 - **Vorige seizoenen tellen mee** als `data/carriere/carriere_seizoenen.csv` er
   is: vorig seizoen volledig, twee seizoenen terug half, drie terug een kwart.
-  Alleen nationale competities, gecorrigeerd voor competitiesterkte.
+  Alleen nationale competities, gecorrigeerd voor competitiesterkte, samen
+  hoogstens 3000 minuten. Hoe meer een speler dit seizoen speelt, hoe minder
+  ze tellen: factor 1800 / (1800 + minuten dit seizoen).
 - **Regressie naar het positiegemiddelde:** elke speler krijgt 1500 (goals) en
   2500 (assists) extra minuten op het gemiddelde van zijn positie. Eén goal in
   een invalbeurt maakt van een verdediger dus geen spits.
@@ -145,6 +147,9 @@ Kolommen in `verwachting.csv`:
 | `goals_per_90`, `assists_per_90` | Ruw cijfer dit seizoen, ter vergelijking |
 | `xg90`, `xa90` | Verwachte goals en assists per 90 minuten |
 | `zekerheid` | 0 = alleen positiegemiddelde, richting 1 = vooral eigen data |
+| `aandeel_vorig`, `aandeel_dit_seizoen` | Waar het goalcijfer op steunt (de rest is positiegemiddelde) |
+| `carriere_factor` | Hoe zwaar een carrièreminuut nog telt (maximum en afname samen) |
+| `xg90_zonder_carriere`, `xa90_zonder_carriere` | Hetzelfde cijfer zonder vorige seizoenen |
 | `verwachte_minuten` | Gewogen gemiddelde van de laatste 5 rondes |
 | `basis_laatste` | Hoe vaak 60+ minuten in de laatste 5 rondes |
 | `xg_wedstrijd`, `xa_wedstrijd` | Verwacht voor de volgende wedstrijd, met speelkans |

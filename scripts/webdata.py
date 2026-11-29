@@ -322,6 +322,12 @@ def spelers_info(spelers, speler_wedstrijden, verwachting):
             "xg90": getal(v.get("xg90")),
             "xa90": getal(v.get("xa90")),
             "zeker": getal(v.get("zekerheid")),
+            # Waar het goalcijfer op steunt en wat het zonder vorige seizoenen was.
+            "aVorig": getal(v.get("aandeel_vorig")),
+            "aNu": getal(v.get("aandeel_dit_seizoen")),
+            "carF": getal(v.get("carriere_factor")),
+            "xg90k": getal(v.get("xg90_zonder_carriere")),
+            "xa90k": getal(v.get("xa90_zonder_carriere")),
             "pSpeel": round(kans_spelen, 3),
             "minSpeel": round(min_als_speelt, 1),
             "rondesGeteld": n_r,
@@ -425,6 +431,7 @@ def carriere(speler_ids):
         "huidigSeizoen": V.HUIDIG_SEIZOEN, "gewichten": V.SEIZOEN_GEWICHT,
         "peildatum": bron_peildatum(),
         "maxMinuten": V.MAX_CARRIERE_MINUTEN,
+        "afnameMinuten": V.CARRIERE_AFNAME_MINUTEN,
     }
     uit = {sid: {"s": per.get(sid, []), "k": koppeling.get(sid)} for sid in speler_ids
            if per.get(sid) or koppeling.get(sid)}

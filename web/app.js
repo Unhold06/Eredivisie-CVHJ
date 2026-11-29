@@ -260,6 +260,7 @@
         <li><b>Speelkans</b> ${eerste ? pct(eerste.pSpeel) : "-"} in de eerste wedstrijd, ${eerste ? Math.round(eerste.min) : "-"} verwachte minuten. Bron: blessure-/schorsingsinfo${sp.kans !== null ? ` (kans ${sp.kans}%)` : ""} en hoe vaak hij speelde: ${Math.round(sp.pSpeel * sp.rondesGeteld)} van de laatste ${sp.rondesGeteld} rondes, gemiddeld ${Math.round(sp.minSpeel)} minuten als hij speelt.</li>
         <li><b>Verwachte goals</b> ${nl2(sp.xg90)} per 90 min (seizoen: ${sp.g} in ${sp.min} min) × ${P.goal[sp.pos]} punten per goal voor een ${POS_NAAM[sp.pos].toLowerCase()}.</li>
         <li><b>Verwachte assists</b> ${nl2(sp.xa90)} per 90 min (seizoen: ${sp.a}) × ${P.assist[sp.pos]} punten.</li>
+        ${vorigTekst(sp)}
         ${P.clean_sheet[sp.pos] ? `<li><b>Clean sheet</b>: kans dat zijn ploeg de hele wedstrijd geen goal tegen krijgt (als hij speelt) × ${P.clean_sheet[sp.pos]} punten.</li>` : ""}
         ${sp.pos === "K" ? `<li><b>Reddingen</b> ${nl1(sp.red90)} per 90 min → 1 punt per 5 reddingen.</li>` : ""}
         <li><b>Kaarten</b>: ${nl2(sp.geel90)} geel en ${nl2(sp.rood90)} rood per 90 min (seizoen ${sp.geel}× geel, ${sp.rood}× rood) × −3 / −8.</li>
@@ -298,7 +299,28 @@
     if (!eur) return "-";
     return eur >= 1e6 ? "€" + nl1(eur / 1e6) + " mln" : "€" + Math.round(eur / 1e3) + "k";
   }
-  // Gewicht waarmee een seizoen meetelt in de verwachte goals en assists.
+  /* Invloed van vorige seizoenen op de verwachte goals en assists van een speler:
+     aandeel in het goalcijfer en het verschil in aanvalspunten per 90 minuten
+     ten opzichte van alleen dit seizoen. */
+  function vorigInvloed(sp) {
+    if (sp.xg90k === undefined) return null;
+    const P = D.spelregels.punten;
+    const verschil = (sp.xg90 - sp.xg90k) * P.goal[sp.pos] + (sp.xa90 - sp.xa90k) * P.assist[sp.pos] * (D.assistFactor || 1);
+    return { aandeel: sp.aVorig || 0, nu: sp.aNu || 0, verschil };
+  }
+  function vorigTekst(sp) {
+    const v = vorigInvloed(sp);
+    if (!v) return "";
+    const gem = Math.max(0, 1 - v.aandeel - v.nu);
+    if (v.aandeel < 0.005) {
+      return `<li><b>Vorige seizoenen</b> tellen niet mee (geen carrièredata gevonden). Het goalcijfer steunt voor ${pct(v.nu)} op dit seizoen en voor ${pct(gem)} op het gemiddelde van zijn positie.</li>`;
+    }
+    const richting = Math.abs(v.verschil) < 0.05 ? "maakt dat bijna niets uit"
+      : `is dat <b>${v.verschil > 0 ? "+" : "−"}${nl2(Math.abs(v.verschil))}</b> punten per 90 minuten (zonder: xG ${nl2(sp.xg90k)}, xA ${nl2(sp.xa90k)} per 90)`;
+    return `<li><b>Vorige seizoenen</b>: het goalcijfer steunt voor <b>${pct(v.aandeel)}</b> op vorige seizoenen, ${pct(v.nu)} op dit seizoen en ${pct(gem)} op het gemiddelde van zijn positie. Ten opzichte van alleen dit seizoen ${richting}. Hoe meer hij dit seizoen speelt, hoe minder vorige seizoenen meetellen.</li>`;
+  }
+  // Gewicht waarmee een seizoen meetelt in de verwachte goals en assists
+  // (zonder de afname per speler; die staat in sp.carF).
   function carriereGewicht(seizoen, comp) {
     const ci = D.carriere;
     if (!ci || comp.type !== "L") return null;
@@ -341,7 +363,8 @@
     const ditSeizoen = `<tr class="nu"><td class="links">${esc(kortSeizoen(ci.huidigSeizoen))}</td><td class="links">${esc(sp.club)}</td><td class="links">Eredivisie</td>
       <td>${sp.wedstr}</td><td>${sp.min}</td><td>${sp.g}</td><td>${sp.a}</td><td>${sp.min ? nl2((sp.g + sp.a) / sp.min * 90) : "-"}</td><td>volledig</td></tr>`;
     const regel = (r, i) => {
-      const w = carriereGewicht(r.seizoen, r.comp);
+      const w0 = carriereGewicht(r.seizoen, r.comp);
+      const w = w0 && sp.carF !== undefined ? w0 * sp.carF : w0;
       const telt = w ? `${pct(w)}${r.comp.factor !== 1 ? ` × ${nl2(r.comp.factor)}` : ""}` : "";
       return `<tr class="${r.comp.type === "L" ? "" : "beker"}${i >= 8 ? " meer-car" : ""}"${i >= 8 ? " hidden" : ""}>
         <td class="links">${esc(kortSeizoen(r.seizoen))}</td><td class="links">${esc(r.club)}</td><td class="links" title="${esc(r.comp.land || "")}">${esc(r.comp.naam)}</td>
@@ -355,6 +378,7 @@
       ${rijen.length > 8 ? `<button type="button" class="knop licht klein" data-actie="carriere-meer">Toon hele carrière (${rijen.length} regels)</button>` : ""}` : "") +
       `<p class="uitleg-klein">Bron: gratis Transfermarkt-dataset (tot en met 2025/26), dit seizoen uit de Eredivisie-data. "Telt mee" is het gewicht in de verwachte goals en assists:
       competitieseizoenen van de laatste ${ci.gewichten.length} jaar tellen mee (${ci.gewichten.map(pct).join(", ")}), maal de sterkte van de competitie. Bekers en Europees voetbal (grijs) tellen niet mee.
+      ${sp.carF !== undefined && sp.carF < 0.995 ? `Bij hem telt dat nog voor ${pct(sp.carF)}: samen hoogstens ${ci.maxMinuten} minuten${ci.afnameMinuten ? `, en minder naarmate hij dit seizoen meer speelt (na ${ci.afnameMinuten} minuten dit seizoen nog half)` : ""}.` : ""}
       De marktwaarde komt uit dezelfde dataset en kan achterlopen op de website van Transfermarkt: kijk naar de peildatum.
       ${tm && veiligeLink(tm.url) ? `<a href="${esc(tm.url)}" target="_blank" rel="noopener">Actueel profiel op Transfermarkt</a>.` : ""}${tm && !tm.zeker ? " Let op: gekoppeld op naam, even controleren." : ""}</p>`;
   }
@@ -1283,6 +1307,13 @@
     zorgen.slice(0, 2).forEach(r => redenen.push(`<span class="bol ${r.niveau} stil"></span> ${esc(t.uit.kort)}: ${esc(r.tekst)}`));
     stI.redenen.filter(r => r.niveau !== "groen").slice(0, 2)
       .forEach(r => redenen.push(`<span class="bol ${r.niveau} stil"></span> Let op, ${esc(t.in.kort)}: ${esc(r.tekst)}`));
+    // Vorige seizoenen: leunt de verwachting sterk op eerdere seizoenen?
+    [t.uit, t.in].forEach(sp => {
+      const v = vorigInvloed(sp);
+      if (v && v.aandeel >= 0.35 && Math.abs(v.verschil) >= 0.4) {
+        redenen.push(`Vorige seizoenen: de goalverwachting van ${esc(sp.kort)} steunt voor ${pct(v.aandeel)} op eerdere seizoenen. Dat is ${v.verschil > 0 ? "+" : "−"}${nl1(Math.abs(v.verschil))} punt per 90 minuten ten opzichte van alleen dit seizoen.`);
+      }
+    });
     // Speelkans in het venster
     const gemKans = v => (v.per.length ? v.per.reduce((s, x) => s + (x.pSpeel || 0), 0) / v.per.length : 0);
     const kU = gemKans(vu), kI = gemKans(vi);
@@ -1728,6 +1759,7 @@
       <ul>
         <li>Recente wedstrijden wegen zwaarder: een wedstrijd van 10 rondes geleden telt half.</li>
         <li><b>Carrière</b>: vorige seizoenen tellen mee (vorig seizoen volledig, twee terug half, drie terug een kwart), alleen in de nationale competitie. Bekers en Europees voetbal tellen niet mee, omdat de tegenstand daar te wisselend is. Samen tellen ze voor hoogstens ${D.carriere ? D.carriere.maxMinuten : 3000} minuten, zodat een oud topseizoen het lopende seizoen niet overstemt.</li>
+        <li>Hoe meer minuten een speler dit seizoen maakt, hoe minder vorige seizoenen meetellen: na ${D.carriere && D.carriere.afnameMinuten ? D.carriere.afnameMinuten : 1800} minuten dit seizoen (zo'n 20 volle wedstrijden) nog half. Bij elke speler staat onder <b>Zo is de rating berekend</b> hoeveel van zijn goalcijfer uit vorige seizoenen komt, en wat het zonder zou zijn. In de terugtoets (rondes 6-14) gaf minder gewicht voor vorige seizoenen slechtere voorspellingen: spelers die nu onder hun oude niveau zitten, scoorden daarna juist meer dan dit seizoen alleen deed vermoeden.</li>
         <li>Goals en assists uit een andere competitie worden omgerekend naar de Eredivisie met een ruwe sterktefactor, bijvoorbeeld Premier League × 1,35, Bundesliga × 1,3, België × 0,95 en onbekende competities × 0,75. In de terugtoets hielp de carrièredata het meest van alles; de factoren zelf maakten weinig verschil, omdat weinig spelers uit het buitenland komen.</li>
         <li>Iedereen wordt naar het gemiddelde van zijn positie getrokken (1500 minuten voor goals, 2500 voor assists). Eén goal in een invalbeurt maakt van een verdediger dus geen spits.</li>
       </ul>
