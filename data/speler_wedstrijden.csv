@@ -7663,6 +7663,114 @@
 13;4;110;601;550223;Sten Kremers;sc Heerenveen;K;FC Groningen;False;0;0;0;0;0;0;0;0;0;0;0;
 13;4;110;387;703186;Timo Schreuder;sc Heerenveen;K;FC Groningen;False;0;0;0;0;0;0;0;0;0;0;0;
 13;4;110;393;487709;Vasilios Zagaritis;sc Heerenveen;V;FC Groningen;False;90;0;0;1;0;1;0;0;0;0;0;geel:-3 winst:3
+14;4;118;1;703872;Caleb Kramer;ADO Den Haag;K;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;14;491598;Cameron Peupion;ADO Den Haag;A;FC Utrecht;True;45;0;1;2;0;0;0;0;0;0;2;assist:2
+14;4;118;13;724917;Dani van Loenen;ADO Den Haag;A;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;17;103189;Daryl van Mieghem;ADO Den Haag;A;FC Utrecht;True;71;0;0;4;0;0;0;0;0;0;0;
+14;4;118;483;437370;Donát Bárány;ADO Den Haag;A;FC Utrecht;True;6;0;0;0;0;0;0;0;0;0;0;
+14;4;118;15;510620;Evan Rottier;ADO Den Haag;A;FC Utrecht;True;90;1;0;4;0;0;0;0;0;0;6;goal:6
+14;4;118;12;645067;Finn de Bruin;ADO Den Haag;M;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;8;675896;Illaijh de Ruijter;ADO Den Haag;V;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;9;444853;Jalen Hawkins;ADO Den Haag;A;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;479;420922;Jan Zamburek;ADO Den Haag;M;FC Utrecht;True;83;0;0;4;0;0;0;0;0;0;0;
+14;4;118;18;577017;Jesse Bal;ADO Den Haag;A;FC Utrecht;True;18;0;0;0;0;0;0;0;0;0;0;
+14;4;118;553;492656;Jonas Jensen-Abbew;ADO Den Haag;V;FC Utrecht;True;47;0;0;2;0;0;0;0;0;0;0;
+14;4;118;11;554438;Juho Kilo;ADO Den Haag;M;FC Utrecht;True;90;0;2;4;0;0;0;0;0;0;6;assist:6
+14;4;118;2;492165;Kilian Nikièma;ADO Den Haag;K;FC Utrecht;True;90;0;0;4;1;0;0;0;0;0;0;
+14;4;118;478;515429;Lasse Wilhelm;ADO Den Haag;V;FC Utrecht;True;90;0;0;4;0;0;0;0;0;0;0;
+14;4;118;19;492915;Luka Reischl;ADO Den Haag;A;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;75;568281;Matej Sín;ADO Den Haag;M;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;7;513426;Matteo Waem;ADO Den Haag;V;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;4;574370;Milan Hokke;ADO Den Haag;V;FC Utrecht;True;83;0;0;4;0;1;0;0;0;0;-3;geel:-3
+14;4;118;10;498049;Mylian Jiménez;ADO Den Haag;M;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;482;452589;Niclas Thiede;ADO Den Haag;K;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;16;450074;Nigel Thomas;ADO Den Haag;A;FC Utrecht;True;45;0;0;2;0;0;0;0;0;0;0;
+14;4;118;532;621217;Othniël Raterink;ADO Den Haag;V;FC Utrecht;True;90;0;0;4;0;0;0;0;0;0;0;
+14;4;118;5;557881;Pascal Mulder;ADO Den Haag;V;FC Utrecht;True;42;0;0;2;0;0;0;0;0;0;0;
+14;4;118;3;707136;Sanyika Bergtop;ADO Den Haag;V;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;586;644573;Sem Eekhout;ADO Den Haag;K;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;6;448159;Sékou Sylla;ADO Den Haag;V;FC Utrecht;True;6;0;0;0;0;0;0;0;0;0;0;
+14;4;118;488;587537;Yannick Eduardo;ADO Den Haag;A;FC Utrecht;True;90;2;0;4;0;1;0;0;0;0;9;geel:-3 goal:12
+14;4;118;600;234548;Álex Pozo;ADO Den Haag;M;FC Utrecht;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;57;465987;Alexandre Penetra;AZ;V;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;510;631118;Andrea Natali;AZ;V;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;72;637895;Ayoub Oufkir;AZ;A;PEC Zwolle;False;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;81;672422;Bendegúz Kovács;AZ;A;PEC Zwolle;False;12;0;1;0;0;0;0;0;0;0;3;gelijk:1 assist:2
+14;4;124;218;235628;Calvin Stengs;AZ;M;PEC Zwolle;False;34;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;124;79;550227;Dave Kwakman;AZ;M;PEC Zwolle;False;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;60;498481;Denso Kasius;AZ;V;PEC Zwolle;False;12;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;124;62;576739;Elijah Dijkstra;AZ;V;PEC Zwolle;False;77;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;522;682039;Hessel de Wit;AZ;M;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;53;86912;Hobie Verhulst;AZ;K;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;69;438251;Ibrahim Sadiq;AZ;M;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;73;513456;Isak Jensen;AZ;M;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;587;634626;Ismail Ka;AZ;K;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;55;420687;Jari De Busser;AZ;K;PEC Zwolle;False;90;0;0;1;2;0;0;0;0;0;1;gelijk:1
+14;4;124;54;59108;Jeroen Zoet;AZ;K;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;84;441441;Jizz Hornkamp;AZ;A;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;67;85654;Jordy Clasie;AZ;M;PEC Zwolle;False;45;1;0;0;0;0;0;0;0;0;9;gelijk:1 goal:8
+14;4;124;68;568188;Kees Smit;AZ;M;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;80;560374;Lewis Schouten;AZ;M;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;63;646065;Mateo Chávez;AZ;V;PEC Zwolle;False;77;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;70;509478;Mayckel Lahdo;AZ;M;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;61;431637;Mees de Wit;AZ;V;PEC Zwolle;False;12;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;124;83;563877;Mexx Meerdink;AZ;A;PEC Zwolle;False;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;66;219262;Peer Koopmeiners;AZ;M;PEC Zwolle;False;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;78;647873;Rio Robbemond;AZ;M;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;65;622188;Rion Ichihara;AZ;V;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;71;550228;Ro-Zangelo Daal;AZ;A;PEC Zwolle;False;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;52;563876;Rome-Jayden Owusu-Oduro;AZ;K;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;500;568471;Sam de Grand;AZ;V;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;58;565905;Seiya Maikuma;AZ;V;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;118;520262;Stije Resink;AZ;M;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;82;447235;Troy Parrott;AZ;A;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;556;568423;Valdemar Byskov;AZ;M;PEC Zwolle;False;55;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;77;647853;Wassim Bouziane;AZ;A;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;561;167075;Wesley Hoedt;AZ;V;PEC Zwolle;False;77;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;74;560551;Weslley Pinto Batista;AZ;A;PEC Zwolle;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;56;550226;Wouter Goes;AZ;V;PEC Zwolle;False;45;0;0;1;0;1;0;0;0;0;-2;geel:-3 gelijk:1
+14;4;121;31;624879;Aaron Bouwman;Ajax;V;Feyenoord;False;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;47;650628;Abdellah Ouazane;Ajax;M;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;48;505199;Amourricho van Axel Dongen;Ajax;M;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;25;565013;Anton Gaaei;Ajax;V;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;35;230971;Caio Henrique Oliveira Silva;Ajax;V;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;32;58877;Daley Blind;Ajax;V;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;38;109065;Davy Klaassen;Ajax;M;Feyenoord;False;55;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;23;615379;Dies Janse;Ajax;V;Feyenoord;False;22;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;121;51;593012;Don-Angelo Konadu;Ajax;A;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;49;567732;Jan Faberski;Ajax;M;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;33;648146;Jinairo Johnson;Ajax;V;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;21;596599;Joeri Heerkens;Ajax;K;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;541;669937;Jofre Torrents;Ajax;V;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;27;650530;Jorthy Mokio;Ajax;M;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;30;240992;Josip Sutalo;Ajax;V;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;509;177591;Julian Brandt;Ajax;M;Feyenoord;False;73;1;0;1;0;0;0;0;0;0;9;gelijk:1 goal:8
+14;4;121;50;209914;Kasper Dolberg;Ajax;A;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;43;492771;Kian Fitz-Jim;Ajax;M;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;29;210906;Ko Itakura;Ajax;V;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;26;477625;Lucas Rosa;Ajax;V;Feyenoord;False;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;20;229595;Maarten Paes;Ajax;K;Feyenoord;False;90;0;0;1;3;0;0;1;0;0;5;gelijk:1 penalty_stop:4
+14;4;121;45;641213;Maher Carrizo;Ajax;M;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;516;77318;Marc ter Stegen;Ajax;K;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;487;478011;Marcos Leonardo Santos Almeida;Ajax;A;Feyenoord;False;22;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;121;39;568465;Mika Godts;Ajax;M;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;492;650643;Mohamed Abdalla;Ajax;M;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;44;493014;Oliver Edvardsen;Ajax;A;Feyenoord;False;16;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;121;37;549458;Oscar Gloukh;Ajax;M;Feyenoord;False;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;28;222702;Owen Wijndal;Ajax;V;Feyenoord;False;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;22;593028;Paul Reverson;Ajax;K;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;46;650561;Pharell Nash;Ajax;M;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;42;560116;Rayane Bounida;Ajax;M;Feyenoord;False;34;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;121;571;535818;Simon Adingra;Ajax;A;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;557;172912;Sofyan Amrabat;Ajax;M;Feyenoord;False;34;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;121;41;88935;Steven Berghuis;Ajax;M;Feyenoord;False;55;0;1;1;0;0;0;0;0;0;4;gelijk:1 assist:3
+14;4;121;574;201057;Thilo Kehrer;Ajax;V;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;502;488213;Tolu Arokodare;Ajax;A;Feyenoord;False;67;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;34;550224;Tristan Gooijer;Ajax;V;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;551;194282;Viktor Tsygankov;Ajax;A;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;24;498040;Youri Baas;Ajax;V;Feyenoord;False;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;40;492629;Youri Regeer;Ajax;M;Feyenoord;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;598;227127;Yves Bissouma;Ajax;M;Feyenoord;False;67;0;0;1;0;1;0;0;0;0;-2;geel:-3 gelijk:1
 14;4;119;97;531036;Adam Carlén;Excelsior;M;Telstar;True;0;0;0;0;0;0;0;0;0;0;0;
 14;4;119;528;165210;Alireza Jahanbakhsh;Excelsior;A;Telstar;True;10;0;0;0;0;0;0;0;0;0;3;winst:3
 14;4;119;225;576736;Aymen Sliti;Excelsior;A;Telstar;True;90;1;0;0;0;0;0;0;0;0;9;winst:3 goal:6
@@ -7728,6 +7836,154 @@
 14;4;120;127;576754;Tygo Land;FC Groningen;M;Willem II;True;24;0;0;0;0;0;0;0;0;0;1;gelijk:1
 14;4;120;116;639577;Tyrique Mercera;FC Groningen;V;Willem II;True;0;0;0;0;0;0;0;0;0;0;0;
 14;4;120;112;633744;Wouter Prins;FC Groningen;V;Willem II;True;65;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;123;155;178974;Arno Verschueren;FC Twente;M;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;146;588756;Aske Adelgaard;FC Twente;V;N.E.C.;False;90;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
+14;4;123;139;463005;Bart van Rooij;FC Twente;V;N.E.C.;False;90;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
+14;4;123;145;721209;Bjorn Titulaer;FC Twente;V;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;160;511167;Daan Rots;FC Twente;A;N.E.C.;False;90;0;0;0;0;0;0;0;0;0;3;winst:3
+14;4;123;149;550822;Daouda Weidmann;FC Twente;M;N.E.C.;False;30;0;0;0;0;0;0;0;0;0;3;winst:3
+14;4;123;530;597008;Filip Thorvaldsen;FC Twente;A;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;156;613579;Gijs Besselink;FC Twente;M;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;142;499139;Guilherme Peixoto;FC Twente;V;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;134;436493;Issam El Maach;FC Twente;K;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;606;655369;Jip Meilink;FC Twente;V;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;358;633740;Jordy Bawuah;FC Twente;M;N.E.C.;False;8;0;0;0;0;0;0;0;0;0;3;winst:3
+14;4;123;337;194122;Joël Drommel;FC Twente;K;N.E.C.;False;90;0;0;0;2;0;0;0;0;0;8;winst:3 clean_sheet:5
+14;4;123;138;576740;Juliën Mesbahi;FC Twente;V;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;153;511786;Kristian Hlynsson;FC Twente;M;N.E.C.;False;59;0;0;0;0;0;0;0;0;0;3;winst:3
+14;4;123;147;616386;Krzysztof Kurowski;FC Twente;V;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;133;84164;Lars Unnerstall;FC Twente;K;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;163;647148;Lucas Vennegoor of Hesselink;FC Twente;A;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;150;102228;Marko Pjaca;FC Twente;A;N.E.C.;False;30;0;0;0;0;0;0;0;0;0;3;winst:3
+14;4;123;151;450043;Mathias Kjølø;FC Twente;M;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;140;521064;Max Bruns;FC Twente;V;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;580;554192;Michal Rosiak;FC Twente;M;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;162;465996;Naci Ünüvar;FC Twente;A;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;158;655383;Nigel Groenewald;FC Twente;A;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;233;488355;Ramiz Zerrouki;FC Twente;M;N.E.C.;False;90;0;0;0;0;0;0;0;0;0;3;winst:3
+14;4;123;136;38989;Remko Pasveer;FC Twente;K;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;143;109236;Robin Pröpper;FC Twente;V;N.E.C.;False;53;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
+14;4;123;144;636868;Ruud Nijstad;FC Twente;V;N.E.C.;False;90;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
+14;4;123;161;581797;Sayfallah Ltaief;FC Twente;M;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;148;584447;Sondre Ørjasæter;FC Twente;A;N.E.C.;False;59;1;0;0;0;0;0;0;0;0;9;winst:3 goal:6
+14;4;123;141;521880;Stav Lemkin;FC Twente;V;N.E.C.;False;36;0;0;0;0;0;0;0;0;0;6;winst:3 clean_sheet:3
+14;4;123;152;223345;Taylor Booth;FC Twente;M;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;159;462095;Thomas van den Belt;FC Twente;M;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;165;120202;Wout Weghorst;FC Twente;A;N.E.C.;False;90;0;1;0;0;1;0;0;0;0;2;geel:-3 winst:3 assist:2
+14;4;123;135;668057;Yannick Gerritsen;FC Twente;K;N.E.C.;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;157;546604;Younes Taha;FC Twente;M;N.E.C.;False;81;0;0;0;0;1;0;0;0;0;0;geel:-3 winst:3
+14;4;118;183;533719;Adrian Blake;FC Utrecht;A;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;182;543668;Alonzo Engwanda;FC Utrecht;M;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;196;593232;Artem Stepanov;FC Utrecht;A;ADO Den Haag;False;77;2;0;3;0;1;0;0;0;0;12;geel:-3 winst:3 goal:12
+14;4;118;475;437726;Arthur Zagré;FC Utrecht;V;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;192;684169;Björn Menzo;FC Utrecht;M;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;186;204651;Dani de Wit;FC Utrecht;M;ADO Den Haag;False;90;0;1;3;0;1;0;0;0;0;3;geel:-3 winst:3 assist:3
+14;4;118;197;472094;David Min;FC Utrecht;A;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;187;464744;Davy van den Berg;FC Utrecht;M;ADO Den Haag;False;66;0;0;3;0;0;0;0;0;0;3;winst:3
+14;4;118;174;610439;Emeka Adiele;FC Utrecht;V;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;194;627583;Emmanuel Chigozie Owen;FC Utrecht;A;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;178;593263;Ferdinand Pohl;FC Utrecht;V;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;175;510660;Guus Offerhaus;FC Utrecht;V;ADO Den Haag;False;24;0;0;0;0;1;0;0;0;0;0;geel:-3 winst:3
+14;4;118;569;429905;Jakov Medic;FC Utrecht;V;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;179;589007;Jamie Schuldes;FC Utrecht;V;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;189;636869;Jaygo van Ommeren;FC Utrecht;M;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;405;167720;Joris van Overeem;FC Utrecht;M;ADO Den Haag;False;90;0;1;3;0;0;0;0;0;0;6;winst:3 assist:3
+14;4;118;168;530183;Kevin Gadellaa;FC Utrecht;K;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;177;468746;Kevin Paredes;FC Utrecht;V;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;545;544947;Marius Broholm;FC Utrecht;M;ADO Den Haag;False;23;0;0;0;0;0;0;0;0;0;3;winst:3
+14;4;118;172;492979;Matisse Didden;FC Utrecht;V;ADO Den Haag;False;90;0;0;3;0;1;0;0;0;0;0;geel:-3 winst:3
+14;4;118;169;613318;Mees Eppink;FC Utrecht;K;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;185;494932;Miguel Rodríguez;FC Utrecht;M;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;173;451735;Mike Eerdhuijzen;FC Utrecht;V;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;195;577636;Miliano Jonathans;FC Utrecht;A;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;176;599622;Neville Ogidi Nwankwo;FC Utrecht;V;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;171;226957;Niklas Vesterlund;FC Utrecht;V;ADO Den Haag;False;4;0;0;0;0;0;0;0;0;0;3;winst:3
+14;4;118;578;456307;Nikolas Panagiotou;FC Utrecht;V;ADO Den Haag;False;90;0;0;3;0;1;0;0;0;0;0;geel:-3 winst:3
+14;4;118;198;432717;Noah Ohio;FC Utrecht;A;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;566;44604;Nordin Amrabat;FC Utrecht;A;ADO Den Haag;False;66;1;0;3;0;1;0;0;0;0;6;geel:-3 winst:3 goal:6
+14;4;118;191;550451;Oualid Agougil;FC Utrecht;M;ADO Den Haag;False;12;0;0;0;0;0;0;0;0;0;3;winst:3
+14;4;118;490;625589;Per Kloosterboer;FC Utrecht;V;ADO Den Haag;False;90;0;1;3;0;0;0;0;0;0;7;winst:3 assist:4
+14;4;118;85;548721;Sem van Duijn;FC Utrecht;A;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;597;57133;Sergio Padt;FC Utrecht;K;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;170;179515;Siebe Horemans;FC Utrecht;V;ADO Den Haag;False;90;0;0;3;0;0;0;0;0;0;3;winst:3
+14;4;118;166;166227;Vasilios Barkas;FC Utrecht;K;ADO Den Haag;False;90;0;0;3;7;0;0;0;0;0;4;winst:3 reddingen:1
+14;4;118;180;425617;Victor Jensen;FC Utrecht;M;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;184;511356;Yoann Cathline;FC Utrecht;A;ADO Den Haag;False;85;1;1;3;0;0;0;0;0;0;11;winst:3 goal:6 assist:2
+14;4;118;181;461548;Zidane Aamar Iqbal;FC Utrecht;M;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;118;193;500032;Ángel Alarcón;FC Utrecht;A;ADO Den Haag;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;205;233821;Anel Ahmedhodzic;Feyenoord;V;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;224;581136;Anis Hadj Moussa;Feyenoord;A;Ajax;True;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;237;451341;Ayase Ueda;Feyenoord;A;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;229;633010;Ayoub Ouarghi;Feyenoord;M;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;207;202072;Bart Nieuwkoop;Feyenoord;V;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;239;477682;Casper Tengstedt;Feyenoord;A;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;235;453106;Charles Vanhoutte;Feyenoord;M;Ajax;True;84;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;567;241270;Florian Kastenmeier;Feyenoord;K;Ajax;True;90;0;0;1;4;0;0;0;0;0;1;gelijk:1
+14;4;121;227;648777;Gaoussou Diarra;Feyenoord;A;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;209;231652;Gijs Smal;Feyenoord;V;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;210;573121;Givairo Read;Feyenoord;V;Ajax;True;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;234;597036;Gjivai Zechiël;Feyenoord;M;Ajax;True;20;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;228;465634;Gonçalo Borges;Feyenoord;A;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;232;689727;Ilai Grootfaam;Feyenoord;M;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;215;455605;In-Beom Hwang;Feyenoord;M;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;216;243505;Jakub Moder;Feyenoord;M;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;540;484406;Javi López;Feyenoord;V;Ajax;True;79;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;585;687190;Jerayno Schaken;Feyenoord;A;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;206;202911;Jeremiah St. Juste;Feyenoord;V;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;231;650641;Jivayno Zinhagel;Feyenoord;A;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;204;465797;Jordan Bos;Feyenoord;V;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;211;229707;Jordan Lotomba;Feyenoord;V;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;226;556187;Leo Sauer;Feyenoord;M;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;201;212583;Liam Bossin;Feyenoord;K;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;222;538779;Luciano Valente;Feyenoord;M;Ajax;True;90;1;0;1;0;0;0;0;0;0;9;gelijk:1 goal:8
+14;4;121;223;218378;Luka Ivanusec;Feyenoord;M;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;199;585931;Mannou Berger;Feyenoord;K;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;212;208748;Mats Deijl;Feyenoord;V;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;214;465677;Mika Mármol;Feyenoord;V;Ajax;True;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;240;547218;Nacho Ferri;Feyenoord;A;Ajax;True;79;0;0;1;0;0;0;0;1;0;-1;gelijk:1 penalty_mis:-2
+14;4;121;213;441273;Neraysho Kasanwirjo;Feyenoord;V;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;220;482257;Oussama Targhalline;Feyenoord;M;Ajax;True;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;572;200641;Reiss Nelson;Feyenoord;A;Ajax;True;5;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;121;221;460855;Sem Steijn;Feyenoord;M;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;238;615392;Shaqueel van Persie;Feyenoord;A;Ajax;True;10;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;121;236;560653;Stephano Carrillo;Feyenoord;A;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;608;655494;Theodoros Delianidis;Feyenoord;A;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;217;582587;Thijs Kraaijeveld;Feyenoord;M;Ajax;True;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;121;208;547590;Thomas Beelen;Feyenoord;V;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;526;669858;Tijme Wessels;Feyenoord;V;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;200;145175;Timon Wellenreuther;Feyenoord;K;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;485;513429;Tjark Ernst;Feyenoord;K;Ajax;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;121;230;648689;Tobias van den Elshout;Feyenoord;M;Ajax;True;69;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;121;202;458185;Tsuyoshi Watanabe;Feyenoord;V;Ajax;True;10;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;122;259;713163;Amin Laoukili;Fortuna Sittard;M;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;494;499036;Anthony Descotte;Fortuna Sittard;A;sc Heerenveen;True;90;0;0;2;0;0;0;0;0;0;0;
+14;4;122;603;167432;Daley Sinkgraven;Fortuna Sittard;V;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;590;750137;David Stockbrink;Fortuna Sittard;A;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;255;740019;Ganni Buyukhan;Fortuna Sittard;M;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;247;52980;Ivo Pinto;Fortuna Sittard;V;sc Heerenveen;True;90;0;0;2;0;0;0;0;0;0;0;
+14;4;122;248;244287;Iván Márquez;Fortuna Sittard;V;sc Heerenveen;True;45;0;0;2;0;0;0;0;0;0;0;
+14;4;122;246;475560;Jasper Dahlhaus;Fortuna Sittard;V;sc Heerenveen;True;90;0;0;2;0;0;0;0;0;0;0;
+14;4;122;244;504750;Justin Hubner;Fortuna Sittard;V;sc Heerenveen;True;90;1;0;2;0;0;0;0;0;0;10;goal:10
+14;4;122;533;620072;Kaylen Reitmaier;Fortuna Sittard;K;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;591;748279;Kevin van Burgsteden;Fortuna Sittard;V;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;250;109014;Kristoffer Peterson;Fortuna Sittard;A;sc Heerenveen;True;67;0;0;0;0;1;0;0;0;0;-3;geel:-3
+14;4;122;258;537472;Lequincio Zeefuik;Fortuna Sittard;A;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;242;88276;Luuk Koopmans;Fortuna Sittard;K;sc Heerenveen;True;90;0;0;2;5;0;0;0;0;0;1;reddingen:1
+14;4;122;241;93687;Mattijs Branderhorst;Fortuna Sittard;K;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;253;441301;Mohamed Ihattaren;Fortuna Sittard;M;sc Heerenveen;True;83;0;0;0;0;0;0;0;0;0;0;
+14;4;122;252;703215;Moussa Gbemou;Fortuna Sittard;M;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;486;546734;Nick de Groot;Fortuna Sittard;M;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;477;443609;Ole Romeny;Fortuna Sittard;A;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;257;640351;Owen Johnson;Fortuna Sittard;A;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;251;546518;Philip Brittijn;Fortuna Sittard;M;sc Heerenveen;True;45;0;0;0;0;0;0;0;0;0;0;
+14;4;122;243;656329;Ramazan Bayram;Fortuna Sittard;K;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;543;434384;Rodrigo Guth;Fortuna Sittard;V;sc Heerenveen;True;90;0;0;2;0;0;0;0;0;1;0;
+14;4;122;219;574369;Shiloh 't Zand;Fortuna Sittard;M;sc Heerenveen;True;90;0;1;2;0;0;0;0;0;0;3;assist:3
+14;4;122;476;554214;Siebe Wylin;Fortuna Sittard;V;sc Heerenveen;True;6;0;0;2;0;0;0;0;0;0;0;
+14;4;122;256;571329;Sven Simons;Fortuna Sittard;M;sc Heerenveen;True;22;0;0;2;0;0;0;0;0;0;0;
+14;4;122;245;441297;Syb van Ottele;Fortuna Sittard;V;sc Heerenveen;True;90;0;0;2;0;0;0;0;0;0;0;
+14;4;122;254;476616;Yassin Oukili;Fortuna Sittard;M;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;249;493349;Édouard Michut;Fortuna Sittard;M;sc Heerenveen;True;0;0;0;0;0;0;0;0;0;0;0;
 14;4;125;270;228653;Alfons Sampsted;Go Ahead Eagles;V;PSV;False;55;0;0;2;0;0;0;0;0;0;0;
 14;4;125;592;722367;Dani Tijman;Go Ahead Eagles;A;PSV;False;0;0;0;0;0;0;0;0;0;0;0;
 14;4;125;265;491278;Dean James;Go Ahead Eagles;V;PSV;False;0;0;0;0;0;0;0;0;0;0;0;
@@ -7757,6 +8013,68 @@
 14;4;125;271;533713;Tomas Galvez;Go Ahead Eagles;V;PSV;False;7;0;0;1;0;0;0;0;0;0;0;
 14;4;125;281;477408;Victor Edvardsen;Go Ahead Eagles;A;PSV;False;82;0;0;3;0;0;0;0;0;0;0;
 14;4;125;272;699925;Yassir Salah Rahmouni;Go Ahead Eagles;M;PSV;False;90;0;0;4;0;0;0;0;0;0;0;
+14;4;123;308;664261;Adam Tahaui;N.E.C.;M;FC Twente;True;13;0;0;0;0;0;0;0;0;0;0;
+14;4;123;36;497857;Ahmetcan Kaplan;N.E.C.;V;FC Twente;True;90;0;0;1;0;1;0;0;0;0;-3;geel:-3
+14;4;123;535;569009;Almugera Kabar;N.E.C.;V;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;563;638556;Ayodele Thomas;N.E.C.;A;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;291;76623;Bram Nuytinck;N.E.C.;V;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;288;469265;Brayann Pereira;N.E.C.;V;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;310;55543;Bryan Linssen;N.E.C.;A;FC Twente;True;90;0;0;1;0;0;1;0;0;0;-8;rood:-8
+14;4;123;495;635361;Clement Bischoff;N.E.C.;A;FC Twente;True;90;0;0;1;0;1;0;0;0;0;-3;geel:-3
+14;4;123;302;458683;Darko Nejasmic;N.E.C.;M;FC Twente;True;76;0;0;1;0;0;0;0;0;0;0;
+14;4;123;558;218358;Dennis Geiger;N.E.C.;M;FC Twente;True;13;0;0;0;0;0;0;0;0;0;0;
+14;4;123;292;568125;Deveron Fonville;N.E.C.;V;FC Twente;True;90;0;0;1;0;0;0;0;0;0;0;
+14;4;123;501;62399;Dusan Tadić;N.E.C.;A;FC Twente;True;90;0;0;1;0;0;0;0;0;0;0;
+14;4;123;491;220046;Emre Mor;N.E.C.;A;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;287;593016;Freek Entius;N.E.C.;K;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;534;503593;Gabriel Brás;N.E.C.;V;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;286;490731;Gonzalo Crettaz;N.E.C.;K;FC Twente;True;90;0;0;1;3;0;0;0;0;0;0;
+14;4;123;304;489855;Isak Hansen-Aarøen;N.E.C.;M;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;480;217119;Jamiro Monteiro;N.E.C.;M;FC Twente;True;13;0;0;0;0;0;0;0;0;0;0;
+14;4;123;511;624891;Joep Geneste;N.E.C.;K;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;311;240860;Kaj Sierhuis;N.E.C.;A;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;303;623206;Kevin Kers;N.E.C.;A;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;309;223707;Koki Ogawa;N.E.C.;A;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;307;711438;Merijn van de Wiel;N.E.C.;M;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;602;247957;Mitchel Bakker;N.E.C.;V;FC Twente;True;90;0;0;1;0;0;0;0;0;0;0;
+14;4;123;531;488025;Nikolas Polster;N.E.C.;K;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;301;552034;Noé Lebreton;N.E.C.;M;FC Twente;True;76;0;0;1;0;1;0;0;0;0;-3;geel:-3
+14;4;123;293;223203;Perr Schuurs;N.E.C.;V;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;289;230428;Philippe Sandler;N.E.C.;V;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;300;703749;Sam de Laat;N.E.C.;M;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;290;218127;Thomas Ouwejan;N.E.C.;V;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;299;55882;Tjaronn Chery;N.E.C.;M;FC Twente;True;90;0;0;1;0;0;0;0;0;0;0;
+14;4;123;294;565011;Tobias Storm;N.E.C.;V;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;305;422078;Willum Willumsson;N.E.C.;M;FC Twente;True;76;0;0;1;0;0;0;0;0;0;0;
+14;4;123;512;705927;Yassin Moslih;N.E.C.;V;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;123;295;685672;Yousri Sbai;N.E.C.;V;FC Twente;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;318;565814;Damian van der Haar;PEC Zwolle;V;AZ;True;80;0;1;1;0;0;0;0;0;0;5;gelijk:1 assist:4
+14;4;124;314;543310;Duke Verduin;PEC Zwolle;K;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;325;470845;Dylan Mbayo;PEC Zwolle;A;AZ;True;70;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;124;320;646060;Dylan Ruward;PEC Zwolle;V;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;332;240795;Elias Sørensen;PEC Zwolle;A;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;573;455784;Filip Krastev;PEC Zwolle;M;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;327;660647;Gabriel Reiziger;PEC Zwolle;M;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;594;722747;Gilles van der Wal;PEC Zwolle;M;AZ;True;19;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;328;636862;Givaro Rahajaän;PEC Zwolle;M;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;496;544005;Ibrahim Cissoko;PEC Zwolle;A;AZ;True;58;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;124;326;681499;Jadiel Pereira da Gama;PEC Zwolle;M;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;539;589895;Jan Bürger;PEC Zwolle;V;AZ;True;31;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;313;219250;Jasper Schendelaar;PEC Zwolle;K;AZ;True;90;0;0;1;3;0;0;0;0;0;1;gelijk:1
+14;4;124;333;233378;Koen Kostons;PEC Zwolle;A;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;324;625317;Nick Fichtinger;PEC Zwolle;M;AZ;True;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;321;59836;Nick Viergever;PEC Zwolle;V;AZ;True;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;322;204650;Odysseus Velanas;PEC Zwolle;M;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;316;512115;Olivier Aertssen;PEC Zwolle;V;AZ;True;90;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;323;173827;Ryan Thomas;PEC Zwolle;M;AZ;True;70;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;124;315;204641;Sherel Floranus;PEC Zwolle;V;AZ;True;19;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;317;446023;Simon Graves;PEC Zwolle;V;AZ;True;90;0;0;1;0;1;0;0;0;0;-2;geel:-3 gelijk:1
+14;4;124;564;459655;Sydney van Hooijdonk;PEC Zwolle;A;AZ;True;90;1;0;1;0;1;0;0;0;0;4;geel:-3 gelijk:1 goal:6
+14;4;124;330;247958;Thijs Oosting;PEC Zwolle;M;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;319;492630;Tijs Velthuis;PEC Zwolle;V;AZ;True;9;0;0;0;0;0;0;0;0;0;1;gelijk:1
+14;4;124;329;513594;Tobias Sommer;PEC Zwolle;M;AZ;True;19;0;0;1;0;0;0;0;0;0;1;gelijk:1
+14;4;124;312;551220;Tom De Graaff;PEC Zwolle;K;AZ;True;0;0;0;0;0;0;0;0;0;0;0;
+14;4;124;331;202127;Younes Namli;PEC Zwolle;A;AZ;True;70;0;0;0;0;0;0;0;0;0;1;gelijk:1
 14;4;125;343;534223;Adamo Nagalo;PSV;V;Go Ahead Eagles;True;0;0;0;0;0;0;0;0;0;0;0;
 14;4;125;362;108168;Alassane Pléa;PSV;A;Go Ahead Eagles;True;0;0;0;0;0;0;0;0;0;0;0;
 14;4;125;513;650593;Amir Bouhamdi;PSV;A;Go Ahead Eagles;True;0;0;0;0;0;0;0;0;0;0;0;
@@ -7922,3 +8240,35 @@
 14;4;120;468;680672;Uriël van Aalst;Willem II;M;FC Groningen;False;0;0;0;0;0;0;0;0;0;0;0;
 14;4;120;306;179412;Vito van Crooij;Willem II;M;FC Groningen;False;70;0;0;0;0;0;0;0;0;0;1;gelijk:1
 14;4;120;456;90092;Wouter van der Steen;Willem II;K;FC Groningen;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;604;669179;Anass Bouziane;sc Heerenveen;M;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;386;165388;Andries Noppert;sc Heerenveen;K;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;385;578503;Bernt Klaverboer;sc Heerenveen;K;Fortuna Sittard;False;90;0;0;1;2;0;0;0;0;0;3;winst:3
+14;4;122;396;609641;Darling Bladi;sc Heerenveen;V;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;298;441300;Dirk Proper;sc Heerenveen;M;Fortuna Sittard;False;29;0;0;0;0;0;0;0;0;0;3;winst:3
+14;4;122;410;222699;Dylan Vente;sc Heerenveen;A;Fortuna Sittard;False;90;0;0;1;0;0;0;0;0;0;3;winst:3
+14;4;122;391;535089;Hristiyan Petrov;sc Heerenveen;V;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;401;515937;Jacob Trenskow;sc Heerenveen;A;Fortuna Sittard;False;90;0;1;1;0;0;0;0;0;0;5;winst:3 assist:2
+14;4;122;408;591233;Jermaine Rijssel;sc Heerenveen;A;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;595;748353;Jimte Scholten;sc Heerenveen;V;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;403;690499;Kai Jansen;sc Heerenveen;M;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;596;722005;Kirayno Schaken;sc Heerenveen;A;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;505;696404;Lanroy Machine;sc Heerenveen;A;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;398;546816;Levi Smans;sc Heerenveen;M;Fortuna Sittard;False;86;0;0;1;0;0;0;0;0;0;3;winst:3
+14;4;122;409;492976;Luca Oyen;sc Heerenveen;M;Fortuna Sittard;False;3;1;0;0;0;0;0;0;0;0;11;winst:3 goal:8
+14;4;122;397;208749;Luuk Brouwers;sc Heerenveen;M;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;389;546517;Maas Willemsen;sc Heerenveen;V;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;399;644623;Marcus Linday;sc Heerenveen;M;Fortuna Sittard;False;86;0;0;1;0;0;0;0;0;0;3;winst:3
+14;4;122;565;549738;Marko Farji;sc Heerenveen;A;Fortuna Sittard;False;3;0;0;0;0;0;0;0;0;0;3;winst:3
+14;4;122;394;629311;Mats Egbring;sc Heerenveen;V;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;404;501599;Maxence Rivera;sc Heerenveen;A;Fortuna Sittard;False;29;0;0;0;0;0;0;0;0;0;3;winst:3
+14;4;122;137;511168;Mees Hilgers;sc Heerenveen;V;Fortuna Sittard;False;76;0;0;1;0;0;0;0;0;0;3;winst:3
+14;4;122;390;538834;Nikolai Hopland;sc Heerenveen;V;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;407;560108;Nolhan Courtens;sc Heerenveen;M;Fortuna Sittard;False;60;0;0;1;0;0;0;0;0;0;3;winst:3
+14;4;122;392;554837;Oliver Braude;sc Heerenveen;V;Fortuna Sittard;False;90;0;0;1;0;0;0;0;0;0;3;winst:3
+14;4;122;406;490245;Ringo Meerveld;sc Heerenveen;M;Fortuna Sittard;False;60;0;0;1;0;0;0;0;0;0;3;winst:3
+14;4;122;576;219177;Roberts Uldrikis;sc Heerenveen;A;Fortuna Sittard;False;13;0;1;0;0;0;0;0;0;0;5;winst:3 assist:2
+14;4;122;395;681898;Robin Bouw;sc Heerenveen;V;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;388;233375;Sam Kersten;sc Heerenveen;V;Fortuna Sittard;False;90;0;0;1;0;0;0;0;0;0;3;winst:3
+14;4;122;601;550223;Sten Kremers;sc Heerenveen;K;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;387;703186;Timo Schreuder;sc Heerenveen;K;Fortuna Sittard;False;0;0;0;0;0;0;0;0;0;0;0;
+14;4;122;393;487709;Vasilios Zagaritis;sc Heerenveen;V;Fortuna Sittard;False;90;0;0;1;0;0;0;0;0;0;3;winst:3
