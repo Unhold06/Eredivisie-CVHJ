@@ -41,6 +41,8 @@ jobs:
         run: python scripts/verwachting.py
       - name: Uitslagen voorspellen en verwachte CVHJ-punten
         run: python scripts/voorspellen.py
+      - name: Terugblik (verwacht naast echt per ronde)
+        run: python scripts/terugblik.py
       - name: Data voor de webapp
         run: python scripts/webdata.py
       - name: Wijzigingen opslaan

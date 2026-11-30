@@ -446,6 +446,19 @@ def lees_bron():
         return None
 
 
+def terugblik(rijen):
+    """Per speler [[ronde, verwacht, punten, minuten], ...] en per ronde de bron
+    (archief = voorspelling van toen, nagerekend = later nagerekend)."""
+    per = defaultdict(list)
+    bron = {}
+    for r in rijen:
+        ronde = int(getal(r["ronde"]))
+        per[r["opta_id"]].append([ronde, round(getal(r["verw_punten"]), 1), int(getal(r["punten"])),
+                                  int(getal(r["minuten"]))])
+        bron[ronde] = r["bron"]
+    return dict(per), {str(k): bron[k] for k in sorted(bron)}
+
+
 def start_ronde(rondes):
     """Eerste ronde waarvoor je je CVHJ-team nog kunt aanpassen."""
     for r in rondes:
@@ -553,6 +566,13 @@ def maak():
         for sp in data["spelers"]:
             sp["vp"] = vp.get(sp["id"], [])
             sp["vpk"] = vpk.get(sp["id"], [])
+    # Terugblik (scripts/terugblik.py): per afgelopen ronde verwacht naast echt.
+    tb, tb_bron = terugblik(lees("terugblik.csv"))
+    if tb:
+        data["terugblik"] = tb_bron
+        for sp in data["spelers"]:
+            if sp["id"] in tb:
+                sp["tb"] = tb[sp["id"]]
     UIT.parent.mkdir(parents=True, exist_ok=True)
     # Als JavaScript-bestand, zodat de app ook werkt door index.html
     # gewoon te openen (dubbelklik), zonder webserver.
