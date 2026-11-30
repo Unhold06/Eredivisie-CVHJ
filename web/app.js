@@ -478,6 +478,14 @@
     const verwacht = w.v.pt >= w.v.pg && w.v.pt >= w.v.pu ? "T" : w.v.pu >= w.v.pg ? "U" : "G";
     return { toto: verwacht === uitkomst(w.tg, w.ug), exact: vt === w.tg && vu === w.ug, verwacht };
   }
+  // Toto-tip: de uitkomst (thuis/gelijk/uit) met de grootste kans. Die kan afwijken van de
+  // voorspelde uitslag: 1-1 is vaak de meest waarschijnlijke exacte uitslag, ook als een ploeg favoriet is.
+  function totoTip(w) {
+    const v = w.v, t = beoordeel(w).verwacht;
+    return { code: t, kort: { T: "thuis", G: "gelijk", U: "uit" }[t],
+      tekst: t === "G" ? "gelijkspel" : `${t === "T" ? w.thuis : w.uit} wint`,
+      kans: t === "T" ? v.pt : t === "G" ? v.pg : v.pu };
+  }
 
   function elo(club) {
     const t = D.teamRatings && D.teamRatings[club];
@@ -563,6 +571,7 @@
     }
     // Van verwachte goals naar kansen
     const top = v.top || [[v.score, v.pscore || 0]];
+    const tip = totoTip(w);
     const kansen = `<h3>2. Van verwachte goals naar kansen</h3>
       <p>Met de verwachte goals rekent het model voor elke uitslag (0-0, 1-0, 1-1, …) de kans uit, met een Poisson-verdeling en een kleine correctie voor gelijke spelen bij weinig goals (Dixon-Coles). Opgeteld geeft dat:</p>
       <div class="kaartjes">
@@ -571,6 +580,7 @@
         <div><b>${pct(v.pu)}</b><small>${U} wint</small></div>
       </div>
       <p>Meest waarschijnlijke uitslagen: ${top.map(([sc, p]) => `<b>${esc(sc)}</b> ${pct(p)}`).join(", ")}. De voorspelde uitslag is de meest waarschijnlijke; die heeft zelden meer dan 15% kans.</p>
+      <p><b>Toto-tip: ${esc(tip.tekst)}</b> (${pct(tip.kans)}), de uitkomst met de grootste kans.${uitkomst(...(v.score || "0-0").split("-").map(Number)) !== tip.code ? ` Dat wijkt af van de voorspelde uitslag ${esc(v.score)}: los gezien is ${esc(v.score)} de meest waarschijnlijke uitslag, maar alle uitslagen met ${tip.code === "G" ? "een gelijkspel" : "winst voor " + esc(tip.tekst.replace(/ wint$/, ""))} samen hebben meer kans. De toto wordt beoordeeld op deze tip.` : ""}</p>
       <p>Kans op de nul houden (clean sheet): ${T} ${pct(v.cst)}, ${U} ${pct(v.csu)}.</p>`;
     // Vorm en Elo
     const vormRij = (club, naam) => {
@@ -592,7 +602,12 @@
       const inTop = top.find(([sc]) => sc === echt);
       const kansEcht = inTop ? inTop[1] : poissonP(w.tg, v.lt) * poissonP(w.ug, v.lu);
       achteraf = `<h3>4. Voorspeld en echt</h3>
-        <p>Uitslag <b>${echt}</b>, voorspeld <b>${esc(v.score)}</b>: ${b.exact ? "precies goed" : b.toto ? "toto goed (de juiste winnaar of gelijkspel)" : "mis"}. Het model gaf deze uitslag ${inTop ? "" : "ongeveer "}${pct(kansEcht)} kans.
+        <p>Uitslag <b>${echt}</b>.</p>
+        <ul class="uitleg-lijst">
+          <li>Toto: de tip was <b>${esc(tip.tekst)}</b> (${pct(tip.kans)}): ${b.toto ? "<b>goed</b>" : "<b>fout</b>"}.</li>
+          <li>Exacte uitslag: voorspeld <b>${esc(v.score)}</b>: ${b.exact ? "<b>precies goed</b>" : "niet goed"}.</li>
+        </ul>
+        <p>Het model gaf de uitslag ${echt} ${inTop ? "" : "ongeveer "}${pct(kansEcht)} kans.
         ${w.tg + w.ug > v.lt + v.lu + 1.5 ? " Er vielen veel meer goals dan verwacht." : w.tg + w.ug < v.lt + v.lu - 1.5 ? " Er vielen veel minder goals dan verwacht." : ""}</p>
         <p class="uitleg-klein">Voorspeld vooraf, met data ${v.met === "vorig seizoen" ? "van vorig seizoen" : v.met ? "tot " + esc(v.met) : "van vóór de wedstrijd"}: de uitslag zelf is niet gebruikt.</p>`;
     }
@@ -613,7 +628,7 @@
       const b = v && speeld ? beoordeel(w) : null;
       const label = !b ? "" : b.exact ? `<span class="label goed">exact</span>` : b.toto ? `<span class="label half">toto goed</span>` : `<span class="label fout">mis</span>`;
       midden = `<div class="score">${w.tg ?? "-"} - ${w.ug ?? "-"}</div>
-        <div class="voorspeld">${bezig ? "bezig · " : ""}voorspeld ${v ? esc(v.score) : "?"} ${label}</div>`;
+        <div class="voorspeld">${bezig ? "bezig · " : ""}voorspeld ${v ? esc(v.score) : "?"}${v ? ` · toto ${totoTip(w).kort}` : ""} ${label}</div>`;
     } else {
       midden = `<div class="score voorspelling">${v ? esc(v.score) : "?"}</div><div class="voorspeld">voorspelling</div>`;
     }
@@ -2008,7 +2023,7 @@
       Die worden geschat uit alle uitslagen van dit en vorig seizoen, waarbij recente wedstrijden zwaarder tellen: een wedstrijd van 90 dagen geleden telt half. Elk team begint met een paar "denkbeeldige" wedstrijden op zijn startwaarde, zodat één grote uitslag niet alles bepaalt. Promovendi starten op het niveau van de laagst geëindigde clubs van vorig seizoen. Ook het thuisvoordeel wordt geschat.</p>
       <p>Verwachte goals thuisploeg = gemiddelde × thuisvoordeel × aanval thuis × verdediging uit (en andersom voor de uitploeg). Daarna geeft een Poisson-verdeling (met de Dixon-Coles-correctie, die 0-0 en 1-1 iets vaker maakt) de kans op elke uitslag. Opgeteld geven die de kansen op winst, gelijk en verlies, en op een clean sheet.</p>
       <p>De getoonde voorspelling is de uitslag met de grootste kans. Dat is vaak 1-1 of 2-1, ook als een team duidelijk favoriet is, omdat geen enkele uitslag echt waarschijnlijk is (meestal 8 tot 15%). Kijk daarom vooral naar de kansbalk.</p>
-      <p>Voor gespeelde wedstrijden zie je de voorspelling zoals die <b>vóór die ronde</b> was, zonder de uitslag zelf te kennen. Zo zie je eerlijk hoe goed het model is. "Toto goed" betekent winst/gelijk/verlies juist voorspeld.</p>
+      <p>Voor gespeelde wedstrijden zie je de voorspelling zoals die <b>vóór die ronde</b> was, zonder de uitslag zelf te kennen. Zo zie je eerlijk hoe goed het model is. "Toto goed" betekent winst/gelijk/verlies juist voorspeld. Daarvoor telt de <b>toto-tip</b>: de uitkomst (thuis, gelijk of uit) met de grootste kans. Die kan afwijken van de voorspelde uitslag. Bijvoorbeeld: 1-1 is de meest waarschijnlijke exacte uitslag, maar de uitploeg heeft 45% kans om te winnen en gelijkspel maar 30%. Dan is de toto-tip "uit", en een uitslag van 0-1 is toto goed, al was 1-1 voorspeld.</p>
       ${toetsTekst()}
       <p>Het <b>Elo</b>-getal bij de clubs is een tweede, eenvoudige teamrating (1500 = gemiddeld): na elke wedstrijd krijgt de winnaar punten van de verliezer, meer als de winst onverwacht was. Het is makkelijk te lezen, maar de voorspellingen zelf komen uit het model hierboven, omdat dat in de terugtoets beter scoorde.</p>
 
