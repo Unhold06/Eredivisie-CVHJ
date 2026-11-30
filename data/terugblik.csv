@@ -4331,376 +4331,376 @@
 13;88276;Luuk Koopmans;Fortuna Sittard;K;0,0;9;90;nagerekend;False
 13;88935;Steven Berghuis;Ajax;M;0,63;3;20;nagerekend;False
 13;93687;Mattijs Branderhorst;Fortuna Sittard;K;2,29;0;0;nagerekend;False
-14;102228;Marko Pjaca;FC Twente;A;2,27;3;30;nagerekend;True
-14;103189;Daryl van Mieghem;ADO Den Haag;A;2,44;0;71;nagerekend;True
-14;104215;Filip Kostić;PSV;V;3,66;16;80;nagerekend;True
-14;107645;Filip Bednarek;Sparta Rotterdam;K;0,62;1;90;nagerekend;True
-14;109014;Kristoffer Peterson;Fortuna Sittard;A;1,76;-3;67;nagerekend;True
-14;109065;Davy Klaassen;Ajax;M;2,69;1;55;nagerekend;True
-14;109236;Robin Pröpper;FC Twente;V;2,77;6;53;nagerekend;True
-14;111285;Tonny Vilhena;Willem II;M;1,14;1;90;nagerekend;True
-14;120043;Michael Brouwer;Sparta Rotterdam;K;1,19;0;0;nagerekend;True
-14;120202;Wout Weghorst;FC Twente;A;3,88;2;90;nagerekend;True
-14;132100;Ronald Koeman Jr.;Telstar;K;2,42;0;90;nagerekend;True
-14;134408;Marvin Peersman;Telstar;V;2,09;0;90;nagerekend;True
-14;165210;Alireza Jahanbakhsh;Excelsior;A;0,93;3;10;nagerekend;True
-14;166227;Vasilios Barkas;FC Utrecht;K;1,02;4;90;nagerekend;True
-14;166377;Bas Kuipers;Sparta Rotterdam;V;1,92;1;90;nagerekend;True
-14;167075;Wesley Hoedt;AZ;V;2,36;1;77;nagerekend;True
-14;167432;Daley Sinkgraven;Fortuna Sittard;V;0,99;0;0;nagerekend;True
-14;167720;Joris van Overeem;FC Utrecht;M;2,18;6;90;nagerekend;True
-14;170135;Hans Hateboer;FC Groningen;V;2,4;1;90;nagerekend;True
-14;172912;Sofyan Amrabat;Ajax;M;1,38;1;34;nagerekend;True
-14;173827;Ryan Thomas;PEC Zwolle;M;1,32;1;70;nagerekend;True
-14;174454;Thomas Verheydt;Willem II;A;0,49;0;0;nagerekend;True
-14;175948;Stijn van Gassel;Excelsior;K;2,15;8;90;nagerekend;True
-14;177591;Julian Brandt;Ajax;M;2,02;9;73;nagerekend;True
-14;177890;Mathieu Maertens;SC Cambuur;M;2,49;1;53;nagerekend;True
-14;179350;Jeff Hardeveld;Telstar;V;1,44;0;1;nagerekend;True
-14;179412;Vito van Crooij;Willem II;M;1,45;1;70;nagerekend;True
-14;179515;Siebe Horemans;FC Utrecht;V;1,6;3;90;nagerekend;True
-14;184508;Hidde ter Avest;Willem II;V;1,16;1;90;nagerekend;True
-14;184511;Jari Schuurman;Willem II;M;0,35;0;0;nagerekend;True
-14;192382;Oskar Zawada;FC Groningen;A;1,2;1;10;nagerekend;True
-14;194122;Joël Drommel;FC Twente;K;2,96;8;90;nagerekend;True
-14;194282;Viktor Tsygankov;Ajax;A;0,46;0;0;nagerekend;True
-14;200641;Reiss Nelson;Feyenoord;A;0,64;1;5;nagerekend;True
-14;201057;Thilo Kehrer;Ajax;V;0,53;0;0;nagerekend;True
-14;202127;Younes Namli;PEC Zwolle;A;1,39;1;70;nagerekend;True
-14;202911;Jeremiah St. Juste;Feyenoord;V;0,43;0;0;nagerekend;True
-14;204641;Sherel Floranus;PEC Zwolle;V;0,3;1;19;nagerekend;True
-14;204651;Dani de Wit;FC Utrecht;M;3,06;3;90;nagerekend;True
-14;208365;Joris Kramer;Go Ahead Eagles;V;0,39;0;90;nagerekend;True
-14;209604;Pelle Clement;FC Groningen;M;4,16;1;90;nagerekend;True
-14;215145;Sam Lammers;PSV;A;0,0;3;10;nagerekend;True
-14;216139;Etienne Vaessen;FC Groningen;K;2,87;1;90;nagerekend;True
-14;217119;Jamiro Monteiro;N.E.C.;M;0,91;0;13;nagerekend;True
-14;218358;Dennis Geiger;N.E.C.;M;0,49;0;13;nagerekend;True
-14;219177;Roberts Uldrikis;sc Heerenveen;A;0,71;5;13;nagerekend;True
-14;219250;Jasper Schendelaar;PEC Zwolle;K;1,72;1;90;nagerekend;True
-14;219262;Peer Koopmeiners;AZ;M;2,4;1;90;nagerekend;True
-14;220600;Mitchell van Bergen;Sparta Rotterdam;A;1,83;3;84;nagerekend;True
-14;222693;Boyd Reith;Sparta Rotterdam;V;0,0;1;90;nagerekend;True
-14;222699;Dylan Vente;sc Heerenveen;A;3,02;3;90;nagerekend;True
-14;222702;Owen Wijndal;Ajax;V;1,97;1;90;nagerekend;True
-14;223203;Perr Schuurs;N.E.C.;V;0,91;0;0;nagerekend;True
-14;226957;Niklas Vesterlund;FC Utrecht;V;1,95;3;4;nagerekend;True
-14;227127;Yves Bissouma;Ajax;M;1,79;-2;67;nagerekend;True
-14;228653;Alfons Sampsted;Go Ahead Eagles;V;0,66;0;55;nagerekend;True
-14;229595;Maarten Paes;Ajax;K;0,47;5;90;nagerekend;True
-14;230428;Philippe Sandler;N.E.C.;V;0,3;0;0;nagerekend;True
-14;231765;Guus Til;PSV;M;5,4;3;17;nagerekend;True
-14;233375;Sam Kersten;sc Heerenveen;V;2,32;3;90;nagerekend;True
-14;233378;Koen Kostons;PEC Zwolle;A;0,4;0;0;nagerekend;True
-14;234548;Álex Pozo;ADO Den Haag;M;0,57;0;0;nagerekend;True
-14;235628;Calvin Stengs;AZ;M;2,6;1;34;nagerekend;True
-14;235905;Dennis Man;PSV;A;1,58;0;0;nagerekend;True
-14;240244;Armando Obispo;PSV;V;3,72;0;0;nagerekend;True
-14;240795;Elias Sørensen;PEC Zwolle;A;0,69;0;0;nagerekend;True
-14;240860;Kaj Sierhuis;N.E.C.;A;1,02;0;0;nagerekend;True
-14;241270;Florian Kastenmeier;Feyenoord;K;0,0;1;90;nagerekend;True
-14;244287;Iván Márquez;Fortuna Sittard;V;1,22;0;45;nagerekend;True
-14;246074;Melle Meulensteen;Go Ahead Eagles;M;1,24;0;90;nagerekend;True
-14;247955;Lutsharel Geertruida;PSV;V;3,76;6;90;nagerekend;True
-14;247957;Mitchel Bakker;N.E.C.;V;1,29;0;90;nagerekend;True
-14;247958;Thijs Oosting;PEC Zwolle;M;1,36;0;0;nagerekend;True
-14;248885;Thibo Baeten;Go Ahead Eagles;A;0,78;0;82;nagerekend;True
-14;250676;Sergiño Dest;PSV;V;3,9;6;90;nagerekend;True
-14;420687;Jari De Busser;AZ;K;3,02;1;90;nagerekend;True
-14;420922;Jan Zamburek;ADO Den Haag;M;0,62;0;83;nagerekend;True
-14;422078;Willum Willumsson;N.E.C.;M;0,76;0;76;nagerekend;True
-14;422185;Mathis Suray;Go Ahead Eagles;A;1,74;0;90;nagerekend;True
-14;428920;Marco Rente;FC Groningen;V;3,66;0;0;nagerekend;True
-14;429171;Mauro Júnior;PSV;V;3,9;0;0;nagerekend;True
-14;429439;Nicky Souren;SC Cambuur;M;3,39;1;73;nagerekend;True
-14;431637;Mees de Wit;AZ;V;1,73;1;12;nagerekend;True
-14;434030;Brynjólfur Willumsson;FC Groningen;A;6,71;1;90;nagerekend;True
-14;434384;Rodrigo Guth;Fortuna Sittard;V;1,47;0;90;nagerekend;True
-14;437370;Donát Bárány;ADO Den Haag;A;0,38;0;6;nagerekend;True
-14;437726;Arthur Zagré;FC Utrecht;V;1,8;0;0;nagerekend;True
-14;437878;Devid Eugene Bouah;SC Cambuur;V;1,72;1;90;nagerekend;True
-14;439742;Ricardo Pepi;PSV;A;2,47;3;79;nagerekend;True
-14;441297;Syb van Ottele;Fortuna Sittard;V;1,54;0;90;nagerekend;True
-14;441300;Dirk Proper;sc Heerenveen;M;0,76;3;29;nagerekend;True
-14;441301;Mohamed Ihattaren;Fortuna Sittard;M;2,25;0;83;nagerekend;True
-14;443609;Ole Romeny;Fortuna Sittard;A;0,34;0;0;nagerekend;True
-14;444853;Jalen Hawkins;ADO Den Haag;A;1,97;0;0;nagerekend;True
-14;446023;Simon Graves;PEC Zwolle;V;1,15;-2;90;nagerekend;True
-14;44604;Nordin Amrabat;FC Utrecht;A;1,6;6;66;nagerekend;True
-14;446189;Matej Kovar;PSV;K;3,63;10;90;nagerekend;True
-14;448159;Sékou Sylla;ADO Den Haag;V;1,46;0;6;nagerekend;True
-14;449414;Evert Linthorst;Go Ahead Eagles;M;0,44;0;0;nagerekend;True
-14;450074;Nigel Thomas;ADO Den Haag;A;3,13;0;45;nagerekend;True
-14;45034;Ivan Perisic;PSV;A;2,66;0;0;nagerekend;True
-14;453106;Charles Vanhoutte;Feyenoord;M;1,25;1;84;nagerekend;True
-14;456307;Nikolas Panagiotou;FC Utrecht;V;1,95;0;90;nagerekend;True
-14;458185;Tsuyoshi Watanabe;Feyenoord;V;1,75;1;10;nagerekend;True
-14;458683;Darko Nejasmic;N.E.C.;M;1,7;0;76;nagerekend;True
-14;459655;Sydney van Hooijdonk;PEC Zwolle;A;2,5;4;90;nagerekend;True
-14;460855;Sem Steijn;Feyenoord;M;1,64;0;0;nagerekend;True
-14;462095;Thomas van den Belt;FC Twente;M;1,75;0;0;nagerekend;True
-14;463005;Bart van Rooij;FC Twente;V;2,93;6;90;nagerekend;True
-14;463214;Simon Janssen;Excelsior;V;1,4;0;0;nagerekend;True
-14;463414;Sven Mijnans;PSV;M;4,59;6;72;nagerekend;True
-14;464744;Davy van den Berg;FC Utrecht;M;1,12;3;66;nagerekend;True
-14;465548;Maxime Delanghe;Willem II;K;0,83;2;90;nagerekend;True
-14;465634;Gonçalo Borges;Feyenoord;A;0,46;0;0;nagerekend;True
-14;465677;Mika Mármol;Feyenoord;V;1,8;1;90;nagerekend;True
-14;468815;Shunsuke Mito;Sparta Rotterdam;M;1,73;1;71;nagerekend;True
-14;470845;Dylan Mbayo;PEC Zwolle;A;2,11;1;70;nagerekend;True
-14;475560;Jasper Dahlhaus;Fortuna Sittard;V;1,38;0;90;nagerekend;True
-14;476616;Yassin Oukili;Fortuna Sittard;M;0,32;0;0;nagerekend;True
-14;477408;Victor Edvardsen;Go Ahead Eagles;A;1,34;0;82;nagerekend;True
-14;477625;Lucas Rosa;Ajax;V;1,38;1;90;nagerekend;True
-14;478011;Marcos Leonardo Santos Almeida;Ajax;A;1,7;1;22;nagerekend;True
-14;482257;Oussama Targhalline;Feyenoord;M;1,13;1;90;nagerekend;True
-14;482550;Nökkvi Thórisson;Telstar;A;2,48;0;68;nagerekend;True
-14;484406;Javi López;Feyenoord;V;1,66;1;79;nagerekend;True
-14;485123;Márk Csinger;FC Groningen;V;3,55;1;79;nagerekend;True
-14;486465;Søren Tengstedt;Go Ahead Eagles;A;2,16;0;68;nagerekend;True
-14;487709;Vasilios Zagaritis;sc Heerenveen;V;2,16;3;90;nagerekend;True
-14;488213;Tolu Arokodare;Ajax;A;3,15;1;67;nagerekend;True
-14;488355;Ramiz Zerrouki;FC Twente;M;2,5;3;90;nagerekend;True
-14;488357;Jason Çeka;SC Cambuur;A;4,65;1;90;nagerekend;True
-14;489651;Nathan Tjoe-A-On;Willem II;V;0,38;0;0;nagerekend;True
-14;489856;Alwande Roaldsøy;Sparta Rotterdam;M;0,47;0;0;nagerekend;True
-14;490245;Ringo Meerveld;sc Heerenveen;M;2,57;3;60;nagerekend;True
-14;490731;Gonzalo Crettaz;N.E.C.;K;1,33;0;90;nagerekend;True
-14;491278;Dean James;Go Ahead Eagles;V;0,35;0;0;nagerekend;True
-14;491412;Rik Mulders;SC Cambuur;M;1,41;0;0;nagerekend;True
-14;491598;Cameron Peupion;ADO Den Haag;A;1,27;2;45;nagerekend;True
-14;491792;Stefán Sigurdarson;Go Ahead Eagles;A;1,52;0;7;nagerekend;True
-14;492165;Kilian Nikièma;ADO Den Haag;K;2,3;0;90;nagerekend;True
-14;492260;Casper Terho;Sparta Rotterdam;A;0,47;0;0;nagerekend;True
-14;492630;Tijs Velthuis;PEC Zwolle;V;1,04;1;9;nagerekend;True
-14;492656;Jonas Jensen-Abbew;ADO Den Haag;V;1,89;0;47;nagerekend;True
-14;492765;Ar'Jany Martha;Telstar;A;3,25;0;90;nagerekend;True
-14;492770;Julius Dirksen;Go Ahead Eagles;V;0,43;0;90;nagerekend;True
-14;492954;Amine Et-Taïbi;Willem II;V;0,13;1;19;nagerekend;True
-14;492976;Luca Oyen;sc Heerenveen;M;1,56;11;3;nagerekend;True
-14;492979;Matisse Didden;FC Utrecht;V;2,68;0;90;nagerekend;True
-14;492980;Mats Lemmens;Willem II;V;0,75;1;90;nagerekend;True
-14;493014;Oliver Edvardsen;Ajax;A;0,56;1;16;nagerekend;True
-14;493349;Édouard Michut;Fortuna Sittard;M;0,57;0;0;nagerekend;True
-14;494959;Noah Naujoks;Excelsior;M;3,15;3;90;nagerekend;True
-14;494962;Sem Valk;Telstar;V;2,57;0;90;nagerekend;True
-14;494964;Thijs Jansen;SC Cambuur;K;2,6;1;90;nagerekend;True
-14;497857;Ahmetcan Kaplan;N.E.C.;V;1,08;-3;90;nagerekend;True
-14;498040;Youri Baas;Ajax;V;1,82;1;90;nagerekend;True
-14;498047;Gabi Caschili;Telstar;M;2,13;0;7;nagerekend;True
-14;498049;Mylian Jiménez;ADO Den Haag;M;1,0;0;0;nagerekend;True
-14;498217;Teo Quintero;Sparta Rotterdam;V;0,99;0;0;nagerekend;True
-14;498481;Denso Kasius;AZ;V;1,67;1;12;nagerekend;True
-14;499036;Anthony Descotte;Fortuna Sittard;A;2,69;0;90;nagerekend;True
-14;500032;Ángel Alarcón;FC Utrecht;A;2,23;0;0;nagerekend;True
-14;501441;Kiliann Sildillia;PSV;V;1,64;16;9;nagerekend;True
-14;501599;Maxence Rivera;sc Heerenveen;A;2,15;3;29;nagerekend;True
-14;501776;Patrick Brouwer;Telstar;A;2,93;0;90;nagerekend;True
-14;503593;Gabriel Brás;N.E.C.;V;0,75;0;0;nagerekend;True
-14;504750;Justin Hubner;Fortuna Sittard;V;1,77;10;90;nagerekend;True
-14;505422;Oskar Sivertsen;Go Ahead Eagles;A;0,78;0;21;nagerekend;True
-14;506214;Jacob Ondrejka;FC Groningen;A;4,6;1;24;nagerekend;True
-14;508546;Casper Widell;Excelsior;V;2,38;6;90;nagerekend;True
-14;510162;Ryan Flamingo;PSV;V;1,43;0;0;nagerekend;True
-14;510170;Julian Baas;Sparta Rotterdam;M;0,4;4;90;nagerekend;True
-14;510620;Evan Rottier;ADO Den Haag;A;3,62;6;90;nagerekend;True
-14;510660;Guus Offerhaus;FC Utrecht;V;0,0;0;24;nagerekend;True
-14;510779;Tyrone Owusu;Telstar;M;3,46;0;0;nagerekend;True
-14;511167;Daan Rots;FC Twente;A;3,37;3;90;nagerekend;True
-14;511168;Mees Hilgers;sc Heerenveen;V;1,0;3;76;nagerekend;True
-14;511268;Rick Meissen;Excelsior;V;1,95;6;28;nagerekend;True
-14;511356;Yoann Cathline;FC Utrecht;A;3,0;11;85;nagerekend;True
-14;511784;Joel Ideho;Sparta Rotterdam;A;0,24;7;45;nagerekend;True
-14;511786;Kristian Hlynsson;FC Twente;M;1,42;3;59;nagerekend;True
-14;512115;Olivier Aertssen;PEC Zwolle;V;1,22;1;90;nagerekend;True
-14;512318;Jorn Berkhout;SC Cambuur;V;1,0;0;0;nagerekend;True
-14;513209;Valentin Sulzbacher;Excelsior;M;0,89;0;0;nagerekend;True
-14;513426;Matteo Waem;ADO Den Haag;V;1,39;0;0;nagerekend;True
-14;513429;Tjark Ernst;Feyenoord;K;1,86;0;0;nagerekend;True
-14;513579;Nicolas Binder;SC Cambuur;A;5,23;1;90;nagerekend;True
-14;513594;Tobias Sommer;PEC Zwolle;M;0,97;1;19;nagerekend;True
-14;514353;Calvin Twigt;Willem II;M;0,99;9;90;nagerekend;True
-14;515429;Lasse Wilhelm;ADO Den Haag;V;1,31;0;90;nagerekend;True
-14;515937;Jacob Trenskow;sc Heerenveen;A;3,47;5;90;nagerekend;True
-14;521880;Stav Lemkin;FC Twente;V;0,65;6;36;nagerekend;True
-14;52980;Ivo Pinto;Fortuna Sittard;V;1,65;0;90;nagerekend;True
-14;533633;Devin Haen;Willem II;A;2,74;-2;90;nagerekend;True
-14;533713;Tomas Galvez;Go Ahead Eagles;V;0,47;0;7;nagerekend;True
-14;533719;Adrian Blake;FC Utrecht;A;2,0;0;0;nagerekend;True
-14;537472;Lequincio Zeefuik;Fortuna Sittard;A;0,63;0;0;nagerekend;True
-14;538037;Maxim Dekker;Willem II;V;0,65;1;90;nagerekend;True
-14;538157;Isaac Babadi;Sparta Rotterdam;M;2,13;1;18;nagerekend;True
-14;538777;Thijmen Blokzijl;FC Groningen;V;3,81;5;90;nagerekend;True
-14;538778;Tika de Jonge;FC Groningen;M;3,96;1;90;nagerekend;True
-14;538779;Luciano Valente;Feyenoord;M;2,14;9;90;nagerekend;True
-14;540409;Finn Stam;Willem II;V;0,58;1;50;nagerekend;True
-14;543294;Lennard Hartjes;Excelsior;M;2,2;3;90;nagerekend;True
-14;543467;Ágúst Thorsteinsson;Excelsior;A;2,21;5;79;nagerekend;True
-14;544005;Ibrahim Cissoko;PEC Zwolle;A;0,97;1;58;nagerekend;True
-14;544947;Marius Broholm;FC Utrecht;M;1,68;3;23;nagerekend;True
-14;545713;Ilyès Hamache;SC Cambuur;A;5,61;9;90;nagerekend;True
-14;546398;Rui Jorge Monteiro Mendes;Telstar;A;0,73;0;21;nagerekend;True
-14;546410;Paul Wanner;PSV;M;0,0;3;80;nagerekend;True
-14;546517;Maas Willemsen;sc Heerenveen;V;2,63;0;0;nagerekend;True
-14;546518;Philip Brittijn;Fortuna Sittard;M;2,01;0;45;nagerekend;True
-14;546601;Milan Zonneveld;Sparta Rotterdam;A;3,84;7;90;nagerekend;True
-14;546604;Younes Taha;FC Twente;M;2,91;0;81;nagerekend;True
-14;546734;Nick de Groot;Fortuna Sittard;M;0,97;0;0;nagerekend;True
-14;546816;Levi Smans;sc Heerenveen;M;2,16;3;86;nagerekend;True
-14;547098;Emirhan Demircan;Telstar;A;2,05;-3;89;nagerekend;True
-14;547218;Nacho Ferri;Feyenoord;A;2,68;-1;79;nagerekend;True
-14;548721;Sem van Duijn;FC Utrecht;A;1,75;0;0;nagerekend;True
-14;549127;Esmir Bajraktarevic;PSV;A;3,19;3;90;nagerekend;True
-14;549458;Oscar Gloukh;Ajax;M;2,53;1;90;nagerekend;True
-14;549738;Marko Farji;sc Heerenveen;A;0,97;3;3;nagerekend;True
-14;549945;Wout Asselman;SC Cambuur;M;0,53;1;1;nagerekend;True
-14;550226;Wouter Goes;AZ;V;2,1;-2;45;nagerekend;True
-14;550227;Dave Kwakman;AZ;M;2,99;1;90;nagerekend;True
-14;550228;Ro-Zangelo Daal;AZ;A;3,11;1;90;nagerekend;True
-14;550451;Oualid Agougil;FC Utrecht;M;2,0;3;12;nagerekend;True
-14;550456;Jaden Slory;Willem II;A;0,5;1;19;nagerekend;True
-14;550458;Fabiano Rust;Telstar;A;0,41;0;0;nagerekend;True
-14;550822;Daouda Weidmann;FC Twente;M;2,07;3;30;nagerekend;True
-14;552034;Noé Lebreton;N.E.C.;M;1,94;-3;76;nagerekend;True
-14;554179;Daniël van Vianen;Excelsior;M;0,9;0;0;nagerekend;True
-14;554192;Michal Rosiak;FC Twente;M;0,92;0;0;nagerekend;True
-14;554203;David Garden;Excelsior;A;1,68;0;0;nagerekend;True
-14;554214;Siebe Wylin;Fortuna Sittard;V;1,33;0;6;nagerekend;True
-14;554438;Juho Kilo;ADO Den Haag;M;3,17;6;90;nagerekend;True
-14;554683;Yarek Gasiorowski;PSV;V;0,95;6;90;nagerekend;True
-14;554831;Erik Flataker;Go Ahead Eagles;A;0,46;0;45;nagerekend;True
-14;554837;Oliver Braude;sc Heerenveen;V;2,56;3;90;nagerekend;True
-14;55543;Bryan Linssen;N.E.C.;A;2,06;-8;90;nagerekend;True
-14;557881;Pascal Mulder;ADO Den Haag;V;1,75;0;42;nagerekend;True
-14;55882;Tjaronn Chery;N.E.C.;M;1,73;0;90;nagerekend;True
-14;560108;Nolhan Courtens;sc Heerenveen;M;2,5;3;60;nagerekend;True
-14;560116;Rayane Bounida;Ajax;M;1,39;1;34;nagerekend;True
-14;560374;Lewis Schouten;AZ;M;1,38;0;0;nagerekend;True
-14;560551;Weslley Pinto Batista;AZ;A;1,12;0;0;nagerekend;True
-14;563877;Mexx Meerdink;AZ;A;4,19;1;90;nagerekend;True
-14;564251;Nils Rossen;Telstar;M;2,51;0;90;nagerekend;True
-14;565011;Tobias Storm;N.E.C.;V;1,14;0;0;nagerekend;True
-14;565013;Anton Gaaei;Ajax;V;0,5;0;0;nagerekend;True
-14;565814;Damian van der Haar;PEC Zwolle;V;1,68;5;80;nagerekend;True
-14;565905;Seiya Maikuma;AZ;V;0,67;0;0;nagerekend;True
-14;568125;Deveron Fonville;N.E.C.;V;1,07;0;90;nagerekend;True
-14;568188;Kees Smit;AZ;M;0,54;0;0;nagerekend;True
-14;568281;Matej Sín;ADO Den Haag;M;1,88;0;0;nagerekend;True
-14;568331;Kodai Sano;PSV;M;3,58;3;90;nagerekend;True
-14;568423;Valdemar Byskov;AZ;M;2,61;1;55;nagerekend;True
-14;569014;Eric da Silva Moreira;Excelsior;V;1,09;6;61;nagerekend;True
-14;571329;Sven Simons;Fortuna Sittard;M;1,3;0;22;nagerekend;True
-14;57133;Sergio Padt;FC Utrecht;K;1,43;0;0;nagerekend;True
-14;573060;Rafik El Arguioui;SC Cambuur;M;4,62;9;73;nagerekend;True
-14;573121;Givairo Read;Feyenoord;V;2,58;1;90;nagerekend;True
-14;574369;Shiloh 't Zand;Fortuna Sittard;M;1,65;3;90;nagerekend;True
-14;574370;Milan Hokke;ADO Den Haag;V;1,53;-3;83;nagerekend;True
-14;576736;Aymen Sliti;Excelsior;A;3,15;9;90;nagerekend;True
-14;576739;Elijah Dijkstra;AZ;V;2,68;1;77;nagerekend;True
-14;576753;Skye Vink;SC Cambuur;A;1,19;0;0;nagerekend;True
-14;576754;Tygo Land;FC Groningen;M;2,6;1;24;nagerekend;True
-14;577017;Jesse Bal;ADO Den Haag;A;1,92;0;18;nagerekend;True
-14;577122;Billy Van Duijl;SC Cambuur;V;3,37;1;90;nagerekend;True
-14;577318;Mario Domínguez;Excelsior;A;2,47;3;60;nagerekend;True
-14;577717;Ruben van Bommel;PSV;A;3,68;15;82;nagerekend;True
-14;578361;Ismaël Baouf;SC Cambuur;V;3,55;1;90;nagerekend;True
-14;578503;Bernt Klaverboer;sc Heerenveen;K;2,67;3;90;nagerekend;True
-14;579076;Ilano Silva Timas;Excelsior;M;0,66;0;0;nagerekend;True
-14;581136;Anis Hadj Moussa;Feyenoord;A;2,04;1;90;nagerekend;True
-14;581593;Lovro Stubljar;FC Groningen;K;1,69;0;0;nagerekend;True
-14;582587;Thijs Kraaijeveld;Feyenoord;M;1,27;1;90;nagerekend;True
-14;582592;Irakli Yegoian;Excelsior;M;2,65;3;90;nagerekend;True
-14;584447;Sondre Ørjasæter;FC Twente;A;3,0;9;59;nagerekend;True
-14;584686;Nesto Groen;Excelsior;A;0,7;3;29;nagerekend;True
-14;587537;Yannick Eduardo;ADO Den Haag;A;2,36;9;90;nagerekend;True
-14;588737;Robbin Weijenberg;Go Ahead Eagles;M;0,21;0;45;nagerekend;True
-14;588756;Aske Adelgaard;FC Twente;V;2,82;6;90;nagerekend;True
-14;58877;Daley Blind;Ajax;V;1,13;0;0;nagerekend;True
-14;589895;Jan Bürger;PEC Zwolle;V;1,33;1;31;nagerekend;True
-14;592436;Travis Hernes;FC Groningen;M;0,63;0;0;nagerekend;True
-14;593017;Gerald Alders;Telstar;V;0,81;0;82;nagerekend;True
-14;593232;Artem Stepanov;FC Utrecht;A;2,5;12;77;nagerekend;True
-14;597036;Gjivai Zechiël;Feyenoord;M;2,5;1;20;nagerekend;True
-14;597363;Thom van Bergen;FC Groningen;A;6,0;7;90;nagerekend;True
-14;59836;Nick Viergever;PEC Zwolle;V;1,6;1;90;nagerekend;True
-14;601181;Jorg Schreuders;FC Groningen;M;4,07;1;90;nagerekend;True
-14;607727;Abdelnour Soualhia;Telstar;V;2,96;0;90;nagerekend;True
-14;609883;Marvin Young;Sparta Rotterdam;V;1,46;1;90;nagerekend;True
-14;611885;Rojendro Oudsten;Telstar;M;1,07;0;0;nagerekend;True
-14;615379;Dies Janse;Ajax;V;1,21;1;22;nagerekend;True
-14;615380;Eus Waayers;Go Ahead Eagles;V;0,0;0;34;nagerekend;True
-14;615392;Shaqueel van Persie;Feyenoord;A;0,79;1;10;nagerekend;True
-14;621217;Othniël Raterink;ADO Den Haag;V;1,22;0;90;nagerekend;True
-14;622034;Fofin Turay;Telstar;A;0,41;0;0;nagerekend;True
-14;623206;Kevin Kers;N.E.C.;A;2,1;0;0;nagerekend;True
-14;62399;Dusan Tadić;N.E.C.;A;1,26;0;90;nagerekend;True
-14;624879;Aaron Bouwman;Ajax;V;1,8;1;90;nagerekend;True
-14;624906;Sami Bouhoudane;SC Cambuur;A;2,09;1;16;nagerekend;True
-14;624929;Lucas Jetten;SC Cambuur;V;0,58;0;0;nagerekend;True
-14;625192;Wiebe Kooistra;SC Cambuur;A;0,87;0;0;nagerekend;True
-14;625317;Nick Fichtinger;PEC Zwolle;M;0,61;1;90;nagerekend;True
-14;625589;Per Kloosterboer;FC Utrecht;V;1,28;7;90;nagerekend;True
-14;625950;Kasey Bos;Excelsior;V;1,59;6;90;nagerekend;True
-14;626619;Harrie Kuster;Telstar;M;0,87;0;7;nagerekend;True
-14;629311;Mats Egbring;sc Heerenveen;V;0,59;0;0;nagerekend;True
-14;630312;Ayoni Santos;PSV;M;2,15;6;7;nagerekend;True
-14;630606;Nick Verschuren;Sparta Rotterdam;V;0,75;1;45;nagerekend;True
-14;632961;Iwan Henstra;SC Cambuur;M;2,12;1;16;nagerekend;True
-14;633740;Jordy Bawuah;FC Twente;M;0,93;3;8;nagerekend;True
-14;633744;Wouter Prins;FC Groningen;V;3,54;1;65;nagerekend;True
-14;634247;Djomar Giersthove;Sparta Rotterdam;V;1,08;1;18;nagerekend;True
-14;634249;Jan Plug;Excelsior;V;1,83;6;90;nagerekend;True
-14;635361;Clement Bischoff;N.E.C.;A;1,25;-3;90;nagerekend;True
-14;636868;Ruud Nijstad;FC Twente;V;2,85;6;90;nagerekend;True
-14;637895;Ayoub Oufkir;AZ;A;2,2;1;90;nagerekend;True
-14;638558;Eser Gürbüz;Willem II;A;0,32;1;70;nagerekend;True
-14;639577;Tyrique Mercera;FC Groningen;V;1,47;0;0;nagerekend;True
-14;641712;Anass Zarrouk;Willem II;M;1,39;0;0;nagerekend;True
-14;643481;Giannino Vianello;Sparta Rotterdam;A;0,59;1;71;nagerekend;True
-14;644574;Nils Eggens;FC Groningen;A;2,54;0;0;nagerekend;True
-14;644623;Marcus Linday;sc Heerenveen;M;1,78;3;86;nagerekend;True
-14;646065;Mateo Chávez;AZ;V;3,75;1;77;nagerekend;True
-14;646066;Cedric Hatenboer;Sparta Rotterdam;M;1,83;1;84;nagerekend;True
-14;647148;Lucas Vennegoor of Hesselink;FC Twente;A;2,2;0;0;nagerekend;True
-14;647853;Wassim Bouziane;AZ;A;0,54;0;0;nagerekend;True
-14;647866;Kasper Boogaard;Willem II;M;0,77;-2;90;nagerekend;True
-14;648444;Osman Turay;Excelsior;V;0,43;0;0;nagerekend;True
-14;648689;Tobias van den Elshout;Feyenoord;M;0,79;1;69;nagerekend;True
-14;648777;Gaoussou Diarra;Feyenoord;A;0,67;0;0;nagerekend;True
-14;649943;Yacqub Finey;Excelsior;M;0,37;0;0;nagerekend;True
-14;650530;Jorthy Mokio;Ajax;M;2,59;0;0;nagerekend;True
-14;650593;Amir Bouhamdi;PSV;A;0,68;0;0;nagerekend;True
-14;650596;Shuryjano Cornecion;PSV;M;1,58;0;0;nagerekend;True
-14;650628;Abdellah Ouazane;Ajax;M;1,29;0;0;nagerekend;True
-14;651260;Noah Fernandez;PSV;M;1,39;6;9;nagerekend;True
-14;652959;Andrej Kostic;Sparta Rotterdam;A;1,24;0;0;nagerekend;True
-14;659908;David van der Werff;FC Groningen;M;2,42;1;65;nagerekend;True
-14;660647;Gabriel Reiziger;PEC Zwolle;M;0,41;0;0;nagerekend;True
-14;664261;Adam Tahaui;N.E.C.;M;0,6;0;13;nagerekend;True
-14;664435;Per van Loon;Willem II;M;0,34;-2;39;nagerekend;True
-14;664539;Isaiah Ahmed;Telstar;M;1,98;0;0;nagerekend;True
-14;669397;Ethan Apkakou;SC Cambuur;M;0,96;0;0;nagerekend;True
-14;672422;Bendegúz Kovács;AZ;A;1,66;3;12;nagerekend;True
-14;672642;Lushendry Martes;Sparta Rotterdam;V;1,37;1;5;nagerekend;True
-14;675342;Morgan Costarelli;SC Cambuur;V;3,17;5;90;nagerekend;True
-14;675896;Illaijh de Ruijter;ADO Den Haag;V;0,55;0;0;nagerekend;True
-14;680600;Jelani Seedorf;Telstar;A;0,99;0;0;nagerekend;True
-14;680672;Uriël van Aalst;Willem II;M;1,86;0;0;nagerekend;True
-14;685552;Mikkel Hansen;PSV;A;1,18;0;0;nagerekend;True
-14;687190;Jerayno Schaken;Feyenoord;A;1,08;0;0;nagerekend;True
-14;692988;Fabian Kvam;SC Cambuur;A;0,0;1;1;nagerekend;True
-14;694232;Daan Visser;SC Cambuur;M;1,07;1;36;nagerekend;True
-14;699925;Yassir Salah Rahmouni;Go Ahead Eagles;M;0,63;0;90;nagerekend;True
-14;703696;Robin van Cruijsen;Sparta Rotterdam;M;1,42;0;0;nagerekend;True
-14;703855;Jismerai Dillema;FC Groningen;M;0,62;0;0;nagerekend;True
-14;704343;Noach Shenkman;Telstar;M;1,56;0;82;nagerekend;True
-14;72162;Jasper Cillessen;Go Ahead Eagles;K;0,26;0;90;nagerekend;True
-14;722747;Gilles van der Wal;PEC Zwolle;M;1,06;1;19;nagerekend;True
-14;727095;Ryan Metu;FC Groningen;A;1,17;0;0;nagerekend;True
-14;77318;Marc ter Stegen;Ajax;K;1,68;0;0;nagerekend;True
-14;79901;Jens Toornstra;Sparta Rotterdam;M;1,08;1;5;nagerekend;True
-14;85352;Bruno Martins Indi;Sparta Rotterdam;V;0,81;0;0;nagerekend;True
-14;85654;Jordy Clasie;AZ;M;1,66;9;45;nagerekend;True
-14;88276;Luuk Koopmans;Fortuna Sittard;K;0,43;1;90;nagerekend;True
-14;88935;Steven Berghuis;Ajax;M;0,74;4;55;nagerekend;True
-14;93687;Mattijs Branderhorst;Fortuna Sittard;K;1,56;0;0;nagerekend;True
+14;102228;Marko Pjaca;FC Twente;A;2,27;3;30;nagerekend;False
+14;103189;Daryl van Mieghem;ADO Den Haag;A;2,44;0;71;nagerekend;False
+14;104215;Filip Kostić;PSV;V;3,66;16;80;nagerekend;False
+14;107645;Filip Bednarek;Sparta Rotterdam;K;0,62;1;90;nagerekend;False
+14;109014;Kristoffer Peterson;Fortuna Sittard;A;1,76;-3;67;nagerekend;False
+14;109065;Davy Klaassen;Ajax;M;2,69;1;55;nagerekend;False
+14;109236;Robin Pröpper;FC Twente;V;2,77;6;53;nagerekend;False
+14;111285;Tonny Vilhena;Willem II;M;1,14;1;90;nagerekend;False
+14;120043;Michael Brouwer;Sparta Rotterdam;K;1,19;0;0;nagerekend;False
+14;120202;Wout Weghorst;FC Twente;A;3,88;2;90;nagerekend;False
+14;132100;Ronald Koeman Jr.;Telstar;K;2,42;0;90;nagerekend;False
+14;134408;Marvin Peersman;Telstar;V;2,09;0;90;nagerekend;False
+14;165210;Alireza Jahanbakhsh;Excelsior;A;0,93;3;10;nagerekend;False
+14;166227;Vasilios Barkas;FC Utrecht;K;1,02;4;90;nagerekend;False
+14;166377;Bas Kuipers;Sparta Rotterdam;V;1,92;1;90;nagerekend;False
+14;167075;Wesley Hoedt;AZ;V;2,36;1;77;nagerekend;False
+14;167432;Daley Sinkgraven;Fortuna Sittard;V;0,99;0;0;nagerekend;False
+14;167720;Joris van Overeem;FC Utrecht;M;2,18;6;90;nagerekend;False
+14;170135;Hans Hateboer;FC Groningen;V;2,4;1;90;nagerekend;False
+14;172912;Sofyan Amrabat;Ajax;M;1,38;1;34;nagerekend;False
+14;173827;Ryan Thomas;PEC Zwolle;M;1,32;1;70;nagerekend;False
+14;174454;Thomas Verheydt;Willem II;A;0,49;0;0;nagerekend;False
+14;175948;Stijn van Gassel;Excelsior;K;2,15;8;90;nagerekend;False
+14;177591;Julian Brandt;Ajax;M;2,02;9;73;nagerekend;False
+14;177890;Mathieu Maertens;SC Cambuur;M;2,49;1;53;nagerekend;False
+14;179350;Jeff Hardeveld;Telstar;V;1,44;0;1;nagerekend;False
+14;179412;Vito van Crooij;Willem II;M;1,45;1;70;nagerekend;False
+14;179515;Siebe Horemans;FC Utrecht;V;1,6;3;90;nagerekend;False
+14;184508;Hidde ter Avest;Willem II;V;1,16;1;90;nagerekend;False
+14;184511;Jari Schuurman;Willem II;M;0,35;0;0;nagerekend;False
+14;192382;Oskar Zawada;FC Groningen;A;1,2;1;10;nagerekend;False
+14;194122;Joël Drommel;FC Twente;K;2,96;8;90;nagerekend;False
+14;194282;Viktor Tsygankov;Ajax;A;0,46;0;0;nagerekend;False
+14;200641;Reiss Nelson;Feyenoord;A;0,64;1;5;nagerekend;False
+14;201057;Thilo Kehrer;Ajax;V;0,53;0;0;nagerekend;False
+14;202127;Younes Namli;PEC Zwolle;A;1,39;1;70;nagerekend;False
+14;202911;Jeremiah St. Juste;Feyenoord;V;0,43;0;0;nagerekend;False
+14;204641;Sherel Floranus;PEC Zwolle;V;0,3;1;19;nagerekend;False
+14;204651;Dani de Wit;FC Utrecht;M;3,06;3;90;nagerekend;False
+14;208365;Joris Kramer;Go Ahead Eagles;V;0,39;0;90;nagerekend;False
+14;209604;Pelle Clement;FC Groningen;M;4,16;1;90;nagerekend;False
+14;215145;Sam Lammers;PSV;A;0,0;3;10;nagerekend;False
+14;216139;Etienne Vaessen;FC Groningen;K;2,87;1;90;nagerekend;False
+14;217119;Jamiro Monteiro;N.E.C.;M;0,91;0;13;nagerekend;False
+14;218358;Dennis Geiger;N.E.C.;M;0,49;0;13;nagerekend;False
+14;219177;Roberts Uldrikis;sc Heerenveen;A;0,71;5;13;nagerekend;False
+14;219250;Jasper Schendelaar;PEC Zwolle;K;1,72;1;90;nagerekend;False
+14;219262;Peer Koopmeiners;AZ;M;2,4;1;90;nagerekend;False
+14;220600;Mitchell van Bergen;Sparta Rotterdam;A;1,83;3;84;nagerekend;False
+14;222693;Boyd Reith;Sparta Rotterdam;V;0,0;1;90;nagerekend;False
+14;222699;Dylan Vente;sc Heerenveen;A;3,02;3;90;nagerekend;False
+14;222702;Owen Wijndal;Ajax;V;1,97;1;90;nagerekend;False
+14;223203;Perr Schuurs;N.E.C.;V;0,91;0;0;nagerekend;False
+14;226957;Niklas Vesterlund;FC Utrecht;V;1,95;3;4;nagerekend;False
+14;227127;Yves Bissouma;Ajax;M;1,79;-2;67;nagerekend;False
+14;228653;Alfons Sampsted;Go Ahead Eagles;V;0,66;0;55;nagerekend;False
+14;229595;Maarten Paes;Ajax;K;0,47;5;90;nagerekend;False
+14;230428;Philippe Sandler;N.E.C.;V;0,3;0;0;nagerekend;False
+14;231765;Guus Til;PSV;M;5,4;3;17;nagerekend;False
+14;233375;Sam Kersten;sc Heerenveen;V;2,32;3;90;nagerekend;False
+14;233378;Koen Kostons;PEC Zwolle;A;0,4;0;0;nagerekend;False
+14;234548;Álex Pozo;ADO Den Haag;M;0,57;0;0;nagerekend;False
+14;235628;Calvin Stengs;AZ;M;2,6;1;34;nagerekend;False
+14;235905;Dennis Man;PSV;A;1,58;0;0;nagerekend;False
+14;240244;Armando Obispo;PSV;V;3,72;0;0;nagerekend;False
+14;240795;Elias Sørensen;PEC Zwolle;A;0,69;0;0;nagerekend;False
+14;240860;Kaj Sierhuis;N.E.C.;A;1,02;0;0;nagerekend;False
+14;241270;Florian Kastenmeier;Feyenoord;K;0,0;1;90;nagerekend;False
+14;244287;Iván Márquez;Fortuna Sittard;V;1,22;0;45;nagerekend;False
+14;246074;Melle Meulensteen;Go Ahead Eagles;M;1,24;0;90;nagerekend;False
+14;247955;Lutsharel Geertruida;PSV;V;3,76;6;90;nagerekend;False
+14;247957;Mitchel Bakker;N.E.C.;V;1,29;0;90;nagerekend;False
+14;247958;Thijs Oosting;PEC Zwolle;M;1,36;0;0;nagerekend;False
+14;248885;Thibo Baeten;Go Ahead Eagles;A;0,78;0;82;nagerekend;False
+14;250676;Sergiño Dest;PSV;V;3,9;6;90;nagerekend;False
+14;420687;Jari De Busser;AZ;K;3,02;1;90;nagerekend;False
+14;420922;Jan Zamburek;ADO Den Haag;M;0,62;0;83;nagerekend;False
+14;422078;Willum Willumsson;N.E.C.;M;0,76;0;76;nagerekend;False
+14;422185;Mathis Suray;Go Ahead Eagles;A;1,74;0;90;nagerekend;False
+14;428920;Marco Rente;FC Groningen;V;3,66;0;0;nagerekend;False
+14;429171;Mauro Júnior;PSV;V;3,9;0;0;nagerekend;False
+14;429439;Nicky Souren;SC Cambuur;M;3,39;1;73;nagerekend;False
+14;431637;Mees de Wit;AZ;V;1,73;1;12;nagerekend;False
+14;434030;Brynjólfur Willumsson;FC Groningen;A;6,71;1;90;nagerekend;False
+14;434384;Rodrigo Guth;Fortuna Sittard;V;1,47;0;90;nagerekend;False
+14;437370;Donát Bárány;ADO Den Haag;A;0,38;0;6;nagerekend;False
+14;437726;Arthur Zagré;FC Utrecht;V;1,8;0;0;nagerekend;False
+14;437878;Devid Eugene Bouah;SC Cambuur;V;1,72;1;90;nagerekend;False
+14;439742;Ricardo Pepi;PSV;A;2,47;3;79;nagerekend;False
+14;441297;Syb van Ottele;Fortuna Sittard;V;1,54;0;90;nagerekend;False
+14;441300;Dirk Proper;sc Heerenveen;M;0,76;3;29;nagerekend;False
+14;441301;Mohamed Ihattaren;Fortuna Sittard;M;2,25;0;83;nagerekend;False
+14;443609;Ole Romeny;Fortuna Sittard;A;0,34;0;0;nagerekend;False
+14;444853;Jalen Hawkins;ADO Den Haag;A;1,97;0;0;nagerekend;False
+14;446023;Simon Graves;PEC Zwolle;V;1,15;-2;90;nagerekend;False
+14;44604;Nordin Amrabat;FC Utrecht;A;1,6;6;66;nagerekend;False
+14;446189;Matej Kovar;PSV;K;3,63;10;90;nagerekend;False
+14;448159;Sékou Sylla;ADO Den Haag;V;1,46;0;6;nagerekend;False
+14;449414;Evert Linthorst;Go Ahead Eagles;M;0,44;0;0;nagerekend;False
+14;450074;Nigel Thomas;ADO Den Haag;A;3,13;0;45;nagerekend;False
+14;45034;Ivan Perisic;PSV;A;2,66;0;0;nagerekend;False
+14;453106;Charles Vanhoutte;Feyenoord;M;1,25;1;84;nagerekend;False
+14;456307;Nikolas Panagiotou;FC Utrecht;V;1,95;0;90;nagerekend;False
+14;458185;Tsuyoshi Watanabe;Feyenoord;V;1,75;1;10;nagerekend;False
+14;458683;Darko Nejasmic;N.E.C.;M;1,7;0;76;nagerekend;False
+14;459655;Sydney van Hooijdonk;PEC Zwolle;A;2,5;4;90;nagerekend;False
+14;460855;Sem Steijn;Feyenoord;M;1,64;0;0;nagerekend;False
+14;462095;Thomas van den Belt;FC Twente;M;1,75;0;0;nagerekend;False
+14;463005;Bart van Rooij;FC Twente;V;2,93;6;90;nagerekend;False
+14;463214;Simon Janssen;Excelsior;V;1,4;0;0;nagerekend;False
+14;463414;Sven Mijnans;PSV;M;4,59;6;72;nagerekend;False
+14;464744;Davy van den Berg;FC Utrecht;M;1,12;3;66;nagerekend;False
+14;465548;Maxime Delanghe;Willem II;K;0,83;2;90;nagerekend;False
+14;465634;Gonçalo Borges;Feyenoord;A;0,46;0;0;nagerekend;False
+14;465677;Mika Mármol;Feyenoord;V;1,8;1;90;nagerekend;False
+14;468815;Shunsuke Mito;Sparta Rotterdam;M;1,73;1;71;nagerekend;False
+14;470845;Dylan Mbayo;PEC Zwolle;A;2,11;1;70;nagerekend;False
+14;475560;Jasper Dahlhaus;Fortuna Sittard;V;1,38;0;90;nagerekend;False
+14;476616;Yassin Oukili;Fortuna Sittard;M;0,32;0;0;nagerekend;False
+14;477408;Victor Edvardsen;Go Ahead Eagles;A;1,34;0;82;nagerekend;False
+14;477625;Lucas Rosa;Ajax;V;1,38;1;90;nagerekend;False
+14;478011;Marcos Leonardo Santos Almeida;Ajax;A;1,7;1;22;nagerekend;False
+14;482257;Oussama Targhalline;Feyenoord;M;1,13;1;90;nagerekend;False
+14;482550;Nökkvi Thórisson;Telstar;A;2,48;0;68;nagerekend;False
+14;484406;Javi López;Feyenoord;V;1,66;1;79;nagerekend;False
+14;485123;Márk Csinger;FC Groningen;V;3,55;1;79;nagerekend;False
+14;486465;Søren Tengstedt;Go Ahead Eagles;A;2,16;0;68;nagerekend;False
+14;487709;Vasilios Zagaritis;sc Heerenveen;V;2,16;3;90;nagerekend;False
+14;488213;Tolu Arokodare;Ajax;A;3,15;1;67;nagerekend;False
+14;488355;Ramiz Zerrouki;FC Twente;M;2,5;3;90;nagerekend;False
+14;488357;Jason Çeka;SC Cambuur;A;4,65;1;90;nagerekend;False
+14;489651;Nathan Tjoe-A-On;Willem II;V;0,38;0;0;nagerekend;False
+14;489856;Alwande Roaldsøy;Sparta Rotterdam;M;0,47;0;0;nagerekend;False
+14;490245;Ringo Meerveld;sc Heerenveen;M;2,57;3;60;nagerekend;False
+14;490731;Gonzalo Crettaz;N.E.C.;K;1,33;0;90;nagerekend;False
+14;491278;Dean James;Go Ahead Eagles;V;0,35;0;0;nagerekend;False
+14;491412;Rik Mulders;SC Cambuur;M;1,41;0;0;nagerekend;False
+14;491598;Cameron Peupion;ADO Den Haag;A;1,27;2;45;nagerekend;False
+14;491792;Stefán Sigurdarson;Go Ahead Eagles;A;1,52;0;7;nagerekend;False
+14;492165;Kilian Nikièma;ADO Den Haag;K;2,3;0;90;nagerekend;False
+14;492260;Casper Terho;Sparta Rotterdam;A;0,47;0;0;nagerekend;False
+14;492630;Tijs Velthuis;PEC Zwolle;V;1,04;1;9;nagerekend;False
+14;492656;Jonas Jensen-Abbew;ADO Den Haag;V;1,89;0;47;nagerekend;False
+14;492765;Ar'Jany Martha;Telstar;A;3,25;0;90;nagerekend;False
+14;492770;Julius Dirksen;Go Ahead Eagles;V;0,43;0;90;nagerekend;False
+14;492954;Amine Et-Taïbi;Willem II;V;0,13;1;19;nagerekend;False
+14;492976;Luca Oyen;sc Heerenveen;M;1,56;11;3;nagerekend;False
+14;492979;Matisse Didden;FC Utrecht;V;2,68;0;90;nagerekend;False
+14;492980;Mats Lemmens;Willem II;V;0,75;1;90;nagerekend;False
+14;493014;Oliver Edvardsen;Ajax;A;0,56;1;16;nagerekend;False
+14;493349;Édouard Michut;Fortuna Sittard;M;0,57;0;0;nagerekend;False
+14;494959;Noah Naujoks;Excelsior;M;3,15;3;90;nagerekend;False
+14;494962;Sem Valk;Telstar;V;2,57;0;90;nagerekend;False
+14;494964;Thijs Jansen;SC Cambuur;K;2,6;1;90;nagerekend;False
+14;497857;Ahmetcan Kaplan;N.E.C.;V;1,08;-3;90;nagerekend;False
+14;498040;Youri Baas;Ajax;V;1,82;1;90;nagerekend;False
+14;498047;Gabi Caschili;Telstar;M;2,13;0;7;nagerekend;False
+14;498049;Mylian Jiménez;ADO Den Haag;M;1,0;0;0;nagerekend;False
+14;498217;Teo Quintero;Sparta Rotterdam;V;0,99;0;0;nagerekend;False
+14;498481;Denso Kasius;AZ;V;1,67;1;12;nagerekend;False
+14;499036;Anthony Descotte;Fortuna Sittard;A;2,69;0;90;nagerekend;False
+14;500032;Ángel Alarcón;FC Utrecht;A;2,23;0;0;nagerekend;False
+14;501441;Kiliann Sildillia;PSV;V;1,64;16;9;nagerekend;False
+14;501599;Maxence Rivera;sc Heerenveen;A;2,15;3;29;nagerekend;False
+14;501776;Patrick Brouwer;Telstar;A;2,93;0;90;nagerekend;False
+14;503593;Gabriel Brás;N.E.C.;V;0,75;0;0;nagerekend;False
+14;504750;Justin Hubner;Fortuna Sittard;V;1,77;10;90;nagerekend;False
+14;505422;Oskar Sivertsen;Go Ahead Eagles;A;0,78;0;21;nagerekend;False
+14;506214;Jacob Ondrejka;FC Groningen;A;4,6;1;24;nagerekend;False
+14;508546;Casper Widell;Excelsior;V;2,38;6;90;nagerekend;False
+14;510162;Ryan Flamingo;PSV;V;1,43;0;0;nagerekend;False
+14;510170;Julian Baas;Sparta Rotterdam;M;0,4;4;90;nagerekend;False
+14;510620;Evan Rottier;ADO Den Haag;A;3,62;6;90;nagerekend;False
+14;510660;Guus Offerhaus;FC Utrecht;V;0,0;0;24;nagerekend;False
+14;510779;Tyrone Owusu;Telstar;M;3,46;0;0;nagerekend;False
+14;511167;Daan Rots;FC Twente;A;3,37;3;90;nagerekend;False
+14;511168;Mees Hilgers;sc Heerenveen;V;1,0;3;76;nagerekend;False
+14;511268;Rick Meissen;Excelsior;V;1,95;6;28;nagerekend;False
+14;511356;Yoann Cathline;FC Utrecht;A;3,0;11;85;nagerekend;False
+14;511784;Joel Ideho;Sparta Rotterdam;A;0,24;7;45;nagerekend;False
+14;511786;Kristian Hlynsson;FC Twente;M;1,42;3;59;nagerekend;False
+14;512115;Olivier Aertssen;PEC Zwolle;V;1,22;1;90;nagerekend;False
+14;512318;Jorn Berkhout;SC Cambuur;V;1,0;0;0;nagerekend;False
+14;513209;Valentin Sulzbacher;Excelsior;M;0,89;0;0;nagerekend;False
+14;513426;Matteo Waem;ADO Den Haag;V;1,39;0;0;nagerekend;False
+14;513429;Tjark Ernst;Feyenoord;K;1,86;0;0;nagerekend;False
+14;513579;Nicolas Binder;SC Cambuur;A;5,23;1;90;nagerekend;False
+14;513594;Tobias Sommer;PEC Zwolle;M;0,97;1;19;nagerekend;False
+14;514353;Calvin Twigt;Willem II;M;0,99;9;90;nagerekend;False
+14;515429;Lasse Wilhelm;ADO Den Haag;V;1,31;0;90;nagerekend;False
+14;515937;Jacob Trenskow;sc Heerenveen;A;3,47;5;90;nagerekend;False
+14;521880;Stav Lemkin;FC Twente;V;0,65;6;36;nagerekend;False
+14;52980;Ivo Pinto;Fortuna Sittard;V;1,65;0;90;nagerekend;False
+14;533633;Devin Haen;Willem II;A;2,74;-2;90;nagerekend;False
+14;533713;Tomas Galvez;Go Ahead Eagles;V;0,47;0;7;nagerekend;False
+14;533719;Adrian Blake;FC Utrecht;A;2,0;0;0;nagerekend;False
+14;537472;Lequincio Zeefuik;Fortuna Sittard;A;0,63;0;0;nagerekend;False
+14;538037;Maxim Dekker;Willem II;V;0,65;1;90;nagerekend;False
+14;538157;Isaac Babadi;Sparta Rotterdam;M;2,13;1;18;nagerekend;False
+14;538777;Thijmen Blokzijl;FC Groningen;V;3,81;5;90;nagerekend;False
+14;538778;Tika de Jonge;FC Groningen;M;3,96;1;90;nagerekend;False
+14;538779;Luciano Valente;Feyenoord;M;2,14;9;90;nagerekend;False
+14;540409;Finn Stam;Willem II;V;0,58;1;50;nagerekend;False
+14;543294;Lennard Hartjes;Excelsior;M;2,2;3;90;nagerekend;False
+14;543467;Ágúst Thorsteinsson;Excelsior;A;2,21;5;79;nagerekend;False
+14;544005;Ibrahim Cissoko;PEC Zwolle;A;0,97;1;58;nagerekend;False
+14;544947;Marius Broholm;FC Utrecht;M;1,68;3;23;nagerekend;False
+14;545713;Ilyès Hamache;SC Cambuur;A;5,61;9;90;nagerekend;False
+14;546398;Rui Jorge Monteiro Mendes;Telstar;A;0,73;0;21;nagerekend;False
+14;546410;Paul Wanner;PSV;M;0,0;3;80;nagerekend;False
+14;546517;Maas Willemsen;sc Heerenveen;V;2,63;0;0;nagerekend;False
+14;546518;Philip Brittijn;Fortuna Sittard;M;2,01;0;45;nagerekend;False
+14;546601;Milan Zonneveld;Sparta Rotterdam;A;3,84;7;90;nagerekend;False
+14;546604;Younes Taha;FC Twente;M;2,91;0;81;nagerekend;False
+14;546734;Nick de Groot;Fortuna Sittard;M;0,97;0;0;nagerekend;False
+14;546816;Levi Smans;sc Heerenveen;M;2,16;3;86;nagerekend;False
+14;547098;Emirhan Demircan;Telstar;A;2,05;-3;89;nagerekend;False
+14;547218;Nacho Ferri;Feyenoord;A;2,68;-1;79;nagerekend;False
+14;548721;Sem van Duijn;FC Utrecht;A;1,75;0;0;nagerekend;False
+14;549127;Esmir Bajraktarevic;PSV;A;3,19;3;90;nagerekend;False
+14;549458;Oscar Gloukh;Ajax;M;2,53;1;90;nagerekend;False
+14;549738;Marko Farji;sc Heerenveen;A;0,97;3;3;nagerekend;False
+14;549945;Wout Asselman;SC Cambuur;M;0,53;1;1;nagerekend;False
+14;550226;Wouter Goes;AZ;V;2,1;-2;45;nagerekend;False
+14;550227;Dave Kwakman;AZ;M;2,99;1;90;nagerekend;False
+14;550228;Ro-Zangelo Daal;AZ;A;3,11;1;90;nagerekend;False
+14;550451;Oualid Agougil;FC Utrecht;M;2,0;3;12;nagerekend;False
+14;550456;Jaden Slory;Willem II;A;0,5;1;19;nagerekend;False
+14;550458;Fabiano Rust;Telstar;A;0,41;0;0;nagerekend;False
+14;550822;Daouda Weidmann;FC Twente;M;2,07;3;30;nagerekend;False
+14;552034;Noé Lebreton;N.E.C.;M;1,94;-3;76;nagerekend;False
+14;554179;Daniël van Vianen;Excelsior;M;0,9;0;0;nagerekend;False
+14;554192;Michal Rosiak;FC Twente;M;0,92;0;0;nagerekend;False
+14;554203;David Garden;Excelsior;A;1,68;0;0;nagerekend;False
+14;554214;Siebe Wylin;Fortuna Sittard;V;1,33;0;6;nagerekend;False
+14;554438;Juho Kilo;ADO Den Haag;M;3,17;6;90;nagerekend;False
+14;554683;Yarek Gasiorowski;PSV;V;0,95;6;90;nagerekend;False
+14;554831;Erik Flataker;Go Ahead Eagles;A;0,46;0;45;nagerekend;False
+14;554837;Oliver Braude;sc Heerenveen;V;2,56;3;90;nagerekend;False
+14;55543;Bryan Linssen;N.E.C.;A;2,06;-8;90;nagerekend;False
+14;557881;Pascal Mulder;ADO Den Haag;V;1,75;0;42;nagerekend;False
+14;55882;Tjaronn Chery;N.E.C.;M;1,73;0;90;nagerekend;False
+14;560108;Nolhan Courtens;sc Heerenveen;M;2,5;3;60;nagerekend;False
+14;560116;Rayane Bounida;Ajax;M;1,39;1;34;nagerekend;False
+14;560374;Lewis Schouten;AZ;M;1,38;0;0;nagerekend;False
+14;560551;Weslley Pinto Batista;AZ;A;1,12;0;0;nagerekend;False
+14;563877;Mexx Meerdink;AZ;A;4,19;1;90;nagerekend;False
+14;564251;Nils Rossen;Telstar;M;2,51;0;90;nagerekend;False
+14;565011;Tobias Storm;N.E.C.;V;1,14;0;0;nagerekend;False
+14;565013;Anton Gaaei;Ajax;V;0,5;0;0;nagerekend;False
+14;565814;Damian van der Haar;PEC Zwolle;V;1,68;5;80;nagerekend;False
+14;565905;Seiya Maikuma;AZ;V;0,67;0;0;nagerekend;False
+14;568125;Deveron Fonville;N.E.C.;V;1,07;0;90;nagerekend;False
+14;568188;Kees Smit;AZ;M;0,54;0;0;nagerekend;False
+14;568281;Matej Sín;ADO Den Haag;M;1,88;0;0;nagerekend;False
+14;568331;Kodai Sano;PSV;M;3,58;3;90;nagerekend;False
+14;568423;Valdemar Byskov;AZ;M;2,61;1;55;nagerekend;False
+14;569014;Eric da Silva Moreira;Excelsior;V;1,09;6;61;nagerekend;False
+14;571329;Sven Simons;Fortuna Sittard;M;1,3;0;22;nagerekend;False
+14;57133;Sergio Padt;FC Utrecht;K;1,43;0;0;nagerekend;False
+14;573060;Rafik El Arguioui;SC Cambuur;M;4,62;9;73;nagerekend;False
+14;573121;Givairo Read;Feyenoord;V;2,58;1;90;nagerekend;False
+14;574369;Shiloh 't Zand;Fortuna Sittard;M;1,65;3;90;nagerekend;False
+14;574370;Milan Hokke;ADO Den Haag;V;1,53;-3;83;nagerekend;False
+14;576736;Aymen Sliti;Excelsior;A;3,15;9;90;nagerekend;False
+14;576739;Elijah Dijkstra;AZ;V;2,68;1;77;nagerekend;False
+14;576753;Skye Vink;SC Cambuur;A;1,19;0;0;nagerekend;False
+14;576754;Tygo Land;FC Groningen;M;2,6;1;24;nagerekend;False
+14;577017;Jesse Bal;ADO Den Haag;A;1,92;0;18;nagerekend;False
+14;577122;Billy Van Duijl;SC Cambuur;V;3,37;1;90;nagerekend;False
+14;577318;Mario Domínguez;Excelsior;A;2,47;3;60;nagerekend;False
+14;577717;Ruben van Bommel;PSV;A;3,68;15;82;nagerekend;False
+14;578361;Ismaël Baouf;SC Cambuur;V;3,55;1;90;nagerekend;False
+14;578503;Bernt Klaverboer;sc Heerenveen;K;2,67;3;90;nagerekend;False
+14;579076;Ilano Silva Timas;Excelsior;M;0,66;0;0;nagerekend;False
+14;581136;Anis Hadj Moussa;Feyenoord;A;2,04;1;90;nagerekend;False
+14;581593;Lovro Stubljar;FC Groningen;K;1,69;0;0;nagerekend;False
+14;582587;Thijs Kraaijeveld;Feyenoord;M;1,27;1;90;nagerekend;False
+14;582592;Irakli Yegoian;Excelsior;M;2,65;3;90;nagerekend;False
+14;584447;Sondre Ørjasæter;FC Twente;A;3,0;9;59;nagerekend;False
+14;584686;Nesto Groen;Excelsior;A;0,7;3;29;nagerekend;False
+14;587537;Yannick Eduardo;ADO Den Haag;A;2,36;9;90;nagerekend;False
+14;588737;Robbin Weijenberg;Go Ahead Eagles;M;0,21;0;45;nagerekend;False
+14;588756;Aske Adelgaard;FC Twente;V;2,82;6;90;nagerekend;False
+14;58877;Daley Blind;Ajax;V;1,13;0;0;nagerekend;False
+14;589895;Jan Bürger;PEC Zwolle;V;1,33;1;31;nagerekend;False
+14;592436;Travis Hernes;FC Groningen;M;0,63;0;0;nagerekend;False
+14;593017;Gerald Alders;Telstar;V;0,81;0;82;nagerekend;False
+14;593232;Artem Stepanov;FC Utrecht;A;2,5;12;77;nagerekend;False
+14;597036;Gjivai Zechiël;Feyenoord;M;2,5;1;20;nagerekend;False
+14;597363;Thom van Bergen;FC Groningen;A;6,0;7;90;nagerekend;False
+14;59836;Nick Viergever;PEC Zwolle;V;1,6;1;90;nagerekend;False
+14;601181;Jorg Schreuders;FC Groningen;M;4,07;1;90;nagerekend;False
+14;607727;Abdelnour Soualhia;Telstar;V;2,96;0;90;nagerekend;False
+14;609883;Marvin Young;Sparta Rotterdam;V;1,46;1;90;nagerekend;False
+14;611885;Rojendro Oudsten;Telstar;M;1,07;0;0;nagerekend;False
+14;615379;Dies Janse;Ajax;V;1,21;1;22;nagerekend;False
+14;615380;Eus Waayers;Go Ahead Eagles;V;0,0;0;34;nagerekend;False
+14;615392;Shaqueel van Persie;Feyenoord;A;0,79;1;10;nagerekend;False
+14;621217;Othniël Raterink;ADO Den Haag;V;1,22;0;90;nagerekend;False
+14;622034;Fofin Turay;Telstar;A;0,41;0;0;nagerekend;False
+14;623206;Kevin Kers;N.E.C.;A;2,1;0;0;nagerekend;False
+14;62399;Dusan Tadić;N.E.C.;A;1,26;0;90;nagerekend;False
+14;624879;Aaron Bouwman;Ajax;V;1,8;1;90;nagerekend;False
+14;624906;Sami Bouhoudane;SC Cambuur;A;2,09;1;16;nagerekend;False
+14;624929;Lucas Jetten;SC Cambuur;V;0,58;0;0;nagerekend;False
+14;625192;Wiebe Kooistra;SC Cambuur;A;0,87;0;0;nagerekend;False
+14;625317;Nick Fichtinger;PEC Zwolle;M;0,61;1;90;nagerekend;False
+14;625589;Per Kloosterboer;FC Utrecht;V;1,28;7;90;nagerekend;False
+14;625950;Kasey Bos;Excelsior;V;1,59;6;90;nagerekend;False
+14;626619;Harrie Kuster;Telstar;M;0,87;0;7;nagerekend;False
+14;629311;Mats Egbring;sc Heerenveen;V;0,59;0;0;nagerekend;False
+14;630312;Ayoni Santos;PSV;M;2,15;6;7;nagerekend;False
+14;630606;Nick Verschuren;Sparta Rotterdam;V;0,75;1;45;nagerekend;False
+14;632961;Iwan Henstra;SC Cambuur;M;2,12;1;16;nagerekend;False
+14;633740;Jordy Bawuah;FC Twente;M;0,93;3;8;nagerekend;False
+14;633744;Wouter Prins;FC Groningen;V;3,54;1;65;nagerekend;False
+14;634247;Djomar Giersthove;Sparta Rotterdam;V;1,08;1;18;nagerekend;False
+14;634249;Jan Plug;Excelsior;V;1,83;6;90;nagerekend;False
+14;635361;Clement Bischoff;N.E.C.;A;1,25;-3;90;nagerekend;False
+14;636868;Ruud Nijstad;FC Twente;V;2,85;6;90;nagerekend;False
+14;637895;Ayoub Oufkir;AZ;A;2,2;1;90;nagerekend;False
+14;638558;Eser Gürbüz;Willem II;A;0,32;1;70;nagerekend;False
+14;639577;Tyrique Mercera;FC Groningen;V;1,47;0;0;nagerekend;False
+14;641712;Anass Zarrouk;Willem II;M;1,39;0;0;nagerekend;False
+14;643481;Giannino Vianello;Sparta Rotterdam;A;0,59;1;71;nagerekend;False
+14;644574;Nils Eggens;FC Groningen;A;2,54;0;0;nagerekend;False
+14;644623;Marcus Linday;sc Heerenveen;M;1,78;3;86;nagerekend;False
+14;646065;Mateo Chávez;AZ;V;3,75;1;77;nagerekend;False
+14;646066;Cedric Hatenboer;Sparta Rotterdam;M;1,83;1;84;nagerekend;False
+14;647148;Lucas Vennegoor of Hesselink;FC Twente;A;2,2;0;0;nagerekend;False
+14;647853;Wassim Bouziane;AZ;A;0,54;0;0;nagerekend;False
+14;647866;Kasper Boogaard;Willem II;M;0,77;-2;90;nagerekend;False
+14;648444;Osman Turay;Excelsior;V;0,43;0;0;nagerekend;False
+14;648689;Tobias van den Elshout;Feyenoord;M;0,79;1;69;nagerekend;False
+14;648777;Gaoussou Diarra;Feyenoord;A;0,67;0;0;nagerekend;False
+14;649943;Yacqub Finey;Excelsior;M;0,37;0;0;nagerekend;False
+14;650530;Jorthy Mokio;Ajax;M;2,59;0;0;nagerekend;False
+14;650593;Amir Bouhamdi;PSV;A;0,68;0;0;nagerekend;False
+14;650596;Shuryjano Cornecion;PSV;M;1,58;0;0;nagerekend;False
+14;650628;Abdellah Ouazane;Ajax;M;1,29;0;0;nagerekend;False
+14;651260;Noah Fernandez;PSV;M;1,39;6;9;nagerekend;False
+14;652959;Andrej Kostic;Sparta Rotterdam;A;1,24;0;0;nagerekend;False
+14;659908;David van der Werff;FC Groningen;M;2,42;1;65;nagerekend;False
+14;660647;Gabriel Reiziger;PEC Zwolle;M;0,41;0;0;nagerekend;False
+14;664261;Adam Tahaui;N.E.C.;M;0,6;0;13;nagerekend;False
+14;664435;Per van Loon;Willem II;M;0,34;-2;39;nagerekend;False
+14;664539;Isaiah Ahmed;Telstar;M;1,98;0;0;nagerekend;False
+14;669397;Ethan Apkakou;SC Cambuur;M;0,96;0;0;nagerekend;False
+14;672422;Bendegúz Kovács;AZ;A;1,66;3;12;nagerekend;False
+14;672642;Lushendry Martes;Sparta Rotterdam;V;1,37;1;5;nagerekend;False
+14;675342;Morgan Costarelli;SC Cambuur;V;3,17;5;90;nagerekend;False
+14;675896;Illaijh de Ruijter;ADO Den Haag;V;0,55;0;0;nagerekend;False
+14;680600;Jelani Seedorf;Telstar;A;0,99;0;0;nagerekend;False
+14;680672;Uriël van Aalst;Willem II;M;1,86;0;0;nagerekend;False
+14;685552;Mikkel Hansen;PSV;A;1,18;0;0;nagerekend;False
+14;687190;Jerayno Schaken;Feyenoord;A;1,08;0;0;nagerekend;False
+14;692988;Fabian Kvam;SC Cambuur;A;0,0;1;1;nagerekend;False
+14;694232;Daan Visser;SC Cambuur;M;1,07;1;36;nagerekend;False
+14;699925;Yassir Salah Rahmouni;Go Ahead Eagles;M;0,63;0;90;nagerekend;False
+14;703696;Robin van Cruijsen;Sparta Rotterdam;M;1,42;0;0;nagerekend;False
+14;703855;Jismerai Dillema;FC Groningen;M;0,62;0;0;nagerekend;False
+14;704343;Noach Shenkman;Telstar;M;1,56;0;82;nagerekend;False
+14;72162;Jasper Cillessen;Go Ahead Eagles;K;0,26;0;90;nagerekend;False
+14;722747;Gilles van der Wal;PEC Zwolle;M;1,06;1;19;nagerekend;False
+14;727095;Ryan Metu;FC Groningen;A;1,17;0;0;nagerekend;False
+14;77318;Marc ter Stegen;Ajax;K;1,68;0;0;nagerekend;False
+14;79901;Jens Toornstra;Sparta Rotterdam;M;1,08;1;5;nagerekend;False
+14;85352;Bruno Martins Indi;Sparta Rotterdam;V;0,81;0;0;nagerekend;False
+14;85654;Jordy Clasie;AZ;M;1,66;9;45;nagerekend;False
+14;88276;Luuk Koopmans;Fortuna Sittard;K;0,43;1;90;nagerekend;False
+14;88935;Steven Berghuis;Ajax;M;0,74;4;55;nagerekend;False
+14;93687;Mattijs Branderhorst;Fortuna Sittard;K;1,56;0;0;nagerekend;False
