@@ -38,7 +38,7 @@ ARCHIEF = DATA / "voorspelling_archief.csv"
 UIT = DATA / "terugblik.csv"
 SCHEIDING = ";"
 ARCHIEF_KOL = ["ronde", "opta_id", "verw_punten", "bewaard"]
-UIT_KOL = ["ronde", "opta_id", "naam", "club", "positie", "verw_punten", "punten", "minuten", "bron"]
+UIT_KOL = ["ronde", "opta_id", "naam", "club", "positie", "verw_punten", "punten", "minuten", "bron", "voorlopig"]
 
 
 def lees(pad):
@@ -70,6 +70,22 @@ def volgende_ronde(rondes):
         if waar(r["volgende"]):
             return int(r["ronde"])
     return None
+
+
+def gespeelde_rondes(rondes, wedstrijden):
+    """Rondes om terug te blikken, en welke daarvan nog voorlopig zijn.
+
+    Een ronde telt mee zodra de bron hem afgesloten heeft, of zodra al zijn
+    wedstrijden gespeeld zijn. De bron sluit een ronde pas een dag of twee na
+    de laatste wedstrijd officieel af; tot dan heet hij hier voorlopig (de
+    punten kunnen dan nog net veranderen, bijvoorbeeld een kaart of assist die
+    later wordt toegekend)."""
+    officieel = {int(r["ronde"]) for r in rondes if waar(r["afgelopen"])}
+    per_ronde = defaultdict(list)
+    for w in wedstrijden:
+        per_ronde[int(w["ronde"])].append(waar(w["afgelopen"]))
+    gespeeld = {r for r, klaar in per_ronde.items() if klaar and all(klaar)}
+    return officieel | gespeeld, gespeeld - officieel
 
 
 def bijwerken_archief(rondes, vp_rijen, bestaand, nu):
@@ -140,7 +156,7 @@ def maak():
     archief = bijwerken_archief(rondes, lees(DATA / "verwachte_punten_wedstrijden.csv"), lees(ARCHIEF), nu)
     schrijf(ARCHIEF, ARCHIEF_KOL, archief)
 
-    afgelopen = {int(r["ronde"]) for r in rondes if waar(r["afgelopen"])}
+    afgelopen, voorlopig = gespeelde_rondes(rondes, lees(DATA / "wedstrijden.csv"))
     # Echte punten en minuten per speler per afgelopen ronde
     echt = {}
     info = {}
@@ -181,7 +197,8 @@ def maak():
             continue
         naam, club, pos = info.get(sid, ("", "", ""))
         rijen.append({"ronde": ronde, "opta_id": sid, "naam": naam, "club": club, "positie": pos,
-                      "verw_punten": round(verw, 2), "punten": p, "minuten": m, "bron": bron})
+                      "verw_punten": round(verw, 2), "punten": p, "minuten": m, "bron": bron,
+                      "voorlopig": "True" if ronde in voorlopig else "False"})
     schrijf(UIT, UIT_KOL, rijen)
 
 

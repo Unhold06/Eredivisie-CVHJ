@@ -1422,9 +1422,10 @@
         <div class="tb-staven"><span class="tb-v" style="height:${Math.round(60 * x.verw / maxH)}px"></span><span class="tb-e" style="height:${Math.round(60 * Math.max(0, x.echt) / maxH)}px"></span></div>
         <small>r${x.r}${x.bewaard ? "" : "*"}</small></div>`).join("");
     const bron = D.terugblik[r] === "archief" ? "de voorspelling die de app toen gaf" : "nagerekend met alleen de data van vóór de ronde (zonder het blessurenieuws van toen)";
+    const voorlopig = (D.terugblikVoorlopig || []).includes(r);
     doos.innerHTML = `<h2 class="sectie-kop">Terugblik</h2>
       <div class="balk"><label class="veld">Ronde
-        <select id="tb-ronde">${rondes.map(x => `<option value="${x}"${x === r ? " selected" : ""}>Speelronde ${x}</option>`).join("")}</select></label></div>
+        <select id="tb-ronde">${rondes.map(x => `<option value="${x}"${x === r ? " selected" : ""}>Speelronde ${x}${(D.terugblikVoorlopig || []).includes(x) ? " (voorlopig)" : ""}</option>`).join("")}</select></label></div>
       <div class="tb-grafiek">${balk}</div>
       <p class="uitleg-klein"><span class="tb-v legenda"></span> verwacht <span class="tb-e legenda"></span> echt. Over ${overzicht.length} rondes: ${nl1(somV)} verwacht, ${nl1(somE)} echt. * = je huidige team (de app bewaart je team pas vanaf nu per ronde).</p>
       <div class="kaartjes">
@@ -1432,6 +1433,7 @@
         <div><b>${nl1(tot.echt)}</b><small>echt (eigen telling)</small></div>
         <div class="${tot.echt >= tot.verw ? "plus" : "min"}"><b>${tot.echt >= tot.verw ? "+" : ""}${nl1(tot.echt - tot.verw)}</b><small>verschil</small></div>
       </div>
+      ${voorlopig ? `<div class="melding">Ronde ${r} is gespeeld maar nog niet officieel afgesloten. De punten zijn voorlopig en kunnen nog net veranderen.</div>` : ""}
       ${t.bewaard ? "" : `<div class="melding">Voor ronde ${r} is je team van toen niet bewaard. Je ziet hoe je <b>huidige team</b> het in die ronde deed.</div>`}
       <ul class="redenen">${keuzes.join("")}</ul>
       <div class="tabel-wrap"><table class="opbouw tb-tabel">

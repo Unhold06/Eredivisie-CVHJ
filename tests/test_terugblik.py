@@ -25,6 +25,16 @@ class TestTerugblik(unittest.TestCase):
         bestaand = [{"ronde": "3", "opta_id": "1", "verw_punten": "3", "bewaard": "x"}]
         self.assertEqual(terugblik.bijwerken_archief([{"ronde": "34", "volgende": "False"}], [], bestaand, "nu"), bestaand)
 
+    def test_ronde_telt_mee_als_alle_wedstrijden_gespeeld_zijn(self):
+        rondes = [{"ronde": "13", "afgelopen": "True"}, {"ronde": "14", "afgelopen": "False"},
+                  {"ronde": "15", "afgelopen": "False"}]
+        wedstrijden = [{"ronde": "13", "afgelopen": "True"},
+                       {"ronde": "14", "afgelopen": "True"}, {"ronde": "14", "afgelopen": "True"},
+                       {"ronde": "15", "afgelopen": "True"}, {"ronde": "15", "afgelopen": "False"}]
+        afgelopen, voorlopig = terugblik.gespeelde_rondes(rondes, wedstrijden)
+        self.assertEqual(afgelopen, {13, 14})
+        self.assertEqual(voorlopig, {14})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -451,12 +451,15 @@ def terugblik(rijen):
     (archief = voorspelling van toen, nagerekend = later nagerekend)."""
     per = defaultdict(list)
     bron = {}
+    voorlopig = set()
     for r in rijen:
         ronde = int(getal(r["ronde"]))
         per[r["opta_id"]].append([ronde, round(getal(r["verw_punten"]), 1), int(getal(r["punten"])),
                                   int(getal(r["minuten"]))])
         bron[ronde] = r["bron"]
-    return dict(per), {str(k): bron[k] for k in sorted(bron)}
+        if waar(r.get("voorlopig", "")):
+            voorlopig.add(ronde)
+    return dict(per), {str(k): bron[k] for k in sorted(bron)}, sorted(voorlopig)
 
 
 def start_ronde(rondes):
@@ -567,9 +570,10 @@ def maak():
             sp["vp"] = vp.get(sp["id"], [])
             sp["vpk"] = vpk.get(sp["id"], [])
     # Terugblik (scripts/terugblik.py): per afgelopen ronde verwacht naast echt.
-    tb, tb_bron = terugblik(lees("terugblik.csv"))
+    tb, tb_bron, tb_voorlopig = terugblik(lees("terugblik.csv"))
     if tb:
         data["terugblik"] = tb_bron
+        data["terugblikVoorlopig"] = tb_voorlopig
         for sp in data["spelers"]:
             if sp["id"] in tb:
                 sp["tb"] = tb[sp["id"]]
