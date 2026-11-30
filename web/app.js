@@ -293,28 +293,48 @@
 
   /* Spreiding: hoe zeker of riskant zijn de punten van een speler? */
   function spreidingHtml(sp, h) {
-    const r0 = h.rondes[0];
-    const een = M.spreiding(sp, [r0], 4000);
-    if (!een.wedstrijden || een.gem < 0.3) return "";
-    const hor = h.rondes.length > 1 ? M.spreiding(sp, h.rondes, 4000) : null;
-    const lab = C.risicoLabel(een);
-    // Staafjes: kans op elk aantal punten (−5 t/m 25, de rest samengevoegd).
+    // Alles over de gekozen horizon; daarnaast los de eerstvolgende ronde.
+    const rondes = h.rondes, r0 = rondes[0];
+    const hor = M.spreiding(sp, rondes, 4000);
+    if (!hor.wedstrijden || hor.gem < 0.3) return "";
+    const meer = rondes.length > 1;
+    const een = meer ? M.spreiding(sp, [r0], 4000) : hor;
+    const lab = C.risicoLabel(hor);
+    const naamR = meer ? `rondes ${r0}-${rondes[rondes.length - 1]}` : `ronde ${r0}`;
+    // Staafjes: kans op elk aantal punten over de horizon (uitschieters samengevoegd).
+    const keys = Object.keys(hor.histo).map(Number).sort((x, y) => x - y);
+    let cum = 0, lo = keys[0], hi = keys[keys.length - 1];
+    keys.forEach(k => { const v = cum; cum += hor.histo[k]; if (v < 0.01 * hor.n) lo = k; if (v < 0.99 * hor.n) hi = k; });
+    lo = Math.min(lo, 0);
+    const breedte = Math.max(1, Math.ceil((hi - lo + 1) / 30));
+    lo = Math.floor(lo / breedte) * breedte;
     const vak = [];
-    for (let k = -5; k <= 25; k++) vak.push({ k, n: 0 });
-    Object.entries(een.histo).forEach(([k, n]) => { const i = Math.max(0, Math.min(30, Number(k) + 5)); vak[i].n += n; });
+    for (let k = lo; k <= hi; k += breedte) vak.push({ k, n: 0 });
+    keys.forEach(k => { const i = Math.max(0, Math.min(vak.length - 1, Math.floor((k - lo) / breedte))); vak[i].n += hor.histo[k]; });
     const max = Math.max(...vak.map(v => v.n));
-    const staven = vak.map(v => `<div title="${v.k <= -5 ? "−5 of minder" : v.k >= 25 ? "25 of meer" : v.k} punten: ${pct(v.n / een.n)}"><span style="height:${Math.round(56 * v.n / max)}px" class="${v.k < 0 ? "neg" : ""}"></span>${v.k % 5 === 0 ? `<small>${v.k}</small>` : "<small>&nbsp;</small>"}</div>`).join("");
-    return `<h3>Spreiding${lab ? ` <span class="risico ${lab.id}">${lab.naam}</span>` : ""}</h3>
-      <p class="uitleg-klein">Ronde ${r0}${een.wedstrijden > 1 ? " (twee wedstrijden)" : ""} is ${een.n.toLocaleString("nl-NL")} keer nagespeeld: per wedstrijd een uitslag, of hij speelt, en zijn goals en assists als deel van de goals van zijn ploeg.</p>
+    const stap = breedte * Math.max(1, Math.round(5 / breedte));
+    const staven = vak.map((v, i) => {
+      const tot = v.k + breedte - 1;
+      const naam = i === 0 ? `${tot} of minder` : i === vak.length - 1 ? `${v.k} of meer` : breedte > 1 ? `${v.k} t/m ${tot}` : `${v.k}`;
+      return `<div title="${naam} punten: ${pct(v.n / hor.n)}"><span style="height:${Math.round(56 * v.n / max)}px" class="${v.k < 0 ? "neg" : ""}"></span>${v.k % stap === 0 ? `<small>${v.k}</small>` : "<small>&nbsp;</small>"}</div>`;
+    }).join("");
+    let uitschieter = hor.kans10, uitNaam = "kans op 10 of meer";
+    if (meer) {
+      const grens = 2 * hor.gem;
+      uitschieter = keys.filter(k => k >= grens).reduce((t, k) => t + hor.histo[k], 0) / hor.n;
+      uitNaam = `kans op ${Math.round(grens)} of meer (2× gemiddeld)`;
+    }
+    return `<h3>Spreiding ${esc(naamR)}${lab ? ` <span class="risico ${lab.id}">${lab.naam}</span>` : ""}</h3>
+      <p class="uitleg-klein">${meer ? `De ${rondes.length} rondes van je horizon (${hor.wedstrijden} wedstrijden) zijn` : `Ronde ${r0}${hor.wedstrijden > 1 ? " (twee wedstrijden)" : ""} is`} ${hor.n.toLocaleString("nl-NL")} keer nagespeeld: per wedstrijd een uitslag, of hij speelt, en zijn goals en assists als deel van de goals van zijn ploeg.${meer ? ` De getallen zijn het totaal over ${esc(naamR)}.` : ""}</p>
       <div class="kaartjes">
-        <div><b>${nl1(een.gem)}</b><small>gemiddeld r${r0}</small></div>
-        <div><b>${Math.round(een.p10)}–${Math.round(een.p90)}</b><small>8 van de 10 keer</small></div>
-        <div><b>${pct(een.kansNul)}</b><small>kans op 0 of minder</small></div>
-        <div><b>${pct(een.kans10)}</b><small>kans op 10 of meer</small></div>
-        ${hor ? `<div><b>${Math.round(hor.p10)}–${Math.round(hor.p90)}</b><small>${esc(korteHorizon(h))} (gem. ${nl1(hor.gem)})</small></div>` : ""}
+        <div><b>${nl1(hor.gem)}</b><small>gemiddeld ${esc(korteHorizon(h))}</small></div>
+        <div><b>${Math.round(hor.p10)}–${Math.round(hor.p90)}</b><small>8 van de 10 keer</small></div>
+        <div><b>${pct(hor.kansNul)}</b><small>kans op 0 of minder</small></div>
+        <div><b>${pct(uitschieter)}</b><small>${uitNaam}</small></div>
+        ${meer ? `<div><b>${Math.round(een.p10)}–${Math.round(een.p90)}</b><small>alleen r${r0} (gem. ${nl1(een.gem)})</small></div>` : ""}
       </div>
       <div class="spreiding">${staven}</div>
-      <p class="uitleg-klein">Zeker = punten liggen dicht bij het gemiddelde (vaste basisspeler, punten uit winst en clean sheets). Riskant = vaak weinig, soms een uitschieter (goals, of onzeker of hij speelt).</p>`;
+      <p class="uitleg-klein">Staafjes: hoe vaak elk aantal punten voorkomt over ${esc(naamR)}. Zeker = punten liggen dicht bij het gemiddelde (vaste basisspeler, punten uit winst en clean sheets). Riskant = vaak weinig, soms een uitschieter (goals, of onzeker of hij speelt). De horizon kies je bovenaan de spelerslijst.</p>`;
   }
 
   /* ---------------- Carrière (Transfermarkt-dump) ---------------- */
