@@ -25,6 +25,8 @@ De bestanden komen in `data/`
 | `posities.csv` | CVHJ-posities die afwijken van de bron, door jou in te vullen |
 | `prijzen.csv` | CVHJ-prijzen, door jou in te vullen |
 | `verwachting.csv` | Eigen verwachte goals en assists per speler (zie hieronder) |
+| `terugblik.csv` | Per afgelopen ronde per speler: verwachte en echte CVHJ-punten (`scripts/terugblik.py`) |
+| `voorspelling_archief.csv` | Verwachte punten zoals de app ze vóór elke deadline gaf (bewaard voor de terugblik) |
 
 GitHub Actions haalt de data twee keer per dag automatisch op en zet die in de
 repository (`.github/workflows/ophalen.yml`). Handmatig starten kan via

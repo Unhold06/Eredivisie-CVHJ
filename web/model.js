@@ -496,9 +496,11 @@
     if (sp._kr[ronde] !== undefined) return sp._kr[ronde];
     const bereik = this.data.vpBereik;
     if (sp.vp && sp.vp.length && bereik && ronde >= bereik[0] && ronde <= bereik[1]) return (sp._kr[ronde] = 0);
-    if (this.programma(sp.club, [ronde]).length === 0) return (sp._kr[ronde] = 0);
+    const aantal = this.programma(sp.club, [ronde]).length;
+    if (aantal === 0) return (sp._kr[ronde] = 0);
     const k = Math.max(0, ronde - this.startRonde);
-    return (sp._kr[ronde] = beschikbaar(sp, k) * speelkans(sp));
+    // Twee wedstrijden in een ronde: kans dat hij in minstens één speelt.
+    return (sp._kr[ronde] = 1 - Math.pow(1 - beschikbaar(sp, k) * speelkans(sp), aantal));
   };
 
   Model.prototype.laatsteRonde = function () {
@@ -785,6 +787,415 @@
     return { plan, metPlan, zonder };
   };
 
+  /* Routeplanner: plant alle transfers tot `tot` samen, als één route.
+   * Waar planTransfers per ronde de beste transfer kiest, zoekt deze de
+   * volgorde van transfers die over alle rondes samen de meeste punten geeft
+   * (beam search). Zo kan hij bijvoorbeeld een speler verkopen vlak voor een
+   * ronde waarin zijn club niet speelt, of een speler halen die in een ronde
+   * twee wedstrijden speelt, ook als dat pas later echt loont.
+   * opties: { spelers, van, tot, budget, keuzes: {ronde: [[uitId, inId], ...]},
+   *           breedte (aantal routes dat hij openhoudt), drempel } */
+  Model.prototype.planRoute = function (opties) {
+    const self = this;
+    const regels = this.data.spelregels;
+    const f0 = regels.reserveFactor;
+    const laatste = this.laatsteRonde();
+    const R = range(opties.van || this.startRonde, Math.min(opties.tot, laatste));
+    const n = R.length;
+    const budget = opties.budget || regels.budget;
+    const keuzes = opties.keuzes || {};
+    const breedte = opties.breedte || 8;
+    const drempel = opties.drempel === undefined ? 0.5 : opties.drempel;
+    if (!n) return { plan: [], metPlan: 0, zonder: 0, route: true };
+
+    // Spelerspool: wie in het hele venster, in een kort stuk of in één ronde goed scoort.
+    const pool = new Map();
+    const voegToe = s => { if (s && !pool.has(s.id)) pool.set(s.id, s); };
+    opties.spelers.forEach(voegToe);
+    Object.values(keuzes).forEach(l => (l || []).forEach(([, inId]) => voegToe(this.data.spelers.find(s => s.id === inId))));
+    const kies = this.data.spelers.filter(s => !inactief(s) && s.prijs);
+    const vec = new Map();
+    kies.forEach(s => vec.set(s.id, R.map(r => this.puntenRonde(s, r))));
+    const somVan = (v, a, b) => { let t = 0; for (let k = a; k < b; k++) t += v[k]; return t; };
+    LINIES.forEach(l => {
+      const lijst = kies.filter(s => s.pos === l);
+      const top = (fn, m) => lijst.slice().sort((a, b) => fn(b) - fn(a)).slice(0, m).forEach(voegToe);
+      top(s => somVan(vec.get(s.id), 0, n), 40);
+      for (let k = 0; k < n; k++) {
+        top(s => vec.get(s.id)[k], 8);
+        if (k + 1 < n) top(s => somVan(vec.get(s.id), k, k + 2), 6);
+      }
+    });
+    const items = [...pool.values()];
+    const idx = new Map(items.map((s, i) => [s.id, i]));
+    const PT = items.map(s => R.map(r => this.puntenRonde(s, r)));
+    const KS = items.map(s => R.map(r => this.kansRonde(s, r)));
+    const posVan = items.map(s => s.pos);
+
+    // Score van één linie (lijst met pool-indexen) in ronde k, met de beste reserve.
+    function linie(lid, k) {
+      if (!lid.length) return 0;
+      if (lid.length === 1) return PT[lid[0]][k];
+      let beste = -Infinity;
+      for (let a = 0; a < lid.length; a++) {
+        let t = 0, alle = 1;
+        for (let b = 0; b < lid.length; b++) {
+          if (b === a) continue;
+          t += PT[lid[b]][k];
+          alle *= Math.min(1, Math.max(0, KS[lid[b]][k]));
+        }
+        t += (1 - (1 - f0) * alle) * PT[lid[a]][k];
+        if (t > beste) beste = t;
+      }
+      return beste;
+    }
+    const perLinie = team => { const o = { K: [], V: [], M: [], A: [] }; team.forEach(i => o[posVan[i]].push(i)); return o; };
+    function rondeScore(team, k) {
+      const o = perLinie(team);
+      return LINIES.reduce((t, l) => t + linie(o[l], k), 0);
+    }
+    const prijsVan = team => team.reduce((t, i) => t + (items[i].prijs || 0), 0);
+    const geldig = team => {
+      const c = { K: 0, V: 0, M: 0, A: 0 };
+      team.forEach(i => c[posVan[i]]++);
+      return c.K === 2 && !!regels.formaties[`${c.V - 1}-${c.M - 1}-${c.A - 1}`];
+    };
+
+    // Alle losse transfers voor een team vanaf ronde k, met de winst per ronde.
+    function losseTransfers(team, k, alleenInactief) {
+      const o = perLinie(team);
+      const basis = {};
+      LINIES.forEach(l => (basis[l] = R.map((_, j) => (j >= k ? linie(o[l], j) : 0))));
+      const prijs = prijsVan(team);
+      const inTeam = new Set(team);
+      const clubs = new Map();
+      team.forEach(i => clubs.set(items[i].club, (clubs.get(items[i].club) || 0) + 1));
+      const telling = { K: 0, V: 0, M: 0, A: 0 };
+      team.forEach(i => telling[posVan[i]]++);
+      const uit = [];
+      team.forEach((u, ti) => {
+        if (alleenInactief && !inactief(items[u])) return;
+        const pu = posVan[u];
+        items.forEach((c, ci) => {
+          if (inTeam.has(ci) || inactief(c) || !c.prijs) return;
+          if (c.club !== items[u].club && clubs.has(c.club)) return;
+          if (prijs - (items[u].prijs || 0) + c.prijs > Math.max(budget, prijs) + 1e-9) return;
+          const pc = posVan[ci];
+          if (pc !== pu) {
+            const t = Object.assign({}, telling); t[pu]--; t[pc]++;
+            if (t.K !== 2 || !regels.formaties[`${t.V - 1}-${t.M - 1}-${t.A - 1}`]) return;
+          }
+          const lu = o[pu].filter(x => x !== u);
+          const winst = new Array(n).fill(0);
+          let tot = 0;
+          if (pc === pu) {
+            lu.push(ci);
+            for (let j = k; j < n; j++) { winst[j] = linie(lu, j) - basis[pu][j]; tot += winst[j]; }
+          } else {
+            const lc = o[pc].concat([ci]);
+            for (let j = k; j < n; j++) { winst[j] = linie(lu, j) - basis[pu][j] + linie(lc, j) - basis[pc][j]; tot += winst[j]; }
+          }
+          uit.push({ ti, u, ci, winst, tot });
+        });
+      });
+      return uit;
+    }
+
+    const toepassen = (team, zet) => team.map((x, i) => (i === zet.ti ? zet.ci : x));
+    const restScore = (team, k) => { let t = 0; for (let j = k; j < n; j++) t += rondeScore(team, j); return t; };
+
+    // Zelf gekozen transfers controleren en toepassen.
+    function eigenZetten(team, lijst) {
+      const zetten = [], ongeldig = [];
+      lijst.forEach(([uitId, inId]) => {
+        const ti = team.findIndex(i => items[i].id === uitId);
+        const ci = idx.get(inId);
+        const nieuw = ci === undefined ? self.data.spelers.find(s => s.id === inId) : items[ci];
+        if (ti < 0 || ci === undefined) { ongeldig.push({ uitId, inId, uit: ti >= 0 ? items[team[ti]] : null, in: nieuw, reden: ti < 0 ? "speler zit niet meer in je team" : "speler niet gevonden" }); return; }
+        const u = team[ti];
+        let reden = null;
+        if (team.includes(ci)) reden = "staat al in je team";
+        else if (inactief(items[ci])) reden = "is niet inzetbaar";
+        else if (team.some((x, j) => j !== ti && items[x].club === items[ci].club)) reden = "club zit al in je team";
+        else if (!geldig(toepassen(team, { ti, ci }))) reden = "formatie wordt ongeldig";
+        else {
+          const prijs = prijsVan(team);
+          if (prijs - (items[u].prijs || 0) + (items[ci].prijs || 0) > Math.max(budget, prijs) + 1e-9) reden = "past niet in het budget";
+        }
+        if (reden) { ongeldig.push({ uitId, inId, uit: items[u], in: items[ci], reden }); return; }
+        zetten.push({ ti, u, ci, eigen: true, gratis: inactief(items[u]) });
+        team = toepassen(team, { ti, ci });
+      });
+      return { team, zetten, ongeldig };
+    }
+
+    // Combinaties van 2 of 3 transfers uit de beste losse (voor het begin van een periode).
+    function combinaties(lijst, max) {
+      const uit = [];
+      const top = lijst.slice(0, 14);
+      const pastBij = (a, b) => a.ti !== b.ti && a.ci !== b.ci && items[a.ci].club !== items[b.ci].club &&
+        items[a.ci].club !== items[b.u].club && items[b.ci].club !== items[a.u].club;
+      for (let a = 0; a < top.length; a++) {
+        for (let b = a + 1; b < top.length; b++) {
+          if (!pastBij(top[a], top[b])) continue;
+          uit.push({ zetten: [top[a], top[b]], schat: top[a].tot + top[b].tot });
+          if (max < 3) continue;
+          for (let c = b + 1; c < top.length; c++) {
+            if (!pastBij(top[a], top[c]) || !pastBij(top[b], top[c])) continue;
+            uit.push({ zetten: [top[a], top[b], top[c]], schat: top[a].tot + top[b].tot + top[c].tot });
+          }
+        }
+      }
+      uit.sort((x, y) => y.schat - x.schat);
+      return uit.slice(0, 10);
+    }
+
+    const sleutel = team => team.slice().sort((a, b) => a - b).join(",");
+    const start = opties.spelers.map(s => idx.get(s.id));
+    let beam = [{ team: start, acc: 0, stappen: [], waarde: restScore(start, 0) }];
+
+    for (let k = 0; k < n; k++) {
+      const r = R[k];
+      const max = this.transfersVoor(r);
+      const kinderen = new Map();
+      const voeg = (st, team, zetten, ongeldig, eigen) => {
+        const sl = sleutel(team);
+        const hier = rondeScore(team, k);
+        const waarde = st.acc + hier + restScore(team, k + 1);
+        const oud = kinderen.get(sl);
+        if (oud && oud.waarde >= waarde - 1e-9) return;
+        kinderen.set(sl, { team, acc: st.acc + hier, waarde,
+          stappen: st.stappen.concat([{ zetten, ongeldig: ongeldig || [], eigen: !!eigen, voor: st.team }]) });
+      };
+      beam.forEach(st => {
+        // Eerst inactieve spelers gratis vervangen.
+        let team = st.team;
+        const gratis = [];
+        for (let i = 0; i < 15 && team.some(x => inactief(items[x])); i++) {
+          const l = losseTransfers(team, k, true).sort((a, b) => b.tot - a.tot);
+          if (!l.length) break;
+          gratis.push(Object.assign({ gratis: true }, l[0]));
+          team = toepassen(team, l[0]);
+        }
+        const eigen = keuzes[r];
+        if (eigen) {
+          const e = eigenZetten(team, eigen);
+          voeg(st, e.team, gratis.concat(e.zetten), e.ongeldig, true);
+          return;
+        }
+        voeg(st, team, gratis);
+        const lijst = losseTransfers(team, k, false);
+        const kort = Math.min(n, k + 2);
+        const gekozen = new Map();
+        const neem = (fn, m, min) => lijst.filter(z => fn(z) >= min).sort((a, b) => fn(b) - fn(a)).slice(0, m)
+          .forEach(z => gekozen.set(z.ti + ":" + z.ci, z));
+        neem(z => z.tot, 8, drempel);
+        neem(z => somVan(z.winst, k, kort), 4, drempel);
+        neem(z => z.winst[k], 3, drempel);
+        const enkel = [...gekozen.values()].sort((a, b) => b.tot - a.tot);
+        enkel.forEach(z => voeg(st, toepassen(team, z), gratis.concat([z])));
+        if (max > 1) {
+          const opTot = lijst.filter(z => z.tot >= drempel).sort((a, b) => b.tot - a.tot);
+          combinaties(opTot, max).forEach(c => {
+            let t = team;
+            c.zetten.forEach(z => (t = toepassen(t, z)));
+            if (!geldig(t) || prijsVan(t) > Math.max(budget, prijsVan(team)) + 1e-9) return;
+            voeg(st, t, gratis.concat(c.zetten));
+          });
+        }
+      });
+      beam = [...kinderen.values()].sort((a, b) => b.waarde - a.waarde).slice(0, breedte);
+    }
+
+    // Beste route terugzetten naar het formaat van planTransfers.
+    const beste = beam.reduce((a, b) => (b.acc > a.acc ? b : a));
+    const plan = [];
+    let metPlan = 0, zonder = 0;
+    beste.stappen.forEach((stap, k) => {
+      const r = R[k];
+      const venster = R.slice(k);
+      let team = stap.voor;
+      const transfers = stap.zetten.map(z => {
+        const ti = team.indexOf(z.u);
+        const na = team.map((x, i) => (i === ti ? z.ci : x));
+        // Winst over de rondes dat de nieuwe speler in de route blijft.
+        let eind = n;
+        for (let j = k + 1; j < n && eind === n; j++) if (beste.stappen[j].zetten.some(y => y.u === z.ci)) eind = j;
+        let winst = 0;
+        for (let j = k; j < eind; j++) winst += rondeScore(na, j) - rondeScore(team, j);
+        team = na;
+        return { uit: items[z.u], in: items[z.ci], winst, gratis: !!z.gratis, rondes: R.slice(k, eind), eigen: !!z.eigen,
+          tijdelijk: eind < n };
+      });
+      const spelers = team.map(i => items[i]);
+      const punten = rondeScore(team, k);
+      const basis = rondeScore(start, k);
+      metPlan += punten; zonder += basis;
+      plan.push({ ronde: r, periode: this.periodeVan(r), toegestaan: this.transfersVoor(r), transfers, team: spelers,
+        punten, puntenZonder: basis, voor: stap.voor.map(i => items[i]), venster, eigen: stap.eigen, ongeldig: stap.ongeldig });
+    });
+    return { plan, metPlan, zonder, route: true };
+  };
+
+  /* ---------- Spreiding: hoe zeker of riskant zijn de punten? ---------- */
+
+  // Vaste toevalsgenerator, zodat de spreiding niet verspringt bij elk scherm.
+  function rng(zaad) {
+    let a = zaad >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function trekPoisson(lam, r) {
+    if (lam <= 0) return 0;
+    const L = Math.exp(-lam);
+    let k = 0, p = 1;
+    do { k++; p *= r(); } while (p > L && k < 30);
+    return k - 1;
+  }
+  function trekBinomiaal(n, q, r) {
+    let k = 0;
+    for (let i = 0; i < n; i++) if (r() < q) k++;
+    return k;
+  }
+
+  // Per wedstrijd de gegevens voor de simulatie.
+  Model.prototype.simWedstrijden = function (sp, rondes) {
+    if (!this.wPerId) {
+      this.wPerId = {};
+      this.data.wedstrijden.forEach(w => (this.wPerId[w.id] = w));
+    }
+    const uit = [];
+    rondes.forEach(r => {
+      let per = this.verwachting(sp, { id: "r" + r, rondes: [r] }).per;
+      if (!per.length) per = this.programma(sp.club, [r]).map(m => this.wedstrijdPunten(sp, m, Math.max(0, r - this.startRonde)));
+      per.forEach(x => {
+        const w = x.m.w || this.wPerId[x.m.wid];
+        if (!w || !w.v) return;
+        const thuis = x.m.thuis;
+        uit.push({
+          ronde: r, pSpeel: x.pSpeel || 0, xg: x.xg || 0, xa: x.xa || 0,
+          lv: thuis ? w.v.lt : w.v.lu, lt: thuis ? w.v.lu : w.v.lt,
+          o: x.onderdelen, totaal: x.totaal,
+        });
+      });
+    });
+    return uit;
+  };
+
+  /* Monte Carlo per speler: trekt per wedstrijd een uitslag (goals voor en
+   * tegen), of hij speelt, en zijn goals en assists als deel van de goals van
+   * zijn ploeg. Zo hangen winst, clean sheet en goals logisch samen.
+   * Geeft per trekking de punten en of hij minuten maakte. */
+  Model.prototype.simSpeler = function (sp, rondes, N) {
+    const sleutel = sp.id + "|" + rondes.join(",") + "|" + N;
+    this.simCache = this.simCache || {};
+    if (this.simCache[sleutel]) return this.simCache[sleutel];
+    const P = this.P, pos = sp.pos;
+    const ws = this.simWedstrijden(sp, rondes);
+    const r = rng(Number(sp.id) * 31 + rondes[0] * 7 + rondes.length);
+    const punten = new Float64Array(N);
+    const speelt = new Uint8Array(N);
+    const verwacht = ws.reduce((s, x) => s + x.totaal, 0);
+    ws.forEach(x => {
+      const p = Math.min(1, Math.max(0, x.pSpeel));
+      if (p <= 0) return;
+      const qg = x.lv > 0 ? Math.min(1, x.xg / p / x.lv) : 0;
+      const qa = x.lv > 0 ? Math.min(1, x.xa / p / x.lv) : 0;
+      const perGoal = x.xg > 0 ? x.o.goals / x.xg : P.goal[pos];
+      const perAssist = x.xa > 0 ? x.o.assists / x.xa : P.assist[pos];
+      const reddingen = (x.o.reddingen || 0) / p;
+      const kGeel = Math.min(0.9, Math.max(0, -(x.o.kaarten || 0) / p / 3));
+      for (let i = 0; i < N; i++) {
+        if (r() >= p) continue;
+        speelt[i] = 1;
+        const g = trekPoisson(x.lv, r), t = trekPoisson(x.lt, r);
+        let pt = g > t ? P.winst[pos] : g === t ? P.gelijk[pos] : 0;
+        if (t === 0) pt += P.clean_sheet[pos];
+        const eigen = trekBinomiaal(g, qg, r);
+        pt += eigen * perGoal + trekBinomiaal(g - eigen, qa, r) * perAssist + reddingen;
+        if (r() < kGeel) pt += P.geel[pos];
+        punten[i] += pt;
+      }
+    });
+    // Klein verschil met het uitslagenmodel (dat rekent iets anders met gelijke
+    // spelen) wegwerken over de trekkingen waarin hij speelt: het gemiddelde is
+    // zo altijd de verwachting van het model.
+    let som = 0, nSpeelt = 0;
+    for (let i = 0; i < N; i++) { som += punten[i]; nSpeelt += speelt[i]; }
+    if (nSpeelt) {
+      const shift = (verwacht - som / N) * N / nSpeelt;
+      for (let i = 0; i < N; i++) if (speelt[i]) punten[i] += shift;
+    }
+    const uit = { punten, speelt, verwacht, wedstrijden: ws.length };
+    this.simCache[sleutel] = uit;
+    return uit;
+  };
+
+  // Samenvatting van een reeks getrokken totalen.
+  function verdeling(waarden, verwacht, rondes) {
+    const N = waarden.length;
+    const lijst = Array.from(waarden).sort((a, b) => a - b);
+    const q = f => lijst[Math.min(N - 1, Math.floor(f * N))];
+    let v = 0;
+    lijst.forEach(x => (v += (x - verwacht) * (x - verwacht)));
+    const sd = Math.sqrt(v / N);
+    const histo = {};
+    lijst.forEach(x => { const k = Math.round(x); histo[k] = (histo[k] || 0) + 1; });
+    return {
+      gem: verwacht, sd, p10: q(0.1), p50: q(0.5), p90: q(0.9),
+      kansNul: lijst.filter(x => x <= 0.5).length / N,
+      kans10: lijst.filter(x => x >= 10).length / N,
+      histo, n: N,
+      // Variatiecoëfficiënt per ronde (over meer rondes middelt het uit, vandaar de wortel).
+      risico: verwacht > 0.5 * rondes ? Math.sqrt(rondes) * sd / verwacht : null,
+    };
+  }
+
+  /* Spreiding van de punten van een speler over de rondes: gemiddelde,
+   * spreiding, 10%-, 50%- en 90%-grens en hoe vaak elk aantal punten voorkomt. */
+  Model.prototype.spreiding = function (sp, rondes, aantal) {
+    const sim = this.simSpeler(sp, rondes, aantal || 2000);
+    return Object.assign(verdeling(sim.punten, sim.verwacht, rondes.length), { wedstrijden: sim.wedstrijden });
+  };
+
+  /* Spreiding van de punten van je team in één ronde, met de invalregel:
+   * speelt een basisspeler niet, dan telt de reserve van die linie voor 100%,
+   * anders voor de helft. bankIds: per linie de reserve. */
+  Model.prototype.teamSpreiding = function (spelers, bankIds, ronde, aantal) {
+    const N = aantal || 2000;
+    const f = this.data.spelregels.reserveFactor;
+    const bank = new Set(bankIds);
+    const sims = spelers.map(s => this.simSpeler(s, [ronde], N));
+    const tot = new Float64Array(N);
+    let verwacht = 0;
+    LINIES.forEach(l => {
+      const idx = spelers.map((s, i) => i).filter(i => spelers[i].pos === l);
+      const res = idx.find(i => bank.has(spelers[i].id));
+      const basis = idx.filter(i => i !== res);
+      for (let k = 0; k < N; k++) {
+        let t = 0, allen = true;
+        basis.forEach(i => { t += sims[i].punten[k]; if (!sims[i].speelt[k]) allen = false; });
+        if (res !== undefined) t += (allen ? f : 1) * sims[res].punten[k];
+        tot[k] += t;
+      }
+    });
+    for (let k = 0; k < N; k++) verwacht += tot[k];
+    return verdeling(tot, verwacht / N, 1);
+  };
+
+  // Indeling: zeker, gemiddeld of riskant (op de spreiding per ronde).
+  function risicoLabel(s) {
+    if (!s || s.risico === null) return null;
+    if (s.risico < 1.1) return { id: "zeker", naam: "Zeker" };
+    if (s.risico < 1.35) return { id: "gemiddeld", naam: "Gemiddeld" };
+    return { id: "riskant", naam: "Riskant" };
+  }
+
   /* ---------- Teamcode voor de deellink ---------- */
   // Code met formatie en spelers, bv. "1.433.ajr9.ca81...". Spelers-id's in base 36.
   function teamCode(ids, formatie) {
@@ -864,7 +1275,7 @@
     return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#111" : "#fff";
   }
 
-  const api = { Model, PARAM, selectieScore, reserveGewicht, teamCode, leesTeamCode, inactief, hongaars, plekken, beschikbaar, verwachtePer5, shirtDefs, shirtTekst, SHIRTS, poissonPmf };
+  const api = { Model, PARAM, risicoLabel, selectieScore, reserveGewicht, teamCode, leesTeamCode, inactief, hongaars, plekken, beschikbaar, verwachtePer5, shirtDefs, shirtTekst, SHIRTS, poissonPmf };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CVHJ = api;
 })(typeof window !== "undefined" ? window : globalThis);

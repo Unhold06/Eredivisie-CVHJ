@@ -408,3 +408,36 @@ table.uitleg-w small.min { color: var(--rood); font-weight: 700; }
 .mini-prog .tegen { display: flex; align-items: center; justify-content: center; gap: 3px; color: var(--tekst, #222); font-weight: 600; white-space: nowrap; }
 .mini-prog .tegen .bol.stil { width: 9px; height: 9px; flex: none; }
 .mini-prog .maat { font-size: .65rem; }
+
+/* Transferplanner: afwijkend programma en tijdelijke transfers */
+.label.tijd { background: #7a5bd5; }
+.programma-melding { background: #fff8e1; border: 1px solid #f0d58a; border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: .85rem; }
+.programma-melding ul { margin: 4px 0 0; padding-left: 18px; }
+.programma-melding .mijn-club { text-decoration: underline; }
+.ronde-noot { font-size: .8rem; color: #8a5a00; margin: 2px 0 6px; }
+.ps-cel.leeg { background: #f3e3e3; }
+.ps-cel.dubbel { background: #e3f3e6; }
+.ps-2x { display: block; font-size: .65rem; color: #1b6b35; }
+
+/* Spreiding */
+.risico { display: inline-block; padding: 0 6px; border-radius: 10px; font-size: .7rem; font-weight: 700; color: #fff; vertical-align: middle; }
+.risico.zeker { background: var(--groenstatus); }
+.risico.gemiddeld { background: #c99a00; }
+.risico.riskant { background: #c0392b; }
+.band { white-space: nowrap; }
+.spreiding { display: flex; align-items: flex-end; gap: 1px; height: 76px; margin: 6px 0; overflow-x: auto; }
+.spreiding div { flex: 1 0 8px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.spreiding span { display: block; width: 100%; background: #3b7dd8; border-radius: 2px 2px 0 0; }
+.spreiding span.neg { background: #c0392b; }
+.spreiding small { font-size: .6rem; color: var(--zacht); height: 12px; }
+
+/* Terugblik */
+.tb-grafiek { display: flex; gap: 6px; align-items: flex-end; overflow-x: auto; padding: 6px 0; }
+.tb-kolom { display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: 2px; border-radius: 6px; }
+.tb-kolom.actief { background: #e8f0fb; }
+.tb-staven { display: flex; align-items: flex-end; gap: 2px; height: 62px; }
+.tb-staven span { width: 9px; display: block; border-radius: 2px 2px 0 0; }
+.tb-v, .tb-v.legenda { background: #b8c7dc; }
+.tb-e, .tb-e.legenda { background: #1f6f43; }
+.legenda { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; }
+.tb-tabel tr.op-bank td { color: var(--zacht); }

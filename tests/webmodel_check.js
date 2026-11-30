@@ -75,3 +75,44 @@ const fout = M.planTransfers({ spelers: team, tot: r1, vooruit: 3, budget: D.spe
 assert.strictEqual(fout.plan[0].transfers.length, 0);
 assert.strictEqual(fout.plan[0].ongeldig.length, 1);
 console.log("webmodel ok");
+
+// Routeplanner: geldige teams, aantal transfers, en minstens zo goed als de oude planner
+const rTot = Math.min(M.laatsteRonde(), M.startRonde + 6);
+const route = M.planRoute({ spelers: team, tot: rTot, budget: D.spelregels.budget });
+const stapsgewijs = M.planTransfers({ spelers: team, tot: rTot, vooruit: 3, budget: D.spelregels.budget });
+assert.ok(route.metPlan >= route.zonder - 1e-6, "route mag niet slechter zijn dan niets doen");
+assert.ok(route.metPlan >= stapsgewijs.metPlan - 1, `route ${route.metPlan} veel slechter dan stapsgewijs ${stapsgewijs.metPlan}`);
+route.plan.forEach(p => {
+  assert.ok(p.transfers.filter(t => !t.gratis).length <= M.transfersVoor(p.ronde), `route: te veel transfers r${p.ronde}`);
+  const i = M.selectieInfo(p.team);
+  assert.ok(i.formatie && !i.dubbel.length && i.prijs <= D.spelregels.budget + 1e-9, `route: ongeldig team r${p.ronde}`);
+  assert.ok(Math.abs(p.punten - M.selectieRonde(p.team, p.ronde).totaal) < 1e-6, `route: punten r${p.ronde}`);
+});
+// Eigen keuze (geen transfer) wordt gevolgd
+const rLeeg = M.planRoute({ spelers: team, tot: M.startRonde, budget: D.spelregels.budget, keuzes: { [M.startRonde]: [] } });
+assert.strictEqual(rLeeg.plan[0].transfers.length, 0);
+
+// Club die een ronde niet speelt: 0 punten en 0 speelkans in die ronde
+const telling = {};
+D.wedstrijden.forEach(w => { [w.thuis, w.uit].forEach(c => { telling[w.ronde + "|" + c] = (telling[w.ronde + "|" + c] || 0) + 1; }); });
+for (let r = M.startRonde; r <= M.laatsteRonde(); r++) {
+  const geen = D.clubs.find(c => !telling[r + "|" + c.naam]);
+  if (!geen) continue;
+  const s = D.spelers.find(x => x.club === geen.naam && !C.inactief(x) && M.puntenRonde(x, r + 1) > 1);
+  if (!s) continue;
+  assert.strictEqual(M.puntenRonde(s, r), 0, "speelt niet: 0 punten");
+  assert.strictEqual(M.kansRonde(s, r), 0, "speelt niet: kans 0");
+  // De routeplanner houdt geen speler zonder wedstrijd in de basis als het zonder kan: test alleen het model hier.
+  break;
+}
+
+// Spreiding: gemiddelde = verwachting, grenzen op volgorde, teamspreiding redelijk
+const ster = D.spelers.filter(s => !C.inactief(s)).sort((a, b) => M.puntenRonde(b, M.startRonde) - M.puntenRonde(a, M.startRonde))[0];
+const spr = M.spreiding(ster, [M.startRonde], 3000);
+const som = Object.entries(spr.histo).reduce((t, [, n]) => t + n, 0);
+assert.strictEqual(som, 3000);
+assert.ok(Math.abs(spr.gem - M.puntenRonde(ster, M.startRonde)) < 0.05, "spreiding: gemiddelde");
+assert.ok(spr.p10 <= spr.p50 && spr.p50 <= spr.p90 && spr.sd > 0, "spreiding: grenzen");
+const ts = M.teamSpreiding(team, M.selectieRonde(team, M.startRonde).reserves, M.startRonde, 2000);
+assert.ok(Math.abs(ts.gem - M.selectieRonde(team, M.startRonde).totaal) < 3, `teamspreiding ${ts.gem}`);
+console.log("route", route.metPlan.toFixed(1), "stapsgewijs", stapsgewijs.metPlan.toFixed(1));
