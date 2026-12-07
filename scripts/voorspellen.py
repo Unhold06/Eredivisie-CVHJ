@@ -106,6 +106,7 @@ def laad():
             "thuis_naam": r["thuis"], "uit_naam": r["uit"],
             "thuis": naam_opta[r["thuis"]], "uit": naam_opta[r["uit"]],
             "gespeeld": gespeeld,
+            "afgelast": waar(r.get("afgelast", "")),
             "thuis_goals": int(r["thuis_goals"]) if gespeeld else None,
             "uit_goals": int(r["uit_goals"]) if gespeeld else None,
         })
@@ -326,7 +327,10 @@ def schrijf_spelerpunten(ctx, voorspellingen, nu_model):
     spelers = {s["opta_id"]: s for s in lees(DATA / "spelers.csv")}
     tempo = VP.speler_tempo(lees(DATA / "speler_wedstrijden.csv"))
     naam_opta = {c["naam"]: c["opta_id"] for c in ctx.clubs}
-    open_ = [(w, s) for w, m, mat, s in voorspellingen if not w["gespeeld"]]
+    # Afgelaste wedstrijden en wedstrijden zonder ronde (nog geen nieuwe datum)
+    # leveren nu geen punten op; met een nieuwe datum tellen ze vanzelf weer mee.
+    open_ = [(w, s) for w, m, mat, s in voorspellingen
+             if not w["gespeeld"] and not w["afgelast"] and w["ronde"] is not None]
     if not open_:
         return
     eerste_ronde = min(w["ronde"] for w, _ in open_)
@@ -409,7 +413,7 @@ def maak():
     ctx = Context()
     voorspellingen, nu_model, per_ronde = voorspel_alles(ctx)
     from datetime import timedelta
-    nu_elo = ctx.elo(max(w["aftrap"] for w in ctx.alle) + timedelta(days=1))
+    nu_elo = ctx.elo(max(w["aftrap"] for w in ctx.alle if w["aftrap"]) + timedelta(days=1))
     print(f"Model nu: gemiddelde {nu_model.gemiddelde:.2f}, thuisvoordeel {nu_model.thuis:.2f}, rho {nu_model.rho:.2f}")
     schrijf_voorspellingen(ctx, voorspellingen)
     schrijf_ratings(ctx, nu_model, per_ronde, nu_elo)

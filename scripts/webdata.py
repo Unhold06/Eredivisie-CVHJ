@@ -528,7 +528,8 @@ def maak():
             "afgelopen": waar(r["afgelopen"]), "huidig": waar(r["huidig"]), "volgende": waar(r["volgende"]),
         } for r in rondes],
         "wedstrijden": [{
-            "id": w["wedstrijd_id"], "ronde": int(w["ronde"]), "aftrap": w["aftrap"],
+            "id": w["wedstrijd_id"], "ronde": int(w["ronde"]) if w["ronde"] else None, "aftrap": w["aftrap"] or None,
+            "afgelast": waar(w.get("afgelast", "")),
             "thuis": w["thuis"], "uit": w["uit"],
             "tg": None if w["thuis_goals"] == "" else int(getal(w["thuis_goals"])),
             "ug": None if w["uit_goals"] == "" else int(getal(w["uit_goals"])),

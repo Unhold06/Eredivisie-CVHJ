@@ -98,7 +98,7 @@
   // Wedstrijden van een club in de gegeven rondes (nog niet begonnen).
   Model.prototype.programma = function (club, rondes) {
     return this.data.wedstrijden
-      .filter(w => rondes.includes(w.ronde) && !w.begonnen && w.v && (w.thuis === club || w.uit === club))
+      .filter(w => rondes.includes(w.ronde) && !w.begonnen && !w.afgelast && w.v && (w.thuis === club || w.uit === club))
       .sort((a, b) => a.aftrap.localeCompare(b.aftrap))
       .map(w => {
         const thuis = w.thuis === club;
