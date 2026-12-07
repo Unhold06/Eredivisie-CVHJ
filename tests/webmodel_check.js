@@ -88,6 +88,9 @@ route.plan.forEach(p => {
   assert.ok(i.formatie && !i.dubbel.length && i.prijs <= D.spelregels.budget + 1e-9, `route: ongeldig team r${p.ronde}`);
   assert.ok(Math.abs(p.punten - M.selectieRonde(p.team, p.ronde).totaal) < 1e-6, `route: punten r${p.ronde}`);
 });
+// Volgorde verbeteren maakt de route nooit slechter dan de zoekbundel alleen
+const zonderVolgorde = M.planRoute({ spelers: team, tot: rTot, budget: D.spelregels.budget, geenVolgorde: true });
+assert.ok(route.metPlan >= zonderVolgorde.metPlan - 1e-6, "volgorde verbeteren mag de route niet slechter maken");
 // Eigen keuze (geen transfer) wordt gevolgd
 const rLeeg = M.planRoute({ spelers: team, tot: M.startRonde, budget: D.spelregels.budget, keuzes: { [M.startRonde]: [] } });
 assert.strictEqual(rLeeg.plan[0].transfers.length, 0);

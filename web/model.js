@@ -794,7 +794,7 @@
    * ronde waarin zijn club niet speelt, of een speler halen die in een ronde
    * twee wedstrijden speelt, ook als dat pas later echt loont.
    * opties: { spelers, van, tot, budget, keuzes: {ronde: [[uitId, inId], ...]},
-   *           breedte (aantal routes dat hij openhoudt), drempel } */
+   *           breedte (aantal routes dat hij openhoudt), drempel, geenVolgorde } */
   Model.prototype.planRoute = function (opties) {
     const self = this;
     const regels = this.data.spelregels;
@@ -1033,7 +1033,86 @@
     }
 
     // Beste route terugzetten naar het formaat van planTransfers.
-    const beste = beam.reduce((a, b) => (b.acc > a.acc ? b : a));
+    const uitBundel = beam.reduce((a, b) => (b.acc > a.acc ? b : a));
+    const beste = opties.geenVolgorde ? uitBundel : verbeterVolgorde(uitBundel);
+
+    /* Volgorde verbeteren: de zoekbundel kan een route missen waarin dezelfde
+     * transfers in een andere ronde vallen (bijvoorbeeld een geblesseerde
+     * speler al nu wisselen en een andere transfer pas bij de periodestart).
+     * Probeer betaalde transfers tussen rondes te ruilen of te verschuiven
+     * en houd elke wijziging die de route meer punten geeft. Eigen keuzes
+     * en gratis wissels blijven waar ze staan. */
+    function verbeterVolgorde(route) {
+      const rondesZet = route.stappen.map(st => st.zetten.map(z => ({ u: z.u, ci: z.ci, gratis: !!z.gratis, eigen: !!z.eigen })));
+      const vast = route.stappen.map(st => st.eigen);
+      const doorrekenen = lijsten => {
+        let team = start, acc = 0;
+        const stappen = [];
+        for (let k = 0; k < n; k++) {
+          const voor = team;
+          const zetten = [];
+          let betaald = 0;
+          for (const z of lijsten[k]) {
+            const ti = team.indexOf(z.u);
+            if (ti < 0 || team.includes(z.ci)) return null;
+            if (team.some((x, j) => j !== ti && items[x].club === items[z.ci].club)) return null;
+            const na = toepassen(team, { ti, ci: z.ci });
+            const prijs = prijsVan(team);
+            if (!geldig(na) || prijsVan(na) > Math.max(budget, prijs) + 1e-9) return null;
+            if (!z.gratis) betaald++;
+            zetten.push(Object.assign({ ti }, z));
+            team = na;
+          }
+          if (betaald > self.transfersVoor(R[k])) return null;
+          acc += rondeScore(team, k);
+          stappen.push({ zetten, ongeldig: route.stappen[k].ongeldig, eigen: route.stappen[k].eigen, voor });
+        }
+        return { team, acc, stappen, waarde: acc };
+      };
+      let best = doorrekenen(rondesZet);
+      if (!best) return route;
+      let lijsten = rondesZet;
+      const vrij = (k, i) => !vast[k] && !lijsten[k][i].gratis;
+      for (let ronde = 0; ronde < 20; ronde++) {
+        let beter = null;
+        const probeer = kand => {
+          const r = doorrekenen(kand);
+          if (r && r.acc > (beter ? beter.r.acc : best.acc) + 1e-6) beter = { r, kand };
+        };
+        for (let a = 0; a < n; a++) {
+          for (let b = a + 1; b < n; b++) {
+            if (vast[a] || vast[b]) continue;
+            // Ruilen: transfer i van ronde a en transfer j van ronde b wisselen van ronde.
+            lijsten[a].forEach((_, i) => lijsten[b].forEach((__, j) => {
+              if (!vrij(a, i) || !vrij(b, j)) return;
+              const kand = lijsten.map(l => l.slice());
+              kand[a][i] = lijsten[b][j];
+              kand[b].splice(j, 1);
+              kand[b].unshift(lijsten[a][i]);
+              probeer(kand);
+            }));
+            // Verschuiven naar een ronde met een vrije transfer.
+            lijsten[b].forEach((_, j) => {
+              if (!vrij(b, j)) return;
+              const kand = lijsten.map(l => l.slice());
+              kand[b].splice(j, 1);
+              kand[a].push(lijsten[b][j]);
+              probeer(kand);
+            });
+            lijsten[a].forEach((_, i) => {
+              if (!vrij(a, i)) return;
+              const kand = lijsten.map(l => l.slice());
+              kand[a].splice(i, 1);
+              kand[b].unshift(lijsten[a][i]);
+              probeer(kand);
+            });
+          }
+        }
+        if (!beter) break;
+        best = beter.r; lijsten = beter.kand;
+      }
+      return best.acc > route.acc + 1e-6 ? best : route;
+    }
     const plan = [];
     let metPlan = 0, zonder = 0;
     beste.stappen.forEach((stap, k) => {
