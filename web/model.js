@@ -813,6 +813,11 @@
     const voegToe = s => { if (s && !pool.has(s.id)) pool.set(s.id, s); };
     opties.spelers.forEach(voegToe);
     Object.values(keuzes).forEach(l => (l || []).forEach(([, inId]) => voegToe(this.data.spelers.find(s => s.id === inId))));
+    // Gids: de stapsgewijze planner. Zijn route blijft altijd in de zoekbundel,
+    // zodat de routeplanner nooit slechter uitkomt dan de oude planner.
+    const gids = opties.geenGids ? null : this.planTransfers({ spelers: opties.spelers, van: R[0], tot: R[n - 1],
+      vooruit: 3, budget, keuzes, uitgesloten: opties.uitgesloten, drempel });
+    if (gids) gids.plan.forEach(p => p.team.forEach(voegToe));
     const kies = this.data.spelers.filter(s => !inactief(s) && s.prijs);
     const vec = new Map();
     kies.forEach(s => vec.set(s.id, R.map(r => this.puntenRonde(s, r))));
@@ -953,6 +958,7 @@
     const sleutel = team => team.slice().sort((a, b) => a - b).join(",");
     const start = opties.spelers.map(s => idx.get(s.id));
     let beam = [{ team: start, acc: 0, stappen: [], waarde: restScore(start, 0) }];
+    const gidsTeam = k => (k < 0 ? start : gids.plan[k].team.map(s => idx.get(s.id)));
 
     for (let k = 0; k < n; k++) {
       const r = R[k];
@@ -967,7 +973,21 @@
         kinderen.set(sl, { team, acc: st.acc + hier, waarde,
           stappen: st.stappen.concat([{ zetten, ongeldig: ongeldig || [], eigen: !!eigen, voor: st.team }]) });
       };
+      const gidsVoor = gids ? sleutel(gidsTeam(k - 1)) : null;
       beam.forEach(st => {
+        // Route van de stapsgewijze planner volgen (als dit die route is).
+        if (gids && !keuzes[r] && sleutel(st.team) === gidsVoor) {
+          let t = st.team;
+          const zetten = [];
+          gids.plan[k].transfers.forEach(tr => {
+            const ti = t.indexOf(idx.get(tr.uit.id));
+            const ci = idx.get(tr.in.id);
+            if (ti < 0 || ci === undefined) return;
+            zetten.push({ ti, u: t[ti], ci, gratis: !!tr.gratis });
+            t = toepassen(t, { ti, ci });
+          });
+          voeg(st, t, zetten);
+        }
         // Eerst inactieve spelers gratis vervangen.
         let team = st.team;
         const gratis = [];
@@ -1004,7 +1024,12 @@
           });
         }
       });
-      beam = [...kinderen.values()].sort((a, b) => b.waarde - a.waarde).slice(0, breedte);
+      const gesorteerd = [...kinderen.values()].sort((a, b) => b.waarde - a.waarde);
+      beam = gesorteerd.slice(0, breedte);
+      if (gids) {
+        const g = kinderen.get(sleutel(gidsTeam(k)));
+        if (g && !beam.includes(g)) beam.push(g);
+      }
     }
 
     // Beste route terugzetten naar het formaat van planTransfers.
