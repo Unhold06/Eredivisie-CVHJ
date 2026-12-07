@@ -441,7 +441,8 @@
     const gespeeld = w => w.afgelopen && w.tg !== null;
     if (filter === "komend") lijst = lijst.filter(w => !gespeeld(w));
     if (filter === "gespeeld") lijst = lijst.filter(gespeeld);
-    lijst.sort((a, b) => a.aftrap.localeCompare(b.aftrap) || a.thuis.localeCompare(b.thuis));
+    // Afgelast zonder nieuwe datum (geen ronde, geen aftrap) achteraan.
+    lijst.sort((a, b) => (!a.aftrap - !b.aftrap) || (a.aftrap || "").localeCompare(b.aftrap || "") || a.thuis.localeCompare(b.thuis));
     if (filter === "gespeeld") lijst.reverse();
 
     // Samenvatting: hoe goed waren de voorspellingen?
@@ -458,17 +459,18 @@
     $("#w-samenvatting").innerHTML = (sam ? `<div class="kaartjes">${sam}</div>` : "") + model;
 
     // Groeperen per ronde
-    let html = "", huidige = null;
+    let html = "", huidige;
     lijst.forEach(w => {
       if (w.ronde !== huidige) {
-        if (huidige !== null) html += "</div>";
+        if (huidige !== undefined) html += "</div>";
         huidige = w.ronde;
         const r = D.rondes.find(x => x.ronde === w.ronde);
-        html += `<h3 class="ronde-kop">Speelronde ${w.ronde} <small>periode ${r ? r.periode : "?"}${r && !r.afgelopen ? " · deadline " + datum(r.deadline, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}</small></h3><div class="wedstrijden">`;
+        if (w.ronde === null) html += `<h3 class="ronde-kop">Afgelast <small>nog geen nieuwe datum</small></h3><div class="wedstrijden">`;
+        else html += `<h3 class="ronde-kop">Speelronde ${w.ronde} <small>periode ${r ? r.periode : "?"}${r && !r.afgelopen ? " · deadline " + datum(r.deadline, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}</small></h3><div class="wedstrijden">`;
       }
       html += wedstrijdKaart(w, club);
     });
-    if (huidige !== null) html += "</div>";
+    if (huidige !== undefined) html += "</div>";
     $("#w-lijst").innerHTML = html || `<p class="leeg">Geen wedstrijden gevonden.</p>`;
   }
 
@@ -512,7 +514,7 @@
   function vormVoor(club, w) {
     return D.wedstrijden
       .filter(x => x.afgelopen && x.tg !== null && x.aftrap < w.aftrap && (x.thuis === club || x.uit === club))
-      .sort((a, b) => b.aftrap.localeCompare(a.aftrap)).slice(0, 5)
+      .sort((a, b) => (b.aftrap || "").localeCompare(a.aftrap || "")).slice(0, 5)
       .map(x => {
         const thuis = x.thuis === club;
         const v = thuis ? x.tg : x.ug, t = thuis ? x.ug : x.tg;
@@ -621,10 +623,12 @@
   function wedstrijdKaart(w, club) {
     const v = w.v;
     const speeld = w.afgelopen && w.tg !== null;
-    const bezig = w.begonnen && !w.afgelopen;
-    const tijd = datum(w.aftrap, { weekday: "short", day: "numeric", month: "short" }) + " " + datum(w.aftrap, { hour: "2-digit", minute: "2-digit" });
+    const bezig = w.begonnen && !w.afgelopen && !w.afgelast;
+    const tijd = !w.aftrap ? "datum volgt" : datum(w.aftrap, { weekday: "short", day: "numeric", month: "short" }) + " " + datum(w.aftrap, { hour: "2-digit", minute: "2-digit" });
     let midden;
-    if (speeld || bezig) {
+    if (w.afgelast) {
+      midden = `<div class="score">-</div><div class="voorspeld"><span class="label fout">afgelast</span>${w.ronde === null ? " nieuwe datum volgt" : ""}</div>`;
+    } else if (speeld || bezig) {
       const b = v && speeld ? beoordeel(w) : null;
       const label = !b ? "" : b.exact ? `<span class="label goed">exact</span>` : b.toto ? `<span class="label half">toto goed</span>` : `<span class="label fout">mis</span>`;
       midden = `<div class="score">${w.tg ?? "-"} - ${w.ug ?? "-"}</div>
@@ -1511,7 +1515,7 @@
 
   // Aantal wedstrijden per club per ronde (alleen nog niet begonnen wedstrijden).
   function aantalWedstrijden(club, r) {
-    return D.wedstrijden.filter(w => w.ronde === r && (w.thuis === club || w.uit === club)).length;
+    return D.wedstrijden.filter(w => w.ronde === r && !w.afgelast && (w.thuis === club || w.uit === club)).length;
   }
   // Rondes waarin clubs niet of twee keer spelen, met wat dat voor je team betekent.
   function afwijkendProgramma(van, tot) {

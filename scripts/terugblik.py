@@ -83,9 +83,25 @@ def gespeelde_rondes(rondes, wedstrijden):
     officieel = {int(r["ronde"]) for r in rondes if waar(r["afgelopen"])}
     per_ronde = defaultdict(list)
     for w in wedstrijden:
-        per_ronde[int(w["ronde"])].append(waar(w["afgelopen"]))
+        if not w["ronde"]:
+            continue  # afgelast, nog geen nieuwe datum
+        # Een afgelaste wedstrijd houdt het afsluiten van de ronde niet op.
+        per_ronde[int(w["ronde"])].append(waar(w["afgelopen"]) or waar(w.get("afgelast", "")))
     gespeeld = {r for r, klaar in per_ronde.items() if klaar and all(klaar)}
     return officieel | gespeeld, gespeeld - officieel
+
+
+def afgelast_zonder_wedstrijd(wedstrijden):
+    """(ronde, club) waarvan de enige wedstrijd in die ronde is afgelast: daar
+    hoort geen verwachting tegenover 0 punten te staan."""
+    afgelast, gespeeld = set(), set()
+    for w in wedstrijden:
+        if not w["ronde"]:
+            continue
+        doel = afgelast if waar(w.get("afgelast", "")) else gespeeld
+        for club in (w["thuis"], w["uit"]):
+            doel.add((int(w["ronde"]), club))
+    return afgelast - gespeeld
 
 
 def bijwerken_archief(rondes, vp_rijen, bestaand, nu):
@@ -156,7 +172,10 @@ def maak():
     archief = bijwerken_archief(rondes, lees(DATA / "verwachte_punten_wedstrijden.csv"), lees(ARCHIEF), nu)
     schrijf(ARCHIEF, ARCHIEF_KOL, archief)
 
-    afgelopen, voorlopig = gespeelde_rondes(rondes, lees(DATA / "wedstrijden.csv"))
+    wedstrijden = lees(DATA / "wedstrijden.csv")
+    afgelopen, voorlopig = gespeelde_rondes(rondes, wedstrijden)
+    zonder_wedstrijd = afgelast_zonder_wedstrijd(wedstrijden)
+    club_van = {str(s["opta_id"]): s["club"] for s in lees(DATA / "spelers.csv")}
     # Echte punten en minuten per speler per afgelopen ronde
     echt = {}
     info = {}
@@ -196,6 +215,8 @@ def maak():
         if verw < 0.3 and m == 0 and p == 0:
             continue
         naam, club, pos = info.get(sid, ("", "", ""))
+        if (ronde, club or club_van.get(sid, "")) in zonder_wedstrijd:
+            continue
         rijen.append({"ronde": ronde, "opta_id": sid, "naam": naam, "club": club, "positie": pos,
                       "verw_punten": round(verw, 2), "punten": p, "minuten": m, "bron": bron,
                       "voorlopig": "True" if ronde in voorlopig else "False"})

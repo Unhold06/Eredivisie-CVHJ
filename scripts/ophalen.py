@@ -27,6 +27,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -149,6 +150,21 @@ def bijwerken_prijzen(spelers):
     return {k: lees_prijs(v) for k, v in bestaand.items()}
 
 
+def is_afgelast(fx, nu=None):
+    """Afgelast of uitgesteld? De bron zegt het niet met zoveel woorden. Een
+    afgelaste wedstrijd blijft daar 'begonnen' staan, met 0 minuten en zonder
+    uitslag, of verliest zijn ronde (event leeg) tot er een nieuwe datum is."""
+    if fx.get("finished") or fx.get("finished_provisional"):
+        return False
+    if fx.get("event") is None:
+        return True
+    if not fx.get("kickoff_time") or fx.get("minutes") or fx.get("team_h_score") is not None:
+        return False
+    nu = nu or datetime.now(timezone.utc)
+    aftrap = datetime.fromisoformat(fx["kickoff_time"].replace("Z", "+00:00"))
+    return nu - aftrap > timedelta(hours=4)
+
+
 def main():
     RUW.mkdir(parents=True, exist_ok=True)
     print("Ophalen van", BRON)
@@ -198,6 +214,7 @@ def main():
             "begonnen": fx["started"],
             "afgelopen": fx["finished"] or fx.get("finished_provisional"),
             "definitief": fx["finished"],
+            "afgelast": is_afgelast(fx),
         })
     schrijf_csv(DATA / "wedstrijden.csv", wedstrijden, list(wedstrijden[0]))
 
