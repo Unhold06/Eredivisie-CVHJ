@@ -4704,311 +4704,353 @@
 14;88276;Luuk Koopmans;Fortuna Sittard;K;0,43;1;90;nagerekend;False
 14;88935;Steven Berghuis;Ajax;M;0,74;4;55;nagerekend;False
 14;93687;Mattijs Branderhorst;Fortuna Sittard;K;1,56;0;0;nagerekend;False
-15;102228;Marko Pjaca;FC Twente;A;2,62;6;67;archief;True
-15;104215;Filip Kostić;PSV;V;2,62;0;67;archief;True
-15;107645;Filip Bednarek;Sparta Rotterdam;K;1,14;0;90;archief;True
-15;109014;Kristoffer Peterson;Fortuna Sittard;A;2,46;1;60;archief;True
-15;109065;Davy Klaassen;Ajax;M;4,22;3;79;archief;True
-15;109236;Robin Pröpper;FC Twente;V;3,23;-3;90;archief;True
-15;111285;Tonny Vilhena;Willem II;M;1,08;6;90;archief;True
-15;120202;Wout Weghorst;FC Twente;A;4,46;2;90;archief;True
-15;132100;Ronald Koeman Jr.;Telstar;K;2,05;2;90;archief;True
-15;134408;Marvin Peersman;Telstar;V;1,95;1;88;archief;True
-15;166227;Vasilios Barkas;FC Utrecht;K;0,58;1;90;archief;True
-15;166377;Bas Kuipers;Sparta Rotterdam;V;2,17;-3;90;archief;True
-15;167075;Wesley Hoedt;AZ;V;1,31;-3;90;archief;True
-15;167720;Joris van Overeem;FC Utrecht;M;0,87;0;56;archief;True
-15;170135;Hans Hateboer;FC Groningen;V;1,07;1;90;archief;True
-15;172912;Sofyan Amrabat;Ajax;M;2,15;3;90;archief;True
-15;173827;Ryan Thomas;PEC Zwolle;M;1,42;0;0;archief;True
-15;174454;Thomas Verheydt;Willem II;A;0,24;3;14;archief;True
-15;177591;Julian Brandt;Ajax;M;3,86;14;69;archief;True
-15;177890;Mathieu Maertens;SC Cambuur;M;0,89;-3;70;archief;True
-15;179350;Jeff Hardeveld;Telstar;V;1,23;1;90;archief;True
-15;179412;Vito van Crooij;Willem II;M;1,11;3;62;archief;True
-15;179515;Siebe Horemans;FC Utrecht;V;0,46;0;10;archief;True
-15;184508;Hidde ter Avest;Willem II;V;0,93;6;90;archief;True
-15;192382;Oskar Zawada;FC Groningen;A;1,01;0;0;archief;True
-15;194122;Joël Drommel;FC Twente;K;3,49;0;90;archief;True
-15;194282;Viktor Tsygankov;Ajax;A;0,33;3;20;archief;True
-15;200641;Reiss Nelson;Feyenoord;A;1,6;0;45;archief;True
-15;201057;Thilo Kehrer;Ajax;V;0,83;0;0;archief;True
-15;202127;Younes Namli;PEC Zwolle;A;1,75;-2;90;archief;True
-15;204641;Sherel Floranus;PEC Zwolle;V;0,32;0;0;archief;True
-15;204651;Dani de Wit;FC Utrecht;M;1,23;0;0;archief;True
-15;208365;Joris Kramer;Go Ahead Eagles;V;0,81;3;90;archief;True
-15;209604;Pelle Clement;FC Groningen;M;2,43;4;90;archief;True
-15;211559;Gerrit Nauber;Go Ahead Eagles;V;0,4;7;7;archief;True
-15;215145;Sam Lammers;PSV;A;0,52;0;0;archief;True
-15;216139;Etienne Vaessen;FC Groningen;K;1,53;1;90;archief;True
-15;217119;Jamiro Monteiro;N.E.C.;M;1,57;14;90;archief;True
-15;218358;Dennis Geiger;N.E.C.;M;0,83;3;20;archief;True
-15;219177;Roberts Uldrikis;sc Heerenveen;A;1,0;3;11;archief;True
-15;219250;Jasper Schendelaar;PEC Zwolle;K;2,12;6;90;archief;True
-15;219262;Peer Koopmeiners;AZ;M;1,31;0;90;archief;True
-15;220600;Mitchell van Bergen;Sparta Rotterdam;A;2,01;0;90;archief;True
-15;222693;Boyd Reith;Sparta Rotterdam;V;0,46;0;90;archief;True
-15;222699;Dylan Vente;sc Heerenveen;A;4,33;9;83;archief;True
-15;222702;Owen Wijndal;Ajax;V;3,4;0;0;archief;True
-15;226957;Niklas Vesterlund;FC Utrecht;V;0,66;0;79;archief;True
-15;227127;Yves Bissouma;Ajax;M;2,82;3;11;archief;True
-15;228653;Alfons Sampsted;Go Ahead Eagles;V;1,05;3;90;archief;True
-15;229595;Maarten Paes;Ajax;K;1,42;8;90;archief;True
-15;231652;Gijs Smal;Feyenoord;V;0,0;0;45;archief;True
-15;231765;Guus Til;PSV;M;3,23;0;90;archief;True
-15;233375;Sam Kersten;sc Heerenveen;V;2,8;3;90;archief;True
-15;235628;Calvin Stengs;AZ;M;1,43;-3;30;archief;True
-15;235905;Dennis Man;PSV;A;0,78;0;0;archief;True
-15;240244;Armando Obispo;PSV;V;2,05;3;90;archief;True
-15;240795;Elias Sørensen;PEC Zwolle;A;0,65;0;0;archief;True
-15;240860;Kaj Sierhuis;N.E.C.;A;0,65;3;69;archief;True
-15;241270;Florian Kastenmeier;Feyenoord;K;1,05;1;90;archief;True
-15;243505;Jakub Moder;Feyenoord;M;0,0;0;45;archief;True
-15;244287;Iván Márquez;Fortuna Sittard;V;2,41;1;90;archief;True
-15;246074;Melle Meulensteen;Go Ahead Eagles;M;1,41;3;3;archief;True
-15;247955;Lutsharel Geertruida;PSV;V;2,66;3;90;archief;True
-15;247957;Mitchel Bakker;N.E.C.;V;2,62;6;90;archief;True
-15;247958;Thijs Oosting;PEC Zwolle;M;1,06;1;29;archief;True
-15;248885;Thibo Baeten;Go Ahead Eagles;A;1,05;0;87;archief;True
-15;250676;Sergiño Dest;PSV;V;2,83;0;90;archief;True
-15;420687;Jari De Busser;AZ;K;1,2;-3;90;archief;True
-15;422078;Willum Willumsson;N.E.C.;M;1,92;3;3;archief;True
-15;422185;Mathis Suray;Go Ahead Eagles;A;1,95;11;90;archief;True
-15;428920;Marco Rente;FC Groningen;V;1,47;1;11;archief;True
-15;429439;Nicky Souren;SC Cambuur;M;1,33;0;83;archief;True
-15;431637;Mees de Wit;AZ;V;0,78;0;19;archief;True
-15;434030;Brynjólfur Willumsson;FC Groningen;A;4,04;7;90;archief;True
-15;434384;Rodrigo Guth;Fortuna Sittard;V;2,37;4;90;archief;True
-15;437726;Arthur Zagré;FC Utrecht;V;0,44;0;0;archief;True
-15;437878;Devid Eugene Bouah;SC Cambuur;V;0,34;-3;84;archief;True
-15;439742;Ricardo Pepi;PSV;A;2,94;3;73;archief;True
-15;441297;Syb van Ottele;Fortuna Sittard;V;2,5;4;29;archief;True
-15;441300;Dirk Proper;sc Heerenveen;M;1,47;3;33;archief;True
-15;441301;Mohamed Ihattaren;Fortuna Sittard;M;3,56;1;90;archief;True
-15;446023;Simon Graves;PEC Zwolle;V;1,27;0;0;archief;True
-15;44604;Nordin Amrabat;FC Utrecht;A;0,82;0;79;archief;True
-15;446189;Matej Kovar;PSV;K;2,74;4;90;archief;True
-15;449414;Evert Linthorst;Go Ahead Eagles;M;0,38;3;83;archief;True
-15;45034;Ivan Perisic;PSV;A;0,0;3;80;archief;True
-15;453106;Charles Vanhoutte;Feyenoord;M;2,91;0;0;archief;True
-15;456307;Nikolas Panagiotou;FC Utrecht;V;0,39;0;90;archief;True
-15;458185;Tsuyoshi Watanabe;Feyenoord;V;3,74;0;0;archief;True
-15;458683;Darko Nejasmic;N.E.C.;M;3,02;3;90;archief;True
-15;459655;Sydney van Hooijdonk;PEC Zwolle;A;2,57;1;90;archief;True
-15;460855;Sem Steijn;Feyenoord;M;1,99;-3;90;archief;True
-15;463005;Bart van Rooij;FC Twente;V;3,46;0;41;archief;True
-15;463414;Sven Mijnans;PSV;M;3,07;11;16;archief;True
-15;464744;Davy van den Berg;FC Utrecht;M;0,54;0;90;archief;True
-15;465548;Maxime Delanghe;Willem II;K;0,73;0;0;archief;True
-15;465634;Gonçalo Borges;Feyenoord;A;0,85;0;0;archief;True
-15;465677;Mika Mármol;Feyenoord;V;3,94;0;81;archief;True
-15;468746;Kevin Paredes;FC Utrecht;V;0,0;0;10;archief;True
-15;468815;Shunsuke Mito;Sparta Rotterdam;M;2,18;0;68;archief;True
-15;470845;Dylan Mbayo;PEC Zwolle;A;2,2;-2;60;archief;True
-15;475560;Jasper Dahlhaus;Fortuna Sittard;V;2,67;4;84;archief;True
-15;477408;Victor Edvardsen;Go Ahead Eagles;A;1,53;9;90;archief;True
-15;477625;Lucas Rosa;Ajax;V;2,69;6;90;archief;True
-15;478011;Marcos Leonardo Santos Almeida;Ajax;A;2,51;0;0;archief;True
-15;482257;Oussama Targhalline;Feyenoord;M;2,65;0;90;archief;True
-15;482550;Nökkvi Thórisson;Telstar;A;2,53;1;72;archief;True
-15;484406;Javi López;Feyenoord;V;3,94;0;45;archief;True
-15;485123;Márk Csinger;FC Groningen;V;1,84;0;0;archief;True
-15;486465;Søren Tengstedt;Go Ahead Eagles;A;2,11;5;90;archief;True
-15;487709;Vasilios Zagaritis;sc Heerenveen;V;2,68;0;90;archief;True
-15;488213;Tolu Arokodare;Ajax;A;5,16;15;90;archief;True
-15;488355;Ramiz Zerrouki;FC Twente;M;2,91;5;90;archief;True
-15;488357;Jason Çeka;SC Cambuur;A;2,17;-3;90;archief;True
-15;489651;Nathan Tjoe-A-On;Willem II;V;0,23;6;90;archief;True
-15;489855;Isak Hansen-Aarøen;N.E.C.;M;0,0;3;3;archief;True
-15;489856;Alwande Roaldsøy;Sparta Rotterdam;M;0,31;0;45;archief;True
-15;490245;Ringo Meerveld;sc Heerenveen;M;3,65;3;57;archief;True
-15;490731;Gonzalo Crettaz;N.E.C.;K;2,38;8;90;archief;True
-15;491412;Rik Mulders;SC Cambuur;M;0,4;0;0;archief;True
-15;491792;Stefán Sigurdarson;Go Ahead Eagles;A;1,3;0;0;archief;True
-15;492260;Casper Terho;Sparta Rotterdam;A;0,53;0;0;archief;True
-15;492630;Tijs Velthuis;PEC Zwolle;V;1,24;4;90;archief;True
-15;492765;Ar'Jany Martha;Telstar;A;3,32;-2;90;archief;True
-15;492770;Julius Dirksen;Go Ahead Eagles;V;0,91;3;83;archief;True
-15;492976;Luca Oyen;sc Heerenveen;M;1,98;3;11;archief;True
-15;492979;Matisse Didden;FC Utrecht;V;0,93;0;90;archief;True
-15;492980;Mats Lemmens;Willem II;V;0,69;6;90;archief;True
-15;493014;Oliver Edvardsen;Ajax;A;1,38;0;0;archief;True
-15;494962;Sem Valk;Telstar;V;2,4;1;90;archief;True
-15;494964;Thijs Jansen;SC Cambuur;K;1,22;1;90;archief;True
-15;497857;Ahmetcan Kaplan;N.E.C.;V;2,04;3;90;archief;True
-15;498040;Youri Baas;Ajax;V;3,76;10;82;archief;True
-15;498047;Gabi Caschili;Telstar;M;2,06;0;0;archief;True
-15;498481;Denso Kasius;AZ;V;0,97;-3;19;archief;True
-15;499036;Anthony Descotte;Fortuna Sittard;A;3,69;-2;90;archief;True
-15;501441;Kiliann Sildillia;PSV;V;1,64;3;22;archief;True
-15;501599;Maxence Rivera;sc Heerenveen;A;2,75;9;32;archief;True
-15;501776;Patrick Brouwer;Telstar;A;3,14;1;90;archief;True
-15;503593;Gabriel Brás;N.E.C.;V;1,42;0;0;archief;True
-15;504750;Justin Hubner;Fortuna Sittard;V;3,1;1;90;archief;True
-15;505422;Oskar Sivertsen;Go Ahead Eagles;A;0,95;0;0;archief;True
-15;506214;Jacob Ondrejka;FC Groningen;A;2,35;1;45;archief;True
-15;510162;Ryan Flamingo;PSV;V;0,62;3;9;archief;True
-15;510170;Julian Baas;Sparta Rotterdam;M;0,73;0;90;archief;True
-15;510660;Guus Offerhaus;FC Utrecht;V;0,11;0;33;archief;True
-15;511167;Daan Rots;FC Twente;A;3,98;0;90;archief;True
-15;511168;Mees Hilgers;sc Heerenveen;V;1,7;3;78;archief;True
-15;511356;Yoann Cathline;FC Utrecht;A;1,47;0;90;archief;True
-15;511784;Joel Ideho;Sparta Rotterdam;A;0,76;0;45;archief;True
-15;511786;Kristian Hlynsson;FC Twente;M;1,96;0;0;archief;True
-15;512115;Olivier Aertssen;PEC Zwolle;V;1,48;4;90;archief;True
-15;513429;Tjark Ernst;Feyenoord;K;3,37;0;0;archief;True
-15;513579;Nicolas Binder;SC Cambuur;A;2,52;0;90;archief;True
-15;513594;Tobias Sommer;PEC Zwolle;M;1,0;1;90;archief;True
-15;514353;Calvin Twigt;Willem II;M;1,09;3;88;archief;True
-15;515937;Jacob Trenskow;sc Heerenveen;A;4,97;5;90;archief;True
-15;521880;Stav Lemkin;FC Twente;V;1,3;0;67;archief;True
-15;52980;Ivo Pinto;Fortuna Sittard;V;2,62;4;90;archief;True
-15;533633;Devin Haen;Willem II;A;2,1;9;75;archief;True
-15;533713;Tomas Galvez;Go Ahead Eagles;V;0,88;3;2;archief;True
-15;533719;Adrian Blake;FC Utrecht;A;0,66;0;33;archief;True
-15;535089;Hristiyan Petrov;sc Heerenveen;V;0,0;3;6;archief;True
-15;538037;Maxim Dekker;Willem II;V;0,53;6;90;archief;True
-15;538157;Isaac Babadi;Sparta Rotterdam;M;1,77;0;0;archief;True
-15;538777;Thijmen Blokzijl;FC Groningen;V;2,17;1;90;archief;True
-15;538778;Tika de Jonge;FC Groningen;M;2,32;1;90;archief;True
-15;538779;Luciano Valente;Feyenoord;M;4,56;0;87;archief;True
-15;540409;Finn Stam;Willem II;V;0,46;0;0;archief;True
-15;544005;Ibrahim Cissoko;PEC Zwolle;A;1,22;1;71;archief;True
-15;544947;Marius Broholm;FC Utrecht;M;0,78;0;10;archief;True
-15;545713;Ilyès Hamache;SC Cambuur;A;2,93;2;90;archief;True
-15;546398;Rui Jorge Monteiro Mendes;Telstar;A;1,06;7;17;archief;True
-15;546410;Paul Wanner;PSV;M;0,8;3;80;archief;True
-15;546517;Maas Willemsen;sc Heerenveen;V;1,23;0;0;archief;True
-15;546518;Philip Brittijn;Fortuna Sittard;M;2,61;0;0;archief;True
-15;546601;Milan Zonneveld;Sparta Rotterdam;A;3,79;0;45;archief;True
-15;546604;Younes Taha;FC Twente;M;3,39;3;90;archief;True
-15;546734;Nick de Groot;Fortuna Sittard;M;1,1;1;5;archief;True
-15;546816;Levi Smans;sc Heerenveen;M;3,16;6;90;archief;True
-15;547098;Emirhan Demircan;Telstar;A;2,39;0;0;archief;True
-15;547218;Nacho Ferri;Feyenoord;A;5,24;0;45;archief;True
-15;548721;Sem van Duijn;FC Utrecht;A;0,55;0;79;archief;True
-15;549127;Esmir Bajraktarevic;PSV;A;2,92;0;9;archief;True
-15;549458;Oscar Gloukh;Ajax;M;4,36;3;69;archief;True
-15;549738;Marko Farji;sc Heerenveen;A;1,22;0;0;archief;True
-15;549945;Wout Asselman;SC Cambuur;M;0,36;0;19;archief;True
-15;550225;Prince Aning;Telstar;V;0,0;1;1;archief;True
-15;550226;Wouter Goes;AZ;V;0,79;0;83;archief;True
-15;550227;Dave Kwakman;AZ;M;1,87;0;90;archief;True
-15;550228;Ro-Zangelo Daal;AZ;A;1,84;0;90;archief;True
-15;550451;Oualid Agougil;FC Utrecht;M;0,71;0;0;archief;True
-15;550456;Jaden Slory;Willem II;A;0,36;3;27;archief;True
-15;550458;Fabiano Rust;Telstar;A;0,38;0;0;archief;True
-15;550822;Daouda Weidmann;FC Twente;M;2,24;0;90;archief;True
-15;552034;Noé Lebreton;N.E.C.;M;3,44;6;86;archief;True
-15;554192;Michal Rosiak;FC Twente;M;1,0;0;48;archief;True
-15;554214;Siebe Wylin;Fortuna Sittard;V;2,03;4;1;archief;True
-15;554683;Yarek Gasiorowski;PSV;V;1,25;0;0;archief;True
-15;554831;Erik Flataker;Go Ahead Eagles;A;0,76;3;83;archief;True
-15;554837;Oliver Braude;sc Heerenveen;V;3,14;3;90;archief;True
-15;55882;Tjaronn Chery;N.E.C.;M;3,6;0;0;archief;True
-15;560108;Nolhan Courtens;sc Heerenveen;M;3,33;3;56;archief;True
-15;560116;Rayane Bounida;Ajax;M;2,28;11;20;archief;True
-15;563877;Mexx Meerdink;AZ;A;2,78;6;90;archief;True
-15;564251;Nils Rossen;Telstar;M;2,5;1;90;archief;True
-15;565011;Tobias Storm;N.E.C.;V;1,7;0;0;archief;True
-15;565013;Anton Gaaei;Ajax;V;0,81;0;0;archief;True
-15;565814;Damian van der Haar;PEC Zwolle;V;2,0;4;90;archief;True
-15;565905;Seiya Maikuma;AZ;V;0,3;0;0;archief;True
-15;568125;Deveron Fonville;N.E.C.;V;2,04;6;90;archief;True
-15;568331;Kodai Sano;PSV;M;2,46;3;90;archief;True
-15;568423;Valdemar Byskov;AZ;M;1,62;0;0;archief;True
-15;571329;Sven Simons;Fortuna Sittard;M;1,9;1;29;archief;True
-15;57133;Sergio Padt;FC Utrecht;K;0,32;0;0;archief;True
-15;573060;Rafik El Arguioui;SC Cambuur;M;2,25;8;90;archief;True
-15;573121;Givairo Read;Feyenoord;V;5,31;0;90;archief;True
-15;574369;Shiloh 't Zand;Fortuna Sittard;M;2,57;1;90;archief;True
-15;576739;Elijah Dijkstra;AZ;V;1,16;0;70;archief;True
-15;576754;Tygo Land;FC Groningen;M;1,6;1;78;archief;True
-15;577122;Billy Van Duijl;SC Cambuur;V;1,42;0;90;archief;True
-15;577717;Ruben van Bommel;PSV;A;3,19;5;80;archief;True
-15;578361;Ismaël Baouf;SC Cambuur;V;1,52;0;90;archief;True
-15;578503;Bernt Klaverboer;sc Heerenveen;K;2,86;3;90;archief;True
-15;581136;Anis Hadj Moussa;Feyenoord;A;4,43;0;90;archief;True
-15;581593;Lovro Stubljar;FC Groningen;K;0,88;0;0;archief;True
-15;582587;Thijs Kraaijeveld;Feyenoord;M;2,82;0;90;archief;True
-15;584447;Sondre Ørjasæter;FC Twente;A;3,44;0;22;archief;True
-15;588737;Robbin Weijenberg;Go Ahead Eagles;M;0,55;11;6;archief;True
-15;588756;Aske Adelgaard;FC Twente;V;3,33;0;86;archief;True
-15;58877;Daley Blind;Ajax;V;1,83;0;0;archief;True
-15;589895;Jan Bürger;PEC Zwolle;V;1,58;0;0;archief;True
-15;593017;Gerald Alders;Telstar;V;0,74;1;90;archief;True
-15;593232;Artem Stepanov;FC Utrecht;A;1,51;0;56;archief;True
-15;597036;Gjivai Zechiël;Feyenoord;M;2,15;0;0;archief;True
-15;597363;Thom van Bergen;FC Groningen;A;3,71;-2;90;archief;True
-15;59836;Nick Viergever;PEC Zwolle;V;1,85;4;90;archief;True
-15;601181;Jorg Schreuders;FC Groningen;M;2,37;1;90;archief;True
-15;607727;Abdelnour Soualhia;Telstar;V;2,8;5;90;archief;True
-15;609883;Marvin Young;Sparta Rotterdam;V;1,76;0;90;archief;True
-15;611885;Rojendro Oudsten;Telstar;M;0,47;0;0;archief;True
-15;615379;Dies Janse;Ajax;V;2,01;10;90;archief;True
-15;615392;Shaqueel van Persie;Feyenoord;A;1,98;0;45;archief;True
-15;622034;Fofin Turay;Telstar;A;0,38;0;0;archief;True
-15;623206;Kevin Kers;N.E.C.;A;2,7;3;8;archief;True
-15;62399;Dusan Tadić;N.E.C.;A;3,05;5;90;archief;True
-15;624879;Aaron Bouwman;Ajax;V;3,15;6;90;archief;True
-15;624906;Sami Bouhoudane;SC Cambuur;A;0,89;0;6;archief;True
-15;625317;Nick Fichtinger;PEC Zwolle;M;1,02;1;90;archief;True
-15;625589;Per Kloosterboer;FC Utrecht;V;0,53;0;90;archief;True
-15;626619;Harrie Kuster;Telstar;M;0,83;0;0;archief;True
-15;629311;Mats Egbring;sc Heerenveen;V;0,66;0;0;archief;True
-15;630312;Ayoni Santos;PSV;M;1,52;3;9;archief;True
-15;630606;Nick Verschuren;Sparta Rotterdam;V;0,98;-3;90;archief;True
-15;632961;Iwan Henstra;SC Cambuur;M;0,94;0;5;archief;True
-15;633740;Jordy Bawuah;FC Twente;M;1,44;0;22;archief;True
-15;633744;Wouter Prins;FC Groningen;V;2,03;-2;58;archief;True
-15;634247;Djomar Giersthove;Sparta Rotterdam;V;1,48;0;0;archief;True
-15;635361;Clement Bischoff;N.E.C.;A;2,56;15;81;archief;True
-15;636868;Ruud Nijstad;FC Twente;V;3,36;0;0;archief;True
-15;637895;Ayoub Oufkir;AZ;A;1,24;0;59;archief;True
-15;638558;Eser Gürbüz;Willem II;A;0,75;0;62;archief;True
-15;639577;Tyrique Mercera;FC Groningen;V;0,8;1;31;archief;True
-15;641712;Anass Zarrouk;Willem II;M;0,75;3;1;archief;True
-15;643167;Tino Jukic;Go Ahead Eagles;V;0,23;0;2;archief;True
-15;643481;Giannino Vianello;Sparta Rotterdam;A;1,27;0;0;archief;True
-15;644574;Nils Eggens;FC Groningen;A;1,19;0;0;archief;True
-15;644623;Marcus Linday;sc Heerenveen;M;2,63;3;78;archief;True
-15;646065;Mateo Chávez;AZ;V;2,0;0;70;archief;True
-15;646066;Cedric Hatenboer;Sparta Rotterdam;M;1,84;0;45;archief;True
-15;647148;Lucas Vennegoor of Hesselink;FC Twente;A;1,97;0;3;archief;True
-15;647866;Kasper Boogaard;Willem II;M;0,7;3;90;archief;True
-15;648689;Tobias van den Elshout;Feyenoord;M;2,02;0;0;archief;True
-15;648777;Gaoussou Diarra;Feyenoord;A;0,67;0;2;archief;True
-15;649758;Armin Culum;Willem II;A;0,17;3;27;archief;True
-15;650596;Shuryjano Cornecion;PSV;M;0,81;0;0;archief;True
-15;650628;Abdellah Ouazane;Ajax;M;1,6;3;20;archief;True
-15;651260;Noah Fernandez;PSV;M;1,26;0;0;archief;True
-15;652959;Andrej Kostic;Sparta Rotterdam;A;1,19;0;45;archief;True
-15;659908;David van der Werff;FC Groningen;M;1,41;1;45;archief;True
-15;660647;Gabriel Reiziger;PEC Zwolle;M;0,46;0;0;archief;True
-15;664261;Adam Tahaui;N.E.C.;M;1,12;3;86;archief;True
-15;664435;Per van Loon;Willem II;M;0,45;0;0;archief;True
-15;664539;Isaiah Ahmed;Telstar;M;1,69;-2;90;archief;True
-15;669397;Ethan Apkakou;SC Cambuur;M;0,39;0;0;archief;True
-15;669937;Jofre Torrents;Ajax;V;0,0;6;7;archief;True
-15;672422;Bendegúz Kovács;AZ;A;0,88;0;6;archief;True
-15;672642;Lushendry Martes;Sparta Rotterdam;V;1,55;0;0;archief;True
-15;675342;Morgan Costarelli;SC Cambuur;V;1,33;0;90;archief;True
-15;680600;Jelani Seedorf;Telstar;A;0,31;0;0;archief;True
-15;682041;Karst de Leeuw;Willem II;K;0,0;9;90;archief;True
-15;685552;Mikkel Hansen;PSV;A;0,47;0;0;archief;True
-15;687190;Jerayno Schaken;Feyenoord;A;1,8;0;8;archief;True
-15;692988;Fabian Kvam;SC Cambuur;A;0,34;0;0;archief;True
-15;694232;Daan Visser;SC Cambuur;M;0,65;0;0;archief;True
-15;699925;Yassir Salah Rahmouni;Go Ahead Eagles;M;0,9;0;90;archief;True
-15;703215;Moussa Gbemou;Fortuna Sittard;M;0,0;-2;60;archief;True
-15;703696;Robin van Cruijsen;Sparta Rotterdam;M;1,01;0;21;archief;True
-15;703855;Jismerai Dillema;FC Groningen;M;0,36;0;0;archief;True
-15;704343;Noach Shenkman;Telstar;M;1,92;0;0;archief;True
-15;72162;Jasper Cillessen;Go Ahead Eagles;K;0,8;3;90;archief;True
-15;722747;Gilles van der Wal;PEC Zwolle;M;0,53;1;18;archief;True
-15;727095;Ryan Metu;FC Groningen;A;0,42;0;0;archief;True
-15;79901;Jens Toornstra;Sparta Rotterdam;M;1,04;0;0;archief;True
-15;85352;Bruno Martins Indi;Sparta Rotterdam;V;0,97;0;45;archief;True
-15;85654;Jordy Clasie;AZ;M;0,97;-3;90;archief;True
-15;88276;Luuk Koopmans;Fortuna Sittard;K;1,25;7;90;archief;True
-15;88935;Steven Berghuis;Ajax;M;2,05;3;69;archief;True
+15;102228;Marko Pjaca;FC Twente;A;2,62;6;67;archief;False
+15;103189;Daryl van Mieghem;ADO Den Haag;A;2,73;0;0;archief;False
+15;104215;Filip Kostić;PSV;V;2,62;0;67;archief;False
+15;107645;Filip Bednarek;Sparta Rotterdam;K;1,14;0;90;archief;False
+15;109014;Kristoffer Peterson;Fortuna Sittard;A;2,46;1;60;archief;False
+15;109065;Davy Klaassen;Ajax;M;4,22;3;79;archief;False
+15;109236;Robin Pröpper;FC Twente;V;3,23;-3;90;archief;False
+15;111285;Tonny Vilhena;Willem II;M;1,08;6;90;archief;False
+15;120202;Wout Weghorst;FC Twente;A;4,46;2;90;archief;False
+15;132100;Ronald Koeman Jr.;Telstar;K;2,05;2;90;archief;False
+15;134408;Marvin Peersman;Telstar;V;1,95;1;88;archief;False
+15;165210;Alireza Jahanbakhsh;Excelsior;A;1,19;0;0;archief;False
+15;166227;Vasilios Barkas;FC Utrecht;K;0,58;1;90;archief;False
+15;166377;Bas Kuipers;Sparta Rotterdam;V;2,17;-3;90;archief;False
+15;167075;Wesley Hoedt;AZ;V;1,31;-3;90;archief;False
+15;167720;Joris van Overeem;FC Utrecht;M;0,87;0;56;archief;False
+15;170135;Hans Hateboer;FC Groningen;V;1,07;1;90;archief;False
+15;172912;Sofyan Amrabat;Ajax;M;2,15;3;90;archief;False
+15;173827;Ryan Thomas;PEC Zwolle;M;1,42;0;0;archief;False
+15;174454;Thomas Verheydt;Willem II;A;0,24;3;14;archief;False
+15;175948;Stijn van Gassel;Excelsior;K;2,42;0;0;archief;False
+15;177591;Julian Brandt;Ajax;M;3,86;14;69;archief;False
+15;177890;Mathieu Maertens;SC Cambuur;M;0,89;-3;70;archief;False
+15;179350;Jeff Hardeveld;Telstar;V;1,23;1;90;archief;False
+15;179412;Vito van Crooij;Willem II;M;1,11;3;62;archief;False
+15;179515;Siebe Horemans;FC Utrecht;V;0,46;0;10;archief;False
+15;184508;Hidde ter Avest;Willem II;V;0,93;6;90;archief;False
+15;192382;Oskar Zawada;FC Groningen;A;1,01;0;0;archief;False
+15;194122;Joël Drommel;FC Twente;K;3,49;0;90;archief;False
+15;194282;Viktor Tsygankov;Ajax;A;0,33;3;20;archief;False
+15;200641;Reiss Nelson;Feyenoord;A;1,6;0;45;archief;False
+15;201057;Thilo Kehrer;Ajax;V;0,83;0;0;archief;False
+15;202127;Younes Namli;PEC Zwolle;A;1,75;-2;90;archief;False
+15;204641;Sherel Floranus;PEC Zwolle;V;0,32;0;0;archief;False
+15;204651;Dani de Wit;FC Utrecht;M;1,23;0;0;archief;False
+15;208365;Joris Kramer;Go Ahead Eagles;V;0,81;3;90;archief;False
+15;209604;Pelle Clement;FC Groningen;M;2,43;4;90;archief;False
+15;211559;Gerrit Nauber;Go Ahead Eagles;V;0,4;7;7;archief;False
+15;215145;Sam Lammers;PSV;A;0,52;0;0;archief;False
+15;216139;Etienne Vaessen;FC Groningen;K;1,53;1;90;archief;False
+15;217119;Jamiro Monteiro;N.E.C.;M;1,57;14;90;archief;False
+15;218358;Dennis Geiger;N.E.C.;M;0,83;3;20;archief;False
+15;219177;Roberts Uldrikis;sc Heerenveen;A;1,0;3;11;archief;False
+15;219250;Jasper Schendelaar;PEC Zwolle;K;2,12;6;90;archief;False
+15;219262;Peer Koopmeiners;AZ;M;1,31;0;90;archief;False
+15;220600;Mitchell van Bergen;Sparta Rotterdam;A;2,01;0;90;archief;False
+15;222693;Boyd Reith;Sparta Rotterdam;V;0,46;0;90;archief;False
+15;222699;Dylan Vente;sc Heerenveen;A;4,33;9;83;archief;False
+15;222702;Owen Wijndal;Ajax;V;3,4;0;0;archief;False
+15;226957;Niklas Vesterlund;FC Utrecht;V;0,66;0;79;archief;False
+15;227127;Yves Bissouma;Ajax;M;2,82;3;11;archief;False
+15;228653;Alfons Sampsted;Go Ahead Eagles;V;1,05;3;90;archief;False
+15;229595;Maarten Paes;Ajax;K;1,42;8;90;archief;False
+15;231652;Gijs Smal;Feyenoord;V;0,0;0;45;archief;False
+15;231765;Guus Til;PSV;M;3,23;0;90;archief;False
+15;233375;Sam Kersten;sc Heerenveen;V;2,8;3;90;archief;False
+15;234548;Álex Pozo;ADO Den Haag;M;0,34;0;0;archief;False
+15;235628;Calvin Stengs;AZ;M;1,43;-3;30;archief;False
+15;235905;Dennis Man;PSV;A;0,78;0;0;archief;False
+15;240244;Armando Obispo;PSV;V;2,05;3;90;archief;False
+15;240795;Elias Sørensen;PEC Zwolle;A;0,65;0;0;archief;False
+15;240860;Kaj Sierhuis;N.E.C.;A;0,65;3;69;archief;False
+15;241270;Florian Kastenmeier;Feyenoord;K;1,05;1;90;archief;False
+15;243505;Jakub Moder;Feyenoord;M;0,0;0;45;archief;False
+15;244287;Iván Márquez;Fortuna Sittard;V;2,41;1;90;archief;False
+15;246074;Melle Meulensteen;Go Ahead Eagles;M;1,41;3;3;archief;False
+15;247955;Lutsharel Geertruida;PSV;V;2,66;3;90;archief;False
+15;247957;Mitchel Bakker;N.E.C.;V;2,62;6;90;archief;False
+15;247958;Thijs Oosting;PEC Zwolle;M;1,06;1;29;archief;False
+15;248885;Thibo Baeten;Go Ahead Eagles;A;1,05;0;87;archief;False
+15;250676;Sergiño Dest;PSV;V;2,83;0;90;archief;False
+15;420687;Jari De Busser;AZ;K;1,2;-3;90;archief;False
+15;420922;Jan Zamburek;ADO Den Haag;M;0,86;0;0;archief;False
+15;422078;Willum Willumsson;N.E.C.;M;1,92;3;3;archief;False
+15;422185;Mathis Suray;Go Ahead Eagles;A;1,95;11;90;archief;False
+15;428920;Marco Rente;FC Groningen;V;1,47;1;11;archief;False
+15;429439;Nicky Souren;SC Cambuur;M;1,33;0;83;archief;False
+15;431637;Mees de Wit;AZ;V;0,78;0;19;archief;False
+15;434030;Brynjólfur Willumsson;FC Groningen;A;4,04;7;90;archief;False
+15;434384;Rodrigo Guth;Fortuna Sittard;V;2,37;4;90;archief;False
+15;437370;Donát Bárány;ADO Den Haag;A;0,69;0;0;archief;False
+15;437726;Arthur Zagré;FC Utrecht;V;0,44;0;0;archief;False
+15;437878;Devid Eugene Bouah;SC Cambuur;V;0,34;-3;84;archief;False
+15;439742;Ricardo Pepi;PSV;A;2,94;3;73;archief;False
+15;441297;Syb van Ottele;Fortuna Sittard;V;2,5;4;29;archief;False
+15;441300;Dirk Proper;sc Heerenveen;M;1,47;3;33;archief;False
+15;441301;Mohamed Ihattaren;Fortuna Sittard;M;3,56;1;90;archief;False
+15;444853;Jalen Hawkins;ADO Den Haag;A;1,38;0;0;archief;False
+15;446023;Simon Graves;PEC Zwolle;V;1,27;0;0;archief;False
+15;44604;Nordin Amrabat;FC Utrecht;A;0,82;0;79;archief;False
+15;446189;Matej Kovar;PSV;K;2,74;4;90;archief;False
+15;448159;Sékou Sylla;ADO Den Haag;V;1,52;0;0;archief;False
+15;449414;Evert Linthorst;Go Ahead Eagles;M;0,38;3;83;archief;False
+15;450074;Nigel Thomas;ADO Den Haag;A;3,13;0;0;archief;False
+15;45034;Ivan Perisic;PSV;A;0,0;3;80;archief;False
+15;453106;Charles Vanhoutte;Feyenoord;M;2,91;0;0;archief;False
+15;456307;Nikolas Panagiotou;FC Utrecht;V;0,39;0;90;archief;False
+15;458185;Tsuyoshi Watanabe;Feyenoord;V;3,74;0;0;archief;False
+15;458683;Darko Nejasmic;N.E.C.;M;3,02;3;90;archief;False
+15;459655;Sydney van Hooijdonk;PEC Zwolle;A;2,57;1;90;archief;False
+15;460855;Sem Steijn;Feyenoord;M;1,99;-3;90;archief;False
+15;463005;Bart van Rooij;FC Twente;V;3,46;0;41;archief;False
+15;463214;Simon Janssen;Excelsior;V;1,16;0;0;archief;False
+15;463414;Sven Mijnans;PSV;M;3,07;11;16;archief;False
+15;464744;Davy van den Berg;FC Utrecht;M;0,54;0;90;archief;False
+15;465548;Maxime Delanghe;Willem II;K;0,73;0;0;archief;False
+15;465634;Gonçalo Borges;Feyenoord;A;0,85;0;0;archief;False
+15;465677;Mika Mármol;Feyenoord;V;3,94;0;81;archief;False
+15;468746;Kevin Paredes;FC Utrecht;V;0,0;0;10;archief;False
+15;468815;Shunsuke Mito;Sparta Rotterdam;M;2,18;0;68;archief;False
+15;470845;Dylan Mbayo;PEC Zwolle;A;2,2;-2;60;archief;False
+15;475560;Jasper Dahlhaus;Fortuna Sittard;V;2,67;4;84;archief;False
+15;477408;Victor Edvardsen;Go Ahead Eagles;A;1,53;9;90;archief;False
+15;477625;Lucas Rosa;Ajax;V;2,69;6;90;archief;False
+15;478011;Marcos Leonardo Santos Almeida;Ajax;A;2,51;0;0;archief;False
+15;482257;Oussama Targhalline;Feyenoord;M;2,65;0;90;archief;False
+15;482550;Nökkvi Thórisson;Telstar;A;2,53;1;72;archief;False
+15;484406;Javi López;Feyenoord;V;3,94;0;45;archief;False
+15;485123;Márk Csinger;FC Groningen;V;1,84;0;0;archief;False
+15;486465;Søren Tengstedt;Go Ahead Eagles;A;2,11;5;90;archief;False
+15;487709;Vasilios Zagaritis;sc Heerenveen;V;2,68;0;90;archief;False
+15;488213;Tolu Arokodare;Ajax;A;5,16;15;90;archief;False
+15;488355;Ramiz Zerrouki;FC Twente;M;2,91;5;90;archief;False
+15;488357;Jason Çeka;SC Cambuur;A;2,17;-3;90;archief;False
+15;489651;Nathan Tjoe-A-On;Willem II;V;0,23;6;90;archief;False
+15;489855;Isak Hansen-Aarøen;N.E.C.;M;0,0;3;3;archief;False
+15;489856;Alwande Roaldsøy;Sparta Rotterdam;M;0,31;0;45;archief;False
+15;490245;Ringo Meerveld;sc Heerenveen;M;3,65;3;57;archief;False
+15;490731;Gonzalo Crettaz;N.E.C.;K;2,38;8;90;archief;False
+15;491412;Rik Mulders;SC Cambuur;M;0,4;0;0;archief;False
+15;491598;Cameron Peupion;ADO Den Haag;A;1,84;0;0;archief;False
+15;491792;Stefán Sigurdarson;Go Ahead Eagles;A;1,3;0;0;archief;False
+15;492165;Kilian Nikièma;ADO Den Haag;K;2,54;0;0;archief;False
+15;492260;Casper Terho;Sparta Rotterdam;A;0,53;0;0;archief;False
+15;492630;Tijs Velthuis;PEC Zwolle;V;1,24;4;90;archief;False
+15;492656;Jonas Jensen-Abbew;ADO Den Haag;V;2,02;0;0;archief;False
+15;492765;Ar'Jany Martha;Telstar;A;3,32;-2;90;archief;False
+15;492770;Julius Dirksen;Go Ahead Eagles;V;0,91;3;82;archief;False
+15;492976;Luca Oyen;sc Heerenveen;M;1,98;3;11;archief;False
+15;492979;Matisse Didden;FC Utrecht;V;0,93;0;90;archief;False
+15;492980;Mats Lemmens;Willem II;V;0,69;6;90;archief;False
+15;493014;Oliver Edvardsen;Ajax;A;1,38;0;0;archief;False
+15;494959;Noah Naujoks;Excelsior;M;3,41;0;0;archief;False
+15;494962;Sem Valk;Telstar;V;2,4;1;90;archief;False
+15;494964;Thijs Jansen;SC Cambuur;K;1,22;1;90;archief;False
+15;497857;Ahmetcan Kaplan;N.E.C.;V;2,04;3;90;archief;False
+15;498040;Youri Baas;Ajax;V;3,76;10;82;archief;False
+15;498047;Gabi Caschili;Telstar;M;2,06;0;0;archief;False
+15;498049;Mylian Jiménez;ADO Den Haag;M;0,86;0;0;archief;False
+15;498481;Denso Kasius;AZ;V;0,97;-3;19;archief;False
+15;499036;Anthony Descotte;Fortuna Sittard;A;3,69;-2;90;archief;False
+15;501441;Kiliann Sildillia;PSV;V;1,64;3;22;archief;False
+15;501599;Maxence Rivera;sc Heerenveen;A;2,75;9;32;archief;False
+15;501776;Patrick Brouwer;Telstar;A;3,14;1;90;archief;False
+15;503593;Gabriel Brás;N.E.C.;V;1,42;0;0;archief;False
+15;504750;Justin Hubner;Fortuna Sittard;V;3,1;1;90;archief;False
+15;505422;Oskar Sivertsen;Go Ahead Eagles;A;0,95;0;0;archief;False
+15;506214;Jacob Ondrejka;FC Groningen;A;2,35;1;45;archief;False
+15;508546;Casper Widell;Excelsior;V;2,5;0;0;archief;False
+15;510162;Ryan Flamingo;PSV;V;0,62;3;9;archief;False
+15;510170;Julian Baas;Sparta Rotterdam;M;0,73;0;90;archief;False
+15;510620;Evan Rottier;ADO Den Haag;A;3,69;0;0;archief;False
+15;510660;Guus Offerhaus;FC Utrecht;V;0,11;0;33;archief;False
+15;511167;Daan Rots;FC Twente;A;3,98;0;90;archief;False
+15;511168;Mees Hilgers;sc Heerenveen;V;1,7;3;78;archief;False
+15;511268;Rick Meissen;Excelsior;V;2,02;0;0;archief;False
+15;511356;Yoann Cathline;FC Utrecht;A;1,47;0;90;archief;False
+15;511784;Joel Ideho;Sparta Rotterdam;A;0,76;0;45;archief;False
+15;511786;Kristian Hlynsson;FC Twente;M;1,96;0;0;archief;False
+15;512115;Olivier Aertssen;PEC Zwolle;V;1,48;4;90;archief;False
+15;513209;Valentin Sulzbacher;Excelsior;M;0,63;0;0;archief;False
+15;513426;Matteo Waem;ADO Den Haag;V;1,28;0;0;archief;False
+15;513429;Tjark Ernst;Feyenoord;K;3,37;0;0;archief;False
+15;513579;Nicolas Binder;SC Cambuur;A;2,52;0;90;archief;False
+15;513594;Tobias Sommer;PEC Zwolle;M;1,0;1;90;archief;False
+15;514353;Calvin Twigt;Willem II;M;1,09;3;88;archief;False
+15;515429;Lasse Wilhelm;ADO Den Haag;V;1,47;0;0;archief;False
+15;515937;Jacob Trenskow;sc Heerenveen;A;4,97;5;90;archief;False
+15;521880;Stav Lemkin;FC Twente;V;1,3;0;67;archief;False
+15;52980;Ivo Pinto;Fortuna Sittard;V;2,62;4;90;archief;False
+15;533633;Devin Haen;Willem II;A;2,1;9;75;archief;False
+15;533713;Tomas Galvez;Go Ahead Eagles;V;0,88;3;2;archief;False
+15;533719;Adrian Blake;FC Utrecht;A;0,66;0;33;archief;False
+15;535089;Hristiyan Petrov;sc Heerenveen;V;0,0;3;6;archief;False
+15;538037;Maxim Dekker;Willem II;V;0,53;6;90;archief;False
+15;538157;Isaac Babadi;Sparta Rotterdam;M;1,77;0;0;archief;False
+15;538777;Thijmen Blokzijl;FC Groningen;V;2,17;1;90;archief;False
+15;538778;Tika de Jonge;FC Groningen;M;2,32;1;90;archief;False
+15;538779;Luciano Valente;Feyenoord;M;4,56;0;87;archief;False
+15;540409;Finn Stam;Willem II;V;0,46;0;0;archief;False
+15;543294;Lennard Hartjes;Excelsior;M;2,2;0;0;archief;False
+15;543467;Ágúst Thorsteinsson;Excelsior;A;2,36;0;0;archief;False
+15;544005;Ibrahim Cissoko;PEC Zwolle;A;1,22;1;71;archief;False
+15;544947;Marius Broholm;FC Utrecht;M;0,78;0;10;archief;False
+15;545713;Ilyès Hamache;SC Cambuur;A;2,93;2;90;archief;False
+15;546398;Rui Jorge Monteiro Mendes;Telstar;A;1,06;7;17;archief;False
+15;546410;Paul Wanner;PSV;M;0,8;3;80;archief;False
+15;546517;Maas Willemsen;sc Heerenveen;V;1,23;0;0;archief;False
+15;546518;Philip Brittijn;Fortuna Sittard;M;2,61;0;0;archief;False
+15;546601;Milan Zonneveld;Sparta Rotterdam;A;3,79;0;45;archief;False
+15;546604;Younes Taha;FC Twente;M;3,39;3;90;archief;False
+15;546734;Nick de Groot;Fortuna Sittard;M;1,1;1;5;archief;False
+15;546816;Levi Smans;sc Heerenveen;M;3,16;6;90;archief;False
+15;547098;Emirhan Demircan;Telstar;A;2,39;0;0;archief;False
+15;547218;Nacho Ferri;Feyenoord;A;5,24;0;45;archief;False
+15;548721;Sem van Duijn;FC Utrecht;A;0,55;0;79;archief;False
+15;549127;Esmir Bajraktarevic;PSV;A;2,92;0;9;archief;False
+15;549458;Oscar Gloukh;Ajax;M;4,36;3;69;archief;False
+15;549738;Marko Farji;sc Heerenveen;A;1,22;0;0;archief;False
+15;549945;Wout Asselman;SC Cambuur;M;0,36;0;19;archief;False
+15;550225;Prince Aning;Telstar;V;0,0;1;1;archief;False
+15;550226;Wouter Goes;AZ;V;0,79;0;83;archief;False
+15;550227;Dave Kwakman;AZ;M;1,87;0;90;archief;False
+15;550228;Ro-Zangelo Daal;AZ;A;1,84;0;90;archief;False
+15;550451;Oualid Agougil;FC Utrecht;M;0,71;0;0;archief;False
+15;550456;Jaden Slory;Willem II;A;0,36;3;27;archief;False
+15;550458;Fabiano Rust;Telstar;A;0,38;0;0;archief;False
+15;550822;Daouda Weidmann;FC Twente;M;2,24;0;90;archief;False
+15;552034;Noé Lebreton;N.E.C.;M;3,44;6;86;archief;False
+15;554179;Daniël van Vianen;Excelsior;M;0,81;0;0;archief;False
+15;554192;Michal Rosiak;FC Twente;M;1,0;0;48;archief;False
+15;554203;David Garden;Excelsior;A;1,17;0;0;archief;False
+15;554214;Siebe Wylin;Fortuna Sittard;V;2,03;4;1;archief;False
+15;554438;Juho Kilo;ADO Den Haag;M;3,15;0;0;archief;False
+15;554683;Yarek Gasiorowski;PSV;V;1,25;0;0;archief;False
+15;554831;Erik Flataker;Go Ahead Eagles;A;0,76;3;82;archief;False
+15;554837;Oliver Braude;sc Heerenveen;V;3,14;3;90;archief;False
+15;557881;Pascal Mulder;ADO Den Haag;V;0,93;0;0;archief;False
+15;55882;Tjaronn Chery;N.E.C.;M;3,6;0;0;archief;False
+15;560108;Nolhan Courtens;sc Heerenveen;M;3,33;3;56;archief;False
+15;560116;Rayane Bounida;Ajax;M;2,28;11;20;archief;False
+15;563877;Mexx Meerdink;AZ;A;2,78;6;90;archief;False
+15;564251;Nils Rossen;Telstar;M;2,5;1;90;archief;False
+15;565011;Tobias Storm;N.E.C.;V;1,7;0;0;archief;False
+15;565013;Anton Gaaei;Ajax;V;0,81;0;0;archief;False
+15;565814;Damian van der Haar;PEC Zwolle;V;2,0;4;90;archief;False
+15;565905;Seiya Maikuma;AZ;V;0,3;0;0;archief;False
+15;568125;Deveron Fonville;N.E.C.;V;2,04;6;90;archief;False
+15;568281;Matej Sín;ADO Den Haag;M;1,32;0;0;archief;False
+15;568331;Kodai Sano;PSV;M;2,46;3;90;archief;False
+15;568423;Valdemar Byskov;AZ;M;1,62;0;0;archief;False
+15;569014;Eric da Silva Moreira;Excelsior;V;1,23;0;0;archief;False
+15;571329;Sven Simons;Fortuna Sittard;M;1,9;1;29;archief;False
+15;57133;Sergio Padt;FC Utrecht;K;0,32;0;0;archief;False
+15;573060;Rafik El Arguioui;SC Cambuur;M;2,25;8;90;archief;False
+15;573121;Givairo Read;Feyenoord;V;5,31;0;90;archief;False
+15;574369;Shiloh 't Zand;Fortuna Sittard;M;2,57;1;90;archief;False
+15;574370;Milan Hokke;ADO Den Haag;V;1,83;0;0;archief;False
+15;576736;Aymen Sliti;Excelsior;A;3,51;0;0;archief;False
+15;576739;Elijah Dijkstra;AZ;V;1,16;0;70;archief;False
+15;576754;Tygo Land;FC Groningen;M;1,6;1;78;archief;False
+15;577017;Jesse Bal;ADO Den Haag;A;1,81;0;0;archief;False
+15;577122;Billy Van Duijl;SC Cambuur;V;1,42;0;90;archief;False
+15;577318;Mario Domínguez;Excelsior;A;2,49;0;0;archief;False
+15;577717;Ruben van Bommel;PSV;A;3,19;5;80;archief;False
+15;578361;Ismaël Baouf;SC Cambuur;V;1,52;0;90;archief;False
+15;578503;Bernt Klaverboer;sc Heerenveen;K;2,86;3;90;archief;False
+15;579076;Ilano Silva Timas;Excelsior;M;0,39;0;0;archief;False
+15;581136;Anis Hadj Moussa;Feyenoord;A;4,43;0;90;archief;False
+15;581593;Lovro Stubljar;FC Groningen;K;0,88;0;0;archief;False
+15;582587;Thijs Kraaijeveld;Feyenoord;M;2,82;0;90;archief;False
+15;582592;Irakli Yegoian;Excelsior;M;2,64;0;0;archief;False
+15;584447;Sondre Ørjasæter;FC Twente;A;3,44;0;22;archief;False
+15;584686;Nesto Groen;Excelsior;A;1,09;0;0;archief;False
+15;587537;Yannick Eduardo;ADO Den Haag;A;2,86;0;0;archief;False
+15;588737;Robbin Weijenberg;Go Ahead Eagles;M;0,55;11;7;archief;False
+15;588756;Aske Adelgaard;FC Twente;V;3,33;0;86;archief;False
+15;58877;Daley Blind;Ajax;V;1,83;0;0;archief;False
+15;589895;Jan Bürger;PEC Zwolle;V;1,58;0;0;archief;False
+15;593017;Gerald Alders;Telstar;V;0,74;1;90;archief;False
+15;593232;Artem Stepanov;FC Utrecht;A;1,51;0;56;archief;False
+15;597036;Gjivai Zechiël;Feyenoord;M;2,15;0;0;archief;False
+15;597363;Thom van Bergen;FC Groningen;A;3,71;-2;90;archief;False
+15;59836;Nick Viergever;PEC Zwolle;V;1,85;4;90;archief;False
+15;601181;Jorg Schreuders;FC Groningen;M;2,37;1;90;archief;False
+15;607727;Abdelnour Soualhia;Telstar;V;2,8;5;90;archief;False
+15;609883;Marvin Young;Sparta Rotterdam;V;1,76;0;90;archief;False
+15;611885;Rojendro Oudsten;Telstar;M;0,47;0;0;archief;False
+15;615379;Dies Janse;Ajax;V;2,01;10;90;archief;False
+15;615392;Shaqueel van Persie;Feyenoord;A;1,98;0;45;archief;False
+15;621217;Othniël Raterink;ADO Den Haag;V;1,36;0;0;archief;False
+15;622034;Fofin Turay;Telstar;A;0,38;0;0;archief;False
+15;623206;Kevin Kers;N.E.C.;A;2,7;3;8;archief;False
+15;62399;Dusan Tadić;N.E.C.;A;3,05;5;90;archief;False
+15;624879;Aaron Bouwman;Ajax;V;3,15;6;90;archief;False
+15;624906;Sami Bouhoudane;SC Cambuur;A;0,89;0;6;archief;False
+15;625317;Nick Fichtinger;PEC Zwolle;M;1,02;1;90;archief;False
+15;625589;Per Kloosterboer;FC Utrecht;V;0,53;0;90;archief;False
+15;625950;Kasey Bos;Excelsior;V;2,07;0;0;archief;False
+15;626619;Harrie Kuster;Telstar;M;0,83;0;0;archief;False
+15;629311;Mats Egbring;sc Heerenveen;V;0,66;0;0;archief;False
+15;630312;Ayoni Santos;PSV;M;1,52;3;9;archief;False
+15;630606;Nick Verschuren;Sparta Rotterdam;V;0,98;-3;90;archief;False
+15;632961;Iwan Henstra;SC Cambuur;M;0,94;0;5;archief;False
+15;633740;Jordy Bawuah;FC Twente;M;1,44;0;22;archief;False
+15;633744;Wouter Prins;FC Groningen;V;2,03;-2;58;archief;False
+15;634247;Djomar Giersthove;Sparta Rotterdam;V;1,48;0;0;archief;False
+15;634249;Jan Plug;Excelsior;V;1,97;0;0;archief;False
+15;635361;Clement Bischoff;N.E.C.;A;2,56;15;81;archief;False
+15;636868;Ruud Nijstad;FC Twente;V;3,36;0;0;archief;False
+15;637895;Ayoub Oufkir;AZ;A;1,24;0;59;archief;False
+15;638558;Eser Gürbüz;Willem II;A;0,75;0;62;archief;False
+15;639577;Tyrique Mercera;FC Groningen;V;0,8;1;31;archief;False
+15;641712;Anass Zarrouk;Willem II;M;0,75;3;1;archief;False
+15;643167;Tino Jukic;Go Ahead Eagles;V;0,23;0;2;archief;False
+15;643481;Giannino Vianello;Sparta Rotterdam;A;1,27;0;0;archief;False
+15;644574;Nils Eggens;FC Groningen;A;1,19;0;0;archief;False
+15;644623;Marcus Linday;sc Heerenveen;M;2,63;3;78;archief;False
+15;646065;Mateo Chávez;AZ;V;2,0;0;70;archief;False
+15;646066;Cedric Hatenboer;Sparta Rotterdam;M;1,84;0;45;archief;False
+15;647148;Lucas Vennegoor of Hesselink;FC Twente;A;1,97;0;3;archief;False
+15;647866;Kasper Boogaard;Willem II;M;0,7;3;90;archief;False
+15;648689;Tobias van den Elshout;Feyenoord;M;2,02;0;0;archief;False
+15;648777;Gaoussou Diarra;Feyenoord;A;0,67;0;2;archief;False
+15;649758;Armin Culum;Willem II;A;0,17;3;27;archief;False
+15;649943;Yacqub Finey;Excelsior;M;0,37;0;0;archief;False
+15;650596;Shuryjano Cornecion;PSV;M;0,81;0;0;archief;False
+15;650628;Abdellah Ouazane;Ajax;M;1,6;3;20;archief;False
+15;651260;Noah Fernandez;PSV;M;1,26;0;0;archief;False
+15;652959;Andrej Kostic;Sparta Rotterdam;A;1,19;0;45;archief;False
+15;659908;David van der Werff;FC Groningen;M;1,41;1;45;archief;False
+15;660647;Gabriel Reiziger;PEC Zwolle;M;0,46;0;0;archief;False
+15;664261;Adam Tahaui;N.E.C.;M;1,12;3;86;archief;False
+15;664435;Per van Loon;Willem II;M;0,45;0;0;archief;False
+15;664539;Isaiah Ahmed;Telstar;M;1,69;-2;90;archief;False
+15;669397;Ethan Apkakou;SC Cambuur;M;0,39;0;0;archief;False
+15;669937;Jofre Torrents;Ajax;V;0,0;6;7;archief;False
+15;672422;Bendegúz Kovács;AZ;A;0,88;0;6;archief;False
+15;672642;Lushendry Martes;Sparta Rotterdam;V;1,55;0;0;archief;False
+15;675342;Morgan Costarelli;SC Cambuur;V;1,33;0;90;archief;False
+15;675896;Illaijh de Ruijter;ADO Den Haag;V;0,54;0;0;archief;False
+15;680600;Jelani Seedorf;Telstar;A;0,31;0;0;archief;False
+15;682041;Karst de Leeuw;Willem II;K;0,0;9;90;archief;False
+15;685552;Mikkel Hansen;PSV;A;0,47;0;0;archief;False
+15;687190;Jerayno Schaken;Feyenoord;A;1,8;0;8;archief;False
+15;692988;Fabian Kvam;SC Cambuur;A;0,34;0;0;archief;False
+15;694232;Daan Visser;SC Cambuur;M;0,65;0;0;archief;False
+15;699925;Yassir Salah Rahmouni;Go Ahead Eagles;M;0,9;0;90;archief;False
+15;703215;Moussa Gbemou;Fortuna Sittard;M;0,0;-2;60;archief;False
+15;703696;Robin van Cruijsen;Sparta Rotterdam;M;1,01;0;21;archief;False
+15;703855;Jismerai Dillema;FC Groningen;M;0,36;0;0;archief;False
+15;704343;Noach Shenkman;Telstar;M;1,92;0;0;archief;False
+15;72162;Jasper Cillessen;Go Ahead Eagles;K;0,8;3;90;archief;False
+15;722747;Gilles van der Wal;PEC Zwolle;M;0,53;1;18;archief;False
+15;727095;Ryan Metu;FC Groningen;A;0,42;0;0;archief;False
+15;79901;Jens Toornstra;Sparta Rotterdam;M;1,04;0;0;archief;False
+15;85352;Bruno Martins Indi;Sparta Rotterdam;V;0,97;0;45;archief;False
+15;85654;Jordy Clasie;AZ;M;0,97;-3;90;archief;False
+15;88276;Luuk Koopmans;Fortuna Sittard;K;1,25;7;90;archief;False
+15;88935;Steven Berghuis;Ajax;M;2,05;3;69;archief;False
