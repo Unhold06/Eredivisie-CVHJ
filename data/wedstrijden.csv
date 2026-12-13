@@ -136,10 +136,10 @@
 140;16;4;2026-12-12T15:30:00Z;FC Utrecht;Fortuna Sittard;1;0;True;True;False;False
 144;16;4;2026-12-12T17:45:00Z;sc Heerenveen;Go Ahead Eagles;3;0;True;True;False;False
 141;16;4;2026-12-12T20:00:00Z;PEC Zwolle;Excelsior;0;2;True;True;False;False
-142;16;4;2026-12-13T11:15:00Z;PSV;Telstar;;;False;False;False;False
-138;16;4;2026-12-13T13:30:00Z;FC Groningen;Feyenoord;;;False;False;False;False
-143;16;4;2026-12-13T13:30:00Z;Willem II;ADO Den Haag;;;False;False;False;False
-136;16;4;2026-12-13T15:45:00Z;AZ;N.E.C.;;;False;False;False;False
+142;16;4;2026-12-13T11:15:00Z;PSV;Telstar;;;False;False;False;True
+138;16;4;2026-12-13T13:30:00Z;FC Groningen;Feyenoord;;;False;False;False;True
+143;16;4;2026-12-13T13:30:00Z;Willem II;ADO Den Haag;;;False;False;False;True
+136;16;4;2026-12-13T15:45:00Z;AZ;N.E.C.;;;False;False;False;True
 137;16;4;2026-12-13T19:00:00Z;Ajax;SC Cambuur;;;False;False;False;False
 153;17;4;2026-12-18T19:00:00Z;Telstar;Willem II;;;False;False;False;False
 145;17;4;2026-12-19T15:30:00Z;Excelsior;AZ;;;False;False;False;False
