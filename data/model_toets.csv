@@ -1,4 +1,4 @@
 ﻿model;wedstrijden;logloss;rps;toto_goed;uitslag_goed
-Uitslagenmodel (Poisson, Dixon-Coles);134;1.0314;0.2083;0.5522;0.1119
-Elo;134;1.0505;0.2126;0.5149;0.1045
-Altijd gemiddelde thuis/gelijk/uit;134;1.1168;0.2421;0.3358;0.1045
+Uitslagenmodel (Poisson, Dixon-Coles);137;1.028;0.2089;0.5474;0.1095
+Elo;137;1.0465;0.2128;0.5182;0.1022
+Altijd gemiddelde thuis/gelijk/uit;137;1.1131;0.2422;0.3431;0.1022
