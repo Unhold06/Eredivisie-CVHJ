@@ -7,14 +7,14 @@
 502;488213;Tolu Arokodare;Tolu;Ajax;A;A;a;;;916;9;3;1;0;0;8.5;2.5;ingevoerd;89
 190;573060;Rafik El Arguioui;El Arguioui;SC Cambuur;M;M;a;100;;1379;8;4;2;0;0;4.5;1.5;ingevoerd;89
 401;515937;Jacob Trenskow;Trenskow;sc Heerenveen;A;M;a;;;1402;7;8;1;0;0;8.5;2.25;ingevoerd;88
-347;577717;Ruben van Bommel;Van Bommel;PSV;A;M;a;100;;1024;7;8;3;0;0;9.0;3.25;ingevoerd;87
+347;577717;Ruben van Bommel;Van Bommel;PSV;A;M;a;100;;1025;7;8;3;0;0;9.0;3.25;ingevoerd;87
 210;573121;Givairo Read;Read;Feyenoord;V;V;a;100;;1377;1;10;1;0;0;6.5;2.75;ingevoerd;85
 165;120202;Wout Weghorst;Weghorst;FC Twente;A;A;i;0;Blessure;1276;9;4;3;0;0;8.5;2.75;ingevoerd;81
 63;646065;Mateo Chávez;Chávez;AZ;V;V;a;;;1181;3;5;2;0;0;5.0;2.0;ingevoerd;80
 222;538779;Luciano Valente;Valente;Feyenoord;M;M;a;100;;1273;6;2;0;0;0;8.0;2.75;ingevoerd;80
 234;597036;Gjivai Zechiël;Zechiël;Feyenoord;M;M;a;100;;1226;6;5;3;0;0;8.0;2.0;ingevoerd;80
 361;439742;Ricardo Pepi;Pepi;PSV;A;A;a;100;;744;7;2;0;0;0;11.5;3.75;ingevoerd;80
-406;490245;Ringo Meerveld;Meerveld;sc Heerenveen;M;M;d;50;Uitgevallen met een blessure;869;5;2;0;0;0;7.0;2.25;ingevoerd;79
+406;490245;Ringo Meerveld;Meerveld;sc Heerenveen;M;M;i;0;Knieblessure;869;5;2;0;0;0;7.0;2.25;ingevoerd;79
 275;486465;Søren Tengstedt;Tengstedt;Go Ahead Eagles;A;M;a;;;1347;9;3;1;0;0;6.5;1.75;ingevoerd;77
 38;109065;Davy Klaassen;Klaassen;Ajax;M;M;a;;;987;5;2;2;0;0;8.5;2.75;ingevoerd;73
 83;563877;Mexx Meerdink;Meerdink;AZ;A;A;a;100;;1299;7;3;0;0;0;9.0;2.5;ingevoerd;73
@@ -135,7 +135,7 @@
 564;459655;Sydney van Hooijdonk;Van Hooijdonk;PEC Zwolle;A;A;a;;;828;3;1;1;0;0;6.5;2.0;ingevoerd;31
 42;560116;Rayane Bounida;Bounida;Ajax;M;M;a;100;;226;2;0;0;0;0;7.0;2.0;ingevoerd;30
 183;533719;Adrian Blake;Blake;FC Utrecht;A;M;a;;;412;2;3;0;0;0;5.5;1.75;ingevoerd;30
-219;574369;Shiloh 't Zand;'t Zand;Fortuna Sittard;M;M;a;;;1206;2;2;5;0;0;4.5;1.5;ingevoerd;30
+219;574369;Shiloh 't Zand;'t Zand;Fortuna Sittard;M;M;s;0;Geschorst t/m speelronde 17 (19 dec.);1206;2;2;5;0;0;4.5;1.5;ingevoerd;30
 245;441297;Syb van Ottele;Van Ottele;Fortuna Sittard;V;V;a;;;1004;0;0;2;0;0;4.5;1.5;ingevoerd;30
 301;552034;Noé Lebreton;Lebreton;N.E.C.;M;M;a;;;1219;2;2;4;0;0;7.0;2.25;ingevoerd;30
 302;458683;Darko Nejasmic;Nejašmić;N.E.C.;M;M;i;0;Ondergaat keeloperatie;1155;1;2;0;0;0;6.5;1.75;ingevoerd;30
