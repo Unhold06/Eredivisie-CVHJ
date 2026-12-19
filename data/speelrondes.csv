@@ -14,10 +14,10 @@
 13;4;2026-11-21T15:25:00Z;True;True;False;False
 14;4;2026-11-27T18:55:00Z;True;True;False;False
 15;4;2026-12-04T18:55:00Z;True;True;False;False
-16;4;2026-12-12T15:25:00Z;True;True;True;False
-17;4;2026-12-18T18:55:00Z;False;False;False;True
-18;5;2027-01-08T18:55:00Z;False;False;False;False
-19;5;2027-01-15T18:55:00Z;False;False;False;False
+16;4;2026-12-12T15:25:00Z;True;True;False;False
+17;4;2026-12-18T18:55:00Z;False;False;True;False
+18;5;2027-01-08T18:55:00Z;False;False;False;True
+19;5;2027-01-16T15:25:00Z;False;False;False;False
 20;5;2027-01-22T18:55:00Z;False;False;False;False
 21;5;2027-01-29T18:55:00Z;False;False;False;False
 22;6;2027-02-12T23:55:00Z;False;False;False;False

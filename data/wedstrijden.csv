@@ -141,7 +141,7 @@
 143;16;4;2026-12-13T13:30:00Z;Willem II;ADO Den Haag;0;0;True;True;True;False
 136;16;4;2026-12-13T15:45:00Z;AZ;N.E.C.;0;1;True;True;True;False
 137;16;4;2026-12-13T19:00:00Z;Ajax;SC Cambuur;2;1;True;True;True;False
-153;17;4;2026-12-18T19:00:00Z;Telstar;Willem II;;;False;False;False;False
+153;17;4;2026-12-18T19:00:00Z;Telstar;Willem II;2;0;True;True;False;False
 145;17;4;2026-12-19T15:30:00Z;Excelsior;AZ;;;False;False;False;False
 148;17;4;2026-12-19T17:45:00Z;Fortuna Sittard;Sparta Rotterdam;;;False;False;False;False
 146;17;4;2026-12-19T20:00:00Z;FC Utrecht;sc Heerenveen;;;False;False;False;False
@@ -159,10 +159,10 @@
 159;18;5;2027-01-10T13:30:00Z;ADO Den Haag;Telstar;;;False;False;False;False
 161;18;5;2027-01-10T13:30:00Z;Feyenoord;PSV;;;False;False;False;False
 160;18;5;2027-01-10T15:45:00Z;FC Groningen;Go Ahead Eagles;;;False;False;False;False
-171;19;5;2027-01-15T19:00:00Z;sc Heerenveen;Sparta Rotterdam;;;False;False;False;False
 170;19;5;2027-01-16T15:30:00Z;Telstar;N.E.C.;;;False;False;False;False
 165;19;5;2027-01-16T17:45:00Z;Excelsior;Feyenoord;;;False;False;False;False
 163;19;5;2027-01-16T19:00:00Z;ADO Den Haag;PEC Zwolle;;;False;False;False;False
+171;19;5;2027-01-16T19:00:00Z;sc Heerenveen;Sparta Rotterdam;;;False;False;False;False
 167;19;5;2027-01-16T20:00:00Z;Fortuna Sittard;PSV;;;False;False;False;False
 166;19;5;2027-01-17T11:15:00Z;FC Utrecht;FC Twente;;;False;False;False;False
 164;19;5;2027-01-17T13:30:00Z;Ajax;FC Groningen;;;False;False;False;False
@@ -186,6 +186,7 @@
 182;21;5;2027-01-31T13:30:00Z;AZ;Feyenoord;;;False;False;False;False
 184;21;5;2027-01-31T13:30:00Z;FC Twente;SC Cambuur;;;False;False;False;False
 183;21;5;2027-01-31T15:45:00Z;FC Groningen;N.E.C.;;;False;False;False;False
+127;21;5;2027-02-05T20:00:00Z;ADO Den Haag;Excelsior;;;False;False;False;False
 139;21;5;2027-02-06T00:00:00Z;FC Twente;Sparta Rotterdam;;;False;False;False;False
 190;22;6;2027-02-13T00:00:00Z;Excelsior;Ajax;;;False;False;False;False
 191;22;6;2027-02-13T00:00:00Z;FC Groningen;AZ;;;False;False;False;False
@@ -304,4 +305,3 @@
 303;34;8;2027-05-23T12:30:00Z;Sparta Rotterdam;Fortuna Sittard;;;False;False;False;False
 304;34;8;2027-05-23T12:30:00Z;Telstar;Excelsior;;;False;False;False;False
 305;34;8;2027-05-23T12:30:00Z;Willem II;Go Ahead Eagles;;;False;False;False;False
-127;;;;ADO Den Haag;Excelsior;;;;False;False;True
