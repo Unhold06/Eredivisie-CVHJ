@@ -145,10 +145,10 @@
 145;17;4;2026-12-19T15:30:00Z;Excelsior;AZ;1;3;True;True;False;False
 148;17;4;2026-12-19T17:45:00Z;Fortuna Sittard;Sparta Rotterdam;1;2;True;True;False;False
 146;17;4;2026-12-19T20:00:00Z;FC Utrecht;sc Heerenveen;0;0;True;True;False;False
-150;17;4;2026-12-20T11:15:00Z;N.E.C.;ADO Den Haag;;;False;False;False;False
-147;17;4;2026-12-20T13:30:00Z;Feyenoord;FC Twente;;;False;False;False;False
-152;17;4;2026-12-20T13:30:00Z;SC Cambuur;FC Groningen;;;False;False;False;False
-149;17;4;2026-12-20T15:45:00Z;Go Ahead Eagles;Ajax;;;False;False;False;False
+150;17;4;2026-12-20T11:15:00Z;N.E.C.;ADO Den Haag;;;False;False;False;True
+147;17;4;2026-12-20T13:30:00Z;Feyenoord;FC Twente;;;False;False;False;True
+152;17;4;2026-12-20T13:30:00Z;SC Cambuur;FC Groningen;;;False;False;False;True
+149;17;4;2026-12-20T15:45:00Z;Go Ahead Eagles;Ajax;;;False;False;False;True
 151;17;4;2026-12-20T19:00:00Z;PSV;PEC Zwolle;;;False;False;False;False
 154;18;5;2027-01-08T19:00:00Z;FC Twente;Fortuna Sittard;;;False;False;False;False
 157;18;5;2027-01-09T15:30:00Z;Sparta Rotterdam;Excelsior;;;False;False;False;False
