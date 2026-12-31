@@ -132,14 +132,15 @@ Echte xG heeft schotcoördinaten nodig en die zijn niet gratis. Dit is een
 eenvoudiger eigen versie: het geschatte onderliggende tempo van goals en
 assists per 90 minuten, uit goals, assists en minuten.
 
-- **Recente vorm weegt zwaarder:** een wedstrijd van 10 rondes geleden telt half.
+- **Recente vorm weegt zwaarder:** een wedstrijd van 40 rondes geleden telt half,
+  dus binnen dit seizoen telt bijna elke wedstrijd even zwaar.
 - **Vorige seizoenen tellen mee** als `data/carriere/carriere_seizoenen.csv` er
   is: vorig seizoen volledig, twee seizoenen terug half, drie terug een kwart.
   Alleen nationale competities, gecorrigeerd voor competitiesterkte, samen
   hoogstens 3000 minuten. Hoe meer een speler dit seizoen speelt, hoe minder
-  ze tellen: factor 1800 / (1800 + minuten dit seizoen).
-- **Regressie naar het positiegemiddelde:** elke speler krijgt 1500 (goals) en
-  2500 (assists) extra minuten op het gemiddelde van zijn positie. Eén goal in
+  ze tellen: factor 900 / (900 + minuten dit seizoen).
+- **Regressie naar het positiegemiddelde:** elke speler krijgt 1000 (goals) en
+  1700 (assists) extra minuten op het gemiddelde van zijn positie. Eén goal in
   een invalbeurt maakt van een verdediger dus geen spits.
 
 Kolommen in `verwachting.csv`:

@@ -25,7 +25,8 @@ class TestVerwachting(unittest.TestCase):
         data = self.basis + [wedstrijd("x", 10, 90, goals=1)]
         uit = V.bereken(data)
         gem = V.positie_gemiddelden(data)["A"]["goals"]
-        self.assertLess(abs(uit["x"]["xg90"] - gem), 0.05)
+        # 1 goal in 90 min schuift hoogstens een paar honderdsten (bij 1000 minuten regressie ~0,06).
+        self.assertLess(abs(uit["x"]["xg90"] - gem), 0.08)
         self.assertLess(uit["x"]["zekerheid"], 0.1)
 
     def test_veel_goals_hoger_dan_gemiddelde(self):
