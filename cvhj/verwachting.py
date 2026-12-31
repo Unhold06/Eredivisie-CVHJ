@@ -39,11 +39,13 @@ from . import spelregels as R
 # --- Parameters (aannames, aan te passen) ---
 
 # Na hoeveel speelrondes telt een wedstrijd nog maar half mee.
-HALFWAARDE_RONDES = 10
+# 40 (was 10): terugtoets 31 dec 2026 (rondes 6-17). Met 10 kromp dit seizoen
+# zo snel dat vorige seizoenen zwaarder telden dan het lopende seizoen.
+HALFWAARDE_RONDES = 40
 
 # Hoeveel minuten op het positiegemiddelde we bij elke speler optellen.
 # Goals zijn zeldzamer dan het lijkt, dus flink wat regressie.
-PRIOR_MINUTEN = {"goals": 1500, "assists": 2500}
+PRIOR_MINUTEN = {"goals": 1000, "assists": 1700}
 
 # Gewicht van een minuut uit een vorig seizoen ten opzichte van een minuut uit
 # het lopende seizoen. Index 0 = vorig seizoen, 1 = twee seizoenen terug, enz.
@@ -54,10 +56,10 @@ SEIZOEN_GEWICHT = [1.0, 0.5, 0.25]
 MAX_CARRIERE_MINUTEN = 3000
 
 # Vorige seizoenen tellen minder mee naarmate een speler dit seizoen meer
-# minuten maakt: factor = K / (K + minuten dit seizoen). Na K minuten (zo'n 20
-# volle wedstrijden) telt de carrière nog half. Terugtoets 29 nov 2026 (rondes
-# 6-14): even goed als zonder afname, en in de tweede seizoenshelft logischer.
-CARRIERE_AFNAME_MINUTEN = 1800
+# minuten maakt: factor = K / (K + minuten dit seizoen). Na K minuten (zo'n 10
+# volle wedstrijden) telt de carrière nog half. Terugtoets 31 dec 2026 (rondes
+# 6-17, samen met halfwaarde 40 en minder regressie): iets beter dan 1800.
+CARRIERE_AFNAME_MINUTEN = 900
 
 # Competitiesterkte: een goal per 90 in deze competitie is ongeveer zoveel
 # waard in de Eredivisie. Ruwe schatting (aanname), gebaseerd op de
